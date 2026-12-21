@@ -1,17 +1,25 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Moon, RotateCcw, Sun } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import { SceneViewport } from '../scenes/SceneViewport';
 import { ARCHITECTURE_FLOORS } from '../data/architectureData';
-import { ArchitectureExplorerScene } from '../scenes/ArchitectureExplorerScene';
+import { studioMedia } from '../data/projects';
+import { SceneViewport } from '../scenes/SceneViewport';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import './ConstructionPage.css';
+
+const ArchitectureExplorerScene = lazy(() =>
+  import('../scenes/ArchitectureExplorerScene').then((m) => ({
+    default: m.ArchitectureExplorerScene,
+  }))
+);
 
 export function ArchitecturePage() {
   useDocumentMeta({
-    title: `Architecture & Planning | ${siteConfig.brandName}`,
+    title: `Architecture & Spatial Planning | ${siteConfig.brandName}`,
     description:
-      'Foundational architectural planning and interactive 3D floor-by-floor building explorer for RK Architect.',
+      'Architectural planning, passive solar massing, and interactive 3D floor-by-floor spatial exploration by RK Architect.',
+    canonicalPath: '/architecture',
   });
 
   const [selectedFloor, setSelectedFloor] = useState(null);
@@ -22,24 +30,41 @@ export function ArchitecturePage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">Discipline 02 — Foundation Ready</span>
-          <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '16ch' }}>
-            Architecture &amp; Spatial Planning.
-          </h1>
-          <p className="lead-text" style={{ marginTop: '1.5rem' }}>
-            Structural clarity, passive daylighting, and site-responsive massing. Detailed
-            service copy and verified architectural case studies will be finalized after the
-            Construction milestone review.
-          </p>
-          <span className="placeholder-tag" style={{ marginTop: '1rem' }}>
-            Architecture Foundation — Pending Client Content Approval
-          </span>
+      <section className="band band--surface" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
+        <div className="container editorial-split">
+          <div>
+            <span className="spec-label">02 — Architecture &amp; Spatial Planning</span>
+            <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '15ch' }}>
+              Proportion, Daylight &amp; Envelope.
+            </h1>
+            <p className="lead-text" style={{ marginTop: '1.25rem' }}>
+              Architectural massing calibrated to site orientation, structural span efficiency, and
+              natural cross-ventilation—bridging concept geometry directly to construction
+              documentation.
+            </p>
+            <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <Link to="/contact?category=Architecture" className="btn btn--primary">
+                Commission Architectural Planning <ArrowRight size={15} />
+              </Link>
+              <Link to="/projects?category=Architecture" className="btn btn--outline">
+                Architectural Studies
+              </Link>
+            </div>
+          </div>
+
+          <div style={{ border: '1px solid var(--color-hairline)', overflow: 'hidden' }}>
+            <img
+              src={studioMedia.courtyardPavilion}
+              alt="Limestone and blackened steel courtyard pavilion with shaded colonnade"
+              width={1248}
+              height={832}
+              style={{ width: '100%', height: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' }}
+            />
+          </div>
         </div>
       </section>
 
-      <section className="section section--dark">
+      <section className="band band--slate">
         <div className="container">
           <div
             style={{
@@ -52,18 +77,18 @@ export function ArchitecturePage() {
             }}
           >
             <div>
-              <span className="eyebrow">Interactive 3D Building Explorer</span>
+              <span className="spec-label">Interactive 3D Building Explorer</span>
               <h2 className="section-heading" style={{ marginBottom: 0 }}>
-                Floor Selection &amp; Massing Study
+                Floor Selection &amp; Solar Orientation
               </h2>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className={`scene-ctrl-btn ${lightingMode === 'day' ? 'scene-ctrl-btn--active' : ''}`}
                 onClick={() => setLightingMode('day')}
               >
-                <Sun size={14} /> Day
+                <Sun size={14} /> Daylight
               </button>
               <button
                 type="button"
@@ -85,36 +110,39 @@ export function ArchitecturePage() {
             </div>
           </div>
 
-          <div className="construction-explorer">
-            <div className="construction-explorer__canvas">
+          <div className="stage-workspace">
+            <div className="stage-workspace__canvas">
               <SceneViewport
                 camera={{ position: [12, 6, 12], fov: 40 }}
                 fallbackTitle="Interactive 3D Architectural Massing"
-                fallbackDescription="Select any floor level in the panel to review elevation and spatial program."
+                fallbackDescription="Select any floor level in the panel to inspect elevation and spatial program."
+                fallbackImage={studioMedia.courtyardPavilion}
                 ariaLabel="Interactive 3D architectural building with selectable floors"
               >
-                <ArchitectureExplorerScene
-                  selectedFloor={selectedFloor}
-                  onSelectFloor={setSelectedFloor}
-                  lightingMode={lightingMode}
-                  resetTrigger={resetTrigger}
-                />
+                <Suspense fallback={null}>
+                  <ArchitectureExplorerScene
+                    selectedFloor={selectedFloor}
+                    onSelectFloor={setSelectedFloor}
+                    lightingMode={lightingMode}
+                    resetTrigger={resetTrigger}
+                  />
+                </Suspense>
               </SceneViewport>
             </div>
 
-            <div className="construction-explorer__panel">
+            <div className="stage-workspace__panel">
               <div>
                 <p
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: 'var(--text-xs)',
-                    color: 'var(--color-accent-light)',
+                    color: 'var(--color-cobalt-soft)',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
                     marginTop: 0,
                   }}
                 >
-                  Select Floor (Click 3D Volume or List)
+                  Select Level (Click 3D Volume or List)
                 </p>
                 <div className="stage-selector" role="group" aria-label="Building Floor Selection">
                   {ARCHITECTURE_FLOORS.map((floor) => (
@@ -138,47 +166,31 @@ export function ArchitecturePage() {
                 </div>
               </div>
 
-              <div style={{ borderTop: '1px solid var(--color-border-dark)', paddingTop: '1.25rem' }}>
+              <div style={{ borderTop: '1px solid var(--color-hairline-dark)', paddingTop: '1.25rem' }}>
                 {activeFloorObj ? (
                   <>
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '1.5rem',
+                        fontSize: '1.45rem',
                         margin: '0 0 0.5rem',
                       }}
                     >
                       {activeFloorObj.label} ({activeFloorObj.elevation})
                     </h3>
-                    <p style={{ color: 'var(--color-text-inverse-muted)', margin: 0 }}>
+                    <p style={{ color: 'var(--color-ink-inverse-muted)', margin: 0 }}>
                       {activeFloorObj.use}
                     </p>
                   </>
                 ) : (
-                  <p style={{ color: 'var(--color-text-inverse-muted)', margin: 0 }}>
-                    Select a floor level to isolate its camera elevation and inspect the spatial
-                    program.
+                  <p style={{ color: 'var(--color-ink-inverse-muted)', margin: 0 }}>
+                    Select any structural level to isolate camera elevation and review spatial
+                    zoning.
                   </p>
                 )}
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
-          <div>
-            <h2 className="section-heading" style={{ marginBottom: '0.5rem' }}>
-              Need Architectural Planning?
-            </h2>
-            <p className="lead-text" style={{ margin: 0 }}>
-              Discuss site feasibility, concept massing, and structural integration.
-            </p>
-          </div>
-          <Link to="/contact?category=Architecture" className="btn btn--primary">
-            Enquire About Architecture <ArrowRight size={16} />
-          </Link>
         </div>
       </section>
     </>

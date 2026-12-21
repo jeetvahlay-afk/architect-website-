@@ -4,6 +4,7 @@ import './Footer.css';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { email, phone, address, availabilityNote } = siteConfig.contact;
 
   return (
     <footer className="site-footer">
@@ -13,20 +14,23 @@ export function Footer() {
             <p className="site-footer__title">{siteConfig.brandName}</p>
             <p
               style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.5rem',
-                lineHeight: 1.25,
+                fontFamily: 'var(--font-editorial)',
+                fontSize: '1.45rem',
+                lineHeight: 1.3,
                 margin: '0 0 1rem',
-                maxWidth: '24ch',
+                maxWidth: '26ch',
               }}
             >
-              Integrated Construction, Architecture &amp; Interior Design.
+              Integrated Construction, Architecture &amp; Interior Spatial Design.
             </p>
-            <span className="placeholder-tag">Configurable Brand Profile</span>
+            <p className="site-footer__info">
+              Construction-led engineering practice delivering residential, commercial, and
+              industrial builds.
+            </p>
           </div>
 
           <div>
-            <p className="site-footer__title">Navigation</p>
+            <p className="site-footer__title">Directory</p>
             <ul className="site-footer__list">
               {siteConfig.navigation.map((item) => (
                 <li key={item.path}>
@@ -43,36 +47,51 @@ export function Footer() {
             <ul className="site-footer__list">
               <li>
                 <Link to="/construction" className="site-footer__link">
-                  Construction &amp; Infrastructure
+                  Construction &amp; Structural Execution
                 </Link>
               </li>
               <li>
                 <Link to="/architecture" className="site-footer__link">
-                  Architectural Planning
+                  Architecture &amp; Planning
                 </Link>
               </li>
               <li>
                 <Link to="/interior-design" className="site-footer__link">
-                  Interior Design
+                  Interior Design &amp; Fit-Out
                 </Link>
               </li>
               <li>
                 <Link to="/projects" className="site-footer__link">
-                  Project Portfolio
+                  Demonstration Studies
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <p className="site-footer__title">Enquiries</p>
+            <p className="site-footer__title">Studio Enquiries</p>
             <ul className="site-footer__list">
-              <li className="site-footer__link">{siteConfig.contact.email}</li>
-              <li className="site-footer__link">{siteConfig.contact.phone}</li>
-              <li className="site-footer__link">{siteConfig.contact.address}</li>
+              {email ? (
+                <li>
+                  <a href={`mailto:${email}`} className="site-footer__link">
+                    {email}
+                  </a>
+                </li>
+              ) : null}
+              {phone ? (
+                <li>
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="site-footer__link">
+                    {phone}
+                  </a>
+                </li>
+              ) : null}
+              {address ? <li className="site-footer__info">{address}</li> : null}
+              {!email && !phone && !address && (
+                <li className="site-footer__info">{availabilityNote}</li>
+              )}
               <li style={{ marginTop: '0.5rem' }}>
-                <Link to="/contact" className="btn btn--outline-light" style={{ minHeight: '38px' }}>
-                  Start an Enquiry
+                <Link to="/contact" className="btn btn--outline-light" style={{ minHeight: '40px' }}>
+                  Open Enquiry Form
                 </Link>
               </li>
             </ul>
@@ -81,14 +100,14 @@ export function Footer() {
 
         <div className="site-footer__bottom">
           <span>
-            &copy; {currentYear} {siteConfig.brandName}. All rights reserved.
+            &copy; {currentYear} {siteConfig.brandName}.
           </span>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <Link to="/about" className="site-footer__link">
-              Standards &amp; Policy
+              Practice Standards
             </Link>
             <Link to="/contact" className="site-footer__link">
-              Consultation Terms
+              Project Consultation
             </Link>
           </div>
         </div>

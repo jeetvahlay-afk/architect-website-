@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
-
 import { ARCHITECTURE_FLOORS } from '../data/architectureData';
+import { StudioEnvironment } from './StudioEnvironment';
+import { createTravertineTexture } from './materials/proceduralTextures';
 
 function FloorCameraRig({ selectedFloor, resetTrigger }) {
   const controlsRef = useRef();
@@ -48,22 +49,36 @@ export function ArchitectureExplorerScene({
   resetTrigger = 0,
 }) {
   const isDusk = lightingMode === 'dusk';
+  const travertineTex = useMemo(() => createTravertineTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      travertineTex?.dispose();
+    };
+  }, [travertineTex]);
 
   return (
     <>
-      <color attach="background" args={[isDusk ? '#121418' : '#1b1d1f']} />
-      <ambientLight intensity={isDusk ? 0.35 : 0.65} />
+      <color attach="background" args={[isDusk ? '#101419' : '#181e24']} />
+      <StudioEnvironment isDusk={isDusk} />
+      <ambientLight intensity={isDusk ? 0.25 : 0.5} />
       <directionalLight
         castShadow
         position={isDusk ? [-9, 9, 8] : [11, 14, 10]}
-        intensity={isDusk ? 1.1 : 1.95}
-        color={isDusk ? '#e8a472' : '#fff8ed'}
+        intensity={isDusk ? 1.15 : 1.95}
+        color={isDusk ? '#e8aa78' : '#fff8ed'}
       />
 
       <group position={[0, -0.8, 0]}>
         <mesh receiveShadow position={[0, -0.2, 0]}>
-          <boxGeometry args={[12, 0.3, 9]} />
-          <meshStandardMaterial color="#34373b" roughness={0.88} />
+          <boxGeometry args={[12.5, 0.3, 9.4]} />
+          <meshStandardMaterial color="#2c333b" roughness={0.88} />
+        </mesh>
+
+        {/* Central Vertical Core */}
+        <mesh castShadow position={[-1.8, 2.7, -0.6]}>
+          <boxGeometry args={[1.4, 5.6, 1.8]} />
+          <meshStandardMaterial color="#1f252c" roughness={0.6} metalness={0.4} />
         </mesh>
 
         {ARCHITECTURE_FLOORS.map((floor) => {
@@ -87,11 +102,12 @@ export function ArchitectureExplorerScene({
             >
               <boxGeometry args={floor.size} />
               <meshStandardMaterial
-                color={isSelected ? '#9c6644' : '#d5cfc4'}
-                emissive={isSelected ? '#6e3f23' : '#000000'}
-                emissiveIntensity={isSelected ? 0.35 : 0}
+                map={travertineTex}
+                color={isSelected ? '#457b9d' : '#dcd6ca'}
+                emissive={isSelected ? '#1f4e6c' : '#000000'}
+                emissiveIntensity={isSelected ? 0.4 : 0}
                 roughness={0.55}
-                metalness={0.12}
+                metalness={0.14}
               />
             </mesh>
           );

@@ -1,16 +1,22 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { studioMedia } from '../data/projects';
 import { SceneViewport } from '../scenes/SceneViewport';
-import { InteriorRoomScene } from '../scenes/InteriorRoomScene';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import './ConstructionPage.css';
+
+const InteriorRoomScene = lazy(() =>
+  import('../scenes/InteriorRoomScene').then((m) => ({ default: m.InteriorRoomScene }))
+);
 
 export function InteriorDesignPage() {
   useDocumentMeta({
-    title: `Interior Design | ${siteConfig.brandName}`,
+    title: `Interior Design & Fit-Out | ${siteConfig.brandName}`,
     description:
-      'Foundational interior design experience with real-time 3D material, lighting, and style configuration for RK Architect.',
+      'Material-focused residential and commercial interior architecture with interactive 3D room finish and lighting configuration.',
+    canonicalPath: '/interior-design',
   });
 
   const [wallFinish, setWallFinish] = useState('ivory');
@@ -29,24 +35,37 @@ export function InteriorDesignPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">Discipline 03 — Foundation Ready</span>
-          <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '16ch' }}>
-            Interior Design &amp; Material Craft.
-          </h1>
-          <p className="lead-text" style={{ marginTop: '1.5rem' }}>
-            Tactile surfaces, custom joinery, and calibrated illumination. Detailed interior
-            service offerings and curated photography will be finalized following the Construction
-            review.
-          </p>
-          <span className="placeholder-tag" style={{ marginTop: '1rem' }}>
-            Interior Design Foundation — Pending Client Content Approval
-          </span>
+      <section className="band band--stone" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
+        <div className="container editorial-split">
+          <div style={{ border: '1px solid var(--color-hairline)', overflow: 'hidden' }}>
+            <img
+              src={studioMedia.interiorTravertine}
+              alt="Minimalist contemporary interior with honed travertine stone walls and smoked oak floor"
+              width={1248}
+              height={832}
+              style={{ width: '100%', height: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' }}
+            />
+          </div>
+
+          <div>
+            <span className="spec-label">03 — Interior Design &amp; Material Craft</span>
+            <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '14ch' }}>
+              Tactile Interiors &amp; Spatial Light.
+            </h1>
+            <p className="lead-text" style={{ marginTop: '1.25rem' }}>
+              Honed stone, smoked oak, bespoke joinery, and layered architectural illumination
+              designed as a natural extension of the building structure.
+            </p>
+            <div style={{ marginTop: '2rem' }}>
+              <Link to="/contact?category=Interior+Design" className="btn btn--primary">
+                Discuss an Interior Fit-Out <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section section--dark">
+      <section className="band band--slate">
         <div className="container">
           <div
             style={{
@@ -59,35 +78,38 @@ export function InteriorDesignPage() {
             }}
           >
             <div>
-              <span className="eyebrow">Interactive 3D Room Configurator</span>
+              <span className="spec-label">Interactive 3D Room Configurator</span>
               <h2 className="section-heading" style={{ marginBottom: 0 }}>
                 Material, Lighting &amp; Style Explorer
               </h2>
             </div>
             <button type="button" className="btn btn--outline-light" onClick={handleReset}>
-              <RotateCcw size={16} /> Reset Configuration
+              <RotateCcw size={15} /> Reset Configuration
             </button>
           </div>
 
-          <div className="construction-explorer">
-            <div className="construction-explorer__canvas">
+          <div className="stage-workspace">
+            <div className="stage-workspace__canvas">
               <SceneViewport
                 camera={{ position: [5.4, 2.8, 5.4], fov: 42 }}
                 fallbackTitle="Interactive 3D Interior Room"
-                fallbackDescription="Orbit 360 degrees and test wall, floor, lighting, and furniture style combinations."
+                fallbackDescription="Orbit 360 degrees and test wall, floor, lighting, and furniture combinations."
+                fallbackImage={studioMedia.interiorTravertine}
                 ariaLabel="Interactive 3D interior room configurator"
               >
-                <InteriorRoomScene
-                  wallFinish={wallFinish}
-                  floorFinish={floorFinish}
-                  lightingPreset={lightingPreset}
-                  stylePreset={stylePreset}
-                  resetTrigger={resetTrigger}
-                />
+                <Suspense fallback={null}>
+                  <InteriorRoomScene
+                    wallFinish={wallFinish}
+                    floorFinish={floorFinish}
+                    lightingPreset={lightingPreset}
+                    stylePreset={stylePreset}
+                    resetTrigger={resetTrigger}
+                  />
+                </Suspense>
               </SceneViewport>
             </div>
 
-            <div className="construction-explorer__panel">
+            <div className="stage-workspace__panel">
               <div>
                 <p className="site-footer__title">Wall Finish</p>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
@@ -163,22 +185,6 @@ export function InteriorDesignPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
-          <div>
-            <h2 className="section-heading" style={{ marginBottom: '0.5rem' }}>
-              Planning an Interior Fit-Out?
-            </h2>
-            <p className="lead-text" style={{ margin: 0 }}>
-              Residential, office, and hospitality interior commissions.
-            </p>
-          </div>
-          <Link to="/contact?category=Interior+Design" className="btn btn--primary">
-            Enquire About Interiors <ArrowRight size={16} />
-          </Link>
         </div>
       </section>
     </>

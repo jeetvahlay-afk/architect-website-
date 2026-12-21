@@ -1,20 +1,7 @@
-# SEO Guidelines
+# SEO Guidelines (`docs/SEO_GUIDELINES.md`)
 
-## Technical SEO
-- Unique title and meta description for each public route.
-- Canonical URLs where appropriate.
-- Open Graph and social sharing metadata.
-- XML sitemap and appropriate robots directives.
-- Semantic HTML and logical headings.
-- Descriptive internal links.
-- Correct image alt text.
-- Structured data only when supported by verified business information.
-
-## Content integrity
-Do not invent addresses, service areas, registration details, awards, ratings or project facts for SEO. Confirm all local business details with the client before publishing.
-
-## Rendering
-Ensure important page content is available to search engines and not dependent exclusively on WebGL or client-only interactions.
-
-## Validation
-Test metadata, canonical URLs, sitemap, robots behavior, broken links and structured data before release.
+## Technical SEO Implementation
+- **Dynamic Per-Route Metadata (`src/hooks/useDocumentMeta.js`):** Updates `document.title`, `<meta name="description">`, and `<link rel="canonical">` dynamically per route using `siteConfig.siteUrl`.
+- **Static Metadata (`index.html`):** Includes Open Graph tags, canonical URL (`https://architect-website.wasmer.app/`), semantic viewport tag, and inline SVG monogram favicon.
+- **Crawler Files:** `public/robots.txt` and `public/sitemap.xml` cover all primary routes (`/`, `/construction`, `/architecture`, `/interior-design`, `/projects`, `/about`, `/contact`) using the verified deployment domain.
+- **Content Integrity:** No fabricated office addresses, local-SEO city stuffing, or unverified service claims are included.

@@ -8,7 +8,7 @@ beforeEach(() => {
 });
 
 describe('RK Architect Application', () => {
-  it('renders homepage with RK Architect branding and construction-first hero', () => {
+  it('renders homepage with RK Architect branding and construction-first hero', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppRoutes />
@@ -17,7 +17,7 @@ describe('RK Architect Application', () => {
 
     expect(screen.getAllByText(/RK Architect/i).length).toBeGreaterThan(0);
     expect(
-      screen.getByRole('heading', { name: /Structure, Space & Execution Built to Endure/i })
+      screen.getByRole('heading', { name: /Structural Rigor\. Architectural Clarity\./i })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore Construction/i })).toHaveAttribute(
       'href',
@@ -33,7 +33,7 @@ describe('RK Architect Application', () => {
     );
 
     const heading = await screen.findByRole('heading', {
-      name: /Precision Civil & Turnkey Construction/i,
+      name: /Civil & Structural Execution\./i,
     });
     expect(heading).toBeInTheDocument();
 
@@ -50,7 +50,7 @@ describe('RK Architect Application', () => {
       </MemoryRouter>
     );
 
-    await screen.findByRole('heading', { name: /Architecture & Spatial Planning/i });
+    await screen.findByRole('heading', { name: /Proportion, Daylight & Envelope\./i });
     const level1Btn = screen.getByRole('button', { name: /L01 Level 01/i });
     fireEvent.click(level1Btn);
 
@@ -66,7 +66,7 @@ describe('RK Architect Application', () => {
       </MemoryRouter>
     );
 
-    await screen.findByRole('heading', { name: /Interior Design & Material Craft/i });
+    await screen.findByRole('heading', { name: /Tactile Interiors & Spatial Light\./i });
     const travertineBtn = screen.getByRole('button', { name: /Travertine/i });
     fireEvent.click(travertineBtn);
     expect(travertineBtn).toHaveClass('scene-ctrl-btn--active');
@@ -83,7 +83,7 @@ describe('RK Architect Application', () => {
     const archFilter = screen.getByRole('button', { name: 'Architecture' });
     fireEvent.click(archFilter);
 
-    expect(screen.getByText(/Courtyard Pavilion/i)).toBeInTheDocument();
+    expect(screen.getByText(/Limestone Courtyard Pavilion/i)).toBeInTheDocument();
     expect(screen.queryByText(/Atrium Logistics & Industrial Hub/i)).not.toBeInTheDocument();
   });
 
@@ -101,10 +101,10 @@ describe('RK Architect Application', () => {
 
     fireEvent.change(screen.getByLabelText(/Full Name/i), { target: { value: 'Aarav Patel' } });
     fireEvent.change(screen.getByLabelText(/Email Address/i), {
-      target: { value: 'aarav@example.com' },
+      target: { value: 'client@rk-studio.invalid' },
     });
     fireEvent.change(screen.getByLabelText(/Phone Number/i), {
-      target: { value: '+91 9800000000' },
+      target: { value: '+91 9800012345' },
     });
     fireEvent.change(screen.getByLabelText(/Project Requirements/i), {
       target: { value: 'Commercial RCC construction enquiry' },

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { siteConfig } from '../data/siteConfig';
 
-export function useDocumentMeta({ title, description }) {
+export function useDocumentMeta({ title, description, canonicalPath = '/' }) {
   useEffect(() => {
     if (title) {
       document.title = title;
@@ -14,5 +15,14 @@ export function useDocumentMeta({ title, description }) {
       }
       meta.setAttribute('content', description);
     }
-  }, [title, description]);
+
+    const baseUrl = siteConfig.siteUrl.replace(/\/$/, '');
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', `${baseUrl}${canonicalPath}`);
+  }, [title, description, canonicalPath]);
 }

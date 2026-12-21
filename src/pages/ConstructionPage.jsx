@@ -1,19 +1,25 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, RotateCcw, Check } from 'lucide-react';
 import { constructionCapabilities, constructionStages } from '../data/constructionData';
-import { projectsData } from '../data/projects';
+import { projectsData, studioMedia } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
 import { SceneViewport } from '../scenes/SceneViewport';
-import { ConstructionStagesScene } from '../scenes/ConstructionStagesScene';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import './ConstructionPage.css';
+
+const ConstructionStagesScene = lazy(() =>
+  import('../scenes/ConstructionStagesScene').then((m) => ({
+    default: m.ConstructionStagesScene,
+  }))
+);
 
 export function ConstructionPage() {
   useDocumentMeta({
     title: `Construction & Infrastructure | ${siteConfig.brandName}`,
     description:
-      'Explore RK Architect construction capabilities, quality assurance, and interactive 3D structural stage visualization.',
+      'Explore RK Architect civil construction capabilities, stage-gate engineering, and interactive 5-stage 3D building progression.',
+    canonicalPath: '/construction',
   });
 
   const [activeStageId, setActiveStageId] = useState(1);
@@ -25,21 +31,45 @@ export function ConstructionPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">Primary Service — Construction</span>
-          <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '16ch' }}>
-            Precision Civil &amp; Turnkey Construction.
-          </h1>
-          <p className="lead-text" style={{ marginTop: '1.5rem' }}>
-            From substructure excavation to structural framing and final commissioning, RK Architect
-            executes residential, commercial, and industrial builds with verifiable site discipline.
-          </p>
+      <section className="dossier-header">
+        <div className="container dossier-header__grid">
+          <div>
+            <span className="spec-label">01 — Primary Discipline: Construction</span>
+            <h1 className="display-title" style={{ fontSize: 'var(--text-hero)', maxWidth: '15ch' }}>
+              Civil &amp; Structural Execution.
+            </h1>
+            <p className="lead-text" style={{ marginTop: '1.25rem', marginBottom: '2rem' }}>
+              From geotechnical foundation work and post-tensioned slabs to steel portal framing
+              and building envelope commissioning, RK Architect executes residential, commercial,
+              and industrial construction under disciplined engineering supervision.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+              <a href="#construction-3d-sequence" className="btn btn--cobalt">
+                Inspect 5-Stage 3D Sequence
+              </a>
+              <Link to="/contact?category=Construction" className="btn btn--outline">
+                Commission a Build
+              </Link>
+            </div>
+          </div>
+
+          <div className="dossier-header__media">
+            <img
+              src={studioMedia.constructionCommercial}
+              alt="Multi-level concrete and steel commercial structure during construction"
+              width={1248}
+              height={832}
+            />
+          </div>
         </div>
       </section>
 
-      {/* Interactive 3D Construction Stage Visualization */}
-      <section className="section section--dark" aria-label="Interactive Construction Stage Visualization">
+      {/* Interactive 5-Stage 3D Construction Workspace */}
+      <section
+        id="construction-3d-sequence"
+        className="band band--slate"
+        aria-label="Interactive Construction Stage Visualization"
+      >
         <div className="container">
           <div
             style={{
@@ -52,9 +82,9 @@ export function ConstructionPage() {
             }}
           >
             <div>
-              <span className="eyebrow">Real-Time 3D Sequence</span>
+              <span className="spec-label">Real-Time 3D Structural Sequencing</span>
               <h2 className="section-heading" style={{ marginBottom: 0 }}>
-                Interactive Construction Progress Model
+                Five-Stage Build Progression
               </h2>
             </div>
             <button
@@ -65,28 +95,31 @@ export function ConstructionPage() {
                 setResetTrigger((n) => n + 1);
               }}
             >
-              <RotateCcw size={16} /> Reset View
+              <RotateCcw size={15} /> Reset View
             </button>
           </div>
 
-          <div className="construction-explorer">
-            <div className="construction-explorer__canvas">
+          <div className="stage-workspace">
+            <div className="stage-workspace__canvas">
               <SceneViewport
                 camera={{ position: activeStage.cameraPosition, fov: 40 }}
                 fallbackTitle={`Stage ${activeStage.id}: ${activeStage.name}`}
                 fallbackDescription={activeStage.summary}
+                fallbackImage={studioMedia.constructionCommercial}
                 ariaLabel="Interactive 3D building showing construction stages"
               >
-                <ConstructionStagesScene
-                  stage={activeStage.id}
-                  cameraPosition={activeStage.cameraPosition}
-                  cameraTarget={activeStage.cameraTarget}
-                  resetTrigger={resetTrigger}
-                />
+                <Suspense fallback={null}>
+                  <ConstructionStagesScene
+                    stage={activeStage.id}
+                    cameraPosition={activeStage.cameraPosition}
+                    cameraTarget={activeStage.cameraTarget}
+                    resetTrigger={resetTrigger}
+                  />
+                </Suspense>
               </SceneViewport>
             </div>
 
-            <div className="construction-explorer__panel">
+            <div className="stage-workspace__panel">
               <div>
                 <div
                   style={{
@@ -95,16 +128,18 @@ export function ConstructionPage() {
                     fontFamily: 'var(--font-mono)',
                     fontSize: 'var(--text-xs)',
                     marginBottom: '0.75rem',
-                    color: 'var(--color-accent-light)',
+                    color: 'var(--color-cobalt-soft)',
                   }}
                 >
                   <span>{activeStage.code}</span>
-                  <span>{Math.round((activeStage.id / constructionStages.length) * 100)}% COMPLETE</span>
+                  <span>
+                    {Math.round((activeStage.id / constructionStages.length) * 100)}% COMPLETE
+                  </span>
                 </div>
                 <div
                   style={{
                     height: '3px',
-                    background: 'rgba(244, 241, 234, 0.14)',
+                    background: 'rgba(245, 243, 238, 0.14)',
                     marginBottom: '1.5rem',
                   }}
                 >
@@ -112,7 +147,7 @@ export function ConstructionPage() {
                     style={{
                       width: `${(activeStage.id / constructionStages.length) * 100}%`,
                       height: '100%',
-                      background: 'var(--color-accent)',
+                      background: 'var(--color-cobalt-soft)',
                       transition: 'width 300ms ease',
                     }}
                   />
@@ -139,8 +174,8 @@ export function ConstructionPage() {
                 </div>
               </div>
 
-              <div style={{ borderTop: '1px solid var(--color-border-dark)', paddingTop: '1.25rem' }}>
-                <p style={{ color: 'var(--color-text-inverse-muted)', fontSize: 'var(--text-sm)' }}>
+              <div style={{ borderTop: '1px solid var(--color-hairline-dark)', paddingTop: '1.25rem' }}>
+                <p style={{ color: 'var(--color-ink-inverse-muted)', fontSize: 'var(--text-sm)' }}>
                   {activeStage.summary}
                 </p>
                 <ul
@@ -156,7 +191,7 @@ export function ConstructionPage() {
                 >
                   {activeStage.deliverables.map((item) => (
                     <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Check size={14} color="#c59b7d" /> {item}
+                      <Check size={14} color="#6f9ab5" /> {item}
                     </li>
                   ))}
                 </ul>
@@ -166,32 +201,42 @@ export function ConstructionPage() {
         </div>
       </section>
 
-      {/* Capabilities & Quality */}
-      <section className="section">
+      {/* Capabilities Matrix */}
+      <section className="band">
         <div className="container">
-          <span className="eyebrow">Scope &amp; Execution</span>
-          <h2 className="section-heading">Construction Capabilities</h2>
-          <div className="capabilities-grid">
-            {constructionCapabilities.map((cap) => (
-              <div key={cap.title} className="capability-card">
+          <span className="spec-label">Site Engineering Scope</span>
+          <h2 className="section-heading">Construction Capabilities &amp; Quality Control</h2>
+          <div className="scope-matrix">
+            {constructionCapabilities.map((cap, idx) => (
+              <div key={cap.title} className="scope-matrix__cell">
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 'var(--text-xs)',
+                    color: 'var(--color-cobalt)',
+                  }}
+                >
+                  0{idx + 1}
+                </span>
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '1.75rem',
-                    margin: '0 0 0.75rem',
+                    fontSize: '1.55rem',
+                    fontWeight: 500,
+                    margin: '0.5rem 0 0.75rem',
                   }}
                 >
                   {cap.title}
                 </h3>
-                <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>{cap.description}</p>
+                <p style={{ color: 'var(--color-ink-muted)', margin: 0 }}>{cap.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Construction Projects */}
-      <section className="section section--sand">
+      {/* Construction Studies */}
+      <section className="band band--stone">
         <div className="container">
           <div
             style={{
@@ -204,40 +249,34 @@ export function ConstructionPage() {
             }}
           >
             <div>
-              <span className="eyebrow">Demonstration Case Studies</span>
+              <span className="spec-label">Demonstration Portfolio</span>
               <h2 className="section-heading" style={{ marginBottom: 0 }}>
-                Construction Portfolio
+                Construction Studies
               </h2>
             </div>
             <Link to="/contact?category=Construction" className="btn btn--primary">
-              Discuss a Construction Project <ArrowRight size={16} />
+              Discuss a Construction Build <ArrowRight size={15} />
             </Link>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-              gap: '2rem',
-            }}
-          >
+          <div className="portfolio-strip">
             {constructionProjects.map((project) => (
-              <Link key={project.slug} to={`/projects/${project.slug}`} className="project-feature-card">
-                <div className="project-feature-card__media">
+              <Link key={project.slug} to={`/projects/${project.slug}`} className="project-entry">
+                <div className="project-entry__media">
                   <img
                     src={project.image}
                     alt={project.name}
-                    width={1200}
-                    height={800}
+                    width={1248}
+                    height={832}
                     loading="lazy"
                   />
                 </div>
-                <div className="project-feature-card__meta">
+                <div className="project-entry__meta">
                   <span>{project.category}</span>
-                  <span>{project.status}</span>
+                  <span>{project.area}</span>
                 </div>
-                <h3 className="project-feature-card__title">{project.name}</h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
+                <h3 className="project-entry__title">{project.name}</h3>
+                <p style={{ color: 'var(--color-ink-muted)', fontSize: 'var(--text-sm)', margin: 0 }}>
                   {project.summary}
                 </p>
               </Link>

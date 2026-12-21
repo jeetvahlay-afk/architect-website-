@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rkarchitect.example.com/sitemap.xml
+Sitemap: https://architect-website.wasmer.app/sitemap.xml

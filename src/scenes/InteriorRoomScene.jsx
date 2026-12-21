@@ -1,23 +1,23 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows } from '@react-three/drei';
+import { StudioEnvironment } from './StudioEnvironment';
+import {
+  createBoardFormedConcreteTexture,
+  createOakTimberTexture,
+  createTravertineTexture,
+} from './materials/proceduralTextures';
 
 const WALL_COLORS = {
   ivory: '#efeae0',
-  concrete: '#9f9e99',
+  concrete: '#a8a7a1',
   sandstone: '#d2bfa6',
 };
 
-const FLOOR_MATERIALS = {
-  oak: { color: '#8f6949', roughness: 0.58, metalness: 0.05 },
-  travertine: { color: '#ddd4c4', roughness: 0.42, metalness: 0.04 },
-  concrete: { color: '#787a7b', roughness: 0.32, metalness: 0.1 },
-};
-
 const LIGHTING_PRESETS = {
-  daylight: { bg: '#202224', ambient: 0.75, dirColor: '#fff9ef', dirIntensity: 1.85, lamp: 0.2 },
-  evening: { bg: '#121316', ambient: 0.28, dirColor: '#e8a472', dirIntensity: 0.75, lamp: 2.2 },
-  studio: { bg: '#1a1b1d', ambient: 0.9, dirColor: '#ffffff', dirIntensity: 1.4, lamp: 0.8 },
+  daylight: { bg: '#1b2026', ambient: 0.65, dirColor: '#fff9ef', dirIntensity: 1.85, lamp: 0.2 },
+  evening: { bg: '#101318', ambient: 0.24, dirColor: '#e8a472', dirIntensity: 0.7, lamp: 2.3 },
+  studio: { bg: '#171b20', ambient: 0.85, dirColor: '#ffffff', dirIntensity: 1.4, lamp: 0.85 },
 };
 
 function RoomCameraRig({ resetTrigger }) {
@@ -52,17 +52,36 @@ export function InteriorRoomScene({
   stylePreset = 'minimalist',
   resetTrigger = 0,
 }) {
+  const concreteTex = useMemo(() => createBoardFormedConcreteTexture(), []);
+  const travertineTex = useMemo(() => createTravertineTexture(), []);
+  const oakTex = useMemo(() => createOakTimberTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      concreteTex?.dispose();
+      travertineTex?.dispose();
+      oakTex?.dispose();
+    };
+  }, [concreteTex, travertineTex, oakTex]);
+
   const wallColor = WALL_COLORS[wallFinish] || WALL_COLORS.ivory;
-  const floorMat = FLOOR_MATERIALS[floorFinish] || FLOOR_MATERIALS.oak;
   const light = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.daylight;
 
+  const floorConfig =
+    floorFinish === 'travertine'
+      ? { map: travertineTex, color: '#dfd7c8', roughness: 0.44, metalness: 0.04 }
+      : floorFinish === 'concrete'
+        ? { map: concreteTex, color: '#8d9092', roughness: 0.34, metalness: 0.1 }
+        : { map: oakTex, color: '#9c7450', roughness: 0.58, metalness: 0.04 };
+
   const sofaColor =
-    stylePreset === 'luxury' ? '#5c4333' : stylePreset === 'contemporary' ? '#2c2f33' : '#cbc5ba';
-  const accentMetal = stylePreset === 'luxury' ? '#b0845c' : '#232527';
+    stylePreset === 'luxury' ? '#3d352e' : stylePreset === 'contemporary' ? '#272c32' : '#d5cfc4';
+  const accentMetal = stylePreset === 'luxury' ? '#9b8462' : '#1b2026';
 
   return (
     <>
       <color attach="background" args={[light.bg]} />
+      <StudioEnvironment isDusk={lightingPreset === 'evening'} />
       <ambientLight intensity={light.ambient} />
       <directionalLight
         castShadow
@@ -73,48 +92,63 @@ export function InteriorRoomScene({
       <pointLight position={[-1.8, 2.4, -1.2]} intensity={light.lamp} distance={7} color="#f5ca93" />
 
       <group position={[0, -0.5, 0]}>
-        {/* Floor Slab */}
+        {/* Architectural Floor Slab */}
         <mesh receiveShadow position={[0, 0, 0]}>
-          <boxGeometry args={[7, 0.16, 6]} />
+          <boxGeometry args={[7.2, 0.16, 6.2]} />
           <meshStandardMaterial
-            color={floorMat.color}
-            roughness={floorMat.roughness}
-            metalness={floorMat.metalness}
+            map={floorConfig.map}
+            color={floorConfig.color}
+            roughness={floorConfig.roughness}
+            metalness={floorConfig.metalness}
           />
         </mesh>
 
         {/* Back & Side Architectural Walls */}
-        <mesh receiveShadow position={[0, 1.85, -2.92]}>
-          <boxGeometry args={[7, 3.6, 0.16]} />
-          <meshStandardMaterial color={wallColor} roughness={0.85} />
+        <mesh receiveShadow position={[0, 1.85, -3.02]}>
+          <boxGeometry args={[7.2, 3.6, 0.16]} />
+          <meshStandardMaterial
+            map={wallFinish === 'concrete' ? concreteTex : travertineTex}
+            color={wallColor}
+            roughness={0.84}
+          />
         </mesh>
-        <mesh receiveShadow position={[-3.42, 1.85, 0]}>
-          <boxGeometry args={[0.16, 3.6, 6]} />
-          <meshStandardMaterial color={wallColor} roughness={0.85} />
+        <mesh receiveShadow position={[-3.52, 1.85, 0]}>
+          <boxGeometry args={[0.16, 3.6, 6.2]} />
+          <meshStandardMaterial
+            map={wallFinish === 'concrete' ? concreteTex : travertineTex}
+            color={wallColor}
+            roughness={0.84}
+          />
         </mesh>
 
-        {/* Architectural Sofa Base & Cushions */}
-        <mesh castShadow receiveShadow position={[-0.4, 0.35, -1.2]}>
-          <boxGeometry args={[2.8, 0.45, 1.05]} />
-          <meshStandardMaterial color={sofaColor} roughness={0.78} />
+        {/* Architectural Feature Hearth / Credenza */}
+        <mesh castShadow receiveShadow position={[0.4, 0.35, -2.5]}>
+          <boxGeometry args={[3.4, 0.48, 0.55]} />
+          <meshStandardMaterial map={travertineTex} color="#ddd6c8" roughness={0.5} />
         </mesh>
-        <mesh castShadow receiveShadow position={[-0.4, 0.72, -1.62]}>
-          <boxGeometry args={[2.8, 0.42, 0.24]} />
+
+        {/* Low-Profile Lounge Sofa */}
+        <mesh castShadow receiveShadow position={[-0.4, 0.35, -1.1]}>
+          <boxGeometry args={[2.9, 0.44, 1.05]} />
           <meshStandardMaterial color={sofaColor} roughness={0.8} />
         </mesh>
+        <mesh castShadow receiveShadow position={[-0.4, 0.72, -1.52]}>
+          <boxGeometry args={[2.9, 0.42, 0.24]} />
+          <meshStandardMaterial color={sofaColor} roughness={0.82} />
+        </mesh>
 
-        {/* Low Monolith Coffee Table */}
-        <mesh castShadow receiveShadow position={[-0.4, 0.26, 0.35]}>
-          <boxGeometry args={[1.5, 0.32, 0.85]} />
-          <meshStandardMaterial color={accentMetal} roughness={0.35} metalness={0.55} />
+        {/* Monolith Coffee Table */}
+        <mesh castShadow receiveShadow position={[-0.4, 0.26, 0.4]}>
+          <boxGeometry args={[1.6, 0.32, 0.88]} />
+          <meshStandardMaterial color={accentMetal} roughness={0.32} metalness={0.62} />
         </mesh>
 
         {/* Sculptural Floor Lamp */}
-        <mesh castShadow position={[-2.35, 1.15, -1.8]}>
+        <mesh castShadow position={[-2.45, 1.15, -1.85]}>
           <cylinderGeometry args={[0.03, 0.03, 2.1, 16]} />
-          <meshStandardMaterial color={accentMetal} roughness={0.3} metalness={0.75} />
+          <meshStandardMaterial color={accentMetal} roughness={0.28} metalness={0.78} />
         </mesh>
-        <mesh position={[-2.35, 2.2, -1.8]}>
+        <mesh position={[-2.45, 2.2, -1.85]}>
           <cylinderGeometry args={[0.24, 0.3, 0.32, 24]} />
           <meshStandardMaterial
             color="#f4efe6"

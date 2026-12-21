@@ -35,6 +35,8 @@ export default [
           ignore: [
             'args',
             'attach',
+            'ior',
+            'map',
             'material',
             'castShadow',
             'receiveShadow',

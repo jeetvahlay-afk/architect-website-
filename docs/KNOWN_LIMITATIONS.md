@@ -1,11 +1,11 @@
-# Known Limitations
+# Known Limitations (`docs/KNOWN_LIMITATIONS.md`)
 
-## Reference Inspection Limitations
-- **Primary Reference (`https://updated-vi-korda-architect.vercel.app/interior-design`):** Direct HTTP fetch returned `404 Not Found` at the time of audit, and local Chrome remote debugging (`DevToolsActivePort`) was unavailable for automated browser inspection. Secondary references (Ondara, SKYONE, CYLIND, MaximPixel, Wonstudios) were researched via web search summaries.
+## Browser Inspection & Profiling Limitation
+- **Chrome DevTools MCP Unavailable:** Automated visual screenshots, live WebGL frame profiling, and Lighthouse runs could not execute because Chrome remote debugging (`DevToolsActivePort`) was not active in the local environment. Live HTTP checks verified `https://architect-website.wasmer.app/` returned `HTTP 200`.
 
 ## Pending Client Content & Assets
-- **Company Identity & Metrics:** Founding date, office address, phone number, email, team bios, certifications, statistics, and client testimonials in `src/data/siteConfig.js` are marked as configurable placeholders.
-- **Photography & 3D Models:** Project cards in `src/data/projects.js` use generated architectural SVG data-URI illustrations and procedural Three.js geometry until verified RK Architect photography and `.glb`/`.gltf` models are supplied.
+- **Studio Coordinates:** Email, telephone, physical studio address, leadership biographies, and registration credentials remain unset in `.env.example` / `src/data/siteConfig.js` until verified by RK Architect.
+- **Photography & CAD/BIM Models:** Architectural visuals in `src/assets/images/` are AI-generated concept visualizations supporting clearly labelled `Demonstration Concept` studies in `src/data/projects.js`, and 3D scenes use procedural Three.js PBR assemblies until client-supplied photography and compressed `.glb`/`.gltf` models are provided.
 
-## Backend & Integrations
-- **Enquiry Form Delivery:** `src/pages/ContactPage.jsx` validates all fields and posts JSON to `import.meta.env.VITE_ENQUIRY_ENDPOINT`. Because no backend endpoint URL is configured in `.env`, submitting a valid form intentionally displays an unconfigured-endpoint notice rather than simulating a false success.
+## Backend Enquiry Delivery
+- **Form Submission Endpoint:** `src/pages/ContactPage.jsx` performs full client validation and posts JSON to `import.meta.env.VITE_ENQUIRY_ENDPOINT`. Until a live backend endpoint is configured, submitting a valid form truthfully displays an unconfigured-endpoint message.

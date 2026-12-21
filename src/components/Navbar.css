@@ -7,24 +7,15 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  transition:
-    background-color var(--duration-base) var(--ease-architectural),
-    border-color var(--duration-base) var(--ease-architectural),
-    color var(--duration-base) var(--ease-architectural);
-  border-bottom: 1px solid transparent;
+  background-color: rgba(245, 243, 238, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-hairline);
+  transition: background-color var(--duration-base) var(--ease-structural);
 }
 
-.site-header--transparent {
-  background-color: rgba(21, 22, 23, 0.25);
-  color: var(--color-text-inverse);
-  border-bottom-color: rgba(244, 241, 234, 0.1);
-}
-
-.site-header--solid {
-  background-color: rgba(244, 241, 234, 0.96);
-  backdrop-filter: blur(8px);
-  color: var(--color-text-primary);
-  border-bottom-color: var(--color-border-light);
+.site-header--scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
 }
 
 .site-header__inner {
@@ -39,23 +30,24 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .brand-mark__box {
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid currentColor;
+  width: 30px;
+  height: 30px;
+  background-color: var(--color-slate-dark);
+  color: var(--color-ink-inverse);
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
 }
 
 .primary-nav {
@@ -75,12 +67,14 @@
 
 .primary-nav__link {
   position: relative;
-  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  color: var(--color-ink-muted);
   padding-block: var(--space-2);
-  transition: color var(--duration-fast) var(--ease-architectural);
+  transition: color var(--duration-fast) var(--ease-structural);
 }
 
 .primary-nav__link::after {
@@ -89,11 +83,16 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background-color: var(--color-accent);
+  height: 2px;
+  background-color: var(--color-cobalt);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform var(--duration-base) var(--ease-architectural);
+  transition: transform var(--duration-base) var(--ease-structural);
+}
+
+.primary-nav__link:hover,
+.primary-nav__link--active {
+  color: var(--color-ink);
 }
 
 .primary-nav__link:hover::after,
@@ -101,14 +100,9 @@
   transform: scaleX(1);
 }
 
-.primary-nav__link--active {
-  color: var(--color-accent);
-}
-
 .header-cta {
   min-height: 40px;
-  padding: 0.55rem 1.15rem;
-  font-size: var(--text-xs);
+  padding: 0.5rem 1.05rem;
 }
 
 .mobile-menu-toggle {
@@ -118,15 +112,15 @@
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 1px solid currentColor;
+  border: 1px solid var(--color-hairline-strong);
   cursor: pointer;
 }
 
 .mobile-drawer {
   position: fixed;
   inset: var(--nav-height) 0 0 0;
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-inverse);
+  background-color: var(--color-slate-dark);
+  color: var(--color-ink-inverse);
   padding: var(--space-8) var(--gutter);
   display: flex;
   flex-direction: column;
@@ -141,22 +135,23 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .mobile-drawer__link {
   display: block;
-  padding-block: var(--space-2);
+  padding-block: var(--space-3);
   font-family: var(--font-display);
-  font-size: 2rem;
-  border-bottom: 1px solid var(--color-border-dark);
+  font-size: 1.75rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-hairline-dark);
 }
 
 .mobile-drawer__link--active {
-  color: var(--color-accent-light);
+  color: var(--color-cobalt-soft);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .primary-nav {
     display: none;
   }

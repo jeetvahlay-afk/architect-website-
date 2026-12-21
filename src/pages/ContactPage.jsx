@@ -12,7 +12,7 @@ const INITIAL_FORM = {
   budget: '',
   requirements: '',
   message: '',
-  website: '', // Honeypot spam protection
+  website: '',
 };
 
 export function ContactPage() {
@@ -20,6 +20,7 @@ export function ContactPage() {
     title: `Contact & Enquiries | ${siteConfig.brandName}`,
     description:
       'Submit a construction, architecture, interior design, or consultation enquiry to RK Architect.',
+    canonicalPath: '/contact',
   });
 
   const [searchParams] = useSearchParams();
@@ -53,7 +54,6 @@ export function ContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (form.website) {
-      // Honeypot triggered: silently ignore automated bot submission
       return;
     }
 
@@ -103,7 +103,7 @@ export function ContactPage() {
     } catch (err) {
       setStatus({
         state: 'error',
-        message: `Submission failed: ${err.message}. Please try again or contact us directly.`,
+        message: `Submission failed: ${err.message}. Please try again later.`,
       });
     }
   };
@@ -112,28 +112,30 @@ export function ContactPage() {
     width: '100%',
     minHeight: '46px',
     padding: '0.7rem 0.85rem',
-    border: '1px solid var(--color-border-strong)',
-    background: 'var(--color-bg-primary)',
+    border: '1px solid var(--color-hairline-strong)',
+    background: 'var(--color-surface)',
     fontSize: 'var(--text-base)',
   };
 
+  const { email, phone, address, availabilityNote } = siteConfig.contact;
+
   return (
     <>
-      <section className="page-hero">
+      <section className="band band--surface" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
         <div className="container">
-          <span className="eyebrow">Project Enquiries</span>
+          <span className="spec-label">Project Brief Intake</span>
           <h1 className="display-title" style={{ fontSize: 'var(--text-hero)' }}>
             Start a Conversation
           </h1>
-          <p className="lead-text" style={{ marginTop: '1.25rem' }}>
-            Submit project details for construction, architectural planning, or interior design
-            consultations.
+          <p className="lead-text" style={{ marginTop: '1.25rem', marginBottom: 0 }}>
+            Submit project details for civil construction, architectural planning, or interior
+            design consultations.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container intro-grid">
+      <section className="band">
+        <div className="container editorial-split">
           <form onSubmit={handleSubmit} noValidate aria-label="Project Enquiry Form">
             <input
               type="text"
@@ -146,9 +148,19 @@ export function ContactPage() {
               aria-hidden="true"
             />
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '1.25rem',
+                marginBottom: '1.25rem',
+              }}
+            >
               <div>
-                <label htmlFor="fullName" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="fullName"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Full Name *
                 </label>
                 <input
@@ -170,7 +182,10 @@ export function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="email" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="email"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Email Address *
                 </label>
                 <input
@@ -192,9 +207,19 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '1.25rem',
+                marginBottom: '1.25rem',
+              }}
+            >
               <div>
-                <label htmlFor="phone" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="phone"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Phone Number *
                 </label>
                 <input
@@ -216,7 +241,10 @@ export function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="category" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="category"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Project Category
                 </label>
                 <select id="category" name="category" value={form.category} onChange={handleChange} style={inputStyle}>
@@ -229,15 +257,28 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '1.25rem',
+                marginBottom: '1.25rem',
+              }}
+            >
               <div>
-                <label htmlFor="location" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="location"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Project Location
                 </label>
                 <input id="location" name="location" type="text" value={form.location} onChange={handleChange} style={inputStyle} />
               </div>
               <div>
-                <label htmlFor="budget" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+                <label
+                  htmlFor="budget"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+                >
                   Estimated Budget
                 </label>
                 <input id="budget" name="budget" type="text" value={form.budget} onChange={handleChange} style={inputStyle} />
@@ -245,7 +286,10 @@ export function ContactPage() {
             </div>
 
             <div style={{ marginBottom: '1.25rem' }}>
-              <label htmlFor="requirements" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+              <label
+                htmlFor="requirements"
+                style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+              >
                 Project Requirements *
               </label>
               <textarea
@@ -267,7 +311,10 @@ export function ContactPage() {
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <label htmlFor="message" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}>
+              <label
+                htmlFor="message"
+                style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
+              >
                 Additional Notes
               </label>
               <textarea id="message" name="message" rows={3} value={form.message} onChange={handleChange} style={inputStyle} />
@@ -286,7 +333,7 @@ export function ContactPage() {
                       ? 'var(--color-status-error)'
                       : status.state === 'success'
                         ? 'var(--color-status-success)'
-                        : 'var(--color-text-primary)',
+                        : 'var(--color-ink)',
                   fontSize: 'var(--text-sm)',
                 }}
               >
@@ -303,32 +350,45 @@ export function ContactPage() {
             </button>
           </form>
 
-          <aside className="intro-aside">
-            <span className="eyebrow">Direct Studio Details</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 1rem' }}>
+          <aside className="editorial-split__aside">
+            <span className="spec-label">Studio Coordinates</span>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', margin: '0 0 1rem' }}>
               {siteConfig.brandName}
             </h2>
-            <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>
-              Contact channels below are configurable in <code>src/data/siteConfig.js</code>.
-            </p>
-            <dl style={{ margin: 0 }}>
-              <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                Email
-              </dt>
-              <dd style={{ margin: '0.25rem 0 1.25rem' }}>{siteConfig.contact.email}</dd>
-              <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                Telephone
-              </dt>
-              <dd style={{ margin: '0.25rem 0 1.25rem' }}>{siteConfig.contact.phone}</dd>
-              <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                Studio Address
-              </dt>
-              <dd style={{ margin: '0.25rem 0 1.25rem' }}>{siteConfig.contact.address}</dd>
-              <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                Hours
-              </dt>
-              <dd style={{ margin: '0.25rem 0 0' }}>{siteConfig.contact.officeHours}</dd>
-            </dl>
+            {email || phone || address ? (
+              <dl style={{ margin: 0 }}>
+                {email && (
+                  <>
+                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
+                      Email
+                    </dt>
+                    <dd style={{ margin: '0.25rem 0 1.25rem' }}>
+                      <a href={`mailto:${email}`}>{email}</a>
+                    </dd>
+                  </>
+                )}
+                {phone && (
+                  <>
+                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
+                      Telephone
+                    </dt>
+                    <dd style={{ margin: '0.25rem 0 1.25rem' }}>
+                      <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+                    </dd>
+                  </>
+                )}
+                {address && (
+                  <>
+                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
+                      Office Address
+                    </dt>
+                    <dd style={{ margin: '0.25rem 0 0' }}>{address}</dd>
+                  </>
+                )}
+              </dl>
+            ) : (
+              <p style={{ color: 'var(--color-ink-muted)', margin: 0 }}>{availabilityNote}</p>
+            )}
           </aside>
         </div>
       </section>

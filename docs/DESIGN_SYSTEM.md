@@ -1,29 +1,30 @@
-# Design System
+# Design System (`docs/DESIGN_SYSTEM.md`)
 
 ## Implemented Visual Tokens (`src/styles/tokens.css`)
-All visual tokens are centralized in `src/styles/tokens.css` and consumed across page stylesheets and `src/styles/global.css`.
 
 ### Color Palette
-- `--color-bg-primary: #f4f1ea` (Warm Ivory)
-- `--color-bg-secondary: #e8e2d6` (Sandstone)
-- `--color-bg-concrete: #dcd8cf` (Concrete Grey)
-- `--color-bg-dark: #151617` (Charcoal)
-- `--color-bg-graphite: #1f2123` (Graphite)
-- `--color-text-primary: #151617`
-- `--color-text-secondary: #484a4d`
-- `--color-text-muted: #6f7276`
-- `--color-text-inverse: #f4f1ea`
-- `--color-accent: #9c6644` (Architectural Copper)
-- `--color-accent-hover: #7f5134`
+- `--color-paper: #f5f3ee` — Primary limestone paper background
+- `--color-surface: #ffffff` — Elevated gallery white surface
+- `--color-stone: #e8e4da` — Secondary warm travertine surface
+- `--color-slate-dark: #13171c` — Cast-iron charcoal for 3D viewports and technical bands
+- `--color-slate-panel: #1b2128` — Graphite structural control panel
+- `--color-ink: #111315` — Primary typography ink
+- `--color-ink-muted: #4b535c` — Secondary body copy
+- `--color-ink-subtle: #6d757e` — Technical captions and labels
+- `--color-cobalt: #1f4e6c` — Primary technical/engineering accent
+- `--color-cobalt-hover: #173b52` — Hover state
+- `--color-travertine: #9b8462` — Restrained natural stone accent
+- `--color-hairline: rgba(17, 19, 21, 0.11)` — Architectural drafting lines
+- `--color-hairline-dark: rgba(245, 243, 238, 0.14)` — Dark-surface drafting lines
 
-### Typography
-Loaded via Google Fonts in `index.html`:
-- `--font-display`: `'Cormorant Garamond', Georgia, serif`
-- `--font-sans`: `'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`
+### Typography (`index.html`)
+- `--font-display`: `'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif`
+- `--font-editorial`: `'Newsreader', Georgia, serif`
+- `--font-sans`: `'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif`
 - `--font-mono`: `'IBM Plex Mono', ui-monospace, monospace`
 
-### Layout & Surfaces
-- Sharp architectural edges (`--radius-none: 0px`)
-- Max container width `--container-max: 1400px`
-- Fluid gutter `--gutter: clamp(1.25rem, 4vw, 3.5rem)`
-- Hairline dividers (`1px solid var(--color-border-light)` / `var(--color-border-dark)`)
+### Spacing & Structural Grid
+- Max container width: `1440px`
+- Fluid outer gutter: `clamp(1.25rem, 4vw, 3.75rem)`
+- Zero generic rounded cards (`--radius-sharp: 0px`, `--radius-pill: 2px`)
+- Consistent drafting borders (`1px solid var(--color-hairline)`)

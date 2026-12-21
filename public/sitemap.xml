@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rkarchitect.example.com/</loc></url>
-  <url><loc>https://rkarchitect.example.com/construction</loc></url>
-  <url><loc>https://rkarchitect.example.com/architecture</loc></url>
-  <url><loc>https://rkarchitect.example.com/interior-design</loc></url>
-  <url><loc>https://rkarchitect.example.com/projects</loc></url>
-  <url><loc>https://rkarchitect.example.com/about</loc></url>
-  <url><loc>https://rkarchitect.example.com/contact</loc></url>
+  <url><loc>https://architect-website.wasmer.app/</loc></url>
+  <url><loc>https://architect-website.wasmer.app/construction</loc></url>
+  <url><loc>https://architect-website.wasmer.app/architecture</loc></url>
+  <url><loc>https://architect-website.wasmer.app/interior-design</loc></url>
+  <url><loc>https://architect-website.wasmer.app/projects</loc></url>
+  <url><loc>https://architect-website.wasmer.app/about</loc></url>
+  <url><loc>https://architect-website.wasmer.app/contact</loc></url>
 </urlset>

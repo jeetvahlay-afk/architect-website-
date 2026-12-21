@@ -7,9 +7,10 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function ProjectsPage() {
   useDocumentMeta({
-    title: `Projects Portfolio | ${siteConfig.brandName}`,
+    title: `Projects Archive | ${siteConfig.brandName}`,
     description:
-      'Explore demonstration construction, architecture, and interior design studies by RK Architect.',
+      'Filterable portfolio of demonstration construction, architecture, and interior design studies by RK Architect.',
+    canonicalPath: '/projects',
   });
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -54,20 +55,20 @@ export function ProjectsPage() {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="band band--surface" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
         <div className="container">
-          <span className="eyebrow">Portfolio Architecture</span>
+          <span className="spec-label">Demonstration Archive</span>
           <h1 className="display-title" style={{ fontSize: 'var(--text-hero)' }}>
             Selected Works &amp; Studies
           </h1>
-          <p className="lead-text" style={{ marginTop: '1.25rem' }}>
-            Data-driven project showcase. Entries below are clearly labelled demonstration studies
-            until verified RK Architect project photography and specifications are supplied.
+          <p className="lead-text" style={{ marginTop: '1.25rem', marginBottom: 0 }}>
+            Concept visualizations across construction, architecture, and interior spatial craft.
+            Verified completed client case studies will populate this index upon approval.
           </p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="band">
         <div className="container">
           <div
             style={{
@@ -77,17 +78,21 @@ export function ProjectsPage() {
               gap: '1.25rem',
               paddingBottom: '2rem',
               marginBottom: '2.5rem',
-              borderBottom: '1px solid var(--color-border-light)',
+              borderBottom: '1px solid var(--color-hairline)',
             }}
           >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }} role="group" aria-label="Filter projects by category">
+            <div
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+              role="group"
+              aria-label="Filter projects by category"
+            >
               {projectCategories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => handleCategoryChange(cat)}
                   className={`btn ${selectedCategory === cat ? 'btn--primary' : 'btn--outline'}`}
-                  style={{ minHeight: '40px', padding: '0.5rem 1rem', fontSize: '0.75rem' }}
+                  style={{ minHeight: '40px', padding: '0.5rem 1rem' }}
                 >
                   {cat}
                 </button>
@@ -99,18 +104,18 @@ export function ProjectsPage() {
                 <span className="sr-only">Search projects</span>
                 <Search
                   size={15}
-                  style={{ position: 'absolute', left: '0.75rem', color: 'var(--color-text-muted)' }}
+                  style={{ position: 'absolute', left: '0.75rem', color: 'var(--color-ink-subtle)' }}
                 />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search projects..."
+                  placeholder="Search studies..."
                   style={{
                     minHeight: '40px',
                     padding: '0.5rem 0.75rem 0.5rem 2.25rem',
-                    border: '1px solid var(--color-border-strong)',
-                    background: 'transparent',
+                    border: '1px solid var(--color-hairline-strong)',
+                    background: 'var(--color-surface)',
                   }}
                 />
               </label>
@@ -123,27 +128,27 @@ export function ProjectsPage() {
                   style={{
                     minHeight: '40px',
                     padding: '0.5rem 0.75rem',
-                    border: '1px solid var(--color-border-strong)',
-                    background: 'var(--color-bg-primary)',
+                    border: '1px solid var(--color-hairline-strong)',
+                    background: 'var(--color-surface)',
                   }}
                 >
                   <option value="default">Featured Order</option>
-                  <option value="name-asc">Name (A-Z)</option>
-                  <option value="name-desc">Name (Z-A)</option>
+                  <option value="name-asc">Title (A-Z)</option>
+                  <option value="name-desc">Title (Z-A)</option>
                 </select>
               </label>
             </div>
           </div>
 
           {filteredProjects.length === 0 ? (
-            <p style={{ color: 'var(--color-text-secondary)' }}>
-              No demonstration projects match the current filter.
+            <p style={{ color: 'var(--color-ink-muted)' }}>
+              No demonstration studies match the current filter.
             </p>
           ) : (
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
                 gap: '2.5rem',
               }}
             >
@@ -151,24 +156,24 @@ export function ProjectsPage() {
                 <Link
                   key={project.slug}
                   to={`/projects/${project.slug}`}
-                  className="project-feature-card"
+                  className="project-entry"
                 >
-                  <div className="project-feature-card__media">
+                  <div className="project-entry__media">
                     <img
                       src={project.image}
                       alt={project.name}
-                      width={1200}
-                      height={800}
+                      width={1248}
+                      height={832}
                       loading="lazy"
                     />
                   </div>
-                  <div className="project-feature-card__meta">
+                  <div className="project-entry__meta">
                     <span>{project.category}</span>
-                    <span>{project.location}</span>
+                    <span>{project.area}</span>
                     <span>{project.status}</span>
                   </div>
-                  <h2 className="project-feature-card__title">{project.name}</h2>
-                  <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
+                  <h2 className="project-entry__title">{project.name}</h2>
+                  <p style={{ color: 'var(--color-ink-muted)', fontSize: 'var(--text-sm)', margin: 0 }}>
                     {project.summary}
                   </p>
                 </Link>

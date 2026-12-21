@@ -9,10 +9,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const isHeroRoute = location.pathname === '/';
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -30,12 +28,8 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const isTransparent = isHeroRoute && !scrolled && !mobileOpen;
-
   return (
-    <header
-      className={`site-header ${isTransparent ? 'site-header--transparent' : 'site-header--solid'}`}
-    >
+    <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
         <Link to="/" className="brand-mark" aria-label={`${siteConfig.brandName} Home`}>
           <span className="brand-mark__box" aria-hidden="true">
@@ -60,11 +54,8 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <Link
-            to="/contact?category=Consultation"
-            className={`btn header-cta ${isTransparent ? 'btn--outline-light' : 'btn--primary'}`}
-          >
-            Get a Consultation
+          <Link to="/contact?category=Consultation" className="btn btn--primary header-cta">
+            Consult Studio
           </Link>
         </nav>
 
@@ -81,7 +72,12 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-navigation-drawer" className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+        <div
+          id="mobile-navigation-drawer"
+          className="mobile-drawer"
+          role="dialog"
+          aria-label="Mobile Navigation"
+        >
           <ul className="mobile-drawer__list">
             {siteConfig.navigation.map((item) => (
               <li key={item.path}>
@@ -98,8 +94,8 @@ export function Navbar() {
             ))}
           </ul>
           <div style={{ paddingTop: '2rem' }}>
-            <Link to="/contact?category=Consultation" className="btn btn--accent" style={{ width: '100%' }}>
-              Get a Consultation
+            <Link to="/contact?category=Consultation" className="btn btn--cobalt" style={{ width: '100%' }}>
+              Request Consultation
             </Link>
           </div>
         </div>
