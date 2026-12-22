@@ -96,12 +96,9 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <ArchitecturalCursor />
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
           <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#231F1B]">
             <SiteHeader />
-            <main id="main-content" className="flex-1 overflow-x-clip">
+            <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
               <AnimatedRoutes />
             </main>
             <SiteFooter />

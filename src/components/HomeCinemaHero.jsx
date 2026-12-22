@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'framer-motion';
 import { ArrowDown, ChevronRight, Pause, Play } from 'lucide-react';
@@ -22,18 +24,33 @@ export function HomeCinemaHero() {
   const { theme } = useTheme();
 
   const [showOpeningCurtain, setShowOpeningCurtain] = useState(() => !shouldReduceMotion);
+  const [isHeroRevealed, setIsHeroRevealed] = useState(() => Boolean(shouldReduceMotion));
   const [curtainComplete, setCurtainComplete] = useState(() => Boolean(shouldReduceMotion));
 
-  const handleCurtainComplete = useCallback(() => {
-    setCurtainComplete(true);
-    setShowOpeningCurtain(false);
-  }, []);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
   const [loadedSrcs, setLoadedSrcs] = useState({});
   const [failedSrcs, setFailedSrcs] = useState({});
   const [queuedIndices, setQueuedIndices] = useState(() => new Set([0, 1]));
+
+  // Subtle GPU mouse depth micro-parallax on desktop hover
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const fgShiftX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.5 });
+  const fgShiftY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.5 });
+  const bgShiftX = useTransform(fgShiftX, [-12, 12], [10, -10]);
+  const bgShiftY = useTransform(fgShiftY, [-8, 8], [7, -7]);
+
+  const handleRevealStart = useCallback(() => {
+    setIsHeroRevealed(true);
+  }, []);
+
+  const handleCurtainComplete = useCallback(() => {
+    setIsHeroRevealed(true);
+    setCurtainComplete(true);
+    setShowOpeningCurtain(false);
+  }, []);
 
   const slide = HERO_SLIDES[activeIndex];
   const isHoldActive = isPaused || isTabHidden;
@@ -104,6 +121,22 @@ export function HomeCinemaHero() {
     setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
+  const handlePointerMove = (event) => {
+    if (shouldReduceMotion || !curtainComplete || event.pointerType !== 'mouse' || !sectionRef.current) {
+      return;
+    }
+    const rect = sectionRef.current.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(nx * 14);
+    pointerY.set(ny * 10);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   const handleKeyDown = (event) => {
     const tag = event.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
@@ -151,9 +184,17 @@ export function HomeCinemaHero() {
   const isCurrentFailed = Boolean(failedSrcs[slide.image]);
   const accentColor = theme === 'dark' ? 'text-[#DBBA91]' : 'text-[#C8A274]';
 
+  // Optical lens focus intro for the very first arrival slide right as shutters part
+  const isInitialLanding = !curtainComplete && activeIndex === 0;
+
   return (
     <>
-      {showOpeningCurtain && <OpeningCurtain onComplete={handleCurtainComplete} />}
+      {showOpeningCurtain && (
+        <OpeningCurtain
+          onRevealStart={handleRevealStart}
+          onComplete={handleCurtainComplete}
+        />
+      )}
 
       <section
         ref={sectionRef}
@@ -164,25 +205,46 @@ export function HomeCinemaHero() {
         aria-roledescription="carousel"
         aria-label="RK Architect cinematic architectural showcase"
         onKeyDown={handleKeyDown}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="relative w-full h-[100svh] min-h-[580px] bg-[#000000] text-[#FAF8F4] overflow-hidden select-none focus:outline-none"
       >
-        {/* Full-Bleed Architectural Film Canvas */}
+        {/* Full-Bleed Architectural Film Canvas with Optical Depth & Dolly Reveal */}
         <motion.div
-          style={{ y: scrollParallaxY }}
+          style={{
+            y: scrollParallaxY,
+            x: shouldReduceMotion ? 0 : bgShiftX,
+            translateY: shouldReduceMotion ? 0 : bgShiftY,
+          }}
           className="absolute inset-0 w-full h-full bg-[#000000] pointer-events-none"
         >
           <AnimatePresence initial={false} mode="sync">
             <motion.div
               key={slide.id}
-              initial={shouldReduceMotion ? { opacity: 0 } : slide.revealInitial}
-              animate={shouldReduceMotion ? { opacity: 1 } : slide.revealAnimate}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : isInitialLanding
+                    ? { opacity: 1, scale: 1.14 }
+                    : slide.revealInitial
+              }
+              animate={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : isInitialLanding
+                    ? {
+                        opacity: 1,
+                        scale: isHeroRevealed ? 1 : 1.14,
+                      }
+                    : slide.revealAnimate
+              }
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
               transition={{
                 opacity: { duration: shouldReduceMotion ? 0.25 : 1.45, ease: CINEMA_EASE },
                 clipPath: { duration: shouldReduceMotion ? 0.25 : 1.4, ease: CINEMA_EASE },
-                scale: { duration: shouldReduceMotion ? 0.25 : 1.6, ease: CINEMA_EASE },
+                scale: { duration: isInitialLanding ? 1.55 : 1.6, ease: CINEMA_EASE },
               }}
               style={{ perspective: 1400 }}
               className="absolute inset-0 w-full h-full overflow-hidden bg-[#000000]"
@@ -208,17 +270,28 @@ export function HomeCinemaHero() {
                     transformOrigin: slide.transformOrigin,
                     transformStyle: 'preserve-3d',
                   }}
-                  initial={shouldReduceMotion ? false : slide.cameraStart}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : isInitialLanding
+                        ? { ...slide.cameraStart, filter: 'contrast(1.06) saturate(1.04) brightness(0.75)' }
+                        : slide.cameraStart
+                  }
                   animate={
-                    shouldReduceMotion || isHoldActive
-                      ? { scale: 1.04, x: '0%', y: '0%', rotateX: 0, rotateY: 0 }
-                      : slide.cameraEnd
+                    shouldReduceMotion || !isHeroRevealed || isHoldActive
+                      ? shouldReduceMotion
+                        ? { scale: 1, x: '0%', y: '0%', rotateX: 0, rotateY: 0 }
+                        : !isHeroRevealed
+                          ? { ...slide.cameraStart, filter: 'contrast(1.06) saturate(1.04) brightness(0.75)' }
+                          : { scale: 1.04, x: '0%', y: '0%', rotateX: 0, rotateY: 0 }
+                      : { ...slide.cameraEnd, filter: 'contrast(1.04) saturate(1.06) brightness(1)' }
                   }
                   transition={{
                     duration: isHoldActive ? 0.85 : HERO_SLIDE_DURATION_MS / 1000 + 1.5,
+                    filter: { duration: 1.15, ease: CINEMA_EASE },
                     ease: CAMERA_EASE,
                   }}
-                  className={`w-full h-full object-cover ${slide.mobileObjectPosition} ${slide.desktopObjectPosition} cinema-plate will-change-transform transition-opacity duration-700 ${
+                  className={`w-full h-full object-cover ${slide.mobileObjectPosition} ${slide.desktopObjectPosition} will-change-transform transition-opacity duration-700 ${
                     loadedSrcs[slide.image] || slide.index === '01' ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -228,7 +301,7 @@ export function HomeCinemaHero() {
                 <motion.div
                   aria-hidden="true"
                   initial={{ x: slide.parallax.xStart }}
-                  animate={{ x: isHoldActive ? '0%' : slide.parallax.xEnd }}
+                  animate={{ x: isHoldActive || !isHeroRevealed ? '0%' : slide.parallax.xEnd }}
                   transition={{
                     duration: isHoldActive ? 0.8 : HERO_SLIDE_DURATION_MS / 1000 + 1.3,
                     ease: 'linear',
@@ -261,6 +334,17 @@ export function HomeCinemaHero() {
           </div>
         </motion.div>
 
+        {/* Architectural Opening Sweeping Light Flare (Runs Once on Landing Reveal) */}
+        {!shouldReduceMotion && isHeroRevealed && !curtainComplete && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ x: '-30%', opacity: 0 }}
+            animate={{ x: '130%', opacity: [0, 0.28, 0] }}
+            transition={{ duration: 1.25, delay: 0.12, ease: CINEMA_EASE }}
+            className="pointer-events-none absolute inset-y-0 left-0 w-[28vw] bg-gradient-to-r from-transparent via-[#DBBA91]/25 to-transparent skew-x-[-14deg] z-10"
+          />
+        )}
+
         {/* Directional Edge Contrast Scrims */}
         <div
           aria-hidden="true"
@@ -283,46 +367,151 @@ export function HomeCinemaHero() {
           className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[64%] bg-gradient-to-r from-[#000000]/68 via-[#000000]/26 to-transparent z-10"
         />
 
-        {/* Editorial Spatial Composition: Top Clear Zone -> Mid-Left Monumental Title -> Bottom-Left Statement + Bottom-Right Controls */}
+        {/* Editorial Spatial Composition (with subtle desktop foreground micro-parallax) */}
         <motion.div
-          style={{ opacity: overlayFade }}
+          style={{
+            opacity: overlayFade,
+            x: shouldReduceMotion ? 0 : fgShiftX,
+            y: shouldReduceMotion ? 0 : fgShiftY,
+          }}
           className="relative z-20 h-full mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-[88px] pb-6 sm:pb-10 lg:pb-12 flex flex-col justify-between pointer-events-none"
         >
           {/* Spacer under fixed top navigation */}
           <div aria-hidden="true" />
 
-          {/* Mid-Left Monumental Headline Lockup */}
-          <div className="max-w-2xl pointer-events-auto my-auto py-4">
+          {/* Mid-Left Monumental Headline Lockup with Optical Tracking & Vertical Datum Sweep */}
+          <div className="max-w-2xl pointer-events-auto my-auto py-4 relative pl-0 sm:pl-6">
+            {/* Animated Vertical Bronze Axis Rule beside headline on desktop/tablet */}
+            <motion.span
+              aria-hidden="true"
+              initial={shouldReduceMotion ? false : { scaleY: 0, opacity: 0 }}
+              animate={
+                isHeroRevealed
+                  ? { scaleY: 1, opacity: 1 }
+                  : { scaleY: 0, opacity: 0 }
+              }
+              transition={{
+                duration: shouldReduceMotion ? 0.1 : 0.95,
+                delay: curtainComplete ? 0.05 : 0.22,
+                ease: CINEMA_EASE,
+              }}
+              className="hidden sm:block absolute left-0 top-3 bottom-3 w-px bg-gradient-to-b from-[#C8A274] via-[#C8A274]/55 to-transparent origin-top"
+            />
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
                 aria-live="polite"
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isHeroRevealed ? 1 : 0 }}
                 exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
-                transition={{ duration: shouldReduceMotion ? 0.2 : 0.7, ease: CINEMA_EASE }}
+                transition={{ duration: shouldReduceMotion ? 0.2 : 0.45, ease: CINEMA_EASE }}
                 className="space-y-3"
               >
-                <p
-                  className={`font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase tabular-nums ${accentColor}`}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }}
+                  animate={
+                    isHeroRevealed ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }
+                  }
+                  transition={{
+                    duration: shouldReduceMotion ? 0.1 : 0.65,
+                    delay: curtainComplete ? 0.04 : 0.24,
+                    ease: CINEMA_EASE,
+                  }}
+                  className="flex items-center gap-3"
                 >
-                  {slide.eyebrow}
-                </p>
+                  <p
+                    className={`font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase tabular-nums ${accentColor}`}
+                  >
+                    {slide.eyebrow}
+                  </p>
+                  <motion.span
+                    aria-hidden="true"
+                    initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                    animate={isHeroRevealed ? { scaleX: 1 } : { scaleX: 0 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0.1 : 0.72,
+                      delay: curtainComplete ? 0.08 : 0.3,
+                      ease: CINEMA_EASE,
+                    }}
+                    className="hidden sm:block w-14 h-px bg-[#C8A274]/65 origin-left"
+                  />
+                </motion.div>
 
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.65rem] font-light leading-[0.95] tracking-[-0.025em] text-[#FAF8F4]">
-                  <span className="block">{slide.headlineLine1}</span>
-                  <span className="block italic text-[#FAF8F4]/92">{slide.headlineLine2}</span>
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.65rem] font-light leading-[0.95] text-[#FAF8F4]">
+                  <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+                    <motion.span
+                      className="block"
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { y: '112%', letterSpacing: '0.025em', opacity: 0.01 }
+                      }
+                      animate={
+                        isHeroRevealed
+                          ? { y: '0%', letterSpacing: '-0.025em', opacity: 1 }
+                          : { y: '112%', letterSpacing: '0.025em', opacity: 0.01 }
+                      }
+                      transition={{
+                        duration: shouldReduceMotion ? 0.1 : 0.88,
+                        delay: curtainComplete ? 0.08 : 0.32,
+                        ease: CINEMA_EASE,
+                      }}
+                    >
+                      {slide.headlineLine1}
+                    </motion.span>
+                  </span>
+                  <span className="block overflow-hidden pt-[0.04em] -mt-[0.04em] pb-[0.14em] -mb-[0.14em] pr-[0.08em] -mr-[0.08em]">
+                    <motion.span
+                      className="block italic text-[#FAF8F4]/92"
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { y: '112%', letterSpacing: '0.025em', opacity: 0.01 }
+                      }
+                      animate={
+                        isHeroRevealed
+                          ? { y: '0%', letterSpacing: '-0.025em', opacity: 1 }
+                          : { y: '112%', letterSpacing: '0.025em', opacity: 0.01 }
+                      }
+                      transition={{
+                        duration: shouldReduceMotion ? 0.1 : 0.9,
+                        delay: curtainComplete ? 0.16 : 0.42,
+                        ease: CINEMA_EASE,
+                      }}
+                    >
+                      {slide.headlineLine2}
+                    </motion.span>
+                  </span>
                 </h1>
 
-                <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#D6CEC2]/85 pt-1">
+                <motion.p
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={isHeroRevealed ? { opacity: 0.88, y: 0 } : { opacity: 0, y: 12 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.1 : 0.65,
+                    delay: curtainComplete ? 0.2 : 0.54,
+                    ease: CINEMA_EASE,
+                  }}
+                  className="font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#D6CEC2] pt-1"
+                >
                   Architecture / Construction / Interiors
-                </p>
+                </motion.p>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Bottom Split: Left Concise Practice Statement · Right Action CTA + 4-Slide Rail */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 pointer-events-auto">
+          {/* Bottom Split: Left Practice Statement · Right Action CTA + 4-Slide Rail */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={isHeroRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.1 : 0.78,
+              delay: curtainComplete ? 0.1 : 0.62,
+              ease: CINEMA_EASE,
+            }}
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 pointer-events-auto"
+          >
             {/* Bottom-Left Description */}
             <div className="max-w-md space-y-2">
               <AnimatePresence mode="wait">
@@ -355,13 +544,20 @@ export function HomeCinemaHero() {
                 {HERO_SLIDES.map((item, idx) => {
                   const isActive = idx === activeIndex;
                   return (
-                    <button
+                    <motion.button
                       key={item.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
                       aria-label={`Slide ${item.index}: ${item.eyebrow}`}
                       onClick={() => setActiveIndex(idx)}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                      animate={isHeroRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: curtainComplete ? 0 : 0.66 + idx * 0.05,
+                        ease: CINEMA_EASE,
+                      }}
                       className="group w-11 sm:w-12 text-left space-y-1.5 py-2 cursor-pointer focus-visible:outline-1 focus-visible:outline-[#FAF8F4]"
                     >
                       <span
@@ -392,7 +588,7 @@ export function HomeCinemaHero() {
                           />
                         )}
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -457,7 +653,7 @@ export function HomeCinemaHero() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
     </>
