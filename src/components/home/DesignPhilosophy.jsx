@@ -47,7 +47,7 @@ export function DesignPhilosophy() {
         <div className="lg:col-span-4 lg:sticky lg:top-[104px] space-y-5">
           <EditorialReveal>
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-              05 · Design Philosophy
+              Design Philosophy
             </p>
           </EditorialReveal>
           <h2 className="font-display text-4xl sm:text-5xl font-light leading-[1.03] text-[#231F1B]">

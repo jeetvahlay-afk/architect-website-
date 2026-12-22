@@ -61,7 +61,7 @@ export function LightShadowSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                05 · Light &amp; Shadow Experience
+                Light &amp; Shadow Experience
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">

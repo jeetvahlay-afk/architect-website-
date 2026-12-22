@@ -27,7 +27,7 @@ export function FinalEnquirySection() {
         <div className="lg:col-span-7 space-y-6">
           <EditorialReveal>
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-              09 · Commission A Project
+              Commission A Project
             </p>
           </EditorialReveal>
 

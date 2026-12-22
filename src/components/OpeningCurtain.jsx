@@ -130,10 +130,10 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-7 sm:pt-9 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
           <div className="flex items-center gap-2.5 text-[#F0EDE6]/90">
             <span className={`w-1.5 h-1.5 rounded-full ${isDarkTheme ? 'bg-[#60A5FA]' : 'bg-[#C8A274]'}`} />
-            <span>{SITE_CONFIG.brandName} // Studio Monograph</span>
+            <span>{SITE_CONFIG.brandName} // Studio</span>
           </div>
           <span className="hidden sm:inline text-[#968F85]">
-            AX-01 · Horizon Datum Calibration
+            Architecture · Engineering · Construction
           </span>
         </div>
       </motion.div>

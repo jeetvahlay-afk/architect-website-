@@ -25,7 +25,7 @@ export function SubSectionShell({
       data-cinema-hero={!isSiteDark && tone === 'dark' ? 'true' : undefined}
       className={
         isSiteDark
-          ? 'bg-[#080B10] text-[#FFFFFF]'
+          ? 'rk-shell-dark'
           : isDark
             ? 'bg-[#0A0908] text-[#FAF8F4]'
             : 'bg-[#FAF8F4] text-[#231F1B]'

@@ -13,7 +13,7 @@ export function ConstructionEnquirySection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <EditorialReveal className="lg:col-span-7 space-y-6">
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-            09 · Construction Enquiry
+            Construction Enquiry
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">
             <RevealLine>Discuss your site,</RevealLine>
@@ -29,15 +29,15 @@ export function ConstructionEnquirySection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-[11px] text-[#A89F92]">
             <div>
-              <span className="block text-[#C69E73]">01 · Site Location</span>
+              <span className="block text-[#C69E73]">Site Location</span>
               <span>Topography &amp; access</span>
             </div>
             <div>
-              <span className="block text-[#C69E73]">02 · Footprint</span>
+              <span className="block text-[#C69E73]">Footprint</span>
               <span>Approximate built area</span>
             </div>
             <div>
-              <span className="block text-[#C69E73]">03 · Target Stage</span>
+              <span className="block text-[#C69E73]">Target Stage</span>
               <span>Design-build or contracting</span>
             </div>
           </div>
@@ -59,8 +59,8 @@ export function ConstructionEnquirySection() {
         <EditorialReveal delay={0.12} className="lg:col-span-5">
           <div className="border border-[#FAF8F4]/16 overflow-hidden bg-[#0A0908]">
             <img
-              src={GENERATED_MEDIA.studioModel}
-              alt="Scale architectural massing model and rolled technical plans on studio desk"
+              src={GENERATED_MEDIA.constructionDrawingsDesk}
+              alt="Architectural structural elevation blueprint sheet prepared for construction review"
               loading="lazy"
               decoding="async"
               className="w-full aspect-[4/3] object-cover natural-plate"

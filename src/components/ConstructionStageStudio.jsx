@@ -44,7 +44,7 @@ export function ConstructionStageStudio({ stageId, onStageChange }) {
           <div className="space-y-2.5">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                02 · Interactive 3D Building Assembly
+                Interactive 3D Building Assembly
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl font-light text-[#FAF8F4] leading-[1.02]">

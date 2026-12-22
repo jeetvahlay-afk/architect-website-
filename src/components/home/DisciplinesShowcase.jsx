@@ -74,7 +74,7 @@ export function DisciplinesShowcase() {
 
           <EditorialReveal className="lg:col-span-5 space-y-6">
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-              04A · Discipline — Construction
+              Discipline — Construction
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-light leading-[1.03] text-[#FAF8F4]">
               <RevealLine>Structural Execution &amp;</RevealLine>
@@ -116,7 +116,7 @@ export function DisciplinesShowcase() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-[#524B43] max-w-xl">
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#8C6B4A] mr-3">
-                04B · Architecture
+                Discipline — Architecture
               </span>
               Solar orientation, structural bay rhythm, and daylight apertures translated cleanly from schematic grid to built pavilion.
             </p>

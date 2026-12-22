@@ -291,7 +291,7 @@ export function MasterplanScene3D({
       )}
 
       <div className="absolute top-3.5 left-3.5 pointer-events-none bg-[#FAF8F4]/92 border border-[#231F1B]/16 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#231F1B]">
-        Illustrative 3D Site Study · {cameraMode === 'top' ? 'Plan View' : 'Perspective'}
+        3D Site Massing · {cameraMode === 'top' ? 'Plan View' : 'Perspective'}
       </div>
 
       {webglStatus !== 'fallback' && (

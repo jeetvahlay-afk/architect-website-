@@ -46,7 +46,7 @@ export function InteriorIntroHero() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#231F1B]/12 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
-          <span>01 · Discipline — Interior Architecture</span>
+          <span>Interior Architecture</span>
           <span className="text-[#6E655B]">Atmosphere · Materiality · Tactile Restraint</span>
         </div>
 

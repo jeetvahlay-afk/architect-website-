@@ -21,11 +21,11 @@ export function InteriorProjectsSection() {
           <div className="space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                09 · Selected Interior Studies
+                Selected Interior Studies
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl font-light text-[#231F1B]">
-              <RevealLine>Interior Monograph Records</RevealLine>
+              <RevealLine>Interior Architecture Studies</RevealLine>
             </h2>
           </div>
 

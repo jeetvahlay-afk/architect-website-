@@ -82,7 +82,7 @@ export function ProjectDrawingsSection({ project }) {
                   </span>
                   <span className="text-[#FAF8F4]/40">|</span>
                   <span className="uppercase tracking-[0.16em] text-[10px] text-[#FAF8F4]/75">
-                    {activeDrawing.isIllustrative ? 'Illustrative Study (Unscaled)' : activeDrawing.type}
+                    {activeDrawing.isIllustrative ? 'Schematic (Unscaled)' : activeDrawing.type}
                   </span>
                 </div>
 
@@ -248,7 +248,7 @@ function SchematicDiagram({ kind, title }) {
       )}
 
       <text x="24" y="34" fill={strokeAccent} fontSize="11" letterSpacing="3" fontFamily="monospace">
-        ILLUSTRATIVE ARCHITECTURAL STUDY — UNSCALED SCHEMATIC
+        UNSCALED ARCHITECTURAL SCHEMATIC
       </text>
     </svg>
   );

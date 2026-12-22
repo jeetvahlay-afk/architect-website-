@@ -11,8 +11,8 @@ const PHILOSOPHY_THESES = [
     explanation:
       'When structural grids align cleanly with spatial rooms and glazed openings, secondary clutter falls away. Calm interior proportions begin in foundation layout and slab engineering.',
     detailLabel: 'Physical Massing · Structural Grid Discipline',
-    image: GENERATED_MEDIA.studioModel,
-    alt: 'Handcrafted architectural plaster and basswood massing model showing ordered bays',
+    image: GENERATED_MEDIA.archMassingModel,
+    alt: 'Layered architectural plaster and basswood massing model showing ordered bays',
   },
   {
     index: '02',
@@ -21,8 +21,8 @@ const PHILOSOPHY_THESES = [
     explanation:
       'Deep projecting cantilevers, planted interior courtyards, and recessed facade apertures modulate intense solar gain while guiding natural cross-ventilation deep into the plan.',
     detailLabel: 'Passive Orientation · Courtyard Microclimate',
-    image: GENERATED_MEDIA.courtyardVilla,
-    alt: 'Stone courtyard villa framing shaded terraces and an olive tree in crisp daylight',
+    image: GENERATED_MEDIA.envStoneCladding,
+    alt: 'Dry-joint limestone cladding wall casting sharp courtyard daylight shadows',
   },
   {
     index: '03',
@@ -31,8 +31,8 @@ const PHILOSOPHY_THESES = [
     explanation:
       'We avoid synthetic surface veneers in favor of honest tactile assemblies — board-formed concrete walls, raw oak joinery, and natural stone plinths detailed to patinate gracefully over decades.',
     detailLabel: 'Board-Formed Concrete · Natural Stone · Timber',
-    image: GENERATED_MEDIA.projectJoineryStone,
-    alt: 'Interior detail combining fluted oak joinery, dry-stack stone column, and dark honed island',
+    image: GENERATED_MEDIA.interiorCustomMillwork,
+    alt: 'Quarter-sawn walnut millwork wall meeting honed limestone masonry',
   },
   {
     index: '04',

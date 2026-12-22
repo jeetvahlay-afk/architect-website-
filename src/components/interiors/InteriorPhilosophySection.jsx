@@ -45,7 +45,7 @@ export function InteriorPhilosophySection() {
         <div className="lg:col-span-5 space-y-6">
           <EditorialReveal>
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-              02 · Interior Philosophy
+              Interior Philosophy
             </p>
           </EditorialReveal>
           <h2 className="font-display text-4xl sm:text-5xl font-light leading-[1.03] text-[#FAF8F4]">
@@ -66,7 +66,7 @@ export function InteriorPhilosophySection() {
           </CurtainMedia>
 
           <p className="font-mono text-[11px] text-[#A89F92]">
-            Fig. 02 — Tactile triad: natural bouclé weave, honed travertine, and oiled walnut grain.
+            Tactile triad: natural bouclé weave, honed travertine, and oiled walnut grain.
           </p>
         </div>
 

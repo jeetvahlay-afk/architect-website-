@@ -125,14 +125,14 @@ export function SiteHeader() {
 
   const toggleBtnClass =
     theme === 'dark'
-      ? 'border-[#60A5FA]/42 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#080B10] hover:border-[#FFFFFF]'
+      ? 'border-[#60A5FA]/42 text-[#FFFFFF] hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#60A5FA]'
       : isOverHero || isOverDarkBand
         ? 'border-[#FAF8F4]/28 text-[#FAF8F4] hover:bg-[#FAF8F4] hover:text-[#161618]'
         : 'border-[#231F1B]/22 text-[#231F1B] hover:bg-[#231F1B] hover:text-[#FAF8F4]';
 
   const enquireBtnClass =
     theme === 'dark'
-      ? 'bg-[#FFFFFF] hover:bg-[#2563EB] text-[#080B10] hover:text-[#FFFFFF]'
+      ? 'rk-white-cta'
       : isOverHero || isOverDarkBand
         ? 'bg-[#FAF8F4] hover:bg-[#E7E0D4] text-[#161618]'
         : 'bg-[#231F1B] hover:bg-[#8C6B4A] text-[#FAF8F4]';

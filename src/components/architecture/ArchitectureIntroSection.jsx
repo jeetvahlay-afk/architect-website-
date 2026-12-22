@@ -22,7 +22,7 @@ export function ArchitectureIntroSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 space-y-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#231F1B]/12 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
-          <span>01 · Discipline — Architecture &amp; Masterplanning</span>
+          <span>Architecture &amp; Masterplanning</span>
           <span className="text-[#6E655B]">Spatial Intelligence · Context · Proportion</span>
         </div>
 

@@ -11,8 +11,8 @@ const ENVELOPE_TOPICS = [
     summary:
       'Board-formed and cast-in-place architectural concrete provides both structural capacity and a durable monolithic surface with disciplined formwork tie patterns.',
     application: 'Shear cores, cantilevers, retaining walls, exposed soffits',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Board-formed architectural concrete pavilion shell',
+    image: GENERATED_MEDIA.envBoardConcrete,
+    imageAlt: 'Board-formed cast-in-place architectural concrete facade showing pine grain imprint and recessed tie cones',
   },
   {
     id: 'steel',
@@ -31,8 +31,8 @@ const ENVELOPE_TOPICS = [
     summary:
       'Honed travertine, sandstone, and dark basalt anchor plinths, courtyard volumes, and wet-edge reflecting basins with natural mineral grain.',
     application: 'Courtyard walls, arrival courts, interior lobbies, pool copings',
-    image: GENERATED_MEDIA.courtyardVilla,
-    imageAlt: 'Natural sandstone and concrete courtyard architecture',
+    image: GENERATED_MEDIA.envStoneCladding,
+    imageAlt: 'Large-format honed limestone and dry-joint sandstone ashlar cladding meeting courtyard paving',
   },
   {
     id: 'timber',
@@ -41,8 +41,8 @@ const ENVELOPE_TOPICS = [
     summary:
       'Quarter-sawn white oak and thermally modified exterior soffit slats soften concrete acoustics and temper interior light reflections.',
     application: 'Vertical acoustic baffles, sheltered overhang soffits, custom millwork',
-    image: GENERATED_MEDIA.atriumInterior,
-    imageAlt: 'Vertical oak timber wall slats inside travertine atrium',
+    image: GENERATED_MEDIA.matTimber,
+    imageAlt: 'Quarter-sawn white oak and vertical fluted walnut acoustic wall joinery',
   },
   {
     id: 'glass',
@@ -71,8 +71,8 @@ const ENVELOPE_TOPICS = [
     summary:
       'Continuous rigid mineral-wool or extruded cavity insulation paired with thermal breaks at slab projections prevents condensation and conductive heat loss.',
     application: 'Cavity walls, inverted flat roofs, cantilever thermal breaks',
-    image: GENERATED_MEDIA.constructionExecution,
-    imageAlt: 'Multi-story structural frame prepared for thermal envelope',
+    image: GENERATED_MEDIA.envInsulationWall,
+    imageAlt: 'Exterior building envelope wall assembly with rigid mineral-wool cavity insulation and mounting brackets',
   },
   {
     id: 'waterproofing',
@@ -81,8 +81,8 @@ const ENVELOPE_TOPICS = [
     summary:
       'Multi-coat crystalline or sheet membrane barriers protect retaining walls, podium decks, reflecting basins, and buried foundation slabs against moisture ingress.',
     application: 'Retaining walls, podium slabs, reflecting pools, terraces',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Monolithic stone terrace and reflecting water basin',
+    image: GENERATED_MEDIA.envWaterproofingPool,
+    imageAlt: 'Monolithic honed stone plinth terrace framing a shallow reflecting water basin',
   },
   {
     id: 'roofing',
@@ -120,7 +120,7 @@ export function EnvelopeMaterialsSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                05 · Building Envelope &amp; Materials
+                Building Envelope &amp; Materials
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
@@ -204,19 +204,19 @@ export function EnvelopeMaterialsSection() {
             {/* Wall & Roof Envelope Layering Reference Strip */}
             <div className="border border-[#231F1B]/12 bg-[#FFFFFF] p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-[11px]">
               <div>
-                <p className="text-[#8C6B4A] uppercase">01 · Outer Skin</p>
+                <p className="text-[#8C6B4A] uppercase">Outer Skin</p>
                 <p className="text-[#231F1B] mt-0.5">Precast / Stone / Glass</p>
               </div>
               <div>
-                <p className="text-[#8C6B4A] uppercase">02 · Cavity Break</p>
+                <p className="text-[#8C6B4A] uppercase">Cavity Break</p>
                 <p className="text-[#231F1B] mt-0.5">Ventilated Air &amp; Drip</p>
               </div>
               <div>
-                <p className="text-[#8C6B4A] uppercase">03 · Thermal Layer</p>
+                <p className="text-[#8C6B4A] uppercase">Thermal Layer</p>
                 <p className="text-[#231F1B] mt-0.5">Continuous Insulation</p>
               </div>
               <div>
-                <p className="text-[#8C6B4A] uppercase">04 · Vapor &amp; Shell</p>
+                <p className="text-[#8C6B4A] uppercase">Vapor &amp; Shell</p>
                 <p className="text-[#231F1B] mt-0.5">Waterproofed RC Core</p>
               </div>
             </div>

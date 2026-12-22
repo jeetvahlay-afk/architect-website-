@@ -8,21 +8,21 @@ import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 const NEXT_STEPS = [
   {
     index: '01',
-    title: 'Server Brief Recording',
+    title: 'Brief Confirmation',
     description:
-      'Your submitted brief is validated, sanitized against spam or control input, and assigned a unique RKA reference code immediately.',
+      'Submitted briefs receive an RKA reference code immediately so drawings or site notes stay linked.',
   },
   {
     index: '02',
     title: 'Feasibility & Scope Review',
     description:
-      'Once connected to verified studio notification channels in production, the team reviews site location, discipline fit, and stage readiness.',
+      'Our studio reviews site location, discipline fit, and current project readiness.',
   },
   {
     index: '03',
-    title: 'Initial Discussion Scheduling',
+    title: 'Initial Conversation',
     description:
-      'Relevant projects progress to an initial conversation to confirm statutory scope, drawing requirements, and next steps.',
+      'Projects progress to an initial discussion to align on statutory scope, drawings, and next steps.',
   },
 ];
 
@@ -40,7 +40,7 @@ const CONSULTATION_FAQS = [
   {
     question: 'How do I share site photographs, survey files, or existing floor plans?',
     answer:
-      'This intake validates structured JSON briefs cleanly without storing unauthenticated public file uploads. Save your generated RKA reference ID so drawings and photos can be shared directly once consultation correspondence begins.',
+      'Save your generated RKA reference ID so site photographs, surveys, and CAD drawings can be shared directly once correspondence begins.',
   },
   {
     question: 'Can one enquiry combine Architecture, Construction, and Interior Design?',
@@ -66,7 +66,7 @@ export function ContactExpectationsAndFaq() {
             </div>
             <div className="lg:col-span-5 lg:text-right">
               <p className="text-xs text-[#524B43]">
-                Structured intake process without unverified SLA promises or hidden steps.
+                Three clear stages from submission to your first architectural conversation.
               </p>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function ContactExpectationsAndFaq() {
               <EditorialReveal key={step.index} delay={idx * 0.06}>
                 <li className="border-t-2 border-[#231F1B] pt-5 space-y-2.5">
                   <span className="font-mono text-xs text-[#8C6B4A] tracking-[0.22em]">
-                    STEP {step.index}
+                    {step.index}
                   </span>
                   <h3 className="font-display text-2xl text-[#231F1B]">{step.title}</h3>
                   <p className="text-sm text-[#524B43] leading-relaxed">{step.description}</p>
@@ -99,7 +99,7 @@ export function ContactExpectationsAndFaq() {
                 Preparing Your Project Brief
               </h2>
               <p className="text-sm text-[#524B43] leading-relaxed">
-                Clarifications grounded strictly in currently supported studio intake procedures.
+                Essential details to prepare before your first studio consultation.
               </p>
             </div>
 

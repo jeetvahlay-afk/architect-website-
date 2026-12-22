@@ -57,14 +57,9 @@ export function AboutSelectedWorkSection() {
                       className="natural-plate w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </CurtainMedia>
-                  <div className="flex items-baseline justify-between gap-3 border-b border-[#231F1B]/12 pb-2.5">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C6B4A] font-semibold">
-                      {project.category}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#524B43]">
-                      {project.status}
-                    </span>
-                  </div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#8C6B4A] font-semibold">
+                    {project.category}
+                  </p>
                   <h3 className="font-display text-2xl text-[#231F1B] group-hover:text-[#8C6B4A] transition-colors">
                     {project.title}
                   </h3>

@@ -24,7 +24,7 @@ export function ArchitectureEnquirySection() {
 
         <EditorialReveal delay={0.1} className="lg:col-span-6 space-y-6">
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-            10 · Commission Architectural Design
+            Commission Architectural Design
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
             <RevealLine>Begin with site reading</RevealLine>

@@ -13,8 +13,8 @@ const MATERIALS_CATALOG = [
       'Porous travertine and sedimentary limestone provide warm mineral texture, acoustic softness, and timeless patina across walls and floors.',
     applications: 'Feature walls, plinths, fireplace surrounds, bathroom wet zones',
     detailNote: 'Open-pore travertine left unfilled or subtly grouted to preserve mineral depth.',
-    image: GENERATED_MEDIA.interiorMaterialTriptych,
-    crop: 'object-[50%_50%] scale-[1.32]',
+    image: GENERATED_MEDIA.matNaturalStone,
+    crop: 'object-center',
   },
   {
     id: 'marble',
@@ -25,8 +25,8 @@ const MATERIALS_CATALOG = [
       'Dark veined marble and light crystalline slabs articulate monolithic stair treads, vanity blocks, and kitchen island monoliths.',
     applications: 'Curved stair treads, plinths, kitchen islands, threshold bands',
     detailNote: 'Mitred 45-degree edge returns align veining cleanly around corners.',
-    image: GENERATED_MEDIA.interiorSculpturalStair,
-    crop: 'object-[32%_72%] scale-[1.38]',
+    image: GENERATED_MEDIA.matMarble,
+    crop: 'object-center',
   },
   {
     id: 'concrete',
@@ -37,8 +37,8 @@ const MATERIALS_CATALOG = [
       'Exposed structural concrete ceilings and seamless troweled floor screeds deliver continuous, joint-free calm underfoot.',
     applications: 'Floors, sculptural stairs, coffered ceilings, hearth bases',
     detailNote: 'Neutral mineral sealers protect porosity without introducing plastic gloss.',
-    image: GENERATED_MEDIA.interiorTimberHall,
-    crop: 'object-[50%_88%] scale-[1.35]',
+    image: GENERATED_MEDIA.matConcrete,
+    crop: 'object-center',
   },
   {
     id: 'timber',
@@ -49,8 +49,8 @@ const MATERIALS_CATALOG = [
       'Warm walnut and white oak bring acoustic absorption and human warmth to joinery walls, ceiling joists, and built-in cabinetry.',
     applications: 'Acoustic slat walls, ceiling beams, concealed doors, millwork',
     detailNote: 'Book-matched vertical grain continuity across concealed flush door leaves.',
-    image: GENERATED_MEDIA.interiorMaterialTriptych,
-    crop: 'object-[88%_50%] scale-[1.45]',
+    image: GENERATED_MEDIA.matTimber,
+    crop: 'object-center',
   },
   {
     id: 'metal',
@@ -61,8 +61,8 @@ const MATERIALS_CATALOG = [
       'Hand-rubbed bronze and matte blackened steel define slender handrails, stair stringers, shadow-gap trims, and hardware.',
     applications: 'Balustrades, stair stringers, door levers, lighting channels',
     detailNote: 'Unlacquered or waxed finishes deepen naturally in high-touch zones.',
-    image: GENERATED_MEDIA.interiorSculpturalStair,
-    crop: 'object-[68%_45%] scale-[1.42]',
+    image: GENERATED_MEDIA.matMetal,
+    crop: 'object-center',
   },
   {
     id: 'glass',
@@ -73,8 +73,8 @@ const MATERIALS_CATALOG = [
       'Laminated low-iron partitions and lightly smoked balustrade panels maintain visual depth while separating acoustic zones.',
     applications: 'Stair guardrails, sliding room dividers, skylight apertures',
     detailNote: 'Base shoes recessed below finished stone floor level for frameless edges.',
-    image: GENERATED_MEDIA.interiorSculpturalStair,
-    crop: 'object-[22%_46%] scale-[1.35]',
+    image: GENERATED_MEDIA.matGlass,
+    crop: 'object-center',
   },
   {
     id: 'plaster',
@@ -85,8 +85,8 @@ const MATERIALS_CATALOG = [
       'Breathable mineral lime plaster softens upper wall planes, catching indirect skylight and grazing linear washes with subtle tonal drift.',
     applications: 'Double-height walls, ceiling coves, bedroom sanctuaries',
     detailNote: 'Hand-troweled mineral pigment avoids flat synthetic paint sheen.',
-    image: GENERATED_MEDIA.interiorTimberHall,
-    crop: 'object-[45%_32%] scale-[1.38]',
+    image: GENERATED_MEDIA.matPlaster,
+    crop: 'object-center',
   },
   {
     id: 'textiles',
@@ -97,8 +97,8 @@ const MATERIALS_CATALOG = [
       'Tactile natural upholstery and woven area rugs dampen room echo and invite physical rest against stone and timber architecture.',
     applications: 'Low lounge seating, acoustic drapery, bedroom textiles',
     detailNote: 'Undyed neutral yarns complement stone mineral variation.',
-    image: GENERATED_MEDIA.interiorMaterialTriptych,
-    crop: 'object-[14%_50%] scale-[1.45]',
+    image: GENERATED_MEDIA.matTextiles,
+    crop: 'object-center',
   },
   {
     id: 'ceramic',
@@ -109,8 +109,8 @@ const MATERIALS_CATALOG = [
       'Hand-pressed matte ceramic tiles provide durable, non-porous surfaces for wet rooms, kitchen splashbacks, and utility walls.',
     applications: 'Bathrooms, powder rooms, kitchen work zones',
     detailNote: 'Narrow 2mm color-matched grout joints preserve quiet surface planes.',
-    image: GENERATED_MEDIA.atriumInterior,
-    crop: 'object-[14%_50%] scale-[1.42]',
+    image: GENERATED_MEDIA.matCeramic,
+    crop: 'object-center',
   },
   {
     id: 'terrazzo',
@@ -121,8 +121,8 @@ const MATERIALS_CATALOG = [
       'In-situ or precast stone-aggregate terrazzo combines mineral longevity with tailored neutral fleck scale across high-traffic floors.',
     applications: 'Arrival foyers, kitchen counters, dining terraces',
     detailNote: 'Brass divider strips mark structural expansion bays cleanly.',
-    image: GENERATED_MEDIA.atriumInterior,
-    crop: 'object-[50%_88%] scale-[1.4]',
+    image: GENERATED_MEDIA.matTerrazzo,
+    crop: 'object-[50%_100%] scale-[1.28]',
   },
 ];
 
@@ -142,7 +142,7 @@ export function MaterialExplorerSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                04 · Material &amp; Texture Exploration
+                Material &amp; Texture Exploration
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

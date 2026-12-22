@@ -17,6 +17,25 @@ export const GENERATED_MEDIA = {
   aboutCantileverPavilion: '/src/assets/images/about_cantilever_pavilion_1797896713072.jpg',
   contactThresholdArrival: '/src/assets/images/contact_threshold_arrival_1797896796528.jpg',
   contactDuskMonolith: '/src/assets/images/contact_dusk_monolith_1797896811037.jpg',
+  matNaturalStone: '/src/assets/images/mat_natural_stone.jpg',
+  matMarble: '/src/assets/images/mat_marble.jpg',
+  matConcrete: '/src/assets/images/mat_concrete.jpg',
+  matTimber: '/src/assets/images/mat_timber.jpg',
+  matMetal: '/src/assets/images/mat_metal.jpg',
+  matGlass: '/src/assets/images/mat_glass.jpg',
+  matPlaster: '/src/assets/images/mat_plaster.jpg',
+  matTextiles: '/src/assets/images/mat_textiles.jpg',
+  matCeramic: '/src/assets/images/mat_ceramic.jpg',
+  matTerrazzo: '/src/assets/images/mat_terrazzo.jpg',
+  envBoardConcrete: '/src/assets/images/env_board_concrete.jpg',
+  envStoneCladding: '/src/assets/images/env_stone_cladding.jpg',
+  envInsulationWall: '/src/assets/images/env_insulation_wall.jpg',
+  envWaterproofingPool: '/src/assets/images/env_waterproofing_pool.jpg',
+  constructionDrawingsDesk: '/src/assets/images/construction_drawings_desk.jpg',
+  archMassingModel: '/src/assets/images/arch_massing_model.jpg',
+  interiorCustomMillwork: '/src/assets/images/interior_custom_millwork.jpg',
+  interiorSkylightGallery: '/src/assets/images/interior_skylight_gallery.jpg',
+  aboutFacadeCraft: '/src/assets/images/about_facade_craft.jpg',
 };
 
 export const SUBSECTION_GROUPS = {
@@ -218,7 +237,7 @@ export const PRIMARY_SERVICES = [
     summary:
       'Foundation systems, cast-in-place concrete cores, hybrid steel framing, building envelopes, and disciplined site supervision delivered from first excavation to final commissioning.',
     destination: '/construction',
-    statusLabel: 'Active Discipline',
+    statusLabel: 'Construction',
   },
   {
     index: '02',
@@ -226,7 +245,7 @@ export const PRIMARY_SERVICES = [
     summary:
       'Site-responsive massing, structural grid logic, daylight studies, and coordinated statutory documentation built to endure climatic and programmatic shifts.',
     destination: '/architecture',
-    statusLabel: 'Monograph Frame',
+    statusLabel: 'Architecture',
   },
   {
     index: '03',
@@ -234,7 +253,7 @@ export const PRIMARY_SERVICES = [
     summary:
       'Honed stone volumes, architectural joinery, calibrated lighting hierarchies, and acoustic clarity executed with millimetric continuity from exterior shell to room edge.',
     destination: '/interior-design',
-    statusLabel: 'Monograph Frame',
+    statusLabel: 'Interiors',
   },
   {
     index: '04',
@@ -242,7 +261,7 @@ export const PRIMARY_SERVICES = [
     summary:
       'Unified accountability spanning feasibility, procurement, subcontractor sequencing, quality audits, and structured post-handover documentation.',
     destination: '/contact?category=Turnkey%20Project',
-    statusLabel: 'Commission',
+    statusLabel: 'Turnkey',
   },
 ];
 
@@ -356,8 +375,8 @@ export const STORY_CHAPTERS = [
       'Architecture fails when structure is treated as an afterthought. At RK Architect, excavation depth, groundwater control, and primary footing geometry are drawn and engineered alongside daylight and proportion.',
     detail: 'Datum calibration · Reinforced foundations · Drainage integrity',
     figure: 'Fig. 01 — Structural massing model establishing datum levels and courtyard bays',
-    image: GENERATED_MEDIA.studioModel,
-    imageAlt: 'Sunlit architectural basswood and plaster scale model resting on a studio drafting table',
+    image: GENERATED_MEDIA.archMassingModel,
+    imageAlt: 'Layered plaster and basswood volumetric architectural massing model resting on dark studio table',
   },
   {
     index: '02',
@@ -377,8 +396,8 @@ export const STORY_CHAPTERS = [
     body:
       'Once the shell stands true, finishes retreat to essential tactile planes: honed travertine, warm oak timber baffles, brushed steel, and deep shadow reveals that let natural light animate the building all day.',
     detail: 'Zenithal daylight · Monolithic joinery · Acoustic restraint',
-    figure: 'Fig. 03 — Double-height travertine arrival atrium with sculpted concrete stair',
-    image: GENERATED_MEDIA.atriumInterior,
-    imageAlt: 'Sunlit double-height travertine interior atrium with oak wall slats and sculpted concrete staircase',
+    figure: 'Fig. 03 — Linear roof skylight corridor casting zenithal wash onto honed stone',
+    image: GENERATED_MEDIA.interiorSkylightGallery,
+    imageAlt: 'Double-height minimalist stone corridor illuminated from above by continuous linear roof skylight',
   },
 ];

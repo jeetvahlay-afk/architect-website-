@@ -52,7 +52,7 @@ export function CategoryExplorationSection({ onSelectCategory }) {
           <div className="space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                05 · Category Exhibition
+                Category Exhibition
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#FAF8F4]">
@@ -124,7 +124,7 @@ export function CategoryExplorationSection({ onSelectCategory }) {
         {/* Complete Ruled Directory Ledger */}
         <div className="space-y-6 pt-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A89F92]">
-            06 · Complete Study Metadata Register
+            Complete Study Index
           </p>
           <DraftRule tone="dark" />
           <div className="divide-y divide-[#FAF8F4]/12 border-b border-[#FAF8F4]/12">

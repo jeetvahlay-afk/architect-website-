@@ -6,7 +6,7 @@ const DRAWINGS = [
   {
     id: 'foundation-plan',
     code: 'DWG S-101',
-    classification: 'Substructure · Illustrative Study',
+    classification: 'Substructure · Schematic',
     title: 'Foundation & Grade Beam Plan',
     scale: '1 : 100',
     description:
@@ -47,7 +47,7 @@ const DRAWINGS = [
   {
     id: 'column-beam-grid',
     code: 'DWG S-201',
-    classification: 'Superstructure · Illustrative Study',
+    classification: 'Superstructure · Schematic',
     title: 'Column Grid & Roof Beam Layout',
     scale: '1 : 100',
     description:
@@ -91,7 +91,7 @@ const DRAWINGS = [
   {
     id: 'building-section',
     code: 'DWG A-301',
-    classification: 'Section AA · Illustrative Study',
+    classification: 'Section AA · Schematic',
     title: 'Longitudinal Structural Section',
     scale: '1 : 50',
     description:
@@ -132,7 +132,7 @@ const DRAWINGS = [
   {
     id: 'facade-detail',
     code: 'DWG D-402',
-    classification: 'Envelope Detail · Illustrative Study',
+    classification: 'Envelope Detail · Schematic',
     title: 'Slab Edge, Soffit & Curtain-Wall Junction',
     scale: '1 : 10',
     description:
@@ -181,7 +181,7 @@ export function TechnicalDrawingsSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                06 · Technical Drawings &amp; Documentation
+                Technical Drawings &amp; Documentation
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">

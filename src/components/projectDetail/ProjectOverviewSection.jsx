@@ -24,28 +24,28 @@ export function ProjectOverviewSection({ project }) {
   const narrativeBlocks = [
     project.concept
       ? {
-          eyebrow: '01 — Design Concept',
+          eyebrow: 'Concept',
           heading: 'Architectural Intention',
           body: project.concept,
         }
       : null,
     project.narrative
       ? {
-          eyebrow: '02 — Spatial Thesis',
+          eyebrow: 'Thesis',
           heading: 'Tectonic & Spatial Narrative',
           body: project.narrative,
         }
       : null,
     project.planningApproach
       ? {
-          eyebrow: '03 — Spatial Planning',
+          eyebrow: 'Planning',
           heading: 'Organization & Proportion',
           body: project.planningApproach,
         }
       : null,
     project.designChallenges
       ? {
-          eyebrow: '04 — Resolution',
+          eyebrow: 'Resolution',
           heading: 'Site & Technical Restraint',
           body: project.designChallenges,
         }

@@ -13,7 +13,7 @@ export function PortfolioClosingSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                08 · Further Exploration
+                Further Exploration
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl font-light leading-[1.03] text-[#231F1B]">

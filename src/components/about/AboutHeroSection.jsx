@@ -78,13 +78,8 @@ export function AboutHeroSection() {
                   className="natural-plate w-full h-full object-cover"
                   fallbackTitle="RK Architect Spatial Study"
                 />
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E655B]">
-                  <span>
-                    Illustrative spatial study — board-formed concrete, louvered light, and integrated library millwork.
-                  </span>
-                  <span className="font-mono uppercase tracking-[0.18em] text-[10px] text-[#8C6B4A]">
-                    STUDIO MONOGRAPH
-                  </span>
+                <figcaption className="text-xs text-[#6E655B]">
+                  Board-formed concrete, louvered light, and integrated library millwork.
                 </figcaption>
               </figure>
             </CurtainMedia>

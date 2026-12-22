@@ -6,29 +6,29 @@ const CRAFTSMANSHIP_DETAILS = [
     index: '01',
     title: 'Stone-to-Timber Flush Junctions',
     note: 'Recessed vertical reveal aligning open-pore limestone masonry cleanly against oiled walnut cabinetry without overlapping trim.',
-    image: GENERATED_MEDIA.interiorTimberHall,
-    crop: 'object-[16%_62%] scale-[1.28]',
+    image: GENERATED_MEDIA.interiorCustomMillwork,
+    crop: 'object-center scale-[1.03]',
   },
   {
     index: '02',
     title: 'Sculptural Curved Stair & Under-Tread Light',
     note: 'Veined marble treads cantilevered from curved brushed-bronze stringers with concealed linear warm edge illumination.',
     image: GENERATED_MEDIA.interiorSculpturalStair,
-    crop: 'object-[26%_68%] scale-[1.34]',
+    crop: 'object-[26%_68%] scale-[1.24]',
   },
   {
     index: '03',
     title: 'Travertine, Bouclé & Walnut Dialogue',
     note: 'Raw tactile contrast pairing hand-woven upholstery yarns with open-pore travertine mineral pockets and satin walnut.',
     image: GENERATED_MEDIA.interiorMaterialTriptych,
-    crop: 'object-[50%_50%] scale-[1.18]',
+    crop: 'object-center scale-[1.04]',
   },
   {
     index: '04',
-    title: 'Skylight Plaster Aperture & Oak Slats',
-    note: 'Crisp knife-edge plaster ceiling skylight washing rhythmically spaced solid oak acoustic baffles and concrete stair handrail.',
-    image: GENERATED_MEDIA.atriumInterior,
-    crop: 'object-[52%_36%] scale-[1.28]',
+    title: 'Skylight Plaster Aperture & Limestone Court',
+    note: 'Crisp knife-edge plaster ceiling skylight washing quiet limewash walls and honed limestone thresholds from above.',
+    image: GENERATED_MEDIA.interiorSkylightGallery,
+    crop: 'object-center scale-[1.03]',
   },
 ];
 
@@ -43,7 +43,7 @@ export function InteriorCraftsmanshipSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                08 · Interior Details &amp; Craftsmanship
+                Interior Details &amp; Craftsmanship
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

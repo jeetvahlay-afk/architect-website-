@@ -37,8 +37,8 @@ const DEVELOPMENT_STEPS = [
     summary:
       'Carving roof overhangs, upper terrace setbacks, and double-height light wells to balance solid thermal mass with transparency.',
     drawingNote: 'Physical scale massing & shadow study',
-    image: GENERATED_MEDIA.studioModel,
-    imageAlt: 'Architectural physical scale model testing stacked massing volumes',
+    image: GENERATED_MEDIA.archMassingModel,
+    imageAlt: 'Layered white plaster and basswood volumetric architectural massing model testing courtyard cutouts',
   },
   {
     index: '05',
@@ -46,8 +46,8 @@ const DEVELOPMENT_STEPS = [
     summary:
       'Calibrating window proportions, structural bay intervals, ceiling heights, and threshold transitions.',
     drawingNote: 'Orthographic plan & cross-section alignment',
-    image: GENERATED_MEDIA.courtyardVilla,
-    imageAlt: 'Refined stone and concrete courtyard residence with timber pergola',
+    image: GENERATED_MEDIA.projectTwilightMasonry,
+    imageAlt: 'Refined stone and cantilevered architecture at dusk with calibrated horizontal facade proportions',
   },
   {
     index: '06',
@@ -55,8 +55,8 @@ const DEVELOPMENT_STEPS = [
     summary:
       'Developing precast spandrel bands, vertical solar louvres, tie-rod patterns, and recessed glazing channels.',
     drawingNote: '1:20 elevation bay & shading detail',
-    image: GENERATED_MEDIA.civicConcrete,
-    imageAlt: 'Five-story commercial facade with repeating precast spandrels and vertical solar louvres',
+    image: GENERATED_MEDIA.envBoardConcrete,
+    imageAlt: 'Board-formed architectural concrete exterior wall showing disciplined formwork grain and tie-cone datum',
   },
   {
     index: '07',
@@ -64,8 +64,8 @@ const DEVELOPMENT_STEPS = [
     summary:
       'Synthesizing coordinated drawings, physical models, material boards, and photorealistic architectural studies for tender.',
     drawingNote: 'Complete design monograph & tender package',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Completed cantilevered concrete pavilion beside reflecting pool',
+    image: GENERATED_MEDIA.aboutFacadeCraft,
+    imageAlt: 'Completed cantilevered concrete corner, black steel mullion glazing, and stepped stone plinth',
   },
 ];
 
@@ -84,7 +84,7 @@ export function ConceptToArchitectureSection() {
           <div className="space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                04 · From Concept To Architecture
+                From Concept To Architecture
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

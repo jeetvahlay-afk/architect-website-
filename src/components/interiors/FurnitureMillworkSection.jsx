@@ -39,7 +39,7 @@ export function FurnitureMillworkSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                06 · Furniture &amp; Millwork
+                Furniture &amp; Millwork
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
@@ -63,11 +63,11 @@ export function FurnitureMillworkSection() {
           <div className="lg:col-span-7 space-y-6">
             <CurtainMedia className="border border-[#231F1B]/14">
               <img
-                src={GENERATED_MEDIA.interiorTimberHall}
-                alt="Custom walnut wall paneling with recessed niche, flush doors, and integrated stair balustrade"
+                src={GENERATED_MEDIA.interiorCustomMillwork}
+                alt="Custom quarter-sawn dark walnut wall cabinetry with concealed flush doors and recessed bronze pulls"
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-[16/11] object-cover object-[60%_65%] natural-plate"
+                className="w-full aspect-[16/11] object-cover natural-plate"
               />
             </CurtainMedia>
 
@@ -97,10 +97,10 @@ export function FurnitureMillworkSection() {
               </div>
               <div className="sm:col-span-6 space-y-1.5 text-xs">
                 <p className="font-mono uppercase tracking-[0.14em] text-[#8C6B4A]">
-                  Illustrative Joinery Study
+                  Shadow-Gap Joinery Detail
                 </p>
                 <p className="text-[#524B43] leading-relaxed">
-                  Recessed ceiling shadow gaps and flush concealed door jambs eliminate architrave trim clutter across timber-lined rooms. Project-specific shop drawings are issued per fit-out.
+                  Recessed ceiling shadow gaps and flush concealed door jambs eliminate architrave trim clutter across timber-lined rooms.
                 </p>
               </div>
             </div>

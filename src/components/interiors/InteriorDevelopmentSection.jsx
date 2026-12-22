@@ -10,7 +10,7 @@ const INTERIOR_STAGES = [
     summary:
       'Daily living patterns, acoustic privacy needs, art/storage inventory, and desired sensory atmosphere are mapped before spatial sketching.',
     visualMode: 'Brief & Spatial Audit',
-    image: GENERATED_MEDIA.studioModel,
+    image: GENERATED_MEDIA.archMassingModel,
   },
   {
     index: '02',
@@ -42,7 +42,7 @@ const INTERIOR_STAGES = [
     summary:
       'Reflected ceiling plans coordinate recessed coves, wall-washing slots, stair tread lights, and warm task dimming circuits.',
     visualMode: 'Illumination Hierarchy',
-    image: GENERATED_MEDIA.interiorSculpturalStair,
+    image: GENERATED_MEDIA.interiorSkylightGallery,
   },
   {
     index: '06',
@@ -50,7 +50,7 @@ const INTERIOR_STAGES = [
     summary:
       'Custom cabinetry elevations, concealed door hardware, kitchen islands, and loose furniture scales are locked in.',
     visualMode: 'Joinery & Piece Layout',
-    image: GENERATED_MEDIA.interiorTimberHall,
+    image: GENERATED_MEDIA.interiorCustomMillwork,
   },
   {
     index: '07',
@@ -58,7 +58,7 @@ const INTERIOR_STAGES = [
     summary:
       '1:5 junction drawings resolve stone-to-wood shadow gaps, concealed curtain pockets, and skirting-free wall terminations.',
     visualMode: 'Construction Shop Drawings',
-    image: GENERATED_MEDIA.atriumInterior,
+    image: GENERATED_MEDIA.matMarble,
   },
   {
     index: '08',
@@ -84,7 +84,7 @@ export function InteriorDevelopmentSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                07 · Interior Design Development
+                Interior Design Development
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

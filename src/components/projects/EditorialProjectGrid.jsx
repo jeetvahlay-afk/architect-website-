@@ -191,7 +191,7 @@ export function EditorialProjectGrid({
                     <div className="space-y-2 pt-1">
                       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E655B]">
                         <span>
-                          ({String(idx + 1).padStart(3, '0')}) · {project.category} · {project.location}
+                          {project.category} · {project.location}
                         </span>
                         <span className="text-[#8C6B4A]">{project.completionYear ?? project.status}</span>
                       </div>
@@ -212,12 +212,6 @@ export function EditorialProjectGrid({
                       <p className="text-sm text-[#524B43] leading-relaxed max-w-[56ch]">
                         {project.summary}
                       </p>
-
-                      {project.materials && project.materials.length > 0 && (
-                        <p className="font-mono text-[10.5px] text-[#6E655B] pt-1">
-                          {project.materials.join(' · ')}
-                        </p>
-                      )}
                     </div>
                   </motion.article>
                 );

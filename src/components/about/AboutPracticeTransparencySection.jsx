@@ -3,21 +3,21 @@ import { STUDIO_STANDARDS } from '../../data/siteConfig.js';
 
 const GOVERNANCE_RECORDS = [
   {
-    code: 'REC-01',
+    code: 'Practice',
     title: 'Leadership & Studio Team',
     status: 'Integrated Studio Practice',
     description:
       'Architects, structural engineers, and interior specialists coordinate every commission from initial concept massing through built commissioning.',
   },
   {
-    code: 'REC-02',
+    code: 'Documentation',
     title: 'Practice Archives & Documentation',
-    status: 'Coordinated Monograph Records',
+    status: 'Coordinated Project Records',
     description:
       'Every project study pairs photographic sequences, construction staging diagrams, and material schedules under unified studio numbering.',
   },
   {
-    code: 'REC-03',
+    code: 'Governance',
     title: 'Statutory Registrations & Quality Governance',
     status: 'Project-Specific Compliance',
     description:
@@ -33,7 +33,7 @@ export function AboutPracticeTransparencySection() {
           <div className="lg:col-span-7 space-y-2">
             <EditorialReveal>
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#C5A482] font-semibold">
-                Practice Integrity & Standards
+                Practice Standards
               </p>
               <h2 className="font-display text-3xl sm:text-5xl leading-tight text-[#FAF8F4]">
                 Transparent Governance & Operational Benchmarks
@@ -42,7 +42,7 @@ export function AboutPracticeTransparencySection() {
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <p className="text-xs leading-relaxed text-[#FAF8F4]/65">
-              Zero fabricated years in practice, unverified headcounts, or generic marketing claims.
+              Measured engineering accountability from feasibility study through handover.
             </p>
           </div>
         </div>

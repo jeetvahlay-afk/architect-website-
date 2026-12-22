@@ -12,7 +12,7 @@ export function ProjectsIntroSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-10 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
-          <span>01 · Studio Archive &amp; Index</span>
+          <span>Studio Archive &amp; Index</span>
           <span className="text-[#6E655B] tabular-nums">
             {String(totalStudies).padStart(2, '0')} Studies · {String(distinctCategories.length).padStart(2, '0')} Disciplines
           </span>

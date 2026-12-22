@@ -10,7 +10,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Plans',
     code: 'A-100',
     title: 'Site & Courtyard Datum Plan',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Establishes perimeter setback lines, pedestrian arrival axis, courtyard planting cutouts, and east reflecting water plane.',
     renderSvg: () => (
@@ -31,7 +31,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Plans',
     code: 'A-101',
     title: 'Ground Level Spatial Plan',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Zoned living gallery, vertical circulation core, service wing, and full-width sliding glazing threshold opening onto terrace deck.',
     renderSvg: () => (
@@ -51,7 +51,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Elevations & Sections',
     code: 'A-201',
     title: 'South Pavilion Elevation',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Horizontal roof plane projection, vertical solar brise-soleil rhythm, recessed glazing line, and basalt water plinth.',
     renderSvg: () => (
@@ -73,7 +73,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Elevations & Sections',
     code: 'A-302',
     title: 'Cross-Section BB — Courtyard Light',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Cut through double-height interior atrium, roof skylight lantern, and adjacent open-sky planted courtyard.',
     renderSvg: () => (
@@ -93,7 +93,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Plans',
     code: 'A-104',
     title: 'Roof Plan & Parapet Geometry',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Sloped flat roof drainage falls, perimeter coping flashing, and central daylight skylight lantern.',
     renderSvg: () => (
@@ -113,7 +113,7 @@ const ARCHITECTURAL_DRAWINGS = [
     category: 'Axonometrics & Details',
     code: 'A-401',
     title: 'Axonometric Massing & Facade Fins',
-    status: 'Illustrative Study',
+    status: 'Schematic Plan',
     description:
       'Three-dimensional relationship between cantilevered roof slab, vertical solar louvres, and recessed glazing envelope.',
     renderSvg: () => (
@@ -168,7 +168,7 @@ export function ArchitecturalDrawingLibrary() {
           <div className="space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                07 · Architectural Drawing Library
+                Architectural Drawing Library
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

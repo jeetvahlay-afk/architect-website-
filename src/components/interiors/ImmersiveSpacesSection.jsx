@@ -12,7 +12,7 @@ export function ImmersiveSpacesSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                03 · Immersive Interior Spaces
+                Immersive Interior Spaces
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
@@ -24,7 +24,7 @@ export function ImmersiveSpacesSection() {
           </div>
           <EditorialReveal delay={0.12} className="lg:col-span-5 lg:text-right">
             <p className="text-sm text-[#524B43] max-w-md lg:ml-auto leading-relaxed">
-              From double-height entrance halls and sculptural staircases to quiet living rooms opening onto planted courts (illustrative interior studies).
+              From double-height entrance halls and sculptural staircases to quiet living rooms opening onto planted courts.
             </p>
           </EditorialReveal>
         </div>
@@ -49,7 +49,7 @@ export function ImmersiveSpacesSection() {
             </div>
             <EditorialReveal className="lg:col-span-4 space-y-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6B4A]">
-                01 · Double-Height Living &amp; Entrance Hall
+                Double-Height Living &amp; Entrance Hall
               </p>
               <h3 className="font-display text-3xl sm:text-4xl font-light text-[#231F1B]">
                 Timber, Masonry &amp; Vertical Volume
@@ -65,7 +65,7 @@ export function ImmersiveSpacesSection() {
         <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-6 border-t border-[#231F1B]/12">
           <EditorialReveal className="lg:col-span-5 space-y-4 order-2 lg:order-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6B4A]">
-              02 · Sculptural Staircases &amp; Circulation
+              Sculptural Staircases &amp; Circulation
             </p>
             <h3 className="font-display text-3xl sm:text-4xl font-light text-[#231F1B]">
               Movement as Spatial Centerpiece
@@ -101,7 +101,7 @@ export function ImmersiveSpacesSection() {
               />
             </CurtainMedia>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8C6B4A]">
-              03 · Living Spaces &amp; Courtyard Thresholds
+              Living Spaces &amp; Courtyard Thresholds
             </p>
             <h3 className="font-display text-2xl sm:text-3xl font-light text-[#231F1B]">
               Continuous Indoor-Outdoor Ground Plane
@@ -122,7 +122,7 @@ export function ImmersiveSpacesSection() {
               />
             </CurtainMedia>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8C6B4A]">
-              04 · Sanctuary Lounges &amp; Private Retreats
+              Sanctuary Lounges &amp; Private Retreats
             </p>
             <h3 className="font-display text-2xl sm:text-3xl font-light text-[#231F1B]">
               Dark Slate &amp; Hearth Intimacy

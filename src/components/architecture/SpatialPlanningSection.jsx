@@ -6,7 +6,7 @@ import { ARCHITECTURAL_EASE, DraftRule, EditorialReveal, RevealLine } from '../M
 const SPATIAL_ASPECTS = [
   {
     id: 'massing-hierarchy',
-    code: 'SP-01',
+    code: 'Massing',
     title: 'Building Massing & Spatial Hierarchy',
     focus: 'Primary double-height public living volumes anchored by quieter private wings',
     description:
@@ -15,7 +15,7 @@ const SPATIAL_ASPECTS = [
   },
   {
     id: 'courtyards-threshold',
-    code: 'SP-02',
+    code: 'Threshold',
     title: 'Courtyards & Indoor-Outdoor Continuity',
     focus: 'Flush threshold paving and sliding low-iron glazing merging rooms into planted voids',
     description:
@@ -24,7 +24,7 @@ const SPATIAL_ASPECTS = [
   },
   {
     id: 'circulation-proportion',
-    code: 'SP-03',
+    code: 'Circulation',
     title: 'Circulation & Building Proportions',
     focus: 'Linear movement spines aligned cleanly to structural grid datums',
     description:
@@ -33,7 +33,7 @@ const SPATIAL_ASPECTS = [
   },
   {
     id: 'light-orientation',
-    code: 'SP-04',
+    code: 'Orientation',
     title: 'Natural Lighting, Views & Orientation',
     focus: 'Zenithal skylights, deep horizontal overhangs, and framed axial vistas',
     description:
@@ -64,7 +64,7 @@ export function SpatialPlanningSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                06 · Spatial Planning &amp; Building Form
+                Spatial Planning &amp; Building Form
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">
@@ -196,7 +196,7 @@ export function SpatialPlanningSection() {
                       className={`block font-mono text-[10.5px] ${
                         isDarkTheme
                           ? active
-                            ? 'text-[#2563EB]'
+                            ? 'text-[#DBEAFE]'
                             : 'text-[#60A5FA]'
                           : active
                             ? 'text-[#8C6B4A]'

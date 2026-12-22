@@ -64,7 +64,7 @@ export function StructuralSystemsSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                03 · Structural Systems
+                Structural Systems
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
@@ -220,7 +220,7 @@ export function StructuralSystemsSection() {
               </svg>
             </div>
             <p className="font-mono text-[11px] text-[#6E655B]">
-              Illustrative structural section study — click diagram regions or subsystem rows to inspect load behavior. Project-specific structural engineering is issued per site.
+              Structural section study — click diagram regions or subsystem rows to inspect load behavior.
             </p>
           </div>
 

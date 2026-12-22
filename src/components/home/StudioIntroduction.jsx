@@ -20,7 +20,7 @@ export function StudioIntroduction() {
           {/* Narrow Left Editorial Margin */}
           <EditorialReveal className="lg:col-span-2 space-y-2 pt-2">
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-              02 · The Practice
+              The Practice
             </p>
             <p className="text-xs text-[#6E655B] leading-relaxed">
               Architecture, Structural Engineering &amp; Construction
@@ -79,7 +79,7 @@ export function StudioIntroduction() {
               />
             </CurtainMedia>
             <p className="font-mono text-[11px] text-[#6E655B] leading-snug">
-              Fig. 01 — Volumetric basswood &amp; plaster massing study used to coordinate column bays before tendering.
+              Volumetric basswood &amp; plaster massing model used to coordinate column bays before tendering.
             </p>
           </div>
         </div>

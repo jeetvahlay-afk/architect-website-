@@ -329,6 +329,23 @@ html[data-theme] main section {
     border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+html[data-theme="dark"] .rk-shell-dark {
+  background-color: var(--dk-canvas);
+  color: var(--dk-ink);
+}
+
+html[data-theme="dark"] .rk-white-cta {
+  background-color: var(--dk-accent-strong);
+  color: #FFFFFF;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+}
+
+html[data-theme="dark"] .rk-white-cta:hover {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border-color: var(--dk-accent);
+}
+
 /* Lift warm charcoal/black bands into crisp obsidian/slate dark neutrals (60% ground) */
 html[data-theme="dark"] :where(.bg-\[\#000000\], .bg-\[\#0A0908\], .bg-\[\#070707\], .bg-\[\#080706\], .bg-\[\#09090B\], .bg-\[\#0B0A09\], .bg-\[\#0C0A08\], .bg-\[\#0D0C0B\], .bg-\[\#0E0D0B\], .bg-\[\#0E0D0C\]):not(#home-cinema-opening):not(#home-cinema-opening *) {
   background-color: var(--dk-canvas);
@@ -338,7 +355,7 @@ html[data-theme="dark"] :where(.bg-\[\#11100E\], .bg-\[\#12100E\], .bg-\[\#12110
   background-color: var(--dk-surface-alt);
 }
 
-html[data-theme="dark"] :where(.bg-\[\#181715\], .bg-\[\#191613\], .bg-\[\#191714\], .bg-\[\#1A1714\], .bg-\[\#1B1E21\], .bg-\[\#1C1814\], .bg-\[\#1D1B18\], .bg-\[\#1E1B18\], .bg-\[\#1E1D1B\], .bg-\[\#262523\]):not(#home-cinema-opening *) {
+html[data-theme="dark"] :where(.bg-\[\#181715\], .bg-\[\#191613\], .bg-\[\#191714\], .bg-\[\#1A1714\], .bg-\[\#1B1E21\], .bg-\[\#1C1814\], .bg-\[\#1D1B18\], .bg-\[\#1E1A16\], .bg-\[\#1E1B18\], .bg-\[\#1E1D1B\], .bg-\[\#262523\]):not(#home-cinema-opening *) {
   background-color: var(--dk-surface);
 }
 
@@ -347,24 +364,32 @@ html[data-theme="dark"] :where(.bg-\[\#0C0A08\]\/88, .bg-\[\#0C0A08\]\/92, .bg-\
 }
 
 /* Light stone canvases -> Deep Obsidian & Cool Slate (60%) */
-html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
   background-color: var(--dk-canvas);
 }
 
-/* Crisp White Action Surfaces inside dark bands (40% high-contrast white blocks) */
+/* Active Pills & Primary Action Buttons in dark bands -> Cobalt Blue (no harsh white boxes) */
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\].text-\[\#0A0908\], .bg-\[\#FAF8F4\].text-\[\#12100E\], .bg-\[\#FAF8F4\].text-\[\#12110F\], .bg-\[\#FAF8F4\].text-\[\#141210\], .bg-\[\#FAF8F4\].text-\[\#161618\], .bg-\[\#FAF8F4\].text-\[\#191613\], .bg-\[\#FAF8F4\].text-\[\#1B1E21\], .bg-\[\#FAF8F4\].text-\[\#1C1814\]) {
+  background-color: var(--dk-accent-strong);
+}
+
 html[data-theme="dark"] :where([data-cinema-hero] .bg-\[\#FAF8F4\]):not([data-blueprint-keep] *) {
-  background-color: var(--dk-ink);
+  background-color: var(--dk-accent-strong);
 }
 
-html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/90, .bg-\[\#FAF8F4\]\/92, .bg-\[\#FAF8F4\]\/94, .bg-\[\#FAF8F4\]\/95, .bg-\[\#FAF8F4\]\/96):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
-  background-color: rgba(8, 11, 16, 0.94);
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/90, .bg-\[\#FAF8F4\]\/92, .bg-\[\#FAF8F4\]\/94, .bg-\[\#FAF8F4\]\/95, .bg-\[\#FAF8F4\]\/96):not([data-blueprint-keep]):not([data-blueprint-keep] *) {
+  background-color: rgba(15, 20, 29, 0.94);
 }
 
-html[data-theme="dark"] :where(.bg-\[\#EFEBE3\], .bg-\[\#EBE6DC\], .bg-\[\#F4F0E8\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+html[data-theme="dark"] :where(.bg-\[\#EFEBE3\], .bg-\[\#EBE6DC\], .bg-\[\#E7E0D4\], .bg-\[\#F4F0E8\], .bg-\[\#F0EDE6\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
   background-color: var(--dk-surface);
 }
 
-html[data-theme="dark"] :where(.bg-\[\#FFFFFF\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+html[data-theme="dark"] :where(.bg-\[\#EFEBE3\]\/45, .bg-\[\#EFEBE3\]\/50, .bg-\[\#EFEBE3\]\/55, .bg-\[\#EFEBE3\]\/65):not([data-blueprint-keep] *) {
+  background-color: rgba(15, 20, 29, 0.85);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FFFFFF\]):not([data-cinema-hero] *):not([data-blueprint-keep] *):not(.rk-white-cta) {
   background-color: var(--dk-elevated);
 }
 
@@ -372,8 +397,8 @@ html[data-theme="dark"] :where(.bg-\[\#EAE5DB\]):not([data-cinema-hero] *):not([
   background-color: var(--dk-surface-alt);
 }
 
-html[data-theme="dark"] :where(.bg-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
-  background-color: var(--dk-ink);
+html[data-theme="dark"] :where(.bg-\[\#231F1B\], .bg-\[\#231F1B\]\/95):not([data-blueprint-keep] *) {
+  background-color: var(--dk-accent-strong);
 }
 
 html[data-theme="dark"] :where(.bg-\[\#231F1B\]\/10, .bg-\[\#FAF8F4\]\/10) {
@@ -408,20 +433,20 @@ html[data-theme="dark"] :where(.bg-\[\#C8A274\].text-\[\#141210\], .bg-\[\#C69E7
 }
 
 /* 60/40 Pure White Typography Hierarchy + Blueprint Blue Font Accents */
-html[data-theme="dark"] :where(.text-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
+html[data-theme="dark"] :where(.text-\[\#231F1B\]):not([data-blueprint-keep] *):not([data-blueprint-keep]) {
   color: var(--dk-ink);
 }
 
-html[data-theme="dark"] :where([data-cinema-hero] .text-\[\#FAF8F4\], [data-cinema-hero].text-\[\#FAF8F4\]):not([data-blueprint-keep] *) {
-  color: var(--dk-ink);
+html[data-theme="dark"] :where(.text-\[\#231F1B\]\/70, .text-\[\#231F1B\]\/75, .text-\[\#231F1B\]\/80) {
+  color: var(--dk-ink-secondary);
 }
 
 html[data-theme="dark"] :where(.text-\[\#524B43\], .text-\[\#C9C1B5\], .text-\[\#DDD6C8\], .text-\[\#E5DDD0\], .text-\[\#E5DDD0\]\/92, .text-\[\#D6CEC2\], .text-\[\#C4BEB4\]):not([data-blueprint-keep] *) {
   color: var(--dk-ink-secondary);
 }
 
-html[data-theme="dark"] :where(.text-\[\#524B43\]\/60, .text-\[\#6E655B\], .text-\[\#7D7469\], .text-\[\#8E867B\], .text-\[\#B8B0A4\], .text-\[\#968F85\]):not([data-blueprint-keep] *) {
-  color: var(--dk-ink-muted);
+html[data-theme="dark"] :where(.text-\[\#524B43\]\/60, .text-\[\#6E655B\], .text-\[\#7D7469\], .text-\[\#8E867B\], .text-\[\#A89F92\], .text-\[\#B8B0A4\], .text-\[\#968F85\]):not([data-blueprint-keep] *) {
+  color: rgba(255, 255, 255, 0.66);
 }
 
 html[data-theme="dark"] :where(.text-\[\#6E563E\], .text-\[\#8C6B4A\], .text-\[\#C8A274\], .text-\[\#C69E73\], .text-\[\#C5A482\]):not([data-blueprint-keep] *) {
@@ -432,17 +457,51 @@ html[data-theme="dark"] :where(.text-\[\#DBBA91\], .text-\[\#D8B792\]):not([data
   color: var(--dk-accent-soft);
 }
 
-/* Inverted button text (dark text on white/cream button -> dark obsidian on pure white) */
-html[data-theme="dark"] :where(.text-\[\#FAF8F4\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep]):not([data-blueprint-keep] *):not([class*="bg-[#0"]):not([class*="bg-[#0"] *):not([class*="bg-[#1"]):not([class*="bg-[#1"] *) {
-  color: var(--dk-canvas);
+html[data-theme="dark"] :where(.text-\[\#FAF8F4\], .text-\[\#F0EDE6\]):not([data-blueprint-keep] *) {
+  color: var(--dk-ink);
 }
 
-html[data-theme="dark"] :where(.text-\[\#0A0908\], .text-\[\#141210\], .text-\[\#191613\], .text-\[\#1B1E21\]) {
-  color: var(--dk-canvas);
+html[data-theme="dark"] :where(.text-\[\#FAF8F4\]\/85, .text-\[\#FAF8F4\]\/82, .text-\[\#FAF8F4\]\/80, .text-\[\#FAF8F4\]\/78, .text-\[\#FAF8F4\]\/92) {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="dark"] :where(.text-\[\#FAF8F4\]\/75, .text-\[\#FAF8F4\]\/72, .text-\[\#FAF8F4\]\/70, .text-\[\#FAF8F4\]\/68, .text-\[\#FAF8F4\]\/65) {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+html[data-theme="dark"] :where(.text-\[\#FAF8F4\]\/55, .text-\[\#FAF8F4\]\/45, .text-\[\#FAF8F4\]\/40) {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* Active & Primary CTA Button Text -> Crisp White on Cobalt Blue (zero dark text on dark/blue buttons) */
+html[data-theme="dark"] .bg-\[\#231F1B\].text-\[\#FAF8F4\],
+html[data-theme="dark"] .bg-\[\#231F1B\] .text-\[\#FAF8F4\],
+html[data-theme="dark"] .text-\[\#0A0908\],
+html[data-theme="dark"] .text-\[\#12100E\],
+html[data-theme="dark"] .text-\[\#12110F\],
+html[data-theme="dark"] .text-\[\#141210\],
+html[data-theme="dark"] .text-\[\#161618\],
+html[data-theme="dark"] .text-\[\#191613\],
+html[data-theme="dark"] .text-\[\#1B1E21\],
+html[data-theme="dark"] .text-\[\#1C1814\] {
+  color: #FFFFFF;
+}
+
+/* Secondary accent labels inside Cobalt Blue active pills stay legible ice-blue */
+html[data-theme="dark"] :where(.bg-\[\#231F1B\], .bg-\[\#FAF8F4\].text-\[\#0A0908\], .bg-\[\#FAF8F4\].text-\[\#12100E\], .bg-\[\#FAF8F4\].text-\[\#12110F\], .bg-\[\#FAF8F4\].text-\[\#141210\], .bg-\[\#FAF8F4\].text-\[\#191613\], .bg-\[\#FAF8F4\].text-\[\#1B1E21\], .bg-\[\#FAF8F4\].text-\[\#1C1814\]) :where(.text-\[\#8C6B4A\], .text-\[\#C69E73\], .text-\[\#C8A274\]) {
+  color: #DBEAFE;
+}
+
+html[data-theme="dark"] :where(input, textarea, select) {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] :where(input, textarea, select)::placeholder {
+  color: rgba(255, 255, 255, 0.48);
 }
 
 /* Architectural Blueprint Blue Borders, Dividers & Draft Rules Everywhere */
-html[data-theme="dark"] :where(.border-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+html[data-theme="dark"] :where(.border-\[\#231F1B\]):not([data-blueprint-keep] *) {
   border-color: var(--dk-accent);
 }
 
@@ -454,7 +513,7 @@ html[data-theme="dark"] :where(.border-\[\#231F1B\]\/10, .border-\[\#231F1B\]\/1
   border-color: var(--dk-border);
 }
 
-html[data-theme="dark"] :where(.border-\[\#231F1B\]\/18, .border-\[\#231F1B\]\/20, .border-\[\#231F1B\]\/22, .border-\[\#231F1B\]\/25, .border-\[\#231F1B\]\/28, .border-\[\#231F1B\]\/35, .border-\[\#FAF8F4\]\/18, .border-\[\#FAF8F4\]\/22, .border-\[\#FAF8F4\]\/25, .border-\[\#FAF8F4\]\/26, .border-\[\#FAF8F4\]\/35):not([data-blueprint-keep] *) {
+html[data-theme="dark"] :where(.border-\[\#231F1B\]\/18, .border-\[\#231F1B\]\/20, .border-\[\#231F1B\]\/22, .border-\[\#231F1B\]\/25, .border-\[\#231F1B\]\/28, .border-\[\#231F1B\]\/35, .border-\[\#FAF8F4\]\/18, .border-\[\#FAF8F4\]\/20, .border-\[\#FAF8F4\]\/22, .border-\[\#FAF8F4\]\/25, .border-\[\#FAF8F4\]\/26, .border-\[\#FAF8F4\]\/35):not([data-blueprint-keep] *) {
   border-color: var(--dk-border-strong);
 }
 
@@ -462,8 +521,16 @@ html[data-theme="dark"] :where(.border-\[\#231F1B\]\/65) {
   border-color: rgba(96, 165, 250, 0.72);
 }
 
-html[data-theme="dark"] :where(.border-\[\#8C6B4A\], .border-\[\#C8A274\], .border-\[\#C69E73\], .border-\[\#FAF8F4\]) {
+html[data-theme="dark"] :where(.border-\[\#8C6B4A\], .border-\[\#C5A482\], .border-\[\#C69E73\], .border-\[\#C8A274\], .border-\[\#FAF8F4\]):not([data-blueprint-keep] *) {
   border-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] :where(.border-\[\#F0EDE6\]\/12) {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] :where(.border-\[\#F0EDE6\]\/24):not([data-blueprint-keep] *) {
+  border-color: var(--dk-border-strong);
 }
 
 html[data-theme="dark"] :where(.border-\[\#8C6B4A\]\/40, .border-\[\#8C6B4A\]\/55, .border-\[\#8C6B4A\]\/60, .border-\[\#C69E73\]\/50) {
@@ -483,19 +550,20 @@ html[data-theme="dark"] :where(.hover\:text-\[\#231F1B\]):hover {
   color: var(--dk-ink);
 }
 
-html[data-theme="dark"] :where(.hover\:text-\[\#8C6B4A\], .hover\:text-\[\#C8A274\], .hover\:text-\[\#C69E73\]):hover {
+html[data-theme="dark"] :where(.hover\:text-\[\#8C6B4A\], .hover\:text-\[\#C5A482\], .hover\:text-\[\#C69E73\], .hover\:text-\[\#C8A274\], .hover\:text-\[\#DBBA91\]):hover {
   color: var(--dk-accent-hover);
 }
 
-html[data-theme="dark"] :where(.hover\:text-\[\#FAF8F4\]):hover:not([data-cinema-hero] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
-  color: var(--dk-canvas);
-}
-
-html[data-theme="dark"] :where([data-cinema-hero] .hover\:text-\[\#FAF8F4\]):hover {
+html[data-theme="dark"] :where(.hover\:text-\[\#141210\], .hover\:text-\[\#161618\], .hover\:text-\[\#FAF8F4\]):hover {
   color: var(--dk-ink);
 }
 
-html[data-theme="dark"] :where(.hover\:bg-\[\#EFEBE3\], .hover\:bg-\[\#FFFFFF\], .hover\:bg-\[\#191714\]):hover {
+html[data-theme="dark"] .hover\:bg-\[\#231F1B\].hover\:text-\[\#FAF8F4\]:hover {
+  background-color: var(--dk-accent-strong);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#EFEBE3\], .hover\:bg-\[\#E7E0D4\], .hover\:bg-\[\#FFFFFF\], .hover\:bg-\[\#191714\]):hover {
   background-color: var(--dk-hover);
 }
 
@@ -504,15 +572,19 @@ html[data-theme="dark"] :where(.hover\:bg-\[\#EFEBE3\]\/45, .hover\:bg-\[\#EFEBE
 }
 
 html[data-theme="dark"] :where(.hover\:bg-\[\#231F1B\]):hover {
-  background-color: var(--dk-ink);
-}
-
-html[data-theme="dark"] :where(.hover\:bg-\[\#8C6B4A\], .hover\:bg-\[\#C8A274\], .hover\:bg-\[\#C69E73\], .hover\:bg-\[\#C5A482\]):hover {
   background-color: var(--dk-accent-strong);
   color: #FFFFFF;
 }
 
-html[data-theme="dark"] :where(.hover\:border-\[\#231F1B\], .hover\:border-\[\#8C6B4A\], .hover\:border-\[\#C8A274\], .hover\:border-\[\#C69E73\]):hover {
+html[data-theme="dark"] .hover\:bg-\[\#8C6B4A\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#C8A274\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#C69E73\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#C5A482\]:hover {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] :where(.hover\:border-\[\#231F1B\], .hover\:border-\[\#8C6B4A\], .hover\:border-\[\#C5A482\], .hover\:border-\[\#C69E73\], .hover\:border-\[\#C8A274\], .hover\:border-\[\#FAF8F4\]):hover {
   border-color: var(--dk-accent);
 }
 
@@ -528,9 +600,12 @@ html[data-theme="dark"] :where(.group:hover .group-hover\:text-\[\#231F1B\]) {
   color: var(--dk-ink);
 }
 
-html[data-theme="dark"] :where(.group:hover .group-hover\:text-\[\#8C6B4A\]):hover,
-html[data-theme="dark"] .group:hover :where(.group-hover\:text-\[\#8C6B4A\]) {
+html[data-theme="dark"] .group:hover :where(.group-hover\:text-\[\#8C6B4A\], .group-hover\:text-\[\#C69E73\], .group-hover\:text-\[\#D8B792\]) {
   color: var(--dk-accent-hover);
+}
+
+html[data-theme="dark"] .group:hover :where(.group-hover\:text-\[\#FAF8F4\]) {
+  color: var(--dk-ink);
 }
 
 html[data-theme="dark"] .group:hover :where(.group-hover\:bg-\[\#8C6B4A\]) {
@@ -561,13 +636,15 @@ html[data-theme="dark"] .blueprint-grid-light {
 
 html[data-theme="dark"] svg [stroke="#8C6B4A"],
 html[data-theme="dark"] svg [stroke="#C69E73"],
-html[data-theme="dark"] svg [stroke="#C8A274"] {
+html[data-theme="dark"] svg [stroke="#C8A274"],
+html[data-theme="dark"] svg [stroke="#C5A482"] {
   stroke: #60A5FA !important;
 }
 
 html[data-theme="dark"] svg [fill="#8C6B4A"],
 html[data-theme="dark"] svg [fill="#C69E73"],
-html[data-theme="dark"] svg [fill="#C8A274"] {
+html[data-theme="dark"] svg [fill="#C8A274"],
+html[data-theme="dark"] svg [fill="#C5A482"] {
   fill: #60A5FA !important;
 }
 
@@ -577,6 +654,31 @@ html[data-theme="dark"] svg [stroke="#231F1B"] {
 
 html[data-theme="dark"] svg [fill="#231F1B"] {
   fill: #FFFFFF !important;
+}
+
+html[data-theme="dark"] svg [stroke="#524B43"] {
+  stroke: rgba(255, 255, 255, 0.65) !important;
+}
+
+html[data-theme="dark"] svg [fill="#524B43"],
+html[data-theme="dark"] svg [fill="#6E655B"] {
+  fill: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-theme="dark"] svg [stroke="rgba(35,31,27,0.06)"] {
+  stroke: rgba(96, 165, 250, 0.09) !important;
+}
+
+html[data-theme="dark"] svg [stroke="rgba(35,31,27,0.18)"],
+html[data-theme="dark"] svg [stroke="rgba(35,31,27,0.3)"] {
+  stroke: rgba(96, 165, 250, 0.34) !important;
+}
+
+html[data-theme="dark"] svg [fill="rgba(35,31,27,0.05)"],
+html[data-theme="dark"] svg [fill="rgba(35,31,27,0.07)"],
+html[data-theme="dark"] svg [fill="rgba(35,31,27,0.08)"],
+html[data-theme="dark"] svg [fill="rgba(35,31,27,0.12)"] {
+  fill: rgba(96, 165, 250, 0.14) !important;
 }
 
 html[data-theme="dark"] svg [stroke="rgba(250, 248, 244, 0.34)"],
@@ -603,8 +705,8 @@ html[data-theme="dark"] input[type="range"].rk-slider {
 }
 
 html[data-theme="dark"] input[type="range"].rk-slider::-webkit-slider-thumb {
-  background: #FFFFFF;
-  border-color: var(--dk-accent);
+  background: var(--dk-accent);
+  border-color: var(--dk-canvas);
 }
 
 html[data-theme="dark"] input[type="range"].rk-slider::-webkit-slider-thumb:hover {
@@ -612,13 +714,13 @@ html[data-theme="dark"] input[type="range"].rk-slider::-webkit-slider-thumb:hove
 }
 
 html[data-theme="dark"] input[type="range"].rk-slider::-moz-range-thumb {
-  background: #FFFFFF;
-  border-color: var(--dk-accent);
+  background: var(--dk-accent);
+  border-color: var(--dk-canvas);
 }
 
 html[data-theme="dark"] .skip-link:focus-visible {
-  background: var(--dk-ink);
-  color: var(--dk-canvas);
+  background: var(--dk-elevated);
+  color: #FFFFFF;
   border-color: var(--dk-accent);
 }
 

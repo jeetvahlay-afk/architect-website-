@@ -13,7 +13,7 @@ export function InteriorEnquirySection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <EditorialReveal className="lg:col-span-6 space-y-6">
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-            10 · Interior Architecture Commission
+            Interior Architecture Commission
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">
             <RevealLine>Shape interiors of</RevealLine>

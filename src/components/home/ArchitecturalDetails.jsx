@@ -11,9 +11,9 @@ const DETAIL_STUDIES = [
     material: 'Cast-in-place architectural concrete',
     specification: 'Vertical timber-grain imprint · Recessed tie-cone datum',
     role: 'Primary structural shell resisting weathering without applied cladding.',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Board-formed architectural concrete wall meeting cantilevered soffit and glazing',
-    cropClass: 'object-[32%_35%] scale-[1.22]',
+    image: GENERATED_MEDIA.envBoardConcrete,
+    imageAlt: 'Board-formed architectural concrete wall showing vertical timber grain and tie-cone holes',
+    cropClass: 'object-center scale-[1.03]',
   },
   {
     id: 'stone-oak-junction',
@@ -22,9 +22,9 @@ const DETAIL_STUDIES = [
     material: 'Honed travertine, vertical white oak, blackened steel',
     specification: 'Shadow-gap perimeter reveal · Concealed handrail anchorage',
     role: 'Absorbs acoustic reverberation while guiding zenithal daylight downward.',
-    image: GENERATED_MEDIA.atriumInterior,
-    imageAlt: 'Honed travertine wall meeting vertical oak timber slats and sculpted concrete stair',
-    cropClass: 'object-[68%_46%] scale-[1.24]',
+    image: GENERATED_MEDIA.projectJoineryStone,
+    imageAlt: 'Honed stone column meeting fluted oak joinery and monolithic architectural island',
+    cropClass: 'object-center scale-[1.03]',
   },
   {
     id: 'curtain-wall-corner',
@@ -33,9 +33,9 @@ const DETAIL_STUDIES = [
     material: 'Matte anodized aluminum & low-iron insulated glass',
     specification: 'Mitred structural silicone corner · Recessed floor channel',
     role: 'Eliminates corner column visual obstruction while holding thermal continuity.',
-    image: '/assets/images/image_a28c41c8.webp',
-    imageAlt: 'Detail of black anodized curtain-wall corner framing double-height interior light',
-    cropClass: 'object-[60%_34%] scale-[1.35]',
+    image: GENERATED_MEDIA.aboutFacadeCraft,
+    imageAlt: 'Detail of black anodized corner glazing beneath a cantilevered concrete slab',
+    cropClass: 'object-center scale-[1.03]',
   },
   {
     id: 'precast-solar-fins',
@@ -44,9 +44,9 @@ const DETAIL_STUDIES = [
     material: 'Honed precast concrete & vertical brise-soleil fins',
     specification: 'Repeating horizontal slab bands · Deep recessed window reveals',
     role: 'Cuts low-angle afternoon solar gain across commercial elevations.',
-    image: GENERATED_MEDIA.civicConcrete,
-    imageAlt: 'Detail of precast concrete spandrel bands and vertical solar shading fins',
-    cropClass: 'object-[56%_32%] scale-[1.26]',
+    image: '/assets/images/image_a3b8ee02.webp',
+    imageAlt: 'Detail of vertical solar shading fins and recessed concrete window reveals',
+    cropClass: 'object-center scale-[1.03]',
   },
 ];
 
@@ -66,7 +66,7 @@ export function ArchitecturalDetails() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C69E73]">
-                07 · Architectural Details
+                Architectural Details
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#FAF8F4]">
@@ -114,7 +114,7 @@ export function ArchitecturalDetails() {
                 </div>
                 <div className="space-y-1">
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#C69E73] tabular-nums">
-                    {detail.index} · {isSelected ? 'Inspecting' : 'Select'}
+                    {detail.index}
                   </p>
                   <h3 className="font-display text-xl font-normal text-[#FAF8F4]">
                     {detail.title}

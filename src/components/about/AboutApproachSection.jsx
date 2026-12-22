@@ -67,7 +67,7 @@ export function AboutApproachSection() {
                   className="natural-plate w-full h-full object-cover"
                 />
                 <figcaption className="text-xs text-[#524B43]">
-                  01 — Physical Massing Verification (Illustrative Study)
+                  01 — Physical Massing Verification
                 </figcaption>
               </figure>
             </CurtainMedia>
@@ -81,7 +81,7 @@ export function AboutApproachSection() {
                   className="natural-plate w-full h-full object-cover"
                 />
                 <figcaption className="text-xs text-[#524B43]">
-                  02 — Structural Frame Realization (Illustrative Study)
+                  02 — Structural Frame Realization
                 </figcaption>
               </figure>
             </CurtainMedia>

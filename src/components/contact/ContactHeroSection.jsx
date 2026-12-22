@@ -54,13 +54,8 @@ export function ContactHeroSection() {
                   className="natural-plate w-full h-full object-cover"
                   fallbackTitle="RK Architect Threshold Study"
                 />
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#FAF8F4]/55">
-                  <span>
-                    Illustrative arrival sequence — stone threshold steps and deep glazed sightline.
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C5A482]">
-                    CONSULTATION INTAKE
-                  </span>
+                <figcaption className="text-xs text-[#FAF8F4]/55">
+                  Stone threshold steps and deep glazed arrival sightline.
                 </figcaption>
               </figure>
             </CurtainMedia>

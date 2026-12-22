@@ -27,27 +27,27 @@ const EXECUTION_STAGES = [
     title: 'Architectural Development',
     summary:
       'Facade cadence, window proportions, overhang depths, and elevation datums refined into a cohesive architectural language.',
-    artifact: 'Elevation datum & precast rhythm study',
-    image: GENERATED_MEDIA.civicConcrete,
-    imageAlt: 'Five-story commercial facade with repeating precast spandrel bands and vertical solar fins',
+    artifact: 'Volumetric courtyard & facade massing model',
+    image: GENERATED_MEDIA.archMassingModel,
+    imageAlt: 'Layered plaster and basswood volumetric massing model testing courtyard cutouts',
   },
   {
     index: '04',
     title: 'Structural Coordination',
     summary:
       'Column grids, shear cores, foundation depths, and cantilevered steel transfers aligned with engineering calculations.',
-    artifact: 'Multi-bay RC & steel frame coordination',
-    image: GENERATED_MEDIA.constructionExecution,
-    imageAlt: 'Multi-bay reinforced concrete shear core and structural steel roof frame on site',
+    artifact: 'Steel girder & RC column frame coordination',
+    image: GENERATED_MEDIA.constructionSteelFrame,
+    imageAlt: 'Structural steel I-beam framing seated atop reinforced concrete piers on site',
   },
   {
     index: '05',
     title: 'Material & Detail Development',
     summary:
       'Board-formed concrete tie patterns, stone joint widths, mullion profiles, and interior millwork tolerances drawn at 1:5 scale.',
-    artifact: 'Honed stone, oak slat & stair detail study',
-    image: GENERATED_MEDIA.atriumInterior,
-    imageAlt: 'Double-height travertine atrium showing honed stone joints, oak slats, and cast stair',
+    artifact: 'Travertine, bouclé & walnut sample palette',
+    image: GENERATED_MEDIA.interiorMaterialTriptych,
+    imageAlt: 'Physical material assembly combining porous travertine, heavy bouclé, and matte walnut timber',
   },
   {
     index: '06',
@@ -63,9 +63,9 @@ const EXECUTION_STAGES = [
     title: 'Final Architectural Result',
     summary:
       'Systems commissioning, lighting calibration, surface inspection, and complete as-built handover matching original architectural intent.',
-    artifact: 'Completed sunlit pavilion & reflecting court',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Completed board-formed concrete pavilion overlooking a quiet reflecting pool at golden hour',
+    artifact: 'Completed cantilevered architectural pavilion',
+    image: GENERATED_MEDIA.aboutCantileverPavilion,
+    imageAlt: 'Completed cantilevered architectural concrete pavilion illuminated against dusk sky',
   },
 ];
 
@@ -83,7 +83,7 @@ export function DesignToExecution() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                06 · Design To Execution
+                Design To Execution
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

@@ -26,8 +26,8 @@ export function ConstructionIntroHero() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 space-y-12">
         {/* Top Coordinate Rule */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#FAF8F4]/14 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C69E73]">
-          <span>01 · Construction &amp; Structural Execution</span>
-          <span className="text-[#8E867B]">Engineering Monograph · Design-to-Site Continuity</span>
+          <span>Construction &amp; Structural Execution</span>
+          <span className="text-[#8E867B]">Design-to-Site Continuity</span>
         </div>
 
         {/* Asymmetric Technical Split Composition */}
@@ -110,8 +110,8 @@ export function ConstructionIntroHero() {
                     <line x1="0" y1="470" x2="1200" y2="470" />
                   </g>
                   <g fill="#FAF8F4" fontFamily="IBM Plex Mono, monospace" fontSize="12">
-                    <text x="296" y="42">AX-01 · CRANE MAST</text>
-                    <text x="570" y="42">AX-02 · HYBRID STEEL BAY</text>
+                    <text x="296" y="42">CRANE MAST</text>
+                    <text x="570" y="42">HYBRID STEEL BAY</text>
                     <text x="24" y="198">+ROOF STEEL TRANSFER</text>
                     <text x="24" y="458">+RC FRAME SLAB EDGE</text>
                   </g>
@@ -120,7 +120,7 @@ export function ConstructionIntroHero() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[#A89F92]">
-              <span>Fig. 01 — Hybrid RC frame &amp; structural steel roof beams (illustrative site study)</span>
+              <span>Hybrid RC frame &amp; structural steel roof beams</span>
               <button
                 type="button"
                 aria-pressed={showOverlayGrid}

@@ -60,7 +60,7 @@ export function QualityExecutionSection() {
             <div className="space-y-3">
               <EditorialReveal>
                 <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                  08 · Quality &amp; Execution
+                  Quality &amp; Execution
                 </p>
               </EditorialReveal>
               <h2 className="font-display text-4xl sm:text-5xl font-light text-[#231F1B]">

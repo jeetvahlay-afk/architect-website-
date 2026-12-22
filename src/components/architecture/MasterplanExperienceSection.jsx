@@ -33,7 +33,7 @@ export function MasterplanExperienceSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                03 · Interactive Masterplanning Study
+                Interactive Masterplanning Study
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">
@@ -46,7 +46,7 @@ export function MasterplanExperienceSection() {
 
           <EditorialReveal delay={0.12} className="lg:col-span-5 lg:text-right">
             <p className="text-sm text-[#524B43] max-w-md lg:ml-auto leading-relaxed">
-              Orbit the illustrative 3D site study, switch between perspective and plan views, toggle spatial layers, and inspect building placement relationships.
+              Orbit the 3D site massing study, toggle perspective and plan views, and inspect spatial relationships.
             </p>
           </EditorialReveal>
         </div>
@@ -175,7 +175,7 @@ export function MasterplanExperienceSection() {
                 />
               </div>
               <p className="font-mono text-[10.5px] text-[#6E655B] leading-snug">
-                Illustrative urban masterplanning study — green pedestrian corridor connecting stepped perimeter blocks and retention basin. No site-specific dimensions implied.
+                Urban masterplanning massing — green pedestrian corridor connecting stepped perimeter blocks and retention basin.
               </p>
             </div>
           </div>

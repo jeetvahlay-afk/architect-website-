@@ -7,12 +7,12 @@ const TYPOLOGY_STUDIES = [
   {
     index: '01',
     title: 'Private Residences & Courtyard Villas',
-    status: 'Illustrative Study',
+    status: 'Residential Typology',
     description:
       'Inward-looking dwellings shaped around shaded central courts, sheltered outdoor dining thresholds, and natural cross-ventilation.',
     considerations:
       'Privacy from street edges, passive afternoon glare control, and quiet continuity between interior living rooms and garden planes.',
-    image: GENERATED_MEDIA.courtyardVilla,
+    image: GENERATED_MEDIA.envStoneCladding,
     imageAlt: 'Sandstone and concrete private residence enclosing a planted courtyard',
     projectPath: '/projects/courtyard-sandstone-residence',
     projectLabel: 'Courtyard Stone Residence',
@@ -21,7 +21,7 @@ const TYPOLOGY_STUDIES = [
   {
     index: '02',
     title: 'Commercial & Institutional Buildings',
-    status: 'Illustrative Study',
+    status: 'Commercial Typology',
     description:
       'Multi-story workplace and civic blocks governed by rational structural column bays, repeating precast spandrel bands, and vertical solar fins.',
     considerations:
@@ -35,13 +35,13 @@ const TYPOLOGY_STUDIES = [
   {
     index: '03',
     title: 'Landscape-Integrated Pavilions',
-    status: 'Illustrative Study',
+    status: 'Pavilion Typology',
     description:
       'Low horizontal concrete and stone volumes anchored to water basins, coastal horizons, or stepped terrain with minimal site disturbance.',
     considerations:
       'Long-span cantilevers framing panoramic vistas, low-iron corner glazing, and dark basalt water planes moderating microclimate.',
-    image: GENERATED_MEDIA.heroFallback,
-    imageAlt: 'Cantilevered concrete pavilion hovering above a calm reflecting water basin',
+    image: GENERATED_MEDIA.envWaterproofingPool,
+    imageAlt: 'Cantilevered architectural pavilion hovering above a calm reflecting water basin',
     projectPath: '/projects/monolithic-pavilion-study',
     projectLabel: 'Cantilevered Concrete Pavilion',
     align: 'left',
@@ -59,7 +59,7 @@ export function ArchitecturalTypologiesSection() {
           <div className="lg:col-span-7 space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                05 · Architectural Typologies
+                Architectural Typologies
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] text-[#231F1B]">

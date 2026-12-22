@@ -52,7 +52,7 @@ export function ScopeEstimator() {
           <div className="lg:col-span-7 space-y-4">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                05 · Programme Estimator
+                Programme Estimator
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] tracking-[-0.02em] text-[#231F1B]">

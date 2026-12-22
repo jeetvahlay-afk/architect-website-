@@ -117,7 +117,7 @@ export function BlueprintSlider() {
           <div className="lg:col-span-7 space-y-4">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                02 · Datum To Concrete
+                Datum To Concrete
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.02] tracking-[-0.02em] text-[#231F1B]">
@@ -228,10 +228,10 @@ export function BlueprintSlider() {
                 letterSpacing="1.6"
                 fontWeight="500"
               >
-                <text x="190" y="42">AX-01</text>
-                <text x="450" y="42">AX-02</text>
-                <text x="710" y="42">AX-03</text>
-                <text x="970" y="42">AX-04</text>
+                <text x="190" y="42">GRID A</text>
+                <text x="450" y="42">GRID B</text>
+                <text x="710" y="42">GRID C</text>
+                <text x="970" y="42">GRID D</text>
                 <text x="32" y="138">+4.20 m ROOFLINE</text>
                 <text x="32" y="413">±0.00 m FFL</text>
                 <text x="32" y="523">-0.45 m BASIN</text>
@@ -289,7 +289,7 @@ export function BlueprintSlider() {
 
         {/* Footer Caption + Drafting Mode Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1 text-xs font-mono text-[#6E655B]">
-          <span>Fig. 04 — Elevation wireframe &amp; datum study overlay (illustrative CAD lines)</span>
+          <span>Elevation wireframe &amp; datum study overlay</span>
 
           <div className="flex flex-wrap items-center gap-4">
             <div

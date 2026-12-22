@@ -31,7 +31,7 @@ export function SignatureProjectsSection() {
           <div className="space-y-3">
             <EditorialReveal>
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8C6B4A]">
-                03 · Signature Studies
+                Signature Studies
               </p>
             </EditorialReveal>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.0] text-[#231F1B]">
@@ -82,7 +82,7 @@ export function SignatureProjectsSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
             <div className="lg:col-span-5 space-y-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6B4A]">
-                {leadStudy.category} · {leadStudy.location} · {leadStudy.status}
+                {leadStudy.category} · {leadStudy.location}
               </p>
               <h3 className="font-display text-3xl sm:text-5xl font-light text-[#231F1B] leading-[1.05]">
                 <Link
@@ -93,12 +93,9 @@ export function SignatureProjectsSection() {
                 </Link>
               </h3>
             </div>
-            <div className="lg:col-span-5 space-y-2">
+            <div className="lg:col-span-5">
               <p className="text-sm sm:text-[15px] text-[#524B43] leading-relaxed">
                 {leadStudy.summary}
-              </p>
-              <p className="text-xs text-[#6E655B] leading-relaxed">
-                {leadStudy.concept}
               </p>
             </div>
             <div className="lg:col-span-2 lg:text-right">
@@ -119,7 +116,7 @@ export function SignatureProjectsSection() {
         <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <EditorialReveal className="lg:col-span-5 space-y-5 order-2 lg:order-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6B4A]">
-              {courtyardStudy.category} · {courtyardStudy.location} · {courtyardStudy.status}
+              {courtyardStudy.category} · {courtyardStudy.location}
             </p>
             <h3 className="font-display text-3xl sm:text-5xl font-light text-[#231F1B] leading-[1.05]">
               <Link
@@ -131,9 +128,6 @@ export function SignatureProjectsSection() {
             </h3>
             <p className="text-sm sm:text-[15px] text-[#524B43] leading-relaxed">
               {courtyardStudy.summary}
-            </p>
-            <p className="text-xs text-[#6E655B] leading-relaxed border-t border-[#231F1B]/12 pt-4">
-              {courtyardStudy.concept}
             </p>
             <Link
               to={`/projects/${courtyardStudy.slug}`}
@@ -183,7 +177,7 @@ export function SignatureProjectsSection() {
 
           <EditorialReveal className="lg:col-span-5 space-y-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6B4A]">
-              {commercialStudy.category} · {commercialStudy.location} · {commercialStudy.status}
+              {commercialStudy.category} · {commercialStudy.location}
             </p>
             <h3 className="font-display text-3xl sm:text-5xl font-light text-[#231F1B] leading-[1.05]">
               <Link
@@ -195,9 +189,6 @@ export function SignatureProjectsSection() {
             </h3>
             <p className="text-sm sm:text-[15px] text-[#524B43] leading-relaxed">
               {commercialStudy.summary}
-            </p>
-            <p className="text-xs text-[#6E655B] leading-relaxed border-t border-[#231F1B]/12 pt-4">
-              {commercialStudy.concept}
             </p>
             <Link
               to={`/projects/${commercialStudy.slug}`}
@@ -213,7 +204,7 @@ export function SignatureProjectsSection() {
         {archiveRemainder.length > 0 && (
           <div className="space-y-6 pt-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E655B]">
-              Additional Monograph Entries
+              Archive Index
             </p>
             <div className="divide-y divide-[#231F1B]/12 border-y border-[#231F1B]/12">
               {archiveRemainder.map((item) => (

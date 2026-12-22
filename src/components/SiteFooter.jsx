@@ -222,7 +222,7 @@ export function SiteFooter() {
         <DraftRule tone="light" />
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6E655B]">
-          <p>{currentYear} {SITE_CONFIG.brandName}. Monograph edition.</p>
+          <p>{currentYear} {SITE_CONFIG.brandName}. Architecture, Construction &amp; Interiors.</p>
 
           <div className="flex flex-wrap items-center gap-6">
             <Link to="/about" className="hover:text-[#231F1B] transition-colors">
