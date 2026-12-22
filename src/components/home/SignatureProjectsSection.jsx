@@ -44,7 +44,7 @@ export function SignatureProjectsSection() {
 
           <EditorialReveal delay={0.12} className="space-y-2 md:text-right">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E655B]">
-              Curated typology studies · Sample edition
+              Curated typology studies
             </p>
             <Link
               to="/projects"

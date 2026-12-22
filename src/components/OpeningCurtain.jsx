@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SITE_CONFIG } from '../data/siteConfig.js';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const SHUTTER_EASE = [0.16, 1, 0.3, 1];
 
@@ -11,6 +12,9 @@ const CALIBRATION_STAGES = [
 ];
 
 export function OpeningCurtain({ onRevealStart, onComplete }) {
+  const { theme } = useTheme();
+  const isDarkTheme = theme === 'dark';
+  const accentStroke = isDarkTheme ? '#60A5FA' : '#C8A274';
   const shouldReduceMotion = useReducedMotion();
   const onRevealStartRef = useRef(onRevealStart);
   onRevealStartRef.current = onRevealStart;
@@ -95,7 +99,11 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
         initial={{ y: '0%' }}
         animate={{ y: isParting ? '-100%' : '0%' }}
         transition={{ duration: 0.9, ease: SHUTTER_EASE }}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#09090B] border-b border-[#C8A274]/40 overflow-hidden"
+        className={`absolute inset-x-0 top-0 h-1/2 overflow-hidden ${
+          isDarkTheme
+            ? 'bg-[#080B10] border-b border-[#60A5FA]/45'
+            : 'bg-[#09090B] border-b border-[#C8A274]/40'
+        }`}
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
@@ -121,7 +129,7 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-7 sm:pt-9 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
           <div className="flex items-center gap-2.5 text-[#F0EDE6]/90">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C8A274]" />
+            <span className={`w-1.5 h-1.5 rounded-full ${isDarkTheme ? 'bg-[#60A5FA]' : 'bg-[#C8A274]'}`} />
             <span>{SITE_CONFIG.brandName} // Studio Monograph</span>
           </div>
           <span className="hidden sm:inline text-[#968F85]">
@@ -135,7 +143,11 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
         initial={{ y: '0%' }}
         animate={{ y: isParting ? '100%' : '0%' }}
         transition={{ duration: 0.9, ease: SHUTTER_EASE }}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#09090B] border-t border-[#C8A274]/40 overflow-hidden flex flex-col justify-end"
+        className={`absolute inset-x-0 bottom-0 h-1/2 overflow-hidden flex flex-col justify-end ${
+          isDarkTheme
+            ? 'bg-[#080B10] border-t border-[#60A5FA]/45'
+            : 'bg-[#09090B] border-t border-[#C8A274]/40'
+        }`}
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
@@ -182,12 +194,14 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
         transition={{ duration: 0.48, ease: SHUTTER_EASE }}
         className="relative z-20 h-full w-full flex flex-col items-center justify-center text-center px-6 pointer-events-none"
       >
-        {/* Expanding Center Bronze Horizon Split Seam */}
+        {/* Expanding Center Horizon Split Seam */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: isParting ? 1 : Math.max(0.14, percent / 100) }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-[#C8A274]/65 to-transparent origin-center"
+          className={`absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent ${
+            isDarkTheme ? 'via-[#60A5FA]/70' : 'via-[#C8A274]/65'
+          } to-transparent origin-center`}
         />
 
         {/* Multi-Pass Orthographic Cantilevered Pavilion Linework SVG */}
@@ -210,7 +224,7 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
           {/* Main Cantilever Shell */}
           <motion.path
             d="M 52 62 L 52 20 L 268 20 L 268 32 L 164 32 L 164 62 M 96 32 L 96 62"
-            stroke="#C8A274"
+            stroke={accentStroke}
             strokeWidth="1.25"
             initial={{ pathLength: 0, opacity: 0.4 }}
             animate={{ pathLength: 1, opacity: 1 }}
@@ -238,7 +252,7 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
             cx="268"
             cy="20"
             r="2.6"
-            fill="#C8A274"
+            fill={accentStroke}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.85 }}
@@ -263,7 +277,11 @@ export function OpeningCurtain({ onRevealStart, onComplete }) {
               <span
                 key={stage.code}
                 className={`transition-colors duration-300 ${
-                  active ? 'text-[#C8A274]' : 'text-[#F0EDE6]/25'
+                  active
+                    ? isDarkTheme
+                      ? 'text-[#60A5FA]'
+                      : 'text-[#C8A274]'
+                    : 'text-[#F0EDE6]/25'
                 }`}
               >
                 {stage.code} · {stage.label}

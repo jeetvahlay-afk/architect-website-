@@ -1,17 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta.jsx';
+import { SubSectionShell } from '../components/SubSectionShell.jsx';
 import { CategoryExplorationSection } from '../components/projects/CategoryExplorationSection.jsx';
 import { EditorialProjectGrid } from '../components/projects/EditorialProjectGrid.jsx';
 import { FeaturedProjectSpotlight } from '../components/projects/FeaturedProjectSpotlight.jsx';
 import { PortfolioClosingSection } from '../components/projects/PortfolioClosingSection.jsx';
 import { ProjectsIntroSection } from '../components/projects/ProjectsIntroSection.jsx';
 import { PROJECTS_CATALOG } from '../data/projects.js';
+import { SUBSECTION_GROUPS } from '../data/siteConfig.js';
 import { filterAndSortProjects } from '../lib/portfolio.js';
 
 const CATEGORY_NAMES = ['All', 'Construction', 'Architecture', 'Interior Design'];
 
-export function ProjectsPage() {
+const META_BY_SECTION = {
+  archive: {
+    title: 'Projects & Study Archive',
+    description:
+      'Filter, search, and inspect RK Architect’s asymmetric architectural portfolio archive across Construction, Architecture, and Interior Design.',
+    path: '/projects',
+  },
+  featured: {
+    title: 'Featured Architectural Spotlight',
+    description:
+      'Editorial deep-dive spotlighting featured structural and architectural typology studies.',
+    path: '/projects/featured',
+  },
+  categories: {
+    title: 'Project Categories & Discipline Ledger',
+    description:
+      'Browse the architectural index grouped across Construction Execution, Architecture, and Interior Design.',
+    path: '/projects/categories',
+  },
+};
+
+export function ProjectsPage({ section = 'archive' }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const paramCategory = searchParams.get('category');
   const validParam = CATEGORY_NAMES.includes(paramCategory) ? paramCategory : 'All';
@@ -57,38 +80,49 @@ export function ProjectsPage() {
     [category, searchQuery, sortBy],
   );
 
+  const meta = META_BY_SECTION[section] ?? META_BY_SECTION.archive;
+
   return (
     <>
-      <PageMeta
-        title="Projects & Study Archive"
-        description="Filter, search, and inspect RK Architect's asymmetric architectural portfolio archive across Construction, Architecture, and Interior Design."
-        path="/projects"
-      />
+      <PageMeta title={meta.title} description={meta.description} path={meta.path} />
 
-      {/* Section 01 — Editorial Portfolio Introduction */}
-      <ProjectsIntroSection />
+      <SubSectionShell
+        groupLabel={SUBSECTION_GROUPS.projects.label}
+        subItems={SUBSECTION_GROUPS.projects.items}
+        currentPath={meta.path}
+        tone="light"
+      >
+        {section === 'archive' && (
+          <>
+            <ProjectsIntroSection />
+            <EditorialProjectGrid
+              categories={categoriesWithCounts}
+              category={category}
+              onCategoryChange={handleCategoryChange}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              results={results}
+              onReset={handleReset}
+            />
+          </>
+        )}
 
-      {/* Sections 02 & 03 — Project Discovery, Filtering & Asymmetric Editorial Grid */}
-      <EditorialProjectGrid
-        categories={categoriesWithCounts}
-        category={category}
-        onCategoryChange={handleCategoryChange}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        sortBy={sortBy}
-        onSortChange={setSortBy}
-        results={results}
-        onReset={handleReset}
-      />
+        {section === 'featured' && (
+          <>
+            <FeaturedProjectSpotlight />
+            <PortfolioClosingSection />
+          </>
+        )}
 
-      {/* Section 04 — Featured Project Experience */}
-      <FeaturedProjectSpotlight />
-
-      {/* Sections 05, 06 & 07 — Category Exhibition & Complete Metadata Register */}
-      <CategoryExplorationSection onSelectCategory={handleCategoryChange} />
-
-      {/* Section 08 — Portfolio Closing Experience */}
-      <PortfolioClosingSection />
+        {section === 'categories' && (
+          <>
+            <CategoryExplorationSection onSelectCategory={handleCategoryChange} />
+            <PortfolioClosingSection />
+          </>
+        )}
+      </SubSectionShell>
     </>
   );
 }

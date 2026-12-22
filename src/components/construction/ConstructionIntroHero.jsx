@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
 
 export function ConstructionIntroHero() {
+  const navigate = useNavigate();
   const [showOverlayGrid, setShowOverlayGrid] = useState(true);
 
   const scrollToAssembly = () => {
     const el = document.getElementById('construction-visualizer');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/construction/3d-assembly');
     }
   };
 
@@ -18,7 +21,7 @@ export function ConstructionIntroHero() {
     <section
       data-cinema-hero="true"
       aria-label="Structural Introduction"
-      className="pt-[68px] bg-[#12110F] text-[#FAF8F4] border-b border-[#FAF8F4]/12"
+      className="bg-[#12110F] text-[#FAF8F4] border-b border-[#FAF8F4]/12"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 space-y-12">
         {/* Top Coordinate Rule */}

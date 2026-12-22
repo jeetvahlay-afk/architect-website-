@@ -74,14 +74,46 @@ function AnimatedRoutes() {
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
-            <Route path="/construction" element={<ConstructionPage />} />
-            <Route path="/architecture" element={<ArchitecturePage />} />
-            <Route path="/interior-design" element={<InteriorDesignPage />} />
+
+            {/* Construction Subsections */}
+            <Route path="/construction" element={<ConstructionPage section="overview" />} />
+            <Route path="/construction/3d-assembly" element={<ConstructionPage section="3d-assembly" />} />
+            <Route path="/construction/systems" element={<ConstructionPage section="systems" />} />
+            <Route path="/construction/materials" element={<ConstructionPage section="materials" />} />
+            <Route path="/construction/drawings" element={<ConstructionPage section="drawings" />} />
+
+            {/* Architecture Subsections */}
+            <Route path="/architecture" element={<ArchitecturePage section="overview" />} />
+            <Route path="/architecture/masterplanning" element={<ArchitecturePage section="masterplanning" />} />
+            <Route path="/architecture/spatial-planning" element={<ArchitecturePage section="spatial-planning" />} />
+            <Route path="/architecture/typologies" element={<ArchitecturePage section="typologies" />} />
+            <Route path="/architecture/drawings" element={<ArchitecturePage section="drawings" />} />
+
+            {/* Interior Design Subsections + Alias */}
+            <Route path="/interior-design" element={<InteriorDesignPage section="overview" />} />
+            <Route path="/interior-design/spaces" element={<InteriorDesignPage section="spaces" />} />
+            <Route path="/interior-design/materials" element={<InteriorDesignPage section="materials" />} />
+            <Route path="/interior-design/millwork" element={<InteriorDesignPage section="millwork" />} />
+            <Route path="/interior-design/process" element={<InteriorDesignPage section="process" />} />
             <Route path="/interiors" element={<Navigate to="/interior-design" replace />} />
-            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/interiors/*" element={<Navigate to="/interior-design" replace />} />
+
+            {/* Projects Subsections + Case Studies */}
+            <Route path="/projects" element={<ProjectsPage section="archive" />} />
+            <Route path="/projects/featured" element={<ProjectsPage section="featured" />} />
+            <Route path="/projects/categories" element={<ProjectsPage section="categories" />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
+
+            {/* About Subsections */}
+            <Route path="/about" element={<AboutPage section="profile" />} />
+            <Route path="/about/philosophy" element={<AboutPage section="philosophy" />} />
+            <Route path="/about/governance" element={<AboutPage section="governance" />} />
+            <Route path="/about/work" element={<AboutPage section="work" />} />
+
+            {/* Contact Subsections */}
+            <Route path="/contact" element={<ContactPage section="desk" />} />
+            <Route path="/contact/faq" element={<ContactPage section="faq" />} />
+
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
@@ -96,6 +128,16 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <ArchitecturalCursor />
+          <a
+            href="#main-content"
+            className="skip-link"
+            onClick={() => {
+              const mainEl = document.getElementById('main-content');
+              mainEl?.focus({ preventScroll: false });
+            }}
+          >
+            Skip to main content
+          </a>
           <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#231F1B]">
             <SiteHeader />
             <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">

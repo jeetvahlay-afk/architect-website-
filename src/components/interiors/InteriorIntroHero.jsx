@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { ARCHITECTURAL_EASE, DraftRule, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 const INTERIOR_PLATES = [
   {
@@ -27,6 +26,7 @@ const INTERIOR_PLATES = [
 
 export function InteriorIntroHero() {
   const shouldReduceMotion = useReducedMotion();
+  const navigate = useNavigate();
   const [activeIdx, setActiveIdx] = useState(0);
   const current = INTERIOR_PLATES[activeIdx];
 
@@ -34,13 +34,15 @@ export function InteriorIntroHero() {
     const el = document.getElementById('material-explorer');
     if (el) {
       el.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    } else {
+      navigate('/interior-design/materials');
     }
   };
 
   return (
     <section
       aria-label="Atmospheric Interior Introduction"
-      className="pt-[68px] bg-[#FAF8F4] text-[#231F1B] border-b border-[#231F1B]/12 overflow-x-clip"
+      className="bg-[#FAF8F4] text-[#231F1B] border-b border-[#231F1B]/12 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#231F1B]/12 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
@@ -131,8 +133,6 @@ export function InteriorIntroHero() {
             <p className="font-mono text-[11px] text-[#6E655B]">{current.caption}</p>
           </div>
         </div>
-
-        <PlaceholderNotice tone="light" />
       </div>
     </section>
   );

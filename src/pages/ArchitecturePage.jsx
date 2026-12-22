@@ -1,4 +1,5 @@
 import { PageMeta } from '../components/PageMeta.jsx';
+import { SubSectionShell } from '../components/SubSectionShell.jsx';
 import { ArchitecturalDrawingLibrary } from '../components/architecture/ArchitecturalDrawingLibrary.jsx';
 import { ArchitecturalTypologiesSection } from '../components/architecture/ArchitecturalTypologiesSection.jsx';
 import { ArchitectureEnquirySection } from '../components/architecture/ArchitectureEnquirySection.jsx';
@@ -9,45 +10,85 @@ import { ConceptToArchitectureSection } from '../components/architecture/Concept
 import { EnvironmentalResponseSection } from '../components/architecture/EnvironmentalResponseSection.jsx';
 import { MasterplanExperienceSection } from '../components/architecture/MasterplanExperienceSection.jsx';
 import { SpatialPlanningSection } from '../components/architecture/SpatialPlanningSection.jsx';
+import { SUBSECTION_GROUPS } from '../data/siteConfig.js';
 
-export function ArchitecturePage() {
+const META_BY_SECTION = {
+  overview: {
+    title: 'Architecture Philosophy & Overview',
+    description:
+      'Spatial intelligence, site context, and architectural philosophy at RK Architect.',
+    path: '/architecture',
+  },
+  masterplanning: {
+    title: '3D Masterplanning Study',
+    description:
+      'Interactive 3D architectural site massing, circulation routes, and open space planning.',
+    path: '/architecture/masterplanning',
+  },
+  'spatial-planning': {
+    title: 'Concept & Spatial Organization',
+    description:
+      'Design development stages and spatial planning from massing volume to daylight courtyards.',
+    path: '/architecture/spatial-planning',
+  },
+  typologies: {
+    title: 'Typologies & Climate Response',
+    description:
+      'Residential and commercial typologies paired with passive solar orientation and thermal mass.',
+    path: '/architecture/typologies',
+  },
+  drawings: {
+    title: 'Architectural Drawing Library & Studies',
+    description:
+      'Orthographic drawing studies, selected architectural case records, and studio consultation.',
+    path: '/architecture/drawings',
+  },
+};
+
+export function ArchitecturePage({ section = 'overview' }) {
+  const meta = META_BY_SECTION[section] ?? META_BY_SECTION.overview;
+
   return (
     <>
-      <PageMeta
-        title="Architecture & Masterplanning"
-        description="Explore RK Architect's spatial planning, interactive 3D masterplanning study, concept-to-architecture sequence, architectural drawing library, and passive environmental response."
-        path="/architecture"
-      />
+      <PageMeta title={meta.title} description={meta.description} path={meta.path} />
 
-      {/* Section 01 — Architectural Introduction */}
-      <ArchitectureIntroSection />
+      <SubSectionShell
+        groupLabel={SUBSECTION_GROUPS.architecture.label}
+        subItems={SUBSECTION_GROUPS.architecture.items}
+        currentPath={meta.path}
+        tone="light"
+      >
+        {section === 'overview' && (
+          <>
+            <ArchitectureIntroSection />
+            <ArchitecturePhilosophySection />
+          </>
+        )}
 
-      {/* Section 02 — Architectural Philosophy */}
-      <ArchitecturePhilosophySection />
+        {section === 'masterplanning' && <MasterplanExperienceSection />}
 
-      {/* Section 03 — Interactive 3D Masterplanning Experience */}
-      <MasterplanExperienceSection />
+        {section === 'spatial-planning' && (
+          <>
+            <ConceptToArchitectureSection />
+            <SpatialPlanningSection />
+          </>
+        )}
 
-      {/* Section 04 — From Concept to Architecture */}
-      <ConceptToArchitectureSection />
+        {section === 'typologies' && (
+          <>
+            <ArchitecturalTypologiesSection />
+            <EnvironmentalResponseSection />
+          </>
+        )}
 
-      {/* Section 05 — Architectural Typologies */}
-      <ArchitecturalTypologiesSection />
-
-      {/* Section 06 — Spatial Planning & Building Form */}
-      <SpatialPlanningSection />
-
-      {/* Section 07 — Architectural Drawing Library */}
-      <ArchitecturalDrawingLibrary />
-
-      {/* Section 08 — Materiality & Environmental Response */}
-      <EnvironmentalResponseSection />
-
-      {/* Section 09 — Selected Architectural Projects */}
-      <ArchitectureProjectsSection />
-
-      {/* Section 10 — Architectural Enquiry */}
-      <ArchitectureEnquirySection />
+        {section === 'drawings' && (
+          <>
+            <ArchitecturalDrawingLibrary />
+            <ArchitectureProjectsSection />
+            <ArchitectureEnquirySection />
+          </>
+        )}
+      </SubSectionShell>
     </>
   );
 }

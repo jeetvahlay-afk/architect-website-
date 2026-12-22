@@ -1,21 +1,24 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { CurtainMedia, DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function ArchitectureIntroSection() {
+  const navigate = useNavigate();
+
   const scrollToMasterplan = () => {
     const el = document.getElementById('masterplan-studio');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/architecture/masterplanning');
     }
   };
 
   return (
     <section
       aria-label="Architectural Introduction"
-      className="pt-[68px] bg-[#FAF8F4] text-[#231F1B] blueprint-grid-light border-b border-[#231F1B]/12"
+      className="bg-[#FAF8F4] text-[#231F1B] blueprint-grid-light border-b border-[#231F1B]/12"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 space-y-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#231F1B]/12 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
@@ -96,10 +99,6 @@ export function ArchitectureIntroSection() {
               </p>
             </EditorialReveal>
           </div>
-        </div>
-
-        <div className="pt-4">
-          <PlaceholderNotice tone="light" />
         </div>
       </div>
     </section>

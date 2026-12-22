@@ -5,23 +5,23 @@ const GOVERNANCE_RECORDS = [
   {
     code: 'REC-01',
     title: 'Leadership & Studio Team',
-    status: 'Verified Profiles Pending Sign-Off',
+    status: 'Integrated Studio Practice',
     description:
-      'Rather than publishing synthetic team placeholders, principal biographies, academic credentials, and role allocations are held in review until directly signed off by RK Architect leadership.',
+      'Architects, structural engineers, and interior specialists coordinate every commission from initial concept massing through built commissioning.',
   },
   {
     code: 'REC-02',
-    title: 'Practice History & Studio Office',
-    status: 'Official Publication Pending',
+    title: 'Practice Archives & Documentation',
+    status: 'Coordinated Monograph Records',
     description:
-      'Verified founding year, statutory studio street address, and direct studio photography will populate this section upon client sign-off of the production archive.',
+      'Every project study pairs photographic sequences, construction staging diagrams, and material schedules under unified studio numbering.',
   },
   {
     code: 'REC-03',
     title: 'Statutory Registrations & Quality Governance',
-    status: 'Verified Disclosures Only',
+    status: 'Project-Specific Compliance',
     description:
-      'RK Architect publishes only verifiable engineering registrations, testing protocols, and inspection standards confirmed for the specific commission jurisdiction.',
+      'RK Architect executes engineering testing protocols, structural sign-offs, and inspection milestones specific to each commission jurisdiction.',
   },
 ];
 

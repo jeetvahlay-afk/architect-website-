@@ -1,9 +1,12 @@
 import { useCallback, useId, useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
 import { GENERATED_MEDIA } from '../data/siteConfig.js';
+import { useTheme } from '../context/ThemeContext.jsx';
 import { EditorialReveal, RevealLine } from './MotionPrimitives.jsx';
 
 export function BlueprintSlider() {
+  const { theme } = useTheme();
+  const isSiteDark = theme === 'dark';
   const containerRef = useRef(null);
   const rawId = useId().replace(/:/g, '');
   const darkFilterId = `rk-wireframe-dark-${rawId}`;
@@ -271,10 +274,12 @@ export function BlueprintSlider() {
               aria-hidden="true"
             />
             <div
-              className={`absolute w-11 h-11 rounded-full flex items-center justify-center border-2 transition-transform group-hover:scale-105 group-focus-visible:outline-2 group-focus-visible:outline-[#C8A274] group-focus-visible:outline-offset-4 ${
-                isPaper
-                  ? 'bg-[#FAF8F4] text-[#231F1B] border-[#231F1B] shadow-md'
-                  : 'bg-[#161618] text-[#F0EDE6] border-[#C8A274] shadow-[0_0_22px_rgba(200,162,116,0.4)]'
+              className={`absolute w-11 h-11 rounded-full flex items-center justify-center border-2 transition-transform group-hover:scale-105 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 ${
+                isSiteDark
+                  ? 'group-focus-visible:outline-[#60A5FA] bg-[#080B10] text-[#FFFFFF] border-[#60A5FA] shadow-[0_0_22px_rgba(96,165,250,0.45)]'
+                  : isPaper
+                    ? 'group-focus-visible:outline-[#C8A274] bg-[#FAF8F4] text-[#231F1B] border-[#231F1B] shadow-md'
+                    : 'group-focus-visible:outline-[#C8A274] bg-[#161618] text-[#F0EDE6] border-[#C8A274] shadow-[0_0_22px_rgba(200,162,116,0.4)]'
               }`}
             >
               <MoveHorizontal className="w-4 h-4" aria-hidden="true" />

@@ -182,7 +182,7 @@ export function HomeCinemaHero() {
   };
 
   const isCurrentFailed = Boolean(failedSrcs[slide.image]);
-  const accentColor = theme === 'dark' ? 'text-[#DBBA91]' : 'text-[#C8A274]';
+  const accentColor = theme === 'dark' ? 'text-[#60A5FA]' : 'text-[#C8A274]';
 
   // Optical lens focus intro for the very first arrival slide right as shutters part
   const isInitialLanding = !curtainComplete && activeIndex === 0;
@@ -341,7 +341,9 @@ export function HomeCinemaHero() {
             initial={{ x: '-30%', opacity: 0 }}
             animate={{ x: '130%', opacity: [0, 0.28, 0] }}
             transition={{ duration: 1.25, delay: 0.12, ease: CINEMA_EASE }}
-            className="pointer-events-none absolute inset-y-0 left-0 w-[28vw] bg-gradient-to-r from-transparent via-[#DBBA91]/25 to-transparent skew-x-[-14deg] z-10"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-[28vw] bg-gradient-to-r from-transparent ${
+              theme === 'dark' ? 'via-[#60A5FA]/25' : 'via-[#DBBA91]/25'
+            } to-transparent skew-x-[-14deg] z-10`}
           />
         )}
 
@@ -395,7 +397,11 @@ export function HomeCinemaHero() {
                 delay: curtainComplete ? 0.05 : 0.22,
                 ease: CINEMA_EASE,
               }}
-              className="hidden sm:block absolute left-0 top-3 bottom-3 w-px bg-gradient-to-b from-[#C8A274] via-[#C8A274]/55 to-transparent origin-top"
+              className={`hidden sm:block absolute left-0 top-3 bottom-3 w-px bg-gradient-to-b ${
+                theme === 'dark'
+                  ? 'from-[#60A5FA] via-[#60A5FA]/55'
+                  : 'from-[#C8A274] via-[#C8A274]/55'
+              } to-transparent origin-top`}
             />
 
             <AnimatePresence mode="wait">
@@ -434,7 +440,9 @@ export function HomeCinemaHero() {
                       delay: curtainComplete ? 0.08 : 0.3,
                       ease: CINEMA_EASE,
                     }}
-                    className="hidden sm:block w-14 h-px bg-[#C8A274]/65 origin-left"
+                    className={`hidden sm:block w-14 h-px ${
+                      theme === 'dark' ? 'bg-[#60A5FA]/70' : 'bg-[#C8A274]/65'
+                    } origin-left`}
                   />
                 </motion.div>
 
@@ -583,7 +591,7 @@ export function HomeCinemaHero() {
                               ease: 'linear',
                             }}
                             className={`h-full w-full origin-left ${
-                              theme === 'dark' ? 'bg-[#DBBA91]' : 'bg-[#FAF8F4]'
+                              theme === 'dark' ? 'bg-[#60A5FA]' : 'bg-[#FAF8F4]'
                             }`}
                           />
                         )}
@@ -633,7 +641,11 @@ export function HomeCinemaHero() {
 
                 <Link
                   to={slide.ctaPath}
-                  className="group inline-flex items-center gap-2 min-h-[40px] border border-[#FAF8F4]/35 hover:border-[#C8A274] bg-[#000000]/40 hover:bg-[#C8A274] text-[#FAF8F4] hover:text-[#161618] px-3.5 py-1.5 transition-colors whitespace-nowrap"
+                  className={`group inline-flex items-center gap-2 min-h-[40px] border px-3.5 py-1.5 transition-colors whitespace-nowrap ${
+                    theme === 'dark'
+                      ? 'border-[#60A5FA]/45 hover:border-[#60A5FA] bg-[#080B10]/65 hover:bg-[#2563EB] text-[#FFFFFF]'
+                      : 'border-[#FAF8F4]/35 hover:border-[#C8A274] bg-[#000000]/40 hover:bg-[#C8A274] text-[#FAF8F4] hover:text-[#161618]'
+                  }`}
                 >
                   <span>{slide.ctaLabel}</span>
                   <ChevronRight

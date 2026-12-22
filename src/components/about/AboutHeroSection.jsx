@@ -7,13 +7,12 @@ import {
   EditorialReveal,
   RevealLine,
 } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 import { ResilientImage } from '../ResilientImage.jsx';
 import { GENERATED_MEDIA, SITE_CONFIG } from '../../data/siteConfig.js';
 
 export function AboutHeroSection() {
   return (
-    <section className="pt-[104px] pb-16 lg:pb-24 bg-[#FAF8F4] text-[#231F1B]">
+    <section className="pt-12 sm:pt-16 pb-16 lg:pb-24 bg-[#FAF8F4] text-[#231F1B]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Identity Stack */}
@@ -65,13 +64,6 @@ export function AboutHeroSection() {
                 </a>
               </div>
             </EditorialReveal>
-
-            <div className="pt-4">
-              <PlaceholderNotice
-                tone="light"
-                message="Sample edition pending studio sign-off — founding history, named team principals, statutory license numbers, and verified built credentials await formal RK Architect publication."
-              />
-            </div>
           </div>
 
           {/* Right Vertical Architectural Passage Plate */}

@@ -122,7 +122,7 @@ export function AboutSelectedWorkSection() {
                   </Link>
                 </MagneticAction>
                 <Link
-                  to="/construction"
+                  to="/construction/3d-assembly"
                   className="text-xs uppercase tracking-[0.2em] font-semibold text-[#231F1B] border-b border-[#8C6B4A]/55 hover:border-[#231F1B] pb-1 transition-colors"
                 >
                   Inspect 5-Stage Construction CAD

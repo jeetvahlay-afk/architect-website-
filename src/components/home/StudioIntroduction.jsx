@@ -7,7 +7,6 @@ import {
   EditorialReveal,
   RevealLine,
 } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function StudioIntroduction() {
   return (
@@ -17,10 +16,6 @@ export function StudioIntroduction() {
       className="scroll-mt-[68px] bg-[#FAF8F4] text-[#231F1B] py-24 sm:py-32 blueprint-grid-light"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-14">
-        <EditorialReveal>
-          <PlaceholderNotice tone="light" />
-        </EditorialReveal>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Narrow Left Editorial Margin */}
           <EditorialReveal className="lg:col-span-2 space-y-2 pt-2">
@@ -64,7 +59,7 @@ export function StudioIntroduction() {
                 />
               </Link>
               <Link
-                to="/construction#construction-visualizer"
+                to="/construction/3d-assembly"
                 className="text-sm text-[#524B43] hover:text-[#231F1B] transition-colors"
               >
                 Inspect 5-Stage 3D Sequence

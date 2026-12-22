@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { ARCHITECTURAL_EASE, DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
 
 const SPATIAL_ASPECTS = [
@@ -42,6 +43,13 @@ const SPATIAL_ASPECTS = [
 ];
 
 export function SpatialPlanningSection() {
+  const { theme } = useTheme();
+  const isDarkTheme = theme === 'dark';
+  const accentStroke = isDarkTheme ? '#60A5FA' : '#C69E73';
+  const accentFillStrong = isDarkTheme ? 'rgba(96,165,250,0.32)' : 'rgba(198,158,115,0.28)';
+  const accentFillMid = isDarkTheme ? 'rgba(96,165,250,0.20)' : 'rgba(198,158,115,0.18)';
+  const accentFillBright = isDarkTheme ? 'rgba(96,165,250,0.38)' : 'rgba(198,158,115,0.34)';
+  const accentFillSubtle = isDarkTheme ? 'rgba(96,165,250,0.10)' : 'rgba(198,158,115,0.08)';
   const [activeId, setActiveId] = useState(SPATIAL_ASPECTS[0].id);
   const current = SPATIAL_ASPECTS.find((item) => item.id === activeId) ?? SPATIAL_ASPECTS[0];
 
@@ -91,36 +99,36 @@ export function SpatialPlanningSection() {
               {/* Massing Block Left */}
               <polygon
                 points="110,295 250,322 250,180 110,155"
-                fill={current.highlight === 'massing' ? 'rgba(198,158,115,0.28)' : 'rgba(250,248,244,0.09)'}
-                stroke={current.highlight === 'massing' ? '#C69E73' : '#FAF8F4'}
+                fill={current.highlight === 'massing' ? accentFillStrong : 'rgba(255,255,255,0.08)'}
+                stroke={current.highlight === 'massing' ? accentStroke : '#FFFFFF'}
                 strokeWidth="1.5"
               />
               <polygon
                 points="250,322 365,280 365,140 250,180"
-                fill={current.highlight === 'massing' ? 'rgba(198,158,115,0.18)' : 'rgba(250,248,244,0.06)'}
-                stroke={current.highlight === 'massing' ? '#C69E73' : '#FAF8F4'}
+                fill={current.highlight === 'massing' ? accentFillMid : 'rgba(255,255,255,0.05)'}
+                stroke={current.highlight === 'massing' ? accentStroke : '#FFFFFF'}
                 strokeWidth="1.5"
               />
 
               {/* Central Courtyard Void */}
               <polygon
                 points="260,326 420,358 515,322 365,292"
-                fill={current.highlight === 'courtyard' ? 'rgba(198,158,115,0.34)' : 'rgba(198,158,115,0.08)'}
-                stroke={current.highlight === 'courtyard' ? '#C69E73' : 'rgba(250,248,244,0.35)'}
+                fill={current.highlight === 'courtyard' ? accentFillBright : accentFillSubtle}
+                stroke={current.highlight === 'courtyard' ? accentStroke : 'rgba(255,255,255,0.38)'}
                 strokeDasharray={current.highlight === 'courtyard' ? undefined : '4 4'}
               />
 
               {/* Right Cantilevered Wing */}
               <polygon
                 points="415,280 595,315 595,205 415,172"
-                fill="rgba(250,248,244,0.08)"
-                stroke="#FAF8F4"
+                fill="rgba(255,255,255,0.08)"
+                stroke="#FFFFFF"
                 strokeWidth="1.5"
               />
               <polygon
                 points="390,170 615,210 645,192 420,152"
-                fill="rgba(250,248,244,0.16)"
-                stroke="#FAF8F4"
+                fill="rgba(255,255,255,0.16)"
+                stroke="#FFFFFF"
                 strokeWidth="1.5"
               />
 
@@ -128,7 +136,7 @@ export function SpatialPlanningSection() {
               <polyline
                 points="160,304 330,338 510,275"
                 fill="none"
-                stroke={current.highlight === 'circulation' ? '#C69E73' : 'rgba(250,248,244,0.45)'}
+                stroke={current.highlight === 'circulation' ? accentStroke : 'rgba(255,255,255,0.45)'}
                 strokeWidth={current.highlight === 'circulation' ? '3' : '1.5'}
                 strokeDasharray="6 4"
               />
@@ -137,7 +145,7 @@ export function SpatialPlanningSection() {
               <polygon
                 points="455,168 535,182 550,174 470,160"
                 fill="none"
-                stroke={current.highlight === 'light' ? '#C69E73' : '#FAF8F4'}
+                stroke={current.highlight === 'light' ? accentStroke : '#FFFFFF'}
                 strokeWidth="2"
               />
               <line
@@ -145,7 +153,7 @@ export function SpatialPlanningSection() {
                 y1="92"
                 x2="490"
                 y2="275"
-                stroke={current.highlight === 'light' ? '#C69E73' : 'rgba(250,248,244,0.28)'}
+                stroke={current.highlight === 'light' ? accentStroke : 'rgba(255,255,255,0.28)'}
                 strokeWidth={current.highlight === 'light' ? '2' : '1'}
                 strokeDasharray="4 4"
               />
@@ -154,14 +162,14 @@ export function SpatialPlanningSection() {
                 y1="100"
                 x2="335"
                 y2="325"
-                stroke={current.highlight === 'light' ? '#C69E73' : 'rgba(250,248,244,0.28)'}
+                stroke={current.highlight === 'light' ? accentStroke : 'rgba(255,255,255,0.28)'}
                 strokeWidth={current.highlight === 'light' ? '2' : '1'}
                 strokeDasharray="4 4"
               />
 
-              <g fill="#FAF8F4" fontFamily="IBM Plex Mono, monospace" fontSize="11">
+              <g fill="#FFFFFF" fontFamily="IBM Plex Mono, monospace" fontSize="11">
                 <text x="115" y="142">DOUBLE-HEIGHT MASSING</text>
-                <text x="305" y="376" fill="#C69E73">SHELTERED COURTYARD THRESHOLD</text>
+                <text x="305" y="376" fill={accentStroke}>SHELTERED COURTYARD THRESHOLD</text>
                 <text x="450" y="84">ZENITHAL DAYLIGHT APERTURE</text>
               </g>
             </svg>
@@ -184,7 +192,17 @@ export function SpatialPlanningSection() {
                         : 'bg-[#131517] text-[#FAF8F4] border-[#FAF8F4]/16 hover:border-[#C69E73]'
                     }`}
                   >
-                    <span className={`block font-mono text-[10.5px] ${active ? 'text-[#8C6B4A]' : 'text-[#C69E73]'}`}>
+                    <span
+                      className={`block font-mono text-[10.5px] ${
+                        isDarkTheme
+                          ? active
+                            ? 'text-[#2563EB]'
+                            : 'text-[#60A5FA]'
+                          : active
+                            ? 'text-[#8C6B4A]'
+                            : 'text-[#C69E73]'
+                      }`}
+                    >
                       {aspect.code}
                     </span>
                     <span className="block text-xs font-medium mt-1 leading-snug">

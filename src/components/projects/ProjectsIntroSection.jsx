@@ -1,6 +1,5 @@
 import { PROJECTS_CATALOG } from '../../data/projects.js';
 import { DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function ProjectsIntroSection() {
   const totalStudies = PROJECTS_CATALOG.length;
@@ -9,7 +8,7 @@ export function ProjectsIntroSection() {
   return (
     <section
       aria-label="Projects Portfolio Introduction"
-      className="pt-[68px] bg-[#FAF8F4] text-[#231F1B] blueprint-grid-light"
+      className="bg-[#FAF8F4] text-[#231F1B] blueprint-grid-light"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-10 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8C6B4A]">
@@ -40,8 +39,6 @@ export function ProjectsIntroSection() {
         </div>
 
         <DraftRule tone="light" />
-
-        <PlaceholderNotice tone="light" />
       </div>
     </section>
   );

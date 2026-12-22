@@ -5,7 +5,7 @@ import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 
 export function ContactHeroSection() {
   return (
-    <section className="pt-[108px] pb-16 lg:pb-24 bg-[#191613] text-[#FAF8F4]">
+    <section className="pt-8 sm:pt-10 pb-10 lg:pb-12 bg-[#191613] text-[#FAF8F4]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">

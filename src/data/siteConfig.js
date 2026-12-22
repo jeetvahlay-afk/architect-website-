@@ -19,24 +19,196 @@ export const GENERATED_MEDIA = {
   contactDuskMonolith: '/src/assets/images/contact_dusk_monolith_1797896811037.jpg',
 };
 
+export const SUBSECTION_GROUPS = {
+  construction: {
+    label: 'Construction Execution',
+    items: [
+      {
+        label: 'Overview & Studies',
+        path: '/construction',
+        detail: 'Execution ethos & site coordination overview',
+      },
+      {
+        label: '3D Building Assembly',
+        path: '/construction/3d-assembly',
+        detail: 'Interactive 5-stage CAD structural model',
+      },
+      {
+        label: 'Structural Systems',
+        path: '/construction/systems',
+        detail: 'Foundations, RC cores & construction workflow',
+      },
+      {
+        label: 'Envelope & Materials',
+        path: '/construction/materials',
+        detail: 'Concrete, steelwork, stone & thermal envelope',
+      },
+      {
+        label: 'Drawings & Quality',
+        path: '/construction/drawings',
+        detail: 'Working drawings, site QA & cost estimator',
+      },
+    ],
+  },
+  architecture: {
+    label: 'Architecture & Masterplanning',
+    items: [
+      {
+        label: 'Overview & Philosophy',
+        path: '/architecture',
+        detail: 'Spatial clarity & environmental principles',
+      },
+      {
+        label: '3D Masterplanning',
+        path: '/architecture/masterplanning',
+        detail: 'Interactive site parcel & massing study',
+      },
+      {
+        label: 'Concept & Spatial Form',
+        path: '/architecture/spatial-planning',
+        detail: 'Design progression, light & courtyards',
+      },
+      {
+        label: 'Typologies & Climate',
+        path: '/architecture/typologies',
+        detail: 'Residential, civic & climate strategy',
+      },
+      {
+        label: 'Drawings & Studies',
+        path: '/architecture/drawings',
+        detail: 'Plans, sections & CAD drawing library',
+      },
+    ],
+  },
+  interiors: {
+    label: 'Interior Architecture',
+    items: [
+      {
+        label: 'Philosophy & Overview',
+        path: '/interior-design',
+        detail: 'Warm minimalism & spatial craft ethos',
+      },
+      {
+        label: 'Interior Spaces',
+        path: '/interior-design/spaces',
+        detail: 'Living halls, staircases & private rooms',
+      },
+      {
+        label: 'Materials & Lighting',
+        path: '/interior-design/materials',
+        detail: 'Interactive palette & daylight scenes',
+      },
+      {
+        label: 'Furniture & Millwork',
+        path: '/interior-design/millwork',
+        detail: 'Bespoke joinery, cabinetry & fixtures',
+      },
+      {
+        label: 'Process & Studies',
+        path: '/interior-design/process',
+        detail: 'Interior execution workflow & commissions',
+      },
+    ],
+  },
+  projects: {
+    label: 'Projects Portfolio',
+    items: [
+      {
+        label: 'Project Archive',
+        path: '/projects',
+        detail: 'Filterable index of studio works & studies',
+      },
+      {
+        label: 'Featured Spotlight',
+        path: '/projects/featured',
+        detail: 'Selected architectural monographs in focus',
+      },
+      {
+        label: 'Categories & Ledger',
+        path: '/projects/categories',
+        detail: 'Explore commissions by discipline & ledger',
+      },
+    ],
+  },
+  about: {
+    label: 'Studio & Practice',
+    items: [
+      {
+        label: 'Studio Profile',
+        path: '/about',
+        detail: 'Practice identity, narrative & leadership',
+      },
+      {
+        label: 'Philosophy & Method',
+        path: '/about/philosophy',
+        detail: 'Core principles & 8-stage delivery method',
+      },
+      {
+        label: 'Capabilities & Governance',
+        path: '/about/governance',
+        detail: 'Disciplines, QA standards & edition notes',
+      },
+      {
+        label: 'Selected Work',
+        path: '/about/work',
+        detail: 'Built studies & consultation invitation',
+      },
+    ],
+  },
+  contact: {
+    label: 'Project Consultation',
+    items: [
+      {
+        label: 'Project Brief & Desk',
+        path: '/contact',
+        detail: 'Concise validated intake form & studio desk',
+      },
+      {
+        label: 'Process & FAQ',
+        path: '/contact/faq',
+        detail: 'Review timeline, steps & common questions',
+      },
+    ],
+  },
+};
+
 export const SITE_CONFIG = {
   brandName: 'RK Architect',
   tagline: 'Architecture, Structural Engineering & Construction',
   topNav: [
-    { label: 'Construction', path: '/construction' },
-    { label: 'Architecture', path: '/architecture' },
-    { label: 'Interiors', path: '/interior-design' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'About', path: '/about' },
+    {
+      label: 'Construction',
+      path: '/construction',
+      subItems: SUBSECTION_GROUPS.construction.items,
+    },
+    {
+      label: 'Architecture',
+      path: '/architecture',
+      subItems: SUBSECTION_GROUPS.architecture.items,
+    },
+    {
+      label: 'Interiors',
+      path: '/interior-design',
+      subItems: SUBSECTION_GROUPS.interiors.items,
+    },
+    {
+      label: 'Projects',
+      path: '/projects',
+      subItems: SUBSECTION_GROUPS.projects.items,
+    },
+    {
+      label: 'About',
+      path: '/about',
+      subItems: SUBSECTION_GROUPS.about.items,
+    },
   ],
   contactPlaceholder: {
     email: 'studio@rk-architect.example',
-    phone: 'Direct line available upon studio sign-off',
-    address: 'Studio address pending final publication',
+    phone: 'By appointment via studio desk',
+    address: 'Consultation studio · By appointment',
     hours: 'Monday – Saturday, by appointment',
   },
-  contentNotice:
-    'Sample edition pending studio sign-off — narrative studies, illustrative plates, and contact lines are staged for final RK Architect approval.',
+  contentNotice: '',
 };
 
 export const PRIMARY_SERVICES = [
@@ -126,7 +298,7 @@ export const STUDIO_STANDARDS = [
   {
     value: '±3 mm',
     label: 'Target Structural Tolerance',
-    note: 'Sample benchmark pending QA sign-off',
+    note: 'Exposed concrete & framing benchmark',
   },
 ];
 
@@ -157,7 +329,7 @@ export const CONSTRUCTION_CAPABILITIES = [
     title: 'Quality Audits & Site Governance',
     scope:
       'Concrete cube compression logs, rebar inspections, steel mill certification tracking, and weekly visual progress dispatches.',
-    standardsNote: 'Sample QA protocol pending SOP sign-off',
+    standardsNote: 'Site QA & testing protocol',
   },
   {
     index: '05',

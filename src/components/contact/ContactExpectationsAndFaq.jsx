@@ -156,13 +156,13 @@ export function ContactExpectationsAndFaq() {
               </EditorialReveal>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#enquiry-desk"
+                <Link
+                  to="/contact#enquiry-desk"
                   className="inline-flex items-center gap-2 bg-[#FAF8F4] text-[#141210] hover:bg-[#C5A482] px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
                 >
-                  Return to Form
+                  Open Brief Form
                   <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                </Link>
                 <Link
                   to="/projects"
                   className="inline-flex items-center gap-2 border border-white/25 text-[#FAF8F4] hover:border-[#C5A482] hover:text-[#C5A482] px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold transition-colors"

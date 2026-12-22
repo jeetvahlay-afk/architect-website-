@@ -26,6 +26,7 @@ import {
   disposeObject3D,
 } from '../three/webglSupport.js';
 import { GENERATED_MEDIA } from '../data/siteConfig.js';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const _camPos = new THREE.Vector3();
 const _camTarget = new THREE.Vector3();
@@ -96,6 +97,8 @@ export function ConstructionScene3D({
   transparentBackdrop = false,
   embedded = false,
 }) {
+  const { theme } = useTheme();
+  const isDarkTheme = theme === 'dark';
   const mountRef = useRef(null);
   const [lightingId, setLightingId] = useState('dusk');
   const [showCadLines, setShowCadLines] = useState(true);
@@ -183,6 +186,14 @@ export function ConstructionScene3D({
     lightingRef.current = lightingId;
     triggerRenderRef.current?.();
   }, [lightingId]);
+
+  useEffect(() => {
+    const box = highlightBoxRef.current;
+    if (box && box.material) {
+      box.material.color?.setHex(isDarkTheme ? 0x60a5fa : 0xc69e73);
+      triggerRenderRef.current?.();
+    }
+  }, [isDarkTheme]);
 
   useEffect(() => {
     showCadRef.current = showCadLines;
@@ -335,7 +346,10 @@ export function ConstructionScene3D({
     scene.add(layers.root);
 
     // Highlight bounding datum helper for element inspection
-    const highlightBox = new THREE.Box3Helper(new THREE.Box3(), 0xc69e73);
+    const highlightBox = new THREE.Box3Helper(
+      new THREE.Box3(),
+      document.documentElement.dataset.theme === 'dark' ? 0x60a5fa : 0xc69e73,
+    );
     highlightBox.visible = false;
     scene.add(highlightBox);
     highlightBoxRef.current = highlightBox;
@@ -710,9 +724,13 @@ export function ConstructionScene3D({
               style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
               className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 border px-2 py-0.5 text-[10px] font-mono tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
                 pin.isHighlighted
-                  ? 'bg-[#C69E73] text-[#141210] border-[#FAF8F4]'
+                  ? isDarkTheme
+                    ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
+                    : 'bg-[#C69E73] text-[#141210] border-[#FAF8F4]'
                   : isDarkViewport
-                    ? 'bg-[#0C0A08]/88 text-[#FAF8F4] border-[#FAF8F4]/26 hover:border-[#C69E73]'
+                    ? isDarkTheme
+                      ? 'bg-[#080B10]/90 text-[#FFFFFF] border-[#60A5FA]/35 hover:border-[#60A5FA]'
+                      : 'bg-[#0C0A08]/88 text-[#FAF8F4] border-[#FAF8F4]/26 hover:border-[#C69E73]'
                     : 'bg-[#FAF8F4]/92 text-[#231F1B] border-[#231F1B]/25 hover:border-[#8C6B4A]'
               }`}
               title={pin.spec}
@@ -872,7 +890,9 @@ export function ConstructionScene3D({
                   onClick={() => onExplodedChange(!isExploded)}
                   className={`ml-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isExploded
-                      ? 'bg-[#C69E73] text-[#141210] font-semibold'
+                      ? isDarkTheme
+                        ? 'bg-[#2563EB] text-[#FFFFFF] font-semibold'
+                        : 'bg-[#C69E73] text-[#141210] font-semibold'
                       : isDarkViewport
                         ? 'text-[#D6CEC2] hover:text-[#FAF8F4] hover:bg-[#FAF8F4]/10'
                         : 'text-[#524B43] hover:text-[#231F1B] hover:bg-[#EFEBE3]'
@@ -890,7 +910,9 @@ export function ConstructionScene3D({
                   onClick={() => onAnnotationsChange(!showAnnotations)}
                   className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     showAnnotations
-                      ? 'bg-[#FAF8F4]/16 text-[#FAF8F4] font-semibold'
+                      ? isDarkTheme
+                        ? 'bg-[#60A5FA]/20 text-[#FFFFFF] font-semibold'
+                        : 'bg-[#FAF8F4]/16 text-[#FAF8F4] font-semibold'
                       : isDarkViewport
                         ? 'text-[#D6CEC2] hover:text-[#FAF8F4] hover:bg-[#FAF8F4]/10'
                         : 'text-[#524B43] hover:text-[#231F1B] hover:bg-[#EFEBE3]'
@@ -907,7 +929,9 @@ export function ConstructionScene3D({
                 onClick={() => setShowCadLines((prev) => !prev)}
                 className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showCadLines
-                    ? 'bg-[#B8926A] text-[#141210] font-semibold'
+                    ? isDarkTheme
+                      ? 'bg-[#2563EB] text-[#FFFFFF] font-semibold'
+                      : 'bg-[#B8926A] text-[#141210] font-semibold'
                     : isDarkViewport
                       ? 'text-[#D6CEC2] hover:text-[#FAF8F4] hover:bg-[#FAF8F4]/10'
                       : 'text-[#524B43] hover:text-[#231F1B] hover:bg-[#EFEBE3]'

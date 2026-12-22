@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS_CATALOG } from '../../data/projects.js';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
@@ -29,11 +29,15 @@ const CATEGORY_SHOWCASE = [
 ];
 
 export function CategoryExplorationSection({ onSelectCategory }) {
+  const navigate = useNavigate();
+
   const handleFilterJump = (catName) => {
-    onSelectCategory(catName);
     const target = document.getElementById('project-discovery-grid');
-    if (target) {
+    if (target && onSelectCategory) {
+      onSelectCategory(catName);
       target.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(`/projects?category=${encodeURIComponent(catName)}`);
     }
   };
 

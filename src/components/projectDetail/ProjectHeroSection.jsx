@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Expand } from 'lucide-react';
 import { MagneticAction } from '../ArchitecturalCursor.jsx';
 import { CurtainMedia, DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 import { ResilientImage } from '../ResilientImage.jsx';
 
 export function ProjectHeroSection({ project, heroCaption, onOpenLightbox }) {
@@ -75,15 +74,6 @@ export function ProjectHeroSection({ project, heroCaption, onOpenLightbox }) {
               </div>
             ))}
           </dl>
-        )}
-
-        {project.isIllustrative && (
-          <div className="mt-6">
-            <PlaceholderNotice
-              tone={isInterior ? 'dark' : 'light'}
-              message="Illustrative Monograph Study — Sample architectural photography, diagrammatic drawings, and typological descriptions staged pending verified RK Architect project records."
-            />
-          </div>
         )}
 
         <div className="mt-8 grid lg:grid-cols-12 gap-6 items-end">

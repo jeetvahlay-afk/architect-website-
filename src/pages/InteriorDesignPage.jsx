@@ -1,4 +1,5 @@
 import { PageMeta } from '../components/PageMeta.jsx';
+import { SubSectionShell } from '../components/SubSectionShell.jsx';
 import { FurnitureMillworkSection } from '../components/interiors/FurnitureMillworkSection.jsx';
 import { ImmersiveSpacesSection } from '../components/interiors/ImmersiveSpacesSection.jsx';
 import { InteriorCraftsmanshipSection } from '../components/interiors/InteriorCraftsmanshipSection.jsx';
@@ -9,45 +10,85 @@ import { InteriorPhilosophySection } from '../components/interiors/InteriorPhilo
 import { InteriorProjectsSection } from '../components/interiors/InteriorProjectsSection.jsx';
 import { LightShadowSection } from '../components/interiors/LightShadowSection.jsx';
 import { MaterialExplorerSection } from '../components/interiors/MaterialExplorerSection.jsx';
+import { SUBSECTION_GROUPS } from '../data/siteConfig.js';
 
-export function InteriorDesignPage() {
+const META_BY_SECTION = {
+  overview: {
+    title: 'Interior Architecture Philosophy',
+    description:
+      'Interior architecture shaped by honed stone, warm timber, natural daylight, and acoustic stillness.',
+    path: '/interior-design',
+  },
+  spaces: {
+    title: 'Immersive Interior Spaces',
+    description:
+      'Spatial sequences spanning living halls, double-height sanctuaries, and serene private thresholds.',
+    path: '/interior-design/spaces',
+  },
+  materials: {
+    title: 'Materials, Textures & Lighting',
+    description:
+      'Interactive interior material palette explorer paired with natural and indirect lighting studies.',
+    path: '/interior-design/materials',
+  },
+  millwork: {
+    title: 'Furniture, Millwork & Craftsmanship',
+    description:
+      'Built-in architectural joinery tolerances, custom stone islands, and macro material detailing.',
+    path: '/interior-design/millwork',
+  },
+  process: {
+    title: 'Interior Design Process & Studies',
+    description:
+      'Interior design development phases, selected interior case studies, and commission enquiry.',
+    path: '/interior-design/process',
+  },
+};
+
+export function InteriorDesignPage({ section = 'overview' }) {
+  const meta = META_BY_SECTION[section] ?? META_BY_SECTION.overview;
+
   return (
     <>
-      <PageMeta
-        title="Interior Architecture & Design"
-        description="Explore RK Architect's interior spaces, tactile material library, lighting and shadow studies, bespoke furniture and millwork, and craftsmanship details."
-        path="/interior-design"
-      />
+      <PageMeta title={meta.title} description={meta.description} path={meta.path} />
 
-      {/* Section 01 — Atmospheric Interior Introduction */}
-      <InteriorIntroHero />
+      <SubSectionShell
+        groupLabel={SUBSECTION_GROUPS.interiors.label}
+        subItems={SUBSECTION_GROUPS.interiors.items}
+        currentPath={meta.path}
+        tone="light"
+      >
+        {section === 'overview' && (
+          <>
+            <InteriorIntroHero />
+            <InteriorPhilosophySection />
+          </>
+        )}
 
-      {/* Section 02 — Interior Design Philosophy */}
-      <InteriorPhilosophySection />
+        {section === 'spaces' && <ImmersiveSpacesSection />}
 
-      {/* Section 03 — Immersive Interior Spaces */}
-      <ImmersiveSpacesSection />
+        {section === 'materials' && (
+          <>
+            <MaterialExplorerSection />
+            <LightShadowSection />
+          </>
+        )}
 
-      {/* Section 04 — Material and Texture Exploration */}
-      <MaterialExplorerSection />
+        {section === 'millwork' && (
+          <>
+            <FurnitureMillworkSection />
+            <InteriorCraftsmanshipSection />
+          </>
+        )}
 
-      {/* Section 05 — Light and Shadow Experience */}
-      <LightShadowSection />
-
-      {/* Section 06 — Furniture and Millwork */}
-      <FurnitureMillworkSection />
-
-      {/* Section 07 — Interior Design Development */}
-      <InteriorDevelopmentSection />
-
-      {/* Section 08 — Interior Details and Craftsmanship */}
-      <InteriorCraftsmanshipSection />
-
-      {/* Section 09 — Selected Interior Projects */}
-      <InteriorProjectsSection />
-
-      {/* Section 10 — Final Interior Enquiry */}
-      <InteriorEnquirySection />
+        {section === 'process' && (
+          <>
+            <InteriorDevelopmentSection />
+            <InteriorProjectsSection />
+            <InteriorEnquirySection />
+          </>
+        )}
+      </SubSectionShell>
     </>
   );
 }

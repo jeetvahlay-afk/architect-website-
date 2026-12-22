@@ -10,10 +10,10 @@ export const ENQUIRY_CATEGORIES = [
 
 export const BUDGET_RANGES = [
   'To be discussed',
-  'Under $250,000 (placeholder)',
-  '$250,000 - $750,000 (placeholder)',
-  '$750,000 - $2M (placeholder)',
-  'Above $2M (placeholder)',
+  'Under $250,000',
+  '$250,000 – $750,000',
+  '$750,000 – $2M',
+  'Above $2M',
 ];
 
 export const PROJECT_STAGES = [

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+} from 'framer-motion';
 import { useTheme } from '../context/ThemeContext.jsx';
 
 const CURSOR_EASE = [0.16, 1, 0.3, 1];
@@ -56,17 +61,21 @@ export function ArchitecturalCursor() {
   const [enabled, setEnabled] = useState(false);
   const [hasMoved, setHasMoved] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
+  const [pulses, setPulses] = useState([]);
   const [ctx, setCtx] = useState({ mode: 'default', label: '', darkSurface: false });
+  const pulseIdRef = useRef(0);
 
-  // Exact pointer coordinates centered for the hairline drafting reticle
+  // Fast precision center dot + smoothly damped architectural caliper ring
   const rawX = useMotionValue(-200);
   const rawY = useMotionValue(-200);
-  const reticleX = useSpring(rawX, { stiffness: 680, damping: 42, mass: 0.28 });
-  const reticleY = useSpring(rawY, { stiffness: 680, damping: 42, mass: 0.28 });
+  const dotX = useSpring(rawX, { stiffness: 1200, damping: 48, mass: 0.1 });
+  const dotY = useSpring(rawY, { stiffness: 1200, damping: 48, mass: 0.1 });
+  const reticleX = useSpring(rawX, { stiffness: 460, damping: 34, mass: 0.34 });
+  const reticleY = useSpring(rawY, { stiffness: 460, damping: 34, mass: 0.34 });
 
-  // Slight lag on contextual monospace coordinate pill
-  const tagX = useSpring(rawX, { stiffness: 460, damping: 36, mass: 0.36 });
-  const tagY = useSpring(rawY, { stiffness: 460, damping: 36, mass: 0.36 });
+  // Trailing spring for contextual CAD action pill
+  const tagX = useSpring(rawX, { stiffness: 320, damping: 30, mass: 0.42 });
+  const tagY = useSpring(rawY, { stiffness: 320, damping: 30, mass: 0.42 });
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -109,7 +118,15 @@ export function ArchitecturalCursor() {
       );
     };
 
-    const handleDown = () => setIsPressed(true);
+    const handleDown = (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        return;
+      }
+      setIsPressed(true);
+      const id = ++pulseIdRef.current;
+      setPulses((prev) => [...prev.slice(-3), { id, x: event.clientX, y: event.clientY }]);
+    };
+
     const handleUp = () => setIsPressed(false);
     const handleLeave = () => {
       setHasMoved(false);
@@ -134,24 +151,53 @@ export function ArchitecturalCursor() {
   }
 
   const isVisible = hasMoved && ctx.mode !== 'hidden';
-  const isDarkTone = theme === 'dark' || ctx.darkSurface;
+  const isDarkTheme = theme === 'dark';
+  const isDarkTone = isDarkTheme || ctx.darkSurface;
   const isInteractive = ctx.mode === 'interactive';
   const isBadge = ctx.mode === 'badge' && Boolean(ctx.label) && !isPressed;
+  const isFocused = isInteractive || isBadge;
 
-  const reticleSize = isPressed ? 18 : isInteractive || isBadge ? 38 : 22;
-  const ringBorderColor = isDarkTone
-    ? isInteractive || isBadge
-      ? 'rgba(200, 162, 116, 0.78)'
-      : 'rgba(240, 237, 230, 0.36)'
-    : isInteractive || isBadge
-      ? 'rgba(140, 107, 74, 0.85)'
-      : 'rgba(35, 31, 27, 0.32)';
-
-  const tickColor = isDarkTone ? '#C8A274' : '#8C6B4A';
+  const reticleSize = isPressed ? 22 : isBadge ? 48 : isInteractive ? 42 : 26;
+  const accentColor = isDarkTheme ? '#60A5FA' : isDarkTone ? '#C8A274' : '#8C6B4A';
+  const passiveRingColor = isDarkTheme
+    ? 'rgba(255, 255, 255, 0.38)'
+    : isDarkTone
+      ? 'rgba(240, 237, 230, 0.36)'
+      : 'rgba(35, 31, 27, 0.28)';
+  const activeRingColor = isDarkTheme
+    ? 'rgba(96, 165, 250, 0.85)'
+    : isDarkTone
+      ? 'rgba(200, 162, 116, 0.82)'
+      : 'rgba(140, 107, 74, 0.86)';
 
   return (
     <>
-      {/* Precision Drafting Reticle Ring centered cleanly around the native pointer */}
+      {/* 1. Zero-latency Precision CAD Center Crosshair Dot */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: dotX,
+          y: dotY,
+          translateX: '-50%',
+          translateY: '-50%',
+        }}
+        initial={false}
+        animate={{
+          opacity: isVisible ? 1 : 0,
+          scale: isPressed ? 1.7 : isFocused ? 0.55 : 1,
+        }}
+        transition={{ duration: 0.14, ease: CURSOR_EASE }}
+        className="fixed top-0 left-0 z-[142] pointer-events-none"
+      >
+        <div
+          className="w-1.5 h-1.5 rounded-full transition-colors duration-150"
+          style={{
+            backgroundColor: isFocused || isPressed ? accentColor : passiveRingColor,
+          }}
+        />
+      </motion.div>
+
+      {/* 2. Morphing CAD Reticle & Corner Framing Brackets */}
       <motion.div
         aria-hidden="true"
         style={{
@@ -165,67 +211,140 @@ export function ArchitecturalCursor() {
           opacity: isVisible ? 1 : 0,
           width: reticleSize,
           height: reticleSize,
-          scale: isPressed ? 0.88 : 1,
+          rotate: isFocused ? 0 : 45,
+          scale: isPressed ? 0.82 : 1,
         }}
         transition={{
-          width: { duration: 0.22, ease: CURSOR_EASE },
-          height: { duration: 0.22, ease: CURSOR_EASE },
+          width: { type: 'spring', stiffness: 420, damping: 28 },
+          height: { type: 'spring', stiffness: 420, damping: 28 },
+          rotate: { duration: 0.34, ease: CURSOR_EASE },
           opacity: { duration: 0.16, ease: CURSOR_EASE },
           scale: { duration: 0.14, ease: CURSOR_EASE },
         }}
-        className="fixed top-0 left-0 z-[140] pointer-events-none rounded-full"
+        className="fixed top-0 left-0 z-[140] pointer-events-none"
       >
+        {/* Inner optical ring */}
         <div
-          className="w-full h-full rounded-full transition-colors duration-200 relative flex items-center justify-center"
+          className={`w-full h-full transition-all duration-200 relative ${
+            isFocused ? 'rounded-sm' : 'rounded-full'
+          }`}
           style={{
-            border: `1px solid ${ringBorderColor}`,
+            border: isFocused
+              ? `1px solid ${activeRingColor}`
+              : `1px solid ${passiveRingColor}`,
             backgroundColor: isPressed
-              ? isDarkTone
-                ? 'rgba(200, 162, 116, 0.14)'
-                : 'rgba(140, 107, 74, 0.12)'
-              : 'transparent',
+              ? isDarkTheme
+                ? 'rgba(59, 130, 246, 0.2)'
+                : isDarkTone
+                  ? 'rgba(200, 162, 116, 0.16)'
+                  : 'rgba(140, 107, 74, 0.14)'
+              : isFocused
+                ? isDarkTheme
+                  ? 'rgba(96, 165, 250, 0.08)'
+                  : 'rgba(140, 107, 74, 0.06)'
+                : 'transparent',
           }}
         >
-          {/* Architectural top/bottom axis hairline ticks on hover focus */}
-          {(isInteractive || isBadge) && (
-            <>
-              <span
-                className="absolute -top-1 left-1/2 -translate-x-1/2 w-px h-1.5"
-                style={{ backgroundColor: tickColor }}
-              />
-              <span
-                className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-px h-1.5"
-                style={{ backgroundColor: tickColor }}
-              />
-            </>
-          )}
+          {/* 4 Sharp Architectural Corner Framing Brackets on hover/badge */}
+          <span
+            className="absolute -top-[2px] -left-[2px] w-2 h-2 border-t-[1.5px] border-l-[1.5px] transition-opacity duration-200"
+            style={{ borderColor: accentColor, opacity: isFocused ? 1 : 0 }}
+          />
+          <span
+            className="absolute -top-[2px] -right-[2px] w-2 h-2 border-t-[1.5px] border-r-[1.5px] transition-opacity duration-200"
+            style={{ borderColor: accentColor, opacity: isFocused ? 1 : 0 }}
+          />
+          <span
+            className="absolute -bottom-[2px] -left-[2px] w-2 h-2 border-b-[1.5px] border-l-[1.5px] transition-opacity duration-200"
+            style={{ borderColor: accentColor, opacity: isFocused ? 1 : 0 }}
+          />
+          <span
+            className="absolute -bottom-[2px] -right-[2px] w-2 h-2 border-b-[1.5px] border-r-[1.5px] transition-opacity duration-200"
+            style={{ borderColor: accentColor, opacity: isFocused ? 1 : 0 }}
+          />
+
+          {/* 4 Cardinal Axis Ticks */}
+          <span
+            className="absolute -top-1 left-1/2 -translate-x-1/2 w-px h-1.5 transition-opacity duration-200"
+            style={{ backgroundColor: accentColor, opacity: isFocused ? 0.9 : 0.35 }}
+          />
+          <span
+            className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-px h-1.5 transition-opacity duration-200"
+            style={{ backgroundColor: accentColor, opacity: isFocused ? 0.9 : 0.35 }}
+          />
+          <span
+            className="absolute top-1/2 -left-1 -translate-y-1/2 h-px w-1.5 transition-opacity duration-200"
+            style={{ backgroundColor: accentColor, opacity: isFocused ? 0.9 : 0.35 }}
+          />
+          <span
+            className="absolute top-1/2 -right-1 -translate-y-1/2 h-px w-1.5 transition-opacity duration-200"
+            style={{ backgroundColor: accentColor, opacity: isFocused ? 0.9 : 0.35 }}
+          />
         </div>
       </motion.div>
 
-      {/* Monospace Contextual Action Tag (DRAG / ORBIT / STUDY / INSPECT) */}
+      {/* 3. Tactile Click Caliper Shockwave Pulse */}
+      <AnimatePresence>
+        {pulses.map((pulse) => (
+          <motion.div
+            key={pulse.id}
+            aria-hidden="true"
+            initial={{
+              x: pulse.x,
+              y: pulse.y,
+              translateX: '-50%',
+              translateY: '-50%',
+              width: 12,
+              height: 12,
+              opacity: 0.72,
+              scale: 0.8,
+            }}
+            animate={{
+              opacity: 0,
+              scale: 3.4,
+            }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.44, ease: CURSOR_EASE }}
+            onAnimationComplete={() =>
+              setPulses((prev) => prev.filter((item) => item.id !== pulse.id))
+            }
+            className="fixed top-0 left-0 z-[139] pointer-events-none rounded-full border"
+            style={{ borderColor: accentColor }}
+          />
+        ))}
+      </AnimatePresence>
+
+      {/* 4. Monospace Contextual Action Pill (DRAG / ORBIT / STUDY / INSPECT) */}
       <motion.div
         aria-hidden="true"
         style={{
           x: tagX,
           y: tagY,
-          translateX: '18px',
-          translateY: '18px',
+          translateX: '22px',
+          translateY: '22px',
         }}
         initial={false}
         animate={{
           opacity: isVisible && isBadge ? 1 : 0,
-          scale: isVisible && isBadge ? 1 : 0.92,
+          scale: isVisible && isBadge ? 1 : 0.9,
+          y: isVisible && isBadge ? 0 : 4,
         }}
-        transition={{ duration: 0.16, ease: CURSOR_EASE }}
+        transition={{ duration: 0.18, ease: CURSOR_EASE }}
         className="fixed top-0 left-0 z-[141] pointer-events-none"
       >
         <div
-          className={`px-2.5 py-1 border shadow-sm transition-colors duration-150 ${
-            isDarkTone
-              ? 'bg-[#161618]/92 text-[#F0EDE6] border-[#C8A274]/55'
-              : 'bg-[#231F1B]/95 text-[#FAF8F4] border-[#8C6B4A]/45'
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 border shadow-md backdrop-blur-sm transition-colors duration-150 ${
+            isDarkTheme
+              ? 'bg-[#080B10]/94 text-[#FFFFFF] border-[#60A5FA]/70'
+              : isDarkTone
+                ? 'bg-[#161618]/92 text-[#F0EDE6] border-[#C8A274]/65'
+                : 'bg-[#231F1B]/95 text-[#FAF8F4] border-[#8C6B4A]/55'
           }`}
         >
+          <span
+            className="w-1.5 h-1.5 rounded-full animate-pulse"
+            style={{ backgroundColor: accentColor }}
+          />
           <span className="font-mono text-[10px] font-medium tracking-[0.16em] uppercase leading-none whitespace-nowrap">
             {ctx.label}
           </span>

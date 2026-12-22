@@ -20,7 +20,7 @@ export function ScrollProgressBar() {
     <motion.div
       style={{ scaleX }}
       aria-hidden="true"
-      className="fixed top-[67px] left-0 right-0 h-[1.5px] bg-[#8C6B4A] origin-left z-[60] pointer-events-none"
+      className="rk-scroll-progress fixed top-[67px] left-0 right-0 h-[1.5px] bg-[#8C6B4A] origin-left z-[60] pointer-events-none"
     />
   );
 }
@@ -102,7 +102,7 @@ export function DraftRule({
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.95, delay, ease: ARCHITECTURAL_EASE }}
       aria-hidden="true"
-      className={`h-px w-full origin-left ${
+      className={`rk-draft-rule h-px w-full origin-left ${
         tone === 'dark' ? 'bg-[#FAF8F4]/16' : 'bg-[#231F1B]/12'
       } ${className}`}
     />

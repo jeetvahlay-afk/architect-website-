@@ -99,7 +99,7 @@ export function DisciplinesShowcase() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
-                to="/construction#construction-visualizer"
+                to="/construction/3d-assembly"
                 className="text-xs font-mono uppercase tracking-[0.14em] text-[#C69E73] hover:text-[#FAF8F4] border-b border-[#C69E73]/50 pb-1 transition-colors"
               >
                 Open 3D Sequence
