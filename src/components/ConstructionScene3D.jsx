@@ -722,7 +722,7 @@ export function ConstructionScene3D({
                 onHighlightChange?.(highlightAssembly === pin.id ? 'all' : pin.id)
               }
               style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
-              className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 border px-2 py-0.5 text-[10px] font-mono tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+              className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 border px-2 py-1 text-[10px] font-mono tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap min-h-[26px] ${
                 pin.isHighlighted
                   ? isDarkTheme
                     ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
@@ -912,7 +912,9 @@ export function ConstructionScene3D({
                     showAnnotations
                       ? isDarkTheme
                         ? 'bg-[#60A5FA]/20 text-[#FFFFFF] font-semibold'
-                        : 'bg-[#FAF8F4]/16 text-[#FAF8F4] font-semibold'
+                        : isDarkViewport
+                          ? 'bg-[#FAF8F4]/16 text-[#FAF8F4] font-semibold'
+                          : 'bg-[#231F1B]/12 text-[#231F1B] font-semibold'
                       : isDarkViewport
                         ? 'text-[#D6CEC2] hover:text-[#FAF8F4] hover:bg-[#FAF8F4]/10'
                         : 'text-[#524B43] hover:text-[#231F1B] hover:bg-[#EFEBE3]'

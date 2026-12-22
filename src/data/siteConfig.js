@@ -221,11 +221,12 @@ export const SITE_CONFIG = {
       subItems: SUBSECTION_GROUPS.about.items,
     },
   ],
-  contactPlaceholder: {
-    email: 'studio@rk-architect.example',
-    phone: 'By appointment via studio desk',
-    address: 'Consultation studio · By appointment',
-    hours: 'Monday – Saturday, by appointment',
+  verifiedContact: {
+    email: null,
+    phone: null,
+    address: null,
+    mapUrl: null,
+    hours: 'Monday – Saturday · By appointment',
   },
   contentNotice: '',
 };

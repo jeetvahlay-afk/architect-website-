@@ -15,7 +15,7 @@ export const ESTIMATOR_PROJECT_TYPES = [
 export const ESTIMATOR_FINISH_TIERS = [
   'Essential Architectural',
   'Refined Bespoke',
-  'Monograph Custom',
+  'Bespoke Architectural',
 ];
 
 export const ESTIMATOR_SITE_COMPLEXITIES = [
@@ -44,7 +44,7 @@ const TYPE_MULTIPLIER = {
 const FINISH_MULTIPLIER = {
   'Essential Architectural': 0.92,
   'Refined Bespoke': 1.08,
-  'Monograph Custom': 1.25,
+  'Bespoke Architectural': 1.25,
 };
 
 const SITE_MULTIPLIER = {

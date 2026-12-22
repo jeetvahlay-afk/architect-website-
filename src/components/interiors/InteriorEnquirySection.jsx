@@ -34,7 +34,7 @@ export function InteriorEnquirySection() {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
             <span className="font-mono text-xs text-[#A89F92]">
-              {SITE_CONFIG.contactPlaceholder.email}
+              {SITE_CONFIG.verifiedContact.email ?? SITE_CONFIG.verifiedContact.hours}
             </span>
           </div>
         </EditorialReveal>

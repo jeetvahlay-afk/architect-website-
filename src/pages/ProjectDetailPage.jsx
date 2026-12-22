@@ -27,7 +27,7 @@ export function ProjectDetailPage() {
       <>
         <PageMeta
           title="Study Not Found"
-          description="The requested monograph entry could not be located in the RK Architect archive."
+          description="The requested project study could not be located in the RK Architect archive."
           path={`/projects/${slug ?? ''}`}
         />
         <section className="pt-[128px] pb-24 bg-[#FAF8F4] text-[#231F1B] min-h-[75vh]">
@@ -37,8 +37,7 @@ export function ProjectDetailPage() {
             </p>
             <h1 className="font-display text-4xl sm:text-6xl text-[#231F1B]">Study Not Found</h1>
             <p className="text-base text-[#524B43] max-w-xl leading-relaxed">
-              The requested monograph entry could not be found in the current RK Architect archive.
-              Return to the curated index to explore published typological studies.
+              The requested study could not be found in the current RK Architect archive. Return to the index to explore published studio studies.
             </p>
             <Link
               to="/projects"

@@ -165,9 +165,24 @@ export function SiteFooter() {
               Enquiries
             </h2>
             <div className="space-y-2 text-sm text-[#231F1B]">
-              <p>{SITE_CONFIG.contactPlaceholder.email}</p>
-              <p className="text-[#6E655B]">{SITE_CONFIG.contactPlaceholder.phone}</p>
-              <p className="text-[#6E655B]">{SITE_CONFIG.contactPlaceholder.address}</p>
+              {SITE_CONFIG.verifiedContact.email && (
+                <p>
+                  <a href={`mailto:${SITE_CONFIG.verifiedContact.email}`} className="hover:text-[#8C6B4A] transition-colors">
+                    {SITE_CONFIG.verifiedContact.email}
+                  </a>
+                </p>
+              )}
+              {SITE_CONFIG.verifiedContact.phone && (
+                <p className="text-[#6E655B]">
+                  <a href={`tel:${SITE_CONFIG.verifiedContact.phone.replace(/\s+/g, '')}`} className="hover:text-[#231F1B] transition-colors">
+                    {SITE_CONFIG.verifiedContact.phone}
+                  </a>
+                </p>
+              )}
+              {SITE_CONFIG.verifiedContact.address && (
+                <p className="text-[#6E655B]">{SITE_CONFIG.verifiedContact.address}</p>
+              )}
+              <p className="text-[#6E655B]">{SITE_CONFIG.verifiedContact.hours}</p>
             </div>
             <Link
               to="/contact"

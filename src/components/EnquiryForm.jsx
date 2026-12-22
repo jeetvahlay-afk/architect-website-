@@ -137,6 +137,12 @@ export function EnquiryForm({
       ) {
         setShowOptionalDetails(true);
       }
+      const firstErrorField = Object.keys(check.errors)[0];
+      if (firstErrorField) {
+        window.requestAnimationFrame(() => {
+          document.getElementById(`enquiry-${firstErrorField}`)?.focus();
+        });
+      }
       return;
     }
 
@@ -609,7 +615,7 @@ export function EnquiryForm({
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#231F1B]/12">
         <p className="text-xs text-[#6E655B]">
-          Fields marked * are required. Validated client- and server-side.
+          Fields marked * are required.
         </p>
         <button
           type="submit"

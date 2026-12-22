@@ -193,15 +193,10 @@ export function SiteHeader() {
           />
 
           {/* Panel Editorial Header */}
-          <div className={`px-5 py-3.5 border-b flex items-center justify-between gap-4 ${dividerClass}`}>
-            <div>
-              <p className={`font-mono text-[9.5px] uppercase tracking-[0.22em] ${eyebrowClass}`}>
-                Index · {String(items.length).padStart(2, '0')} Sections
-              </p>
-              <p className="font-display text-lg font-normal leading-tight mt-0.5">
-                {groupLabel}
-              </p>
-            </div>
+          <div className={`px-5 py-3 border-b flex items-center justify-between gap-4 ${dividerClass}`}>
+            <p className="font-display text-lg font-normal leading-tight">
+              {groupLabel}
+            </p>
             <Link
               to={parentPath}
               onClick={() => setOpenDesktopMenu(null)}
@@ -213,14 +208,14 @@ export function SiteHeader() {
                     : 'border-[#231F1B]/18 text-[#524B43] hover:border-[#8C6B4A] hover:text-[#231F1B]'
               }`}
             >
-              <span>Open</span>
+              <span>Overview</span>
               <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </Link>
           </div>
 
           {/* Subsection Matrix */}
           <div className={`p-2 grid gap-1 ${isTwoColumn ? 'grid-cols-2' : 'grid-cols-1'}`}>
-            {items.map((sub, idx) => (
+            {items.map((sub) => (
               <NavLink
                 key={sub.path}
                 to={sub.path}
@@ -245,20 +240,11 @@ export function SiteHeader() {
                 {({ isActive }) => (
                   <>
                     <div className="min-w-0 space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`font-mono text-[10px] tabular-nums ${
-                            isActive ? eyebrowClass : 'opacity-50'
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-[12.5px] font-semibold tracking-[0.01em] truncate">
-                          {sub.label}
-                        </span>
-                      </div>
+                      <span className="block text-[12.5px] font-semibold tracking-[0.01em] truncate">
+                        {sub.label}
+                      </span>
                       {sub.detail && (
-                        <p className="text-[11px] leading-snug opacity-65 line-clamp-2 pl-6">
+                        <p className="text-[11px] leading-snug opacity-65 line-clamp-2">
                           {sub.detail}
                         </p>
                       )}

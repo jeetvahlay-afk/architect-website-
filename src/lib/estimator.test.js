@@ -42,7 +42,7 @@ test('increases indicative timeline when finish tier and site complexity escalat
     discipline: 'Construction',
     projectType: 'Commercial Block',
     areaSqFt: 18000,
-    finishTier: 'Monograph Custom',
+    finishTier: 'Bespoke Architectural',
     siteComplexity: 'Sloped / Coastal',
   });
 
@@ -56,7 +56,7 @@ test('serializes a plain-text consultation brief containing key parameters', () 
     discipline: 'Architecture',
     projectType: 'Pavilion / Villa',
     areaSqFt: 3200,
-    finishTier: 'Monograph Custom',
+    finishTier: 'Bespoke Architectural',
     siteComplexity: 'Urban / Tight',
   });
 

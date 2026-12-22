@@ -59,38 +59,57 @@ export function ContactPage({ section = 'desk' }) {
                       <div className="space-y-6">
                         <div>
                           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A] mb-1">
-                            Studio Correspondence
+                            Consultation Hours
                           </p>
-                          <p className="font-display text-2xl text-[#231F1B] break-all">
-                            {SITE_CONFIG.contactPlaceholder.email}
+                          <p className="font-display text-2xl text-[#231F1B]">
+                            Studio Desk &amp; Brief Review
                           </p>
                           <p className="text-xs text-[#6E655B] mt-1">
-                            Initial architectural reviews &amp; site consultation desk.
+                            {SITE_CONFIG.verifiedContact.hours}
                           </p>
                         </div>
 
-                        <div className="border-t border-[#231F1B]/12 pt-5">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A] mb-1">
-                            Direct Telephone &amp; Office Address
-                          </p>
-                          <p className="text-sm text-[#524B43]">
-                            {SITE_CONFIG.contactPlaceholder.phone}
-                          </p>
-                          <p className="text-xs text-[#6E655B] mt-1.5">
-                            {SITE_CONFIG.contactPlaceholder.address} ·{' '}
-                            {SITE_CONFIG.contactPlaceholder.hours}
-                          </p>
-                        </div>
+                        {(SITE_CONFIG.verifiedContact.email ||
+                          SITE_CONFIG.verifiedContact.phone ||
+                          SITE_CONFIG.verifiedContact.address) && (
+                          <div className="border-t border-[#231F1B]/12 pt-5 space-y-2 text-sm text-[#524B43]">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A]">
+                              Direct Channels
+                            </p>
+                            {SITE_CONFIG.verifiedContact.email && (
+                              <p>
+                                <a
+                                  href={`mailto:${SITE_CONFIG.verifiedContact.email}`}
+                                  className="text-[#231F1B] hover:text-[#8C6B4A] transition-colors"
+                                >
+                                  {SITE_CONFIG.verifiedContact.email}
+                                </a>
+                              </p>
+                            )}
+                            {SITE_CONFIG.verifiedContact.phone && (
+                              <p>
+                                <a
+                                  href={`tel:${SITE_CONFIG.verifiedContact.phone.replace(/\s+/g, '')}`}
+                                  className="hover:text-[#231F1B] transition-colors"
+                                >
+                                  {SITE_CONFIG.verifiedContact.phone}
+                                </a>
+                              </p>
+                            )}
+                            {SITE_CONFIG.verifiedContact.address && (
+                              <p className="text-xs text-[#6E655B]">
+                                {SITE_CONFIG.verifiedContact.address}
+                              </p>
+                            )}
+                          </div>
+                        )}
 
                         <div className="border-t border-[#231F1B]/12 pt-5 space-y-2">
                           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A]">
                             Submission Privacy &amp; Handling
                           </p>
                           <p className="text-xs leading-relaxed text-[#524B43]">
-                            Enquiry fields are strictly validated on client and server (`POST /api/enquiry`),
-                            protected against automated spam, and never shared with external third
-                            parties. Only details required to assess your architectural brief are
-                            collected.
+                            Submitted project briefs are validated directly by our studio desk and kept confidential. Share only the details needed for an initial architectural assessment.
                           </p>
                         </div>
                       </div>
