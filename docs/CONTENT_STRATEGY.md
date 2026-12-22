@@ -92,10 +92,10 @@
 ### 4.1 Cinema Renders (`public/assets/images/`)
 | File | Subject | Intended Usage | Status |
 |---|---|---|---|
-| `/assets/images/image_a28c41c8.png` | Two-story anodized steel & corner-glazed pavilion at night | `ConstructionCinemaHero` Scene 01 (`Corner Glass Pavilion`) | Illustrative |
-| `/assets/images/image_55e7d420.png` | Cantilevered white blade-wall residence at twilight | `ConstructionCinemaHero` Scene 02 (`Sculpted Twilight House`) | Illustrative |
-| `/assets/images/image_17c35abf.png` | Double-height dark slate hall with hearth and woodland arch | `ConstructionCinemaHero` Scene 03 (`Monolithic Forest Hall`) | Illustrative |
-| `/assets/images/image_a3b8ee02.png` | Fluted brutalist cantilevered concrete building in rain | `ConstructionCinemaHero` Scene 04 (`Cantilevered Concrete Archive`) | Illustrative |
+| `/assets/images/image_a28c41c8.webp` | Two-story anodized steel & corner-glazed pavilion at night | `ConstructionCinemaHero` Scene 01 (`Corner Glass Pavilion`) | Illustrative |
+| `/assets/images/image_55e7d420.webp` | Cantilevered white blade-wall residence at twilight | `ConstructionCinemaHero` Scene 02 (`Sculpted Twilight House`) | Illustrative |
+| `/assets/images/image_17c35abf.webp` | Double-height dark slate hall with hearth and woodland arch | `ConstructionCinemaHero` Scene 03 (`Monolithic Forest Hall`) | Illustrative |
+| `/assets/images/image_a3b8ee02.webp` | Fluted brutalist cantilevered concrete building in rain | `ConstructionCinemaHero` Scene 04 (`Cantilevered Concrete Archive`) | Illustrative |
 
 ### 4.2 Daylight & Monograph Plates (`src/assets/images/`)
 | File | Subject | Intended Usage | Status |

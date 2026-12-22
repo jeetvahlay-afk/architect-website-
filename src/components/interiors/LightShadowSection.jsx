@@ -31,7 +31,7 @@ const LIGHTING_STUDIES = [
     summary:
       'Deep slate interiors balance low ambient firelight and slim vertical pendants against misty woodland aperture light for evening stillness.',
     mood: 'High-contrast stillness isolating warmth within dark mineral walls',
-    image: '/assets/images/image_17c35abf.png',
+    image: '/assets/images/image_17c35abf.webp',
     imageAlt: 'Dark slate woodland hall lit by hearth fire and slender vertical pendant lights',
   },
   {

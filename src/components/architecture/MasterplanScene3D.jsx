@@ -91,10 +91,11 @@ export function MasterplanScene3D({
       return;
     }
 
+    const maxDpr = width < 768 ? 1.35 : 1.75;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.94;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -128,7 +129,8 @@ export function MasterplanScene3D({
     const sun = new THREE.DirectionalLight(0xfff7ea, 1.9);
     sun.position.set(22, 24, 16);
     sun.castShadow = !isSoftwareGl;
-    sun.shadow.mapSize.set(1024, 1024);
+    const shadowSize = width < 768 ? 512 : 1024;
+    sun.shadow.mapSize.set(shadowSize, shadowSize);
     sun.shadow.camera.left = -22;
     sun.shadow.camera.right = 22;
     sun.shadow.camera.top = 22;

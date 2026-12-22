@@ -242,10 +242,11 @@ export function ConstructionScene3D({
       return;
     }
 
+    const maxDpr = width < 768 ? 1.35 : 1.75;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = LIGHTING_PRESETS[lightingRef.current].exposure;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, transparentBackdrop ? 0 : 1);
     renderer.shadowMap.enabled = !isSoftwareGl;
@@ -286,7 +287,8 @@ export function ConstructionScene3D({
     const keyLight = new THREE.DirectionalLight(initialPreset.keyColor, initialPreset.keyIntensity);
     keyLight.position.set(...initialPreset.keyPosition);
     keyLight.castShadow = !isSoftwareGl;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    const shadowSize = width < 768 ? 512 : 1024;
+    keyLight.shadow.mapSize.set(shadowSize, shadowSize);
     keyLight.shadow.camera.near = 2;
     keyLight.shadow.camera.far = 76;
     const d = 24;

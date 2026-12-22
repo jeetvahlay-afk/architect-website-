@@ -33,7 +33,7 @@ const DETAIL_STUDIES = [
     material: 'Matte anodized aluminum & low-iron insulated glass',
     specification: 'Mitred structural silicone corner · Recessed floor channel',
     role: 'Eliminates corner column visual obstruction while holding thermal continuity.',
-    image: '/assets/images/image_a28c41c8.png',
+    image: '/assets/images/image_a28c41c8.webp',
     imageAlt: 'Detail of black anodized curtain-wall corner framing double-height interior light',
     cropClass: 'object-[60%_34%] scale-[1.35]',
   },

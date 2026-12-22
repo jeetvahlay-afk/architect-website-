@@ -114,7 +114,7 @@ export function ImmersiveSpacesSection() {
           <article className="lg:col-span-6 space-y-4">
             <CurtainMedia delay={0.08} className="border border-[#231F1B]/14">
               <img
-                src="/assets/images/image_17c35abf.png"
+                src="/assets/images/image_17c35abf.webp"
                 alt="Double-height dark slate lounge with hearth fire and arched woodland window"
                 loading="lazy"
                 decoding="async"

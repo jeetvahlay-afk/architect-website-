@@ -146,9 +146,11 @@ export function BlueprintSlider() {
           <img
             src={GENERATED_MEDIA.heroFallback}
             alt="Finished sunlit cantilevered concrete and travertine pavilion overlooking a reflecting pool"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center natural-plate"
+            className="absolute inset-0 w-full h-full object-cover object-center natural-plate transform-gpu"
           />
 
           {/* Left / Clipped Layer: Crisp Wireframe CAD Drawing (Dark Blueprint or Paper) */}
@@ -157,18 +159,22 @@ export function BlueprintSlider() {
             data-blueprint-keep="true"
             style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
             className={`absolute inset-0 w-full h-full transition-colors duration-300 ${
+              isDragging ? 'will-change-[clip-path]' : ''
+            } ${
               isPaper ? 'bg-[#F4F0E8]' : 'bg-[#121315]'
             }`}
           >
             <img
               src={GENERATED_MEDIA.heroFallback}
               alt=""
+              loading="lazy"
+              decoding="async"
               draggable={false}
               referrerPolicy="no-referrer"
               style={{
                 filter: `url(#${isPaper ? paperFilterId : darkFilterId})`,
               }}
-              className={`absolute inset-0 w-full h-full object-cover object-center ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transform-gpu ${
                 isPaper ? 'opacity-72' : 'opacity-92 mix-blend-screen'
               }`}
             />

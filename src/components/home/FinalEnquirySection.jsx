@@ -12,7 +12,7 @@ export function FinalEnquirySection() {
     >
       {/* Full-Bleed Architectural Twilight Backdrop */}
       <img
-        src="/assets/images/image_55e7d420.png"
+        src="/assets/images/image_55e7d420.webp"
         alt="Cantilevered architectural residence illuminated quietly against deep evening sky"
         loading="lazy"
         decoding="async"

@@ -21,7 +21,13 @@ export function HomeCinemaHero() {
   const shouldReduceMotion = useReducedMotion();
   const { theme } = useTheme();
 
+  const [showOpeningCurtain, setShowOpeningCurtain] = useState(() => !shouldReduceMotion);
   const [curtainComplete, setCurtainComplete] = useState(() => Boolean(shouldReduceMotion));
+
+  const handleCurtainComplete = useCallback(() => {
+    setCurtainComplete(true);
+    setShowOpeningCurtain(false);
+  }, []);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
@@ -147,7 +153,7 @@ export function HomeCinemaHero() {
 
   return (
     <>
-      <OpeningCurtain onComplete={() => setCurtainComplete(true)} />
+      {showOpeningCurtain && <OpeningCurtain onComplete={handleCurtainComplete} />}
 
       <section
         ref={sectionRef}

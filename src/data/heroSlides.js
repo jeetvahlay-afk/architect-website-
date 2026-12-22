@@ -63,7 +63,7 @@ export const HERO_SLIDES = [
     metadata: 'Interior Architecture · Honed Slate & Glazing',
     ctaLabel: 'Interior Architecture',
     ctaPath: '/interior-design',
-    image: '/assets/images/image_17c35abf.png',
+    image: '/assets/images/image_17c35abf.webp',
     imageAlt:
       'Double-height dark honed slate interior hall with recessed hearth fire opening onto tall misty woodland glazing',
     mobileObjectPosition: 'object-[58%_50%]',

@@ -51,7 +51,7 @@ const ENVELOPE_TOPICS = [
     summary:
       'Double-glazed low-iron insulated units set inside recessed floor and ceiling channels maximize daylight clarity while controlling solar heat gain.',
     application: 'Recessed curtain walls, corner glazing, roof skylight lanterns',
-    image: '/assets/images/image_a28c41c8.png',
+    image: '/assets/images/image_a28c41c8.webp',
     imageAlt: 'Double-height low-iron corner glazing system',
   },
   {
@@ -91,7 +91,7 @@ const ENVELOPE_TOPICS = [
     summary:
       'Sloped screed drainage beds, multi-layer membrane assemblies, parapet cap flashings, and thermally broken skylight curbs keep flat roofs watertight.',
     application: 'Flat parapet roofs, skylight lanterns, gravel ballast decks',
-    image: '/assets/images/image_55e7d420.png',
+    image: '/assets/images/image_55e7d420.webp',
     imageAlt: 'Cantilevered flat architectural roof plane at twilight',
   },
   {
@@ -101,7 +101,7 @@ const ENVELOPE_TOPICS = [
     summary:
       'Vertical brise-soleil fins, drip grooves beneath projecting slabs, and recessed shadow reveals protect glazing edges and prevent water streaking.',
     application: 'Brise-soleil louvres, soffit drip edges, recessed window channels',
-    image: '/assets/images/image_a3b8ee02.png',
+    image: '/assets/images/image_a3b8ee02.webp',
     imageAlt: 'Deep vertical concrete fins and recessed glazing shadow band',
   },
 ];
