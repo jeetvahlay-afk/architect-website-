@@ -63,7 +63,7 @@ export function ConstructionStageStudio({ stageId, onStageChange }) {
         <DraftRule tone="dark" />
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-          <div className="xl:col-span-8 flex flex-col min-h-[460px] sm:min-h-[560px]">
+          <div className="xl:col-span-8 flex flex-col min-h-[380px] sm:min-h-[500px] xl:min-h-[560px]">
             <ConstructionScene3D
               stageId={stageId}
               onStageChange={handleSelectStage}
@@ -157,7 +157,7 @@ export function ConstructionStageStudio({ stageId, onStageChange }) {
                       aria-pressed={isActive}
                       onClick={() => handleSelectStage(stage.id)}
                       title={`${stage.code}. ${stage.shortLabel}`}
-                      className={`relative py-2 px-1 text-center font-mono transition-colors cursor-pointer ${
+                      className={`relative min-h-[46px] py-2 px-1 flex flex-col items-center justify-center text-center font-mono transition-colors cursor-pointer ${
                         isActive
                           ? 'text-[#0A0908] font-semibold'
                           : 'bg-[#191714] text-[#B8B0A4] hover:text-[#FAF8F4]'

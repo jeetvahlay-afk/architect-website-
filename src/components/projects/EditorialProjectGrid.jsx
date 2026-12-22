@@ -98,7 +98,7 @@ export function EditorialProjectGrid({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search title, material, location..."
-                className="w-full sm:w-64 border border-[#231F1B]/16 bg-[#FFFFFF] pl-9 pr-3 py-2 text-sm text-[#231F1B] placeholder:text-[#7D7469] focus:border-[#8C6B4A] focus:outline-none"
+                className="w-full sm:w-64 min-h-[44px] border border-[#231F1B]/16 bg-[#FFFFFF] pl-9 pr-3 py-2 text-base sm:text-sm text-[#231F1B] placeholder:text-[#7D7469] focus:border-[#8C6B4A] focus:outline-none"
               />
             </div>
 
@@ -110,7 +110,7 @@ export function EditorialProjectGrid({
                 id="portfolio-sort"
                 value={sortBy}
                 onChange={(e) => onSortChange(e.target.value)}
-                className="w-full sm:w-auto border border-[#231F1B]/16 bg-[#FFFFFF] px-3 py-2 text-sm text-[#231F1B] focus:border-[#8C6B4A] focus:outline-none"
+                className="w-full sm:w-auto min-h-[44px] border border-[#231F1B]/16 bg-[#FFFFFF] px-3 py-2 text-base sm:text-sm text-[#231F1B] focus:border-[#8C6B4A] focus:outline-none"
               >
                 <option value="featured">Sort: Curated Order</option>
                 <option value="title-asc">Sort: Title A–Z</option>

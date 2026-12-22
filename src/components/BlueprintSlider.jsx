@@ -140,7 +140,7 @@ export function BlueprintSlider() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative w-full aspect-[16/9] max-h-[680px] overflow-hidden border border-[#231F1B]/18 bg-[#121315] select-none touch-none"
+          className="relative w-full aspect-[4/3] sm:aspect-[16/9] min-h-[290px] sm:min-h-0 max-h-[680px] overflow-hidden border border-[#231F1B]/18 bg-[#121315] select-none touch-none"
         >
           {/* Right / Base Layer: Completed Full-Color Sunlit Architectural Plate */}
           <img
@@ -233,7 +233,7 @@ export function BlueprintSlider() {
           {/* Corner Badges */}
           <div
             data-blueprint-keep="true"
-            className={`pointer-events-none absolute top-4 left-4 border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] transition-colors ${
+            className={`pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 border px-2 py-1 sm:px-3 sm:py-1.5 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-colors ${
               isPaper
                 ? 'bg-[#FAF8F4]/92 border-[#231F1B]/22 text-[#231F1B]'
                 : 'bg-[#161618]/90 border-[#F0EDE6]/24 text-[#F0EDE6]'
@@ -243,7 +243,7 @@ export function BlueprintSlider() {
           </div>
           <div
             data-blueprint-keep="true"
-            className="pointer-events-none absolute top-4 right-4 bg-[#161618]/88 border border-[#F0EDE6]/24 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#F0EDE6]"
+            className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 bg-[#161618]/88 border border-[#F0EDE6]/24 px-2 py-1 sm:px-3 sm:py-1.5 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#F0EDE6]"
           >
             Built Plate
           </div>

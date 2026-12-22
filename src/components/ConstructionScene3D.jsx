@@ -655,14 +655,14 @@ export function ConstructionScene3D({
       data-cinema-hero={isDarkViewport ? 'true' : undefined}
       className={`relative w-full overflow-hidden ${
         embedded
-          ? `h-[450px] sm:h-[520px] lg:h-[580px] xl:h-full xl:min-h-[580px] border ${
+          ? `h-[380px] sm:h-[490px] lg:h-[550px] xl:h-full xl:min-h-[580px] border ${
               isDarkViewport
                 ? transparentBackdrop && lightingId === 'dusk'
                   ? 'border-[#FAF8F4]/12 bg-transparent'
                   : 'border-[#FAF8F4]/12 bg-[#070707]'
                 : 'border-[#231F1B]/14 bg-[#EAE5DB]'
             }`
-          : `h-[480px] sm:h-[560px] lg:h-[600px] border ${
+          : `h-[380px] sm:h-[490px] lg:h-[560px] border ${
               isDarkViewport ? 'border-[#FAF8F4]/12 bg-[#070707]' : 'border-[#231F1B]/14 bg-[#EAE5DB]'
             }`
       }`}
@@ -739,8 +739,8 @@ export function ConstructionScene3D({
       {/* Collapsible Unified Bottom Control Dock (solid/semi-opaque, zero backdrop-blur) */}
       {webglStatus !== 'fallback' && (
         <div
-          className={`absolute left-1/2 -translate-x-1/2 z-20 transition-transform duration-200 max-w-[97%] w-max ${
-            isDockOpen ? 'bottom-2.5 translate-y-0' : 'bottom-0 translate-y-[calc(100%-26px)]'
+          className={`absolute left-1/2 -translate-x-1/2 z-20 transition-transform duration-200 max-w-[96%] w-[calc(100%-16px)] sm:w-max ${
+            isDockOpen ? 'bottom-2.5 translate-y-0' : 'bottom-0 translate-y-[calc(100%-28px)]'
           }`}
         >
           <div className="flex justify-center">

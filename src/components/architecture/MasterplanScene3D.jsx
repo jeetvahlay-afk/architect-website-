@@ -232,13 +232,16 @@ export function MasterplanScene3D({
         return;
       }
       const w = container.clientWidth || 880;
-      const h = container.clientHeight || 520;
+      const h = container.clientHeight || 460;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       requestRender();
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
 
     setWebglStatus('ready');
     requestRender();
@@ -248,6 +251,7 @@ export function MasterplanScene3D({
       window.cancelAnimationFrame(frameId);
       timers.forEach((id) => window.clearTimeout(id));
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       controls.removeEventListener('start', onStart);
       controls.removeEventListener('change', requestRender);
       controls.dispose();
@@ -269,7 +273,7 @@ export function MasterplanScene3D({
     <div
       data-testid="masterplan-3d-viewport"
       data-webgl-status={webglStatus}
-      className="relative w-full h-[440px] sm:h-[520px] border border-[#231F1B]/16 bg-[#EBE6DC] overflow-hidden"
+      className="relative w-full h-[360px] sm:h-[460px] lg:h-[520px] border border-[#231F1B]/16 bg-[#EBE6DC] overflow-hidden"
     >
       <div
         ref={mountRef}

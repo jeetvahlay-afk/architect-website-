@@ -101,7 +101,7 @@ export default function App() {
           </a>
           <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#231F1B]">
             <SiteHeader />
-            <main id="main-content" className="flex-1">
+            <main id="main-content" className="flex-1 overflow-x-clip">
               <AnimatedRoutes />
             </main>
             <SiteFooter />

@@ -43,13 +43,18 @@ export function SiteHeader() {
     if (!isMobileMenuOpen) {
       return;
     }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKey = (event) => {
       if (event.key === 'Escape') {
         setIsMobileMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [isMobileMenuOpen]);
 
   const isDarkHeroRoute = pathname === '/' || pathname === '/construction';
@@ -107,7 +112,7 @@ export function SiteHeader() {
         data-header-tone={isDarkSurface ? 'dark' : 'light'}
         className={`fixed top-0 left-0 right-0 z-50 h-[68px] transition-all duration-300 border-b ${headerClass}`}
       >
-        <div className="mx-auto max-w-[1440px] h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6 lg:gap-8">
+        <div className="mx-auto max-w-[1440px] h-full px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4 lg:gap-8">
           <Link
             to="/"
             className={`font-display text-2xl sm:text-[26px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors ${brandClass}`}
@@ -115,13 +120,13 @@ export function SiteHeader() {
             {SITE_CONFIG.brandName}
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-9">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-9">
             {SITE_CONFIG.topNav.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `nav-link-underline text-[13px] font-medium tracking-[0.04em] whitespace-nowrap shrink-0 transition-colors ${navLinkClass(isActive)}`
+                  `nav-link-underline text-[12.5px] lg:text-[13px] font-medium tracking-[0.04em] whitespace-nowrap shrink-0 transition-colors ${navLinkClass(isActive)}`
                 }
               >
                 {item.label}
@@ -129,7 +134,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               data-testid="theme-toggle"
@@ -137,7 +142,7 @@ export function SiteHeader() {
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               aria-pressed={theme === 'dark'}
-              className={`inline-flex items-center justify-center w-9 h-9 border transition-colors duration-200 cursor-pointer shrink-0 ${toggleBtnClass}`}
+              className={`inline-flex items-center justify-center w-10 h-10 md:w-9 md:h-9 border transition-colors duration-200 cursor-pointer shrink-0 ${toggleBtnClass}`}
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -148,7 +153,7 @@ export function SiteHeader() {
 
             <Link
               to="/contact"
-              className={`hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-semibold tracking-[0.08em] uppercase transition-colors duration-200 whitespace-nowrap shrink-0 ${enquireBtnClass}`}
+              className={`hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-2 text-xs font-semibold tracking-[0.08em] uppercase transition-colors duration-200 whitespace-nowrap shrink-0 ${enquireBtnClass}`}
             >
               Enquire
             </Link>
@@ -159,7 +164,7 @@ export function SiteHeader() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className={`md:hidden inline-flex items-center justify-center w-10 h-10 transition-colors cursor-pointer ${
+              className={`md:hidden inline-flex items-center justify-center w-11 h-11 transition-colors cursor-pointer ${
                 isOverHero || isOverDarkBand
                   ? 'text-[#FAF8F4] hover:bg-[#FAF8F4]/12'
                   : theme === 'dark'
@@ -181,7 +186,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
-              className={`md:hidden border-b px-5 py-6 flex flex-col gap-1 shadow-lg ${
+              className={`md:hidden border-b px-5 py-5 max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain flex flex-col gap-1 shadow-lg ${
                 theme === 'dark'
                   ? 'bg-[#161618] text-[#F0EDE6] border-[#F0EDE6]/14'
                   : 'bg-[#FAF8F4] text-[#231F1B] border-[#231F1B]/12'

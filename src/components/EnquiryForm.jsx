@@ -12,7 +12,7 @@ import {
 } from '../lib/validation.js';
 
 const INPUT_CLASS =
-  'w-full border border-[#231F1B]/18 bg-[#FAF8F4] px-4 py-3 text-sm text-[#231F1B] placeholder:text-[#7D7469] focus:border-[#8C6B4A] focus:bg-[#FFFFFF] focus:outline-none transition-colors min-h-[46px]';
+  'w-full border border-[#231F1B]/18 bg-[#FAF8F4] px-4 py-3 text-base sm:text-sm text-[#231F1B] placeholder:text-[#7D7469] focus:border-[#8C6B4A] focus:bg-[#FFFFFF] focus:outline-none transition-colors min-h-[46px]';
 
 const CATEGORY_GUIDANCE = {
   'Construction Enquiry':

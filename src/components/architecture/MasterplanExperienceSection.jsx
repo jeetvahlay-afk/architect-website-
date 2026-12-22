@@ -120,8 +120,8 @@ export function MasterplanExperienceSection() {
             />
           </div>
 
-          {/* Right Spatial Relationship Inspector & Aerial Reference */}
-          <div className="xl:col-span-4 space-y-6">
+          {/* Right Spatial Relationship Inspector & Aerial Reference (Side-by-side on Tablet) */}
+          <div className="xl:col-span-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-6 items-start">
             <div className="border border-[#231F1B]/14 bg-[#EFEBE3] p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-[#231F1B]/12 pb-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8C6B4A]">

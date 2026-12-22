@@ -96,7 +96,7 @@ export function SiteFooter() {
         <EditorialReveal y={36} className="py-10 sm:py-14">
           <Link
             to="/"
-            className="block font-display text-[clamp(3.6rem,12.5vw,11rem)] leading-[0.86] font-light tracking-[-0.03em] text-[#231F1B] hover:text-[#8C6B4A] transition-colors select-none"
+            className="block font-display text-[clamp(2.75rem,11.5vw,10.5rem)] leading-[0.88] font-light tracking-[-0.03em] text-[#231F1B] hover:text-[#8C6B4A] transition-colors select-none"
           >
             {SITE_CONFIG.brandName}
           </Link>

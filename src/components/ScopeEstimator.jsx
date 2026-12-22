@@ -87,7 +87,7 @@ export function ScopeEstimator() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setDiscipline(item)}
-                      className={`px-4 py-3 text-xs font-semibold border transition-colors text-left cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[44px] px-4 py-3 text-xs font-semibold border transition-colors text-left cursor-pointer sm:whitespace-nowrap ${
                         active
                           ? 'bg-[#231F1B] text-[#FAF8F4] border-[#231F1B]'
                           : 'bg-[#FFFFFF] text-[#231F1B] border-[#231F1B]/14 hover:border-[#8C6B4A]'
@@ -111,7 +111,7 @@ export function ScopeEstimator() {
                 id="estimator-typology"
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
-                className="w-full border border-[#231F1B]/16 bg-[#FFFFFF] px-4 py-3 text-sm text-[#231F1B] focus:border-[#8C6B4A] focus:outline-none"
+                className="w-full min-h-[46px] border border-[#231F1B]/16 bg-[#FFFFFF] px-4 py-3 text-base sm:text-sm text-[#231F1B] focus:border-[#8C6B4A] focus:outline-none"
               >
                 {ESTIMATOR_PROJECT_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -191,7 +191,7 @@ export function ScopeEstimator() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSiteComplexity(site)}
-                      className={`px-3 py-2.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[44px] px-3 py-2.5 text-xs font-medium border transition-colors cursor-pointer sm:whitespace-nowrap ${
                         active
                           ? 'bg-[#231F1B] text-[#FAF8F4] border-[#231F1B]'
                           : 'bg-[#FFFFFF] text-[#231F1B] border-[#231F1B]/14 hover:border-[#8C6B4A]'
