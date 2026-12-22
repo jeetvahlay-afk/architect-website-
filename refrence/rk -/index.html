@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RK Architect — Construction, Architecture &amp; Interior Design</title>
+    <meta
+      name="description"
+      content="Explore RK Architect: a construction-first architectural platform with interactive 3D visualizations, portfolio architecture, and project enquiry workflows."
+    />
+    <meta property="og:title" content="RK Architect — Construction, Architecture &amp; Interior Design" />
+    <meta
+      property="og:description"
+      content="Explore RK Architect: a construction-first architectural platform with interactive 3D visualizations, portfolio architecture, and project enquiry workflows."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RK Architect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RK Architect — Construction, Architecture &amp; Interior Design" />
+    <meta
+      name="twitter:description"
+      content="Construction-first architectural practice platform with interactive 3D building stage exploration and project enquiry workflows."
+    />
+    <meta name="theme-color" content="#FAF8F4" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rk-architect-theme');
+          var theme = t === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#111210' : '#FAF8F4');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/hero_monumental_travertine.jpg"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RK Architect",
+        "description": "Construction-first architectural practice platform spanning Construction, Architecture, and Interior Design.",
+        "knowsAbout": [
+          "Construction",
+          "Architectural Design",
+          "Interior Design",
+          "Turnkey Execution"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

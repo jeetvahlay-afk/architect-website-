@@ -1,26 +1,16 @@
-# RK Architect
+# React + Vite
 
-Local React + JavaScript web application for **RK Architect**, featuring interactive 3D construction stage visualization (Three.js), architectural portfolio filtering, a scope & timeline estimator, and an Express enquiry API.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Prerequisites
+Currently, two official plugins are available:
 
-- Node.js (v20+ recommended)
-- npm
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Run Locally
+## React Compiler
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server (Express API + Vite middleware on `http://localhost:3000`):
-   ```bash
-   npm run dev
-   ```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Available Scripts
+## Expanding the Oxlint configuration
 
-- `npm run dev` — Start local development server on `http://localhost:3000`
-- `npm run build` — Build production client bundle into `dist/`
-- `npm start` — Run production Express server serving `dist/`
-- `npm test` — Run unit tests with Node's built-in test runner
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

@@ -1,0 +1,81 @@
+/* Tablet */
+@media (max-width: 1199px) {
+  .services-inner, .journal-head { margin-left: 0; }
+  .about { grid-template-columns: 120px minmax(0, 1fr) 120px; }
+  .about-text { padding: 0 20px; }
+  .contact { grid-template-columns: 320px minmax(0, 1fr); gap: 40px; }
+  .contact-right h2 { white-space: normal; }
+  .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1024px) {
+  .projects-head { width: 150px; margin-right: 20px; }
+  .project-info { width: max(100%, 220px); }
+}
+
+/* Mobile / small tablet: projects become a stacked list */
+@media (max-width: 809px) {
+  :root { --k-pad: 20px; }
+  .ceiling-intro-overlay { flex-direction: column; align-items: flex-start; gap: 18px; bottom: 24px; }
+  .ceiling-intro-heading { font-size: clamp(28px, 8.5vw, 42px); }
+  .ceiling-intro-desc { font-size: 13.5px; }
+  .ceiling-band-inner { flex-direction: column-reverse; align-items: flex-start; justify-content: center; gap: 10px; padding: 14px var(--k-pad) 22px; }
+  .ceiling-band-kicker { font-size: 9px; letter-spacing: 0.14em; }
+  .ceiling-title { font-size: clamp(32px, 11vw, 56px); }
+  .korda button.ceiling-scroll-cue,
+  .korda button.ceiling-intro-cta { font-size: 10px; padding: 9px 16px; }
+
+  .projects { min-height: 0; }
+  .projects-head { width: 100%; margin-right: 0; margin-bottom: 32px; }
+  .projects-sticky { position: static; height: auto; min-height: 0; padding: 80px var(--k-pad); flex-direction: column; align-items: flex-start; }
+  .projects-strip { flex-direction: column; height: auto; gap: 56px; }
+  .project, .project.is-active { flex: none; width: 100%; }
+  .project-media img, .project-media video { filter: none; }
+  .corner { display: none; }
+  .project-info { position: static; opacity: 1; width: 100%; margin-top: 16px; max-width: none; text-align: left; }
+  .project:nth-last-child(-n+2) .project-info { text-align: left; }
+  .project:nth-last-child(-n+2) .project-meta { justify-content: flex-start; }
+  .project-info h3 { text-transform: none; font-size: 18px; color: var(--k-white); }
+  .project-desc { display: none; }
+  .project-meta { display: flex; gap: 10px; margin-top: 8px; font-size: 14px; color: #a3a3a3; }
+
+  .services { padding: 64px var(--k-pad); }
+  .services-inner > * { min-width: 0; }
+  .service-body-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .service-body-inner img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+
+  .about { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 64px var(--k-pad); gap: 36px; }
+  .about-col { min-height: 0; height: 180px; -webkit-mask-image: none; mask-image: none; }
+  .about-col.down { display: none; }
+  .about-track { position: static; flex-direction: row; width: max-content; animation-name: kLeft; }
+  .about-track img { width: 180px; height: 180px; }
+  .about-text { order: -1; padding: 0; }
+  .about-text h4 { font-size: 18px; }
+
+  .journal { padding: 64px var(--k-pad); }
+  .journal-head { margin-bottom: 32px; }
+  .journal-grid { grid-template-columns: 1fr; }
+  .article h3 { margin-top: 32px; }
+
+  .contact { display: flex; flex-direction: column-reverse; padding: 64px var(--k-pad); gap: 48px; }
+  .contact-left { padding-top: 0; }
+  .contact-arrow { display: none; }
+  .contact-right h2 { font-size: var(--section-title-size); }
+
+  .site-footer { padding: 56px var(--k-pad) 36px; gap: 40px; }
+}
+
+@media (max-width: 480px) {
+  .ceiling-intro-actions { width: 100%; }
+  .korda button.ceiling-scroll-cue,
+  .korda button.ceiling-intro-cta { flex: 1 1 auto; justify-content: center; }
+  .ceiling-band-meta { flex-wrap: wrap; gap: 10px; }
+}
+@media (max-height: 580px) {
+  .ceiling-intro-desc { display: none; }
+  .ceiling-intro-overlay { bottom: 18px; }
+  .ceiling-band-kicker { display: none; }
+  .ceiling-band-inner { padding: 12px var(--k-pad) 16px; }
+  .ceiling-title { font-size: clamp(28px, 9dvh, 48px); }
+}
+@keyframes kLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }

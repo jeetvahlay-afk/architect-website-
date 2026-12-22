@@ -1,84 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  resolveEnquiryCategory,
-  sanitizeEnquiryText,
-  validateEnquiryPayload,
-} from './validation.js';
+import { EMPTY_CONTACT_FORM, isValidEmail, validateContactForm } from './validation.js';
+import { clamp, lut } from './heroMath.js';
 
-function validPayload() {
-  return {
-    fullName: 'Aarav Mehta',
-    email: 'aarav.mehta@example.com',
-    phone: '+91 98200 11223',
-    category: 'Construction Enquiry',
-    location: 'Mumbai',
-    budget: 'To be discussed',
-    requirements: 'Ground-plus-three reinforced concrete commercial office build.',
-    message: 'Requesting initial feasibility consultation.',
-    website: '',
-  };
-}
-
-test('accepts a valid enquiry payload with no errors', () => {
-  const result = validateEnquiryPayload(validPayload());
-  assert.equal(result.isValid, true);
-  assert.deepEqual(result.errors, {});
+test('isValidEmail accepts clean studio emails and rejects malformed input', () => {
+  assert.equal(isValidEmail('studio@fkarchitects.in'), true);
+  assert.equal(isValidEmail('  client@domain.com  '), true);
+  assert.equal(isValidEmail('invalid-email'), false);
+  assert.equal(isValidEmail('missing@tld'), false);
+  assert.equal(isValidEmail(''), false);
 });
 
-test('flags missing name, invalid email, missing category, and short requirements', () => {
-  const result = validateEnquiryPayload({
-    ...validPayload(),
-    fullName: 'A',
-    email: 'not-an-email',
-    phone: 'abc-invalid',
-    category: '',
-    requirements: 'Short',
-  });
-
-  assert.equal(result.isValid, false);
-  assert.ok(result.errors.fullName);
-  assert.ok(result.errors.email);
-  assert.ok(result.errors.phone);
-  assert.ok(result.errors.category);
-  assert.ok(result.errors.requirements);
+test('validateContactForm requires trimmed name, valid email, and brief message', () => {
+  assert.equal(validateContactForm(EMPTY_CONTACT_FORM), false);
+  assert.equal(
+    validateContactForm({
+      ...EMPTY_CONTACT_FORM,
+      name: 'Arjun',
+      email: 'arjun@example.com',
+      message: 'Plot consultation in Ahmedabad',
+    }),
+    true
+  );
+  assert.equal(
+    validateContactForm({
+      ...EMPTY_CONTACT_FORM,
+      name: '   ',
+      email: 'arjun@example.com',
+      message: 'Brief',
+    }),
+    false
+  );
 });
 
-test('allows empty optional phone and empty additional message', () => {
-  const result = validateEnquiryPayload({
-    ...validPayload(),
-    phone: '',
-    message: '',
-  });
-  assert.equal(result.isValid, true);
-});
-
-test('sanitizes control characters and enforces maximum length', () => {
-  const cleaned = sanitizeEnquiryText('  Hello\u0000World\nLine 2  ', 12);
-  assert.equal(cleaned, 'HelloWorld\nL');
-});
-
-test('maps discipline query aliases cleanly to valid enquiry categories', () => {
-  assert.equal(resolveEnquiryCategory('Architecture'), 'Architectural Design');
-  assert.equal(resolveEnquiryCategory('Construction'), 'Construction Enquiry');
-  assert.equal(resolveEnquiryCategory('Interior Design'), 'Interior Design');
-  assert.equal(resolveEnquiryCategory('unknown-slug'), 'Construction Enquiry');
-});
-
-test('accepts optional consultation metadata fields while guarding length', () => {
-  const ok = validateEnquiryPayload({
-    ...validPayload(),
-    approximateSize: '4,200 sq ft',
-    projectStage: 'Concept & spatial design',
-    timeline: 'Mid-term planning (3–6 months)',
-    projectReference: 'RKA-S03 · Cantilevered Concrete Pavilion',
-  });
-  assert.equal(ok.isValid, true);
-
-  const tooLong = validateEnquiryPayload({
-    ...validPayload(),
-    approximateSize: 'x'.repeat(90),
-  });
-  assert.equal(tooLong.isValid, false);
-  assert.ok(tooLong.errors.approximateSize);
+test('heroMath clamp and lut interpolate bounds cleanly', () => {
+  assert.equal(clamp(1.5, 0, 1), 1);
+  assert.equal(clamp(-2, 0, 1), 0);
+  assert.equal(lut([0, 10, 20], 0, 0.5), 5);
+  assert.equal(lut([0, 10, 20], 0, 5), 20);
+  assert.equal(lut([0, 10, 20], 2, 1), 0);
 });

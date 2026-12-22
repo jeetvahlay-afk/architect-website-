@@ -1,102 +1,136 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ConstructionStageStudio } from '../components/ConstructionStageStudio.jsx';
-import { PageMeta } from '../components/PageMeta.jsx';
-import { SubSectionShell } from '../components/SubSectionShell.jsx';
-import { ConstructionEnquirySection } from '../components/construction/ConstructionEnquirySection.jsx';
-import { ConstructionIntroHero } from '../components/construction/ConstructionIntroHero.jsx';
-import { ConstructionMethodologySection } from '../components/construction/ConstructionMethodologySection.jsx';
-import { ConstructionProjectsSection } from '../components/construction/ConstructionProjectsSection.jsx';
-import { EnvelopeMaterialsSection } from '../components/construction/EnvelopeMaterialsSection.jsx';
-import { QualityExecutionSection } from '../components/construction/QualityExecutionSection.jsx';
-import { StructuralSystemsSection } from '../components/construction/StructuralSystemsSection.jsx';
-import { TechnicalDrawingsSection } from '../components/construction/TechnicalDrawingsSection.jsx';
-import { SUBSECTION_GROUPS } from '../data/siteConfig.js';
+import { useState } from 'react';
+import { CONSTRUCTION_CONTENT } from '../data/divisions.js';
+import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
+import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
+import '../styles/divisions.css';
 
-const META_BY_SECTION = {
-  overview: {
-    title: 'Construction Overview & Studies',
-    description:
-      'Design-to-site construction philosophy, structural execution scope, and selected construction studies at RK Architect.',
-    path: '/construction',
-  },
-  '3d-assembly': {
-    title: 'Interactive 3D Building Assembly',
-    description:
-      'Inspect RK Architect’s interactive 5-stage 3D construction assembly with exploded views and element focus.',
-    path: '/construction/3d-assembly',
-  },
-  systems: {
-    title: 'Structural Systems & Methodology',
-    description:
-      'Substructure foundations, reinforced concrete shear cores, hybrid steel framing, and 8-stage execution sequence.',
-    path: '/construction/systems',
-  },
-  materials: {
-    title: 'Building Envelope & Materials',
-    description:
-      'Concrete, steel, natural stone, glass curtain walls, waterproofing, and thermal facade detailing.',
-    path: '/construction/materials',
-  },
-  drawings: {
-    title: 'Technical Drawings & Quality Governance',
-    description:
-      'Zoomable schematic construction drawings, site inspection tolerances, and consultation initiation.',
-    path: '/construction/drawings',
-  },
-};
-
-export function ConstructionPage({ section = 'overview' }) {
-  const [stageId, setStageId] = useState(2);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (section === 'overview' && location.hash === '#construction-visualizer') {
-      navigate('/construction/3d-assembly', { replace: true });
-    }
-  }, [section, location.hash, navigate]);
-
-  const meta = META_BY_SECTION[section] ?? META_BY_SECTION.overview;
+/**
+ * Construction division page: technical hero, interactive 5-stage build sequence,
+ * craft & structural systems matrix, and selected construction studies.
+ */
+export function ConstructionPage() {
+  const [activeStage, setActiveStage] = useState(0);
+  const current = CONSTRUCTION_CONTENT.stages[activeStage];
 
   return (
-    <>
-      <PageMeta title={meta.title} description={meta.description} path={meta.path} />
+    <div className="korda">
+      <section className="div-hero-dark discipline-hero is-dark" aria-label="Construction Division">
+        <div className="div-hero-grid">
+          <Reveal>
+            <h1 className="div-hero-h1">{CONSTRUCTION_CONTENT.title}</h1>
+            <p className="div-hero-lead">{CONSTRUCTION_CONTENT.lead}</p>
+          </Reveal>
 
-      <SubSectionShell
-        groupLabel={SUBSECTION_GROUPS.construction.label}
-        subItems={SUBSECTION_GROUPS.construction.items}
-        currentPath={meta.path}
-        tone="dark"
-      >
-        {section === 'overview' && (
-          <>
-            <ConstructionIntroHero />
-            <ConstructionProjectsSection />
-          </>
-        )}
+          <Reveal delay={0.08}>
+            <div className="div-hero-plate">
+              <img
+                src={CONSTRUCTION_CONTENT.heroImage}
+                alt={CONSTRUCTION_CONTENT.heroAlt}
+              />
+            </div>
+          </Reveal>
+        </div>
 
-        {section === '3d-assembly' && (
-          <ConstructionStageStudio stageId={stageId} onStageChange={setStageId} />
-        )}
+        <div className="div-metrics-strip">
+          {CONSTRUCTION_CONTENT.metrics.map((m) => (
+            <div key={m.label}>
+              <p className="div-metric-label">{m.label}</p>
+              <p className="div-metric-val">{m.value}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        {section === 'systems' && (
-          <>
-            <StructuralSystemsSection />
-            <ConstructionMethodologySection />
-          </>
-        )}
+      <section className="div-section" aria-label="Construction Sequencing">
+        <div className="div-inner">
+          <Reveal>
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">Five-Stage Site Progression.</h2>
+              </div>
+              <p className="div-subtitle">
+                Every structural pour, envelope seal, and MEP rough-in passes documented hold-point inspections before the next trade mobilizes.
+              </p>
+            </div>
+          </Reveal>
 
-        {section === 'materials' && <EnvelopeMaterialsSection />}
+          <div className="div-interactive-grid">
+            <div className="div-selector-list" role="tablist" aria-label="Construction Stages">
+              {CONSTRUCTION_CONTENT.stages.map((stage, idx) => {
+                const active = idx === activeStage;
+                return (
+                  <button
+                    key={stage.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`div-selector-btn ${active ? 'is-active' : ''}`}
+                    onClick={() => setActiveStage(idx)}
+                  >
+                    <span className="div-selector-num">{stage.num}</span>
+                    <div>
+                      <span className="div-selector-title">{stage.title}</span>
+                      {active && <p className="div-selector-detail">{stage.summary}</p>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-        {section === 'drawings' && (
-          <>
-            <TechnicalDrawingsSection />
-            <QualityExecutionSection />
-            <ConstructionEnquirySection />
-          </>
-        )}
-      </SubSectionShell>
-    </>
+            <div className="div-detail-card" role="tabpanel">
+              <div className="div-detail-media">
+                <img src={current.image} alt={current.title} />
+              </div>
+              <div className="div-detail-body">
+                <p className="div-detail-meta">
+                  Stage {current.num} &middot; {current.deliverable}
+                </p>
+                <p className="div-detail-note">
+                  <strong>QA Hold Point:</strong> {current.qaGate}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="div-section is-tinted" aria-label="Structural Systems and Craft">
+        <div className="div-inner">
+          <Reveal>
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">Built Precision on Site.</h2>
+              </div>
+              <p className="div-subtitle">
+                Architectural intent survives only when formwork tolerances, waterproofing details, and structural steel joints are engineered together.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="div-matrix-grid">
+            {CONSTRUCTION_CONTENT.systems.map((sys) => (
+              <div key={sys.title} className="div-matrix-cell">
+                <h3>{sys.title}</h3>
+                <p>{sys.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <DivisionGallerySection
+        divisionSlug="construction"
+        title="Construction & Site Gallery."
+        subtitle="Selected RCC framing, steelwork, envelope cladding, and site execution studies."
+        items={CONSTRUCTION_CONTENT.gallery}
+        surface="light"
+      />
+
+      <DivisionCtaBand
+        title="Plan your turnkey civil build."
+        subtitle="Share structural drawings, plot dimensions, or target mobilization dates with our site engineering desk."
+      />
+    </div>
   );
 }

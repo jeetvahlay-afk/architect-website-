@@ -1,0 +1,436 @@
+/* Split-Reveal Architectural Ceiling Hero */
+.ceiling-track {
+  position: relative;
+  width: 100%;
+  height: 240vh;
+  height: 240dvh;
+  background: #0b0b0c;
+}
+
+.ceiling-track.is-page {
+  height: 175vh;
+  height: 175dvh;
+}
+
+.ceiling-track.is-page .ceiling-hero,
+.ceiling-track.is-page .ceiling-half {
+  background: #0e1013;
+}
+
+.ceiling-track.is-page .ceiling-half img {
+  filter: brightness(0.76) contrast(1.06);
+}
+
+.ceiling-hero {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: var(--k-white);
+}
+
+.ceiling-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 180px;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 10, 14, 0.44) 0%,
+    rgba(8, 10, 14, 0.14) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ceiling-world {
+  display: none;
+}
+
+.ceiling-world.on {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.korda .ceiling-world img {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  object-fit: fill;
+}
+
+.ceiling-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ceiling-layers canvas.gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ceiling-piece2d {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+}
+
+.ceiling-piece2d canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ceiling-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #0b0b0c;
+  z-index: 4;
+  will-change: transform;
+}
+
+.ceiling-half.l {
+  left: 0;
+}
+
+.ceiling-half.r {
+  right: 0;
+}
+
+.korda .ceiling-half img {
+  position: absolute;
+  max-width: none;
+  display: block;
+  object-fit: fill;
+}
+
+.ceiling-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  background: #0b0b0c center top / cover no-repeat;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  will-change: transform;
+  transform: translate3d(0, 110vh, 0);
+}
+
+.ceiling-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(11, 11, 12, 0.82) 0%,
+    rgba(11, 11, 12, 0.56) 55%,
+    rgba(11, 11, 12, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.ceiling-band-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 20px var(--k-pad) 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ceiling-band-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ceiling-band-kicker {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(191, 219, 254, 0.92);
+}
+
+.korda button.ceiling-band-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.korda button.ceiling-band-cta:hover {
+  background: var(--fk-blue);
+  border-color: rgba(191, 219, 254, 0.65);
+  transform: translateY(-1px);
+}
+
+.korda button.ceiling-band-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--k-ease);
+}
+
+.korda button.ceiling-band-cta:hover svg {
+  transform: translateY(3px);
+}
+
+.ceiling-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, min(8.2dvh, 6vw), 72px);
+  font-weight: 700;
+  line-height: 0.92;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 0 28px rgba(37, 99, 235, 0.35),
+    0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.korda button.ceiling-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: rgba(2, 5, 69, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(191, 219, 254, 0.32);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 3, 146, 0.28);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.korda button.ceiling-scroll-cue:hover {
+  background: rgba(0, 3, 146, 0.88);
+  border-color: rgba(191, 219, 254, 0.6);
+  transform: translateY(-2px);
+}
+
+.korda button.ceiling-scroll-cue svg {
+  width: 14px;
+  height: 14px;
+  animation: ceilingCueBounce 2s ease-in-out infinite;
+}
+
+.ceiling-bottom-vignette {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(
+    to top,
+    rgba(8, 10, 14, 0.76) 0%,
+    rgba(8, 10, 14, 0.36) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ceiling-intro-overlay {
+  position: absolute;
+  inset: auto 0 clamp(28px, 5dvh, 52px) 0;
+  z-index: 2;
+  padding: 0 var(--k-pad);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 32px;
+  opacity: 0;
+}
+
+.ceiling-intro-copy {
+  max-width: 460px;
+}
+
+.ceiling-intro-eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fk-blue-ice);
+}
+
+.ceiling-intro-heading {
+  margin-top: 10px;
+  font-family: var(--font-heading);
+  font-size: var(--section-title-size);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ceiling-intro-desc {
+  margin-top: 12px;
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ceiling-intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.korda button.ceiling-intro-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background: rgba(0, 3, 146, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(147, 197, 253, 0.52);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.korda button.ceiling-intro-cta:hover {
+  background: var(--fk-blue);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.korda button.ceiling-intro-cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes ceilingCueBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (max-width: 809px) {
+  .ceiling-intro-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    bottom: 24px;
+  }
+  .ceiling-intro-heading {
+    font-size: clamp(28px, 8.5vw, 42px);
+  }
+  .ceiling-intro-desc {
+    font-size: 13.5px;
+  }
+  .ceiling-band-inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px var(--k-pad) 22px;
+  }
+  .ceiling-band-kicker {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .ceiling-title {
+    font-size: clamp(32px, 11vw, 56px);
+  }
+  .korda button.ceiling-scroll-cue,
+  .korda button.ceiling-intro-cta {
+    font-size: 10px;
+    padding: 9px 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media (max-width: 480px) {
+  .ceiling-intro-actions {
+    width: 100%;
+  }
+  .korda button.ceiling-scroll-cue,
+  .korda button.ceiling-intro-cta {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .ceiling-band-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-height: 580px) {
+  .ceiling-intro-desc {
+    display: none;
+  }
+  .ceiling-intro-overlay {
+    bottom: 18px;
+  }
+  .ceiling-band-kicker {
+    display: none;
+  }
+  .ceiling-band-inner {
+    padding: 12px var(--k-pad) 16px;
+  }
+  .ceiling-title {
+    font-size: clamp(28px, 9dvh, 48px);
+  }
+}

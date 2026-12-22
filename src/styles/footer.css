@@ -1,0 +1,260 @@
+/* RK-Inspired Editorial Footer in FK Architects Blueprint Cobalt Palette */
+.site-footer {
+  background-color: var(--k-white);
+  color: var(--k-black);
+  border-top: 1px solid var(--k-line-light);
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.rk-footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--k-pad) 40px;
+}
+
+.rk-footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 0.85fr 0.85fr 1.2fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding-bottom: 48px;
+}
+
+.rk-footer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fk-blue);
+  margin-bottom: 14px;
+}
+
+.rk-footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--fk-blue);
+}
+
+.rk-footer-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--k-grey);
+  max-width: 360px;
+}
+
+.rk-footer-col-title {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-grey-2);
+  margin-bottom: 14px !important;
+}
+
+.rk-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rk-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--k-black);
+  transition: color 0.25s ease;
+}
+
+.rk-footer-link-rule {
+  width: 0;
+  height: 1px;
+  background: var(--fk-blue);
+  transition: width 0.3s var(--k-ease);
+}
+
+.rk-footer-link-label {
+  transition: transform 0.3s var(--k-ease);
+}
+
+.rk-footer-link:hover {
+  color: var(--fk-blue);
+}
+
+.rk-footer-link:hover .rk-footer-link-rule {
+  width: 14px;
+}
+
+.rk-footer-link:hover .rk-footer-link-label {
+  transform: translateX(2px);
+}
+
+.rk-footer-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rk-footer-direct {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--k-black);
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.rk-footer-direct:hover {
+  color: var(--fk-blue);
+}
+
+.rk-footer-hours {
+  font-size: 13px;
+  color: var(--k-grey);
+}
+
+.rk-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rk-footer-social-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--k-line-light);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--k-black);
+  transition: all 0.22s ease;
+}
+
+.rk-footer-social-icon-btn:hover {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.rk-footer-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--k-line-light);
+}
+
+/* Balanced, non-oversized Wordmark Band */
+.rk-footer-wordmark-band {
+  position: relative;
+  padding: 28px 0;
+  overflow: hidden;
+}
+
+.rk-footer-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.rk-footer-wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--k-black);
+  transition: color 0.3s ease;
+}
+
+.rk-footer-wordmark:hover {
+  color: var(--fk-blue);
+}
+
+.rk-footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--k-grey);
+}
+
+.rk-footer-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.rk-footer-bottom-link {
+  font-size: 12.5px;
+  color: var(--k-grey);
+  transition: color 0.2s ease;
+}
+
+.rk-footer-bottom-link:hover {
+  color: var(--fk-blue);
+}
+
+.korda button.rk-footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--k-line-light);
+  border-radius: 9999px;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-black);
+  transition: all 0.22s ease;
+}
+
+.korda button.rk-footer-top-btn:hover {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .rk-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rk-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 32px;
+  }
+  .rk-footer-wordmark-band {
+    padding: 20px 0;
+  }
+  .rk-footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}

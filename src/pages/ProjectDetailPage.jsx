@@ -1,112 +1,182 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
-import { LightboxModal } from '../components/LightboxModal.jsx';
-import { PageMeta } from '../components/PageMeta.jsx';
-import { ProjectChapterNavigation } from '../components/projectDetail/ProjectChapterNavigation.jsx';
-import { ProjectDrawingsSection } from '../components/projectDetail/ProjectDrawingsSection.jsx';
-import { ProjectHeroSection } from '../components/projectDetail/ProjectHeroSection.jsx';
-import { ProjectMaterialsDetailsSection } from '../components/projectDetail/ProjectMaterialsDetailsSection.jsx';
-import { ProjectOverviewSection } from '../components/projectDetail/ProjectOverviewSection.jsx';
-import { ProjectPhotographySequence } from '../components/projectDetail/ProjectPhotographySequence.jsx';
-import { PROJECTS_CATALOG } from '../data/projects.js';
-import { findAdjacentProjects, findRelatedProjects } from '../lib/portfolio.js';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { PROJECTS } from '../data/projects.js';
+import { findDivisionStudy, getGalleryStudyHref } from '../data/divisions.js';
+import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
+import '../styles/divisions.css';
 
+/**
+ * Unified detail page for both /projects/:slug and /studies/:division/:slug,
+ * displaying full-bleed imagery, verified specs, and 3 recommended works.
+ */
 export function ProjectDetailPage() {
-  const { slug } = useParams();
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const { division, slug } = useParams();
 
   useEffect(() => {
-    setLightboxIndex(null);
-  }, [slug]);
+    window.scrollTo(0, 0);
+  }, [division, slug]);
 
-  const project = PROJECTS_CATALOG.find((item) => item.slug === slug);
+  const projectMatch = !division ? PROJECTS.find((p) => p.slug === slug) : null;
+  const studyMatch = division ? findDivisionStudy(division, slug) : null;
 
-  if (!project) {
+  if (!projectMatch && !studyMatch) {
     return (
-      <>
-        <PageMeta
-          title="Study Not Found"
-          description="The requested project study could not be located in the RK Architect archive."
-          path={`/projects/${slug ?? ''}`}
-        />
-        <section className="pt-[128px] pb-24 bg-[#FAF8F4] text-[#231F1B] min-h-[75vh]">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B4A] font-semibold">
-              Archive Record Unavailable
+      <div className="korda">
+        <section className="div-hero-light" aria-label="Study Not Found">
+          <div className="div-inner">
+            <h1 className="div-hero-h1" style={{ marginTop: 0 }}>
+              Project not found.
+            </h1>
+            <p className="div-hero-lead">
+              The requested project record is unavailable or has been moved.
             </p>
-            <h1 className="font-display text-4xl sm:text-6xl text-[#231F1B]">Study Not Found</h1>
-            <p className="text-base text-[#524B43] max-w-xl leading-relaxed">
-              The requested study could not be found in the current RK Architect archive. Return to the index to explore published studio studies.
-            </p>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 bg-[#231F1B] text-[#FAF8F4] px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#8C6B4A] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              Return to Projects Archive
-            </Link>
+            <div style={{ marginTop: 28 }}>
+              <Link to="/projects" className="div-btn-primary">
+                <ArrowLeft size={14} strokeWidth={2} />
+                <span>Back to Projects</span>
+              </Link>
+            </div>
           </div>
         </section>
-      </>
+      </div>
     );
   }
 
-  const rawGallery =
-    Array.isArray(project.gallery) && project.gallery.length > 0
-      ? project.gallery
-      : [{ src: project.imageSrc, alt: project.imageAlt, caption: project.summary }];
+  const isStudy = Boolean(studyMatch);
+  const backTo = isStudy ? `/${studyMatch.divisionSlug}` : '/projects';
+  const backLabel = isStudy ? `Back to ${studyMatch.divisionLabel}` : 'All Projects';
 
-  const seenSrcs = new Set();
-  const gallery = rawGallery.filter((item) => {
-    if (!item?.src || seenSrcs.has(item.src)) {
-      return false;
-    }
-    seenSrcs.add(item.src);
-    return true;
-  });
+  const title = isStudy ? studyMatch.item.title : projectMatch.name;
+  const subtitle = isStudy
+    ? `${studyMatch.divisionLabel} Study`
+    : projectMatch.subtitle;
+  const heroImage = isStudy ? studyMatch.item.src : projectMatch.image;
+  const desc = isStudy
+    ? `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
+    : projectMatch.desc;
 
-  const heroCaption =
-    gallery[0]?.caption ??
-    `${project.title} — ${project.typology || project.category} study (${project.status}).`;
+  const specs = isStudy
+    ? [
+        { label: 'Location', value: studyMatch.item.location },
+        { label: 'Discipline', value: studyMatch.divisionLabel },
+        { label: 'Studio', value: 'FK Architects' },
+      ]
+    : [
+        { label: 'Location', value: projectMatch.location },
+        { label: 'Year', value: projectMatch.year },
+        { label: 'Built Area', value: projectMatch.size },
+        { label: 'Disciplines', value: projectMatch.categories.join(' · ') },
+        { label: 'Project Code', value: projectMatch.code },
+      ];
 
-  const related = findRelatedProjects(PROJECTS_CATALOG, project.slug, 2);
-  const adjacent = findAdjacentProjects(PROJECTS_CATALOG, project.slug);
+  const recommended = isStudy
+    ? studyMatch.related.map((item) => ({
+        key: item.title,
+        to: getGalleryStudyHref(studyMatch.divisionSlug, item),
+        image: item.src,
+        title: item.title,
+        meta: item.location,
+        alt: `${item.title} — ${item.location}`,
+      }))
+    : PROJECTS.filter((p) => p.slug !== projectMatch.slug)
+        .sort((a, b) => {
+          const aMatch = a.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;
+          const bMatch = b.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;
+          return bMatch - aMatch;
+        })
+        .slice(0, 3)
+        .map((item) => ({
+          key: item.slug,
+          to: `/projects/${item.slug}`,
+          image: item.image,
+          title: item.name,
+          meta: `${item.year} · ${item.location}`,
+          alt: `${item.name} — ${item.subtitle}`,
+        }));
 
   return (
-    <>
-      <PageMeta
-        title={project.title}
-        description={project.summary}
-        path={`/projects/${project.slug}`}
+    <div className="korda">
+      <section className="div-hero-light" aria-label={title}>
+        <div className="div-inner">
+          <Link to={backTo} className="proj-back-link">
+            <ArrowLeft size={14} strokeWidth={1.9} />
+            <span>{backLabel}</span>
+          </Link>
+
+          <div className="proj-detail-head">
+            <h1 className="div-hero-h1" style={{ marginTop: 0 }}>
+              {title}
+            </h1>
+            <p className="div-hero-lead" style={{ marginTop: 0 }}>
+              {subtitle}
+            </p>
+          </div>
+
+          <div className="proj-detail-hero-plate">
+            <img src={heroImage} alt={`${title} — ${subtitle}`} />
+          </div>
+
+          <div className="proj-detail-grid">
+            <div className="proj-detail-narrative">
+              <h2 className="div-title">Overview.</h2>
+              <p className="proj-detail-desc">{desc}</p>
+            </div>
+
+            <dl className="proj-detail-specs">
+              {specs.map((spec) => (
+                <div key={spec.label} className="proj-spec-row">
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="div-section" aria-label="Recommended Projects">
+        <div className="div-inner">
+          <div className="div-head">
+            <div>
+              <h2 className="div-title">Recommended Projects.</h2>
+            </div>
+            <p className="div-subtitle">
+              Additional built studies across residential, interior, and civil construction.
+            </p>
+          </div>
+
+          <div className="div-projects-grid" style={{ marginTop: 32 }}>
+            {recommended.map((item, idx) => (
+              <Reveal key={item.key} delay={idx * 0.05}>
+                <Link
+                  to={item.to}
+                  className="div-project-card"
+                  data-cursor-label="VIEW STUDY"
+                >
+                  <div className="div-project-thumb">
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </div>
+                  <div className="div-project-bar">
+                    <span>View More</span>
+                    <ArrowUpRight size={13} strokeWidth={1.8} />
+                  </div>
+                  <div className="div-project-info">
+                    <h3>{item.title}</h3>
+                    <p className="div-project-meta">{item.meta}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <DivisionCtaBand
+        title="Plan a similar commission."
+        subtitle="Speak with our architects and site engineers about your upcoming project."
       />
-
-      <ProjectHeroSection
-        project={project}
-        heroCaption={heroCaption}
-        onOpenLightbox={(index) => setLightboxIndex(index)}
-      />
-
-      <ProjectOverviewSection project={project} />
-
-      <ProjectPhotographySequence
-        project={project}
-        gallery={gallery}
-        onOpenLightbox={(index) => setLightboxIndex(index)}
-      />
-
-      <ProjectDrawingsSection key={project.slug} project={project} />
-
-      <ProjectMaterialsDetailsSection project={project} />
-
-      <ProjectChapterNavigation project={project} related={related} adjacent={adjacent} />
-
-      <LightboxModal
-        items={gallery}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onSelect={setLightboxIndex}
-      />
-    </>
+    </div>
   );
 }

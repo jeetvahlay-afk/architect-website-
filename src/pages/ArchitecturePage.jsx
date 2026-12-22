@@ -1,94 +1,180 @@
-import { PageMeta } from '../components/PageMeta.jsx';
-import { SubSectionShell } from '../components/SubSectionShell.jsx';
-import { ArchitecturalDrawingLibrary } from '../components/architecture/ArchitecturalDrawingLibrary.jsx';
-import { ArchitecturalTypologiesSection } from '../components/architecture/ArchitecturalTypologiesSection.jsx';
-import { ArchitectureEnquirySection } from '../components/architecture/ArchitectureEnquirySection.jsx';
-import { ArchitectureIntroSection } from '../components/architecture/ArchitectureIntroSection.jsx';
-import { ArchitecturePhilosophySection } from '../components/architecture/ArchitecturePhilosophySection.jsx';
-import { ArchitectureProjectsSection } from '../components/architecture/ArchitectureProjectsSection.jsx';
-import { ConceptToArchitectureSection } from '../components/architecture/ConceptToArchitectureSection.jsx';
-import { EnvironmentalResponseSection } from '../components/architecture/EnvironmentalResponseSection.jsx';
-import { MasterplanExperienceSection } from '../components/architecture/MasterplanExperienceSection.jsx';
-import { SpatialPlanningSection } from '../components/architecture/SpatialPlanningSection.jsx';
-import { SUBSECTION_GROUPS } from '../data/siteConfig.js';
+import { useState } from 'react';
+import { ARCHITECTURE_CONTENT } from '../data/divisions.js';
+import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
+import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
+import '../styles/divisions.css';
 
-const META_BY_SECTION = {
-  overview: {
-    title: 'Architecture Philosophy & Overview',
-    description:
-      'Spatial intelligence, site context, and architectural philosophy at RK Architect.',
-    path: '/architecture',
-  },
-  masterplanning: {
-    title: '3D Masterplanning Study',
-    description:
-      'Interactive 3D architectural site massing, circulation routes, and open space planning.',
-    path: '/architecture/masterplanning',
-  },
-  'spatial-planning': {
-    title: 'Concept & Spatial Organization',
-    description:
-      'Design development stages and spatial planning from massing volume to daylight courtyards.',
-    path: '/architecture/spatial-planning',
-  },
-  typologies: {
-    title: 'Typologies & Climate Response',
-    description:
-      'Residential and commercial typologies paired with passive solar orientation and thermal mass.',
-    path: '/architecture/typologies',
-  },
-  drawings: {
-    title: 'Architectural Drawing Library & Studies',
-    description:
-      'Orthographic drawing studies, selected architectural case records, and studio consultation.',
-    path: '/architecture/drawings',
-  },
-};
-
-export function ArchitecturePage({ section = 'overview' }) {
-  const meta = META_BY_SECTION[section] ?? META_BY_SECTION.overview;
+/**
+ * Architecture & Masterplanning page: spatial editorial hero, design philosophy,
+ * 5-step concept-to-architecture sequence, typologies, and drawing comparison.
+ */
+export function ArchitecturePage() {
+  const [activePhase, setActivePhase] = useState(0);
+  const current = ARCHITECTURE_CONTENT.designPhases[activePhase];
 
   return (
-    <>
-      <PageMeta title={meta.title} description={meta.description} path={meta.path} />
+    <div className="korda">
+      <section className="div-hero-light" aria-label="Architecture Division">
+        <div className="div-hero-grid">
+          <Reveal>
+            <h1 className="div-hero-h1">{ARCHITECTURE_CONTENT.title}</h1>
+            <p className="div-hero-lead">{ARCHITECTURE_CONTENT.lead}</p>
+          </Reveal>
 
-      <SubSectionShell
-        groupLabel={SUBSECTION_GROUPS.architecture.label}
-        subItems={SUBSECTION_GROUPS.architecture.items}
-        currentPath={meta.path}
-        tone="light"
-      >
-        {section === 'overview' && (
-          <>
-            <ArchitectureIntroSection />
-            <ArchitecturePhilosophySection />
-          </>
-        )}
+          <Reveal delay={0.08}>
+            <div className="div-hero-plate">
+              <img
+                src={ARCHITECTURE_CONTENT.heroImage}
+                alt={ARCHITECTURE_CONTENT.heroAlt}
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-        {section === 'masterplanning' && <MasterplanExperienceSection />}
+      <section className="div-section is-dark" aria-label="Architectural Philosophy">
+        <div className="div-inner">
+          <Reveal>
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">Climate, Proportion &amp; Structure.</h2>
+              </div>
+              <p className="div-subtitle">
+                Before form is drawn, each commission is studied through solar geometry, prevailing winds, structural rhythm, and human circulation.
+              </p>
+            </div>
+          </Reveal>
 
-        {section === 'spatial-planning' && (
-          <>
-            <ConceptToArchitectureSection />
-            <SpatialPlanningSection />
-          </>
-        )}
+          <div className="div-interactive-grid">
+            <div className="div-hero-plate">
+              <img
+                src={ARCHITECTURE_CONTENT.philosophyImage}
+                alt="Cantilevered limestone and timber residence arranged around courtyard"
+                loading="lazy"
+              />
+            </div>
 
-        {section === 'typologies' && (
-          <>
-            <ArchitecturalTypologiesSection />
-            <EnvironmentalResponseSection />
-          </>
-        )}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              {ARCHITECTURE_CONTENT.philosophy.map((item) => (
+                <div
+                  key={item.num}
+                  style={{
+                    paddingBottom: 18,
+                    borderBottom: '1px solid rgba(147, 197, 253, 0.16)',
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontSize: 'clamp(19px, 1.6vw, 23px)',
+                      fontWeight: 500,
+                      color: '#ffffff',
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    style={{
+                      marginTop: 6,
+                      fontSize: 14.5,
+                      lineHeight: 1.55,
+                      color: '#cbd5e1',
+                    }}
+                  >
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-        {section === 'drawings' && (
-          <>
-            <ArchitecturalDrawingLibrary />
-            <ArchitectureProjectsSection />
-            <ArchitectureEnquirySection />
-          </>
-        )}
-      </SubSectionShell>
-    </>
+      <section className="div-section is-tinted" aria-label="Concept to Architecture">
+        <div className="div-inner">
+          <Reveal>
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">From Brief to Working Drawings.</h2>
+              </div>
+              <p className="div-subtitle">
+                A transparent five-phase architectural workflow bridging initial site analysis, 3D massing, and coordinated GFC documentation.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="div-interactive-grid">
+            <div className="div-selector-list" role="tablist" aria-label="Design Phases">
+              {ARCHITECTURE_CONTENT.designPhases.map((phase, idx) => {
+                const active = idx === activePhase;
+                return (
+                  <button
+                    key={phase.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`div-selector-btn ${active ? 'is-active' : ''}`}
+                    onClick={() => setActivePhase(idx)}
+                  >
+                    <span className="div-selector-num">{phase.num}</span>
+                    <div>
+                      <span className="div-selector-title">{phase.title}</span>
+                      {active && <p className="div-selector-detail">{phase.summary}</p>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="div-detail-card" role="tabpanel">
+              <div className="div-detail-media">
+                <img src={current.image} alt={current.title} />
+              </div>
+              <div className="div-detail-body">
+                <p className="div-detail-meta">Phase {current.num} Deliverable</p>
+                <p className="div-detail-note">{current.output}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="div-section" aria-label="Architectural Typologies">
+        <div className="div-inner">
+          <Reveal>
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">Residential, Commercial &amp; Masterplans.</h2>
+              </div>
+              <p className="div-subtitle">
+                Each typology demands its own spatial hierarchy, structural span logic, and environmental response.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="div-matrix-grid">
+            {ARCHITECTURE_CONTENT.typologies.map((typ) => (
+              <div key={typ.title} className="div-matrix-cell">
+                <h3>{typ.title}</h3>
+                <p>{typ.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <DivisionGallerySection
+        divisionSlug="architecture"
+        title="Architecture & Spatial Gallery."
+        subtitle="Selected residential villas, commercial landmarks, and masterplanning studies."
+        items={ARCHITECTURE_CONTENT.gallery}
+        surface="tinted"
+      />
+
+      <DivisionCtaBand
+        title="Begin a site & feasibility study."
+        subtitle="Share your plot location, local bylaws, or program brief to schedule an initial architectural consultation."
+      />
+    </div>
   );
 }

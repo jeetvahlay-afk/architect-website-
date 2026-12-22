@@ -1,0 +1,355 @@
+/* A restrained extension of the existing KORDA design language. */
+.discipline-cards-section { padding: 64px var(--k-pad); background: var(--k-white); }
+.discipline-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.korda .discipline-card { position: relative; display: block; min-width: 0; height: 540px; overflow: hidden; border-radius: 4px; color: var(--k-white); background: var(--k-card-dark); box-shadow: var(--studio-card-shadow); letter-spacing: 0; }
+.discipline-card > img { position: absolute; inset: 0; transition: transform 1s var(--k-ease); }
+.discipline-card::after { content: ""; position: absolute; inset: 0; background: var(--studio-image-overlay); pointer-events: none; }
+.discipline-card-number { position: absolute; z-index: 1; top: 28px; left: 28px; font-size: 13px; }
+.discipline-card-content { position: absolute; z-index: 1; inset: auto 28px 28px; }
+.discipline-card h2 { font-size: 32px; line-height: 1.1; letter-spacing: 0; transition: transform .55s var(--k-ease); }
+.discipline-card p { max-height: 0; min-height: 0; margin-top: 0; opacity: 0; overflow: hidden; transform: translateY(20px); font-size: 15px; line-height: 1.5; max-width: 340px; transition: max-height .55s var(--k-ease), min-height .55s var(--k-ease), margin-top .55s var(--k-ease), opacity .45s var(--k-ease), transform .55s var(--k-ease); }
+.discipline-card:hover p, .discipline-card:focus-visible p { max-height: 140px; min-height: 84px; margin-top: 20px; opacity: 1; transform: translateY(0); }
+.korda .studio-button { height: 44px; padding: 0 20px; border-radius: 0; background: var(--k-white); color: var(--k-black); border: 1px solid var(--k-white); font-size: 13px; font-weight: 500; letter-spacing: 0; transition: background .3s, color .3s; }
+.korda .studio-button:hover { background: var(--k-card-light); }
+.studio-button svg { transition: transform .4s var(--k-ease); }
+.discipline-card-cta { margin-top: 24px; }
+.discipline-card:hover > img, .discipline-card:focus-visible > img { transform: scale(1.04); }
+.discipline-card:hover svg, .studio-button:hover svg { transform: translate(2px, -2px); }
+.discipline-card:focus-visible, .korda .studio-button:focus-visible { outline: 2px solid var(--k-grey); outline-offset: 5px; }
+
+.discipline-page { letter-spacing: 0; background: var(--k-white); }
+
+.discipline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px var(--k-pad);
+  border-bottom: 1px solid var(--k-line-light);
+  background: #f6f8fd;
+}
+
+.discipline-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid #d5ddf0;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+  transition: all 0.22s ease;
+}
+
+.discipline-nav a:hover {
+  border-color: #000392;
+  color: #000392;
+}
+
+.discipline-nav a[aria-current="page"] {
+  background: #000392;
+  border-color: #000392;
+  color: #ffffff;
+}
+
+.discipline-nav-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #000392;
+}
+
+.discipline-nav a[aria-current="page"] .discipline-nav-num {
+  color: #bfdbfe;
+}
+
+.discipline-intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  padding: 72px var(--k-pad);
+}
+
+.discipline-intro h2,
+.discipline-section-head h2,
+.discipline-contact h2 {
+  font-size: var(--section-title-size);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 760px;
+}
+
+.discipline-intro div > p {
+  margin-top: 20px;
+  color: var(--k-grey);
+  font-size: 16.5px;
+  line-height: 1.65;
+  max-width: 640px;
+}
+
+.discipline-offerings {
+  padding: 84px var(--k-pad);
+  background: #f4f6fc;
+  border-top: 1px solid #dfe5f4;
+  border-bottom: 1px solid #dfe5f4;
+}
+
+.discipline-offerings-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.discipline-offerings-aside {
+  position: sticky;
+  top: 96px;
+}
+
+.discipline-offerings-aside .label {
+  color: #000392;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.discipline-offerings-media {
+  margin: 18px 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #d5ddf0;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(0, 3, 146, 0.08);
+}
+
+.discipline-offerings-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #030638;
+}
+
+.discipline-offerings-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--k-ease);
+}
+
+.discipline-offerings-media:hover .discipline-offerings-img-wrap img {
+  transform: scale(1.04);
+}
+
+.discipline-offerings-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(0, 3, 146, 0.9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.discipline-offerings-media figcaption {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.discipline-offerings-media figcaption strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #030638;
+}
+
+.discipline-offerings-media figcaption span {
+  font-size: 12.5px;
+  color: var(--k-grey);
+}
+
+.discipline-offerings-main h2 {
+  font-size: var(--section-title-size);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.discipline-section-head {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.discipline-offerings-list {
+  margin-left: 0;
+}
+
+.discipline-offerings-list article {
+  display: grid;
+  grid-template-columns: 44px 1fr 1.15fr;
+  align-items: start;
+  gap: 20px;
+  padding: 24px 12px;
+  border-top: 1px solid #d7dfef;
+  border-radius: 8px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.discipline-offerings-list article:last-child {
+  border-bottom: 1px solid #d7dfef;
+}
+
+.discipline-offerings-list article:hover {
+  background: rgba(255, 255, 255, 0.72);
+  transform: translateX(4px);
+}
+
+.discipline-offering-idx {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #000392;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.discipline-offerings-list h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #030638;
+}
+
+.discipline-offerings-list article > p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--k-grey);
+}
+
+.discipline-gallery,
+.discipline-work {
+  padding: 72px var(--k-pad);
+}
+
+.discipline-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.discipline-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.discipline-gallery figure > div {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e4e4df;
+  background: #eaeae5;
+}
+
+.discipline-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--k-ease);
+}
+
+.discipline-gallery figure:hover img {
+  transform: scale(1.035);
+}
+
+.discipline-gallery figcaption {
+  padding-top: 14px;
+}
+
+.discipline-gallery figcaption h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #030638;
+}
+
+.discipline-gallery figcaption p {
+  margin-top: 4px;
+}
+
+.discipline-work {
+  padding-top: 0;
+}
+
+.discipline-contact {
+  padding: 72px var(--k-pad);
+  border-top: 1px solid var(--k-line-light);
+  background: #f6f8fd;
+}
+
+.discipline-contact h2 {
+  margin-top: 16px;
+}
+
+.discipline-contact .studio-button {
+  margin-top: 28px;
+  background: #000392;
+  color: var(--k-white);
+  border-color: #000392;
+  border-radius: 9999px;
+  padding: 0 24px;
+}
+
+.discipline-contact .studio-button:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+@media (max-width: 1199px) {
+  .korda .discipline-card { height: 500px; }
+  .discipline-card-content { left: 20px; right: 20px; bottom: 24px; }
+  .discipline-card h2 { font-size: 26px; }
+  .discipline-card p { font-size: 14px; }
+  .discipline-card:hover p, .discipline-card:focus-visible p { min-height: 112px; }
+  .discipline-intro, .discipline-section-head { grid-template-columns: 1fr 3fr; }
+  .discipline-offerings-layout { grid-template-columns: 1fr 2fr; gap: 32px; }
+  .discipline-offerings-list { margin-left: 0; }
+}
+
+@media (max-width: 809px) {
+  .discipline-cards-section { padding: 40px var(--k-pad); }
+  .discipline-cards-grid { grid-template-columns: 1fr; gap: 16px; }
+  .korda .discipline-card { height: 480px; }
+  .discipline-card h2 { font-size: 32px; }
+  .discipline-card p { max-height: none; min-height: 0; margin-top: 16px; opacity: 1; transform: none; font-size: 15px; }
+  .discipline-card-content { inset: auto 24px 28px; }
+  .discipline-nav { padding: 16px var(--k-pad); gap: 8px; }
+  .discipline-intro, .discipline-section-head, .discipline-offerings-layout { grid-template-columns: 1fr; gap: 22px; }
+  .discipline-offerings-aside { position: static; }
+  .discipline-offerings-main h2 { margin-bottom: 24px; }
+  .discipline-intro, .discipline-offerings, .discipline-gallery, .discipline-contact { padding: 52px var(--k-pad); }
+  .discipline-intro h2, .discipline-section-head h2, .discipline-offerings-main h2, .discipline-contact h2 { font-size: var(--section-title-size); }
+  .discipline-section-head { margin-bottom: 28px; }
+  .discipline-offerings-list article { grid-template-columns: 36px 1fr; gap: 14px; padding: 20px 6px; }
+  .discipline-offerings-list article > p { grid-column: 2; }
+  .discipline-gallery-grid { grid-template-columns: 1fr; gap: 28px; }
+  .discipline-work { padding: 0 var(--k-pad) 52px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .discipline-card p { max-height: none; min-height: 0; margin-top: 16px; opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discipline-card > img, .discipline-card p, .discipline-gallery img, .discipline-offerings-img-wrap img, .discipline-offerings-list article, .studio-button svg { transition: none; transform: none !important; }
+  .discipline-card p { max-height: none; margin-top: 20px; opacity: 1; }
+}
