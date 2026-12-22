@@ -11,11 +11,56 @@ import { HomePage } from './pages/HomePage.jsx';
 const ConstructionPage = lazy(() =>
   import('./pages/ConstructionPage.jsx').then((m) => ({ default: m.ConstructionPage })),
 );
+const ConstructionStructurePage = lazy(() =>
+  import('./pages/construction/ConstructionStructurePage.jsx').then((m) => ({
+    default: m.ConstructionStructurePage,
+  })),
+);
+const ConstructionMaterialsPage = lazy(() =>
+  import('./pages/construction/ConstructionMaterialsPage.jsx').then((m) => ({
+    default: m.ConstructionMaterialsPage,
+  })),
+);
+const ConstructionProjectsPage = lazy(() =>
+  import('./pages/construction/ConstructionProjectsPage.jsx').then((m) => ({
+    default: m.ConstructionProjectsPage,
+  })),
+);
 const ArchitecturePage = lazy(() =>
   import('./pages/ArchitecturePage.jsx').then((m) => ({ default: m.ArchitecturePage })),
 );
+const ArchitectureMasterplanningPage = lazy(() =>
+  import('./pages/architecture/ArchitectureMasterplanningPage.jsx').then((m) => ({
+    default: m.ArchitectureMasterplanningPage,
+  })),
+);
+const ArchitectureDesignPage = lazy(() =>
+  import('./pages/architecture/ArchitectureDesignPage.jsx').then((m) => ({
+    default: m.ArchitectureDesignPage,
+  })),
+);
+const ArchitectureDocumentationPage = lazy(() =>
+  import('./pages/architecture/ArchitectureDocumentationPage.jsx').then((m) => ({
+    default: m.ArchitectureDocumentationPage,
+  })),
+);
 const InteriorDesignPage = lazy(() =>
   import('./pages/InteriorDesignPage.jsx').then((m) => ({ default: m.InteriorDesignPage })),
+);
+const InteriorSpacesPage = lazy(() =>
+  import('./pages/interiors/InteriorSpacesPage.jsx').then((m) => ({
+    default: m.InteriorSpacesPage,
+  })),
+);
+const InteriorCraftPage = lazy(() =>
+  import('./pages/interiors/InteriorCraftPage.jsx').then((m) => ({
+    default: m.InteriorCraftPage,
+  })),
+);
+const InteriorProjectsPage = lazy(() =>
+  import('./pages/interiors/InteriorProjectsPage.jsx').then((m) => ({
+    default: m.InteriorProjectsPage,
+  })),
 );
 const ProjectsPage = lazy(() =>
   import('./pages/ProjectsPage.jsx').then((m) => ({ default: m.ProjectsPage })),
@@ -75,8 +120,17 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
             <Route path="/construction" element={<ConstructionPage />} />
+            <Route path="/construction/structure" element={<ConstructionStructurePage />} />
+            <Route path="/construction/materials" element={<ConstructionMaterialsPage />} />
+            <Route path="/construction/projects" element={<ConstructionProjectsPage />} />
             <Route path="/architecture" element={<ArchitecturePage />} />
+            <Route path="/architecture/masterplanning" element={<ArchitectureMasterplanningPage />} />
+            <Route path="/architecture/design" element={<ArchitectureDesignPage />} />
+            <Route path="/architecture/documentation" element={<ArchitectureDocumentationPage />} />
             <Route path="/interior-design" element={<InteriorDesignPage />} />
+            <Route path="/interior-design/spaces" element={<InteriorSpacesPage />} />
+            <Route path="/interior-design/craft" element={<InteriorCraftPage />} />
+            <Route path="/interior-design/projects" element={<InteriorProjectsPage />} />
             <Route path="/interiors" element={<Navigate to="/interior-design" replace />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />

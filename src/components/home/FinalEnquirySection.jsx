@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { SITE_CONFIG } from '../../data/siteConfig.js';
 import { EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
 
 export function FinalEnquirySection() {
@@ -66,9 +65,7 @@ export function FinalEnquirySection() {
 
         <EditorialReveal delay={0.2} className="lg:col-span-5 lg:text-right space-y-2 text-xs font-mono text-[#C9C1B5]">
           <p className="uppercase tracking-[0.16em] text-[#8E867B]">Studio Correspondence</p>
-          <p className="text-sm text-[#FAF8F4]">{SITE_CONFIG.contactPlaceholder.email}</p>
-          <p>{SITE_CONFIG.contactPlaceholder.hours}</p>
-          <p className="text-[#8E867B]">{SITE_CONFIG.contactPlaceholder.address}</p>
+          <Link to="/contact" className="text-sm text-[#FAF8F4]">Send an enquiry</Link>
         </EditorialReveal>
       </div>
     </section>

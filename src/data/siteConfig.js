@@ -23,20 +23,36 @@ export const SITE_CONFIG = {
   brandName: 'RK Architect',
   tagline: 'Architecture, Structural Engineering & Construction',
   topNav: [
-    { label: 'Construction', path: '/construction' },
-    { label: 'Architecture', path: '/architecture' },
-    { label: 'Interiors', path: '/interior-design' },
+    {
+      label: 'Construction',
+      path: '/construction',
+      children: [
+        { label: 'Engineering & Structure', path: '/construction/structure' },
+        { label: 'Materials & Drawings', path: '/construction/materials' },
+        { label: 'Projects & Quality', path: '/construction/projects' },
+      ],
+    },
+    {
+      label: 'Architecture',
+      path: '/architecture',
+      children: [
+        { label: 'Masterplanning', path: '/architecture/masterplanning' },
+        { label: 'Design Development', path: '/architecture/design' },
+        { label: 'Drawings & Projects', path: '/architecture/documentation' },
+      ],
+    },
+    {
+      label: 'Interiors',
+      path: '/interior-design',
+      children: [
+        { label: 'Spaces & Materials', path: '/interior-design/spaces' },
+        { label: 'Light & Craft', path: '/interior-design/craft' },
+        { label: 'Development & Projects', path: '/interior-design/projects' },
+      ],
+    },
     { label: 'Projects', path: '/projects' },
     { label: 'About', path: '/about' },
   ],
-  contactPlaceholder: {
-    email: 'studio@rk-architect.example',
-    phone: 'Direct line available upon studio sign-off',
-    address: 'Studio address pending final publication',
-    hours: 'Monday – Saturday, by appointment',
-  },
-  contentNotice:
-    'Sample edition pending studio sign-off — narrative studies, illustrative plates, and contact lines are staged for final RK Architect approval.',
 };
 
 export const PRIMARY_SERVICES = [

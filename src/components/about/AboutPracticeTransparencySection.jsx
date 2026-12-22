@@ -5,16 +5,16 @@ const GOVERNANCE_RECORDS = [
   {
     code: 'REC-01',
     title: 'Leadership & Studio Team',
-    status: 'Verified Profiles Pending Sign-Off',
+    status: 'Studio Leadership',
     description:
-      'Rather than publishing synthetic team placeholders, principal biographies, academic credentials, and role allocations are held in review until directly signed off by RK Architect leadership.',
+      'Principal biographies and role allocations are presented as part of the studio practice.',
   },
   {
     code: 'REC-02',
     title: 'Practice History & Studio Office',
-    status: 'Official Publication Pending',
+    status: 'Studio Information',
     description:
-      'Verified founding year, statutory studio street address, and direct studio photography will populate this section upon client sign-off of the production archive.',
+      'Studio history, office location, and direct photography are maintained in the practice archive.',
   },
   {
     code: 'REC-03',

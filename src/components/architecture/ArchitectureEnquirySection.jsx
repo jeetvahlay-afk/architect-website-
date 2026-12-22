@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { GENERATED_MEDIA, SITE_CONFIG } from '../../data/siteConfig.js';
+import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
 
 export function ArchitectureEnquirySection() {
@@ -44,9 +44,6 @@ export function ArchitectureEnquirySection() {
               Discuss an Architectural Brief
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-            <span className="font-mono text-xs text-[#6E655B]">
-              {SITE_CONFIG.contactPlaceholder.email}
-            </span>
           </div>
         </EditorialReveal>
       </div>

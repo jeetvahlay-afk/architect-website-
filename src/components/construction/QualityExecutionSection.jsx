@@ -1,6 +1,5 @@
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { CurtainMedia, DraftRule, EditorialReveal, ParallaxFrame, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 import { ResilientImage } from '../ResilientImage.jsx';
 
 const QUALITY_PILLARS = [
@@ -43,11 +42,6 @@ export function QualityExecutionSection() {
       className="bg-[#EFEBE3] text-[#231F1B] py-24 sm:py-32 border-b border-[#231F1B]/12"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
-        <PlaceholderNotice
-          tone="light"
-          message="Sample edition pending studio sign-off — documented quality procedures reflect studio methodology; verified statutory licenses and formal QA manuals are published upon approval."
-        />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-5">
             <CurtainMedia className="w-full h-full border border-[#231F1B]/12">

@@ -1,6 +1,5 @@
 import { PROJECTS_CATALOG } from '../../data/projects.js';
 import { DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function ProjectsIntroSection() {
   const totalStudies = PROJECTS_CATALOG.length;
@@ -41,7 +40,6 @@ export function ProjectsIntroSection() {
 
         <DraftRule tone="light" />
 
-        <PlaceholderNotice tone="light" />
       </div>
     </section>
   );

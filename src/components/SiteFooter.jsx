@@ -17,9 +17,6 @@ export function SiteFooter() {
             <p className="text-sm text-[#524B43] max-w-sm leading-relaxed">
               An integrated studio delivering site-cast structure, disciplined spatial planning, and warm architectural interiors from a single coordinated drawing set.
             </p>
-            <p className="text-xs font-mono text-[#6E655B] pt-1">
-              Sample edition pending final studio sign-off
-            </p>
           </EditorialReveal>
 
           <EditorialReveal delay={0.08} className="md:col-span-2 space-y-3.5">
@@ -77,11 +74,6 @@ export function SiteFooter() {
             <h2 className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#6E655B]">
               Enquiries
             </h2>
-            <div className="space-y-2 text-sm text-[#231F1B]">
-              <p>{SITE_CONFIG.contactPlaceholder.email}</p>
-              <p className="text-[#6E655B]">{SITE_CONFIG.contactPlaceholder.phone}</p>
-              <p className="text-[#6E655B]">{SITE_CONFIG.contactPlaceholder.address}</p>
-            </div>
             <Link
               to="/contact"
               className="group inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-[#231F1B] border-b border-[#8C6B4A]/55 hover:border-[#231F1B] pb-1 transition-colors"

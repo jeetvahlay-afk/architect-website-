@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import { ARCHITECTURAL_EASE, ScrollProgressBar } from './MotionPrimitives.jsx';
@@ -122,15 +122,53 @@ export function SiteHeader() {
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-9">
             {SITE_CONFIG.topNav.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={({ isActive }) =>
-                  `nav-link-underline text-[12.5px] lg:text-[13px] font-medium tracking-[0.04em] whitespace-nowrap shrink-0 transition-colors ${navLinkClass(isActive)}`
-                }
-              >
-                {item.label}
-              </NavLink>
+              <div key={item.path} className="relative group">
+                <NavLink
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `nav-link-underline inline-flex items-center gap-1 text-[12.5px] lg:text-[13px] font-medium tracking-[0.04em] whitespace-nowrap shrink-0 transition-colors ${navLinkClass(isActive)}`
+                  }
+                >
+                  {item.label}
+                  {item.children && (
+                    <ChevronDown
+                      className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                      aria-hidden="true"
+                    />
+                  )}
+                </NavLink>
+                {item.children && (
+                  <div className="absolute left-0 top-full hidden min-w-56 pt-3 group-hover:block group-focus-within:block">
+                    <div
+                      className={`border py-2 shadow-lg backdrop-blur-md ${
+                        isDarkSurface
+                          ? 'bg-[#161618]/96 text-[#F0EDE6] border-[#F0EDE6]/14'
+                          : 'bg-[#FAF8F4]/96 text-[#231F1B] border-[#231F1B]/12'
+                      }`}
+                    >
+                      {item.children.map((child) => (
+                        <NavLink
+                          key={child.path}
+                          to={child.path}
+                          className={({ isActive }) =>
+                            `block px-4 py-2.5 text-xs tracking-[0.04em] transition-colors ${
+                              isActive
+                                ? isDarkSurface
+                                  ? 'text-[#F0EDE6] bg-[#F0EDE6]/8'
+                                  : 'text-[#231F1B] bg-[#231F1B]/6'
+                                : isDarkSurface
+                                  ? 'text-[#B9B2A8] hover:text-[#F0EDE6] hover:bg-[#F0EDE6]/6'
+                                  : 'text-[#6E655B] hover:text-[#231F1B] hover:bg-[#231F1B]/5'
+                            }`
+                          }
+                        >
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -212,25 +250,52 @@ export function SiteHeader() {
                 Home
               </NavLink>
               {SITE_CONFIG.topNav.map((item) => (
-                <NavLink
+                <div
                   key={item.path}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `py-3.5 text-base font-medium border-b transition-colors ${
-                      theme === 'dark' ? 'border-[#F0EDE6]/10' : 'border-[#231F1B]/10'
-                    } ${
-                      isActive
-                        ? theme === 'dark'
-                          ? 'text-[#F0EDE6] underline underline-offset-4'
-                          : 'text-[#231F1B] underline underline-offset-4'
-                        : theme === 'dark'
-                          ? 'text-[#968F85]'
-                          : 'text-[#6E655B]'
-                    }`
-                  }
+                  className={`border-b ${
+                    theme === 'dark' ? 'border-[#F0EDE6]/10' : 'border-[#231F1B]/10'
+                  }`}
                 >
-                  {item.label}
-                </NavLink>
+                  <NavLink
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `block py-3.5 text-base font-medium transition-colors ${
+                        isActive
+                          ? theme === 'dark'
+                            ? 'text-[#F0EDE6] underline underline-offset-4'
+                            : 'text-[#231F1B] underline underline-offset-4'
+                          : theme === 'dark'
+                            ? 'text-[#968F85]'
+                            : 'text-[#6E655B]'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                  {item.children && (
+                    <div className="pb-3 pl-4 flex flex-col gap-1.5">
+                      {item.children.map((child) => (
+                        <NavLink
+                          key={child.path}
+                          to={child.path}
+                          className={({ isActive }) =>
+                            `py-2 text-sm transition-colors ${
+                              isActive
+                                ? theme === 'dark'
+                                  ? 'text-[#F0EDE6]'
+                                  : 'text-[#231F1B]'
+                                : theme === 'dark'
+                                  ? 'text-[#968F85]'
+                                  : 'text-[#6E655B]'
+                            }`
+                          }
+                        >
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
               <Link
                 to="/contact"

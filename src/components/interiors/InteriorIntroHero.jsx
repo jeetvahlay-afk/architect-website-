@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { ARCHITECTURAL_EASE, DraftRule, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 const INTERIOR_PLATES = [
   {
@@ -132,7 +131,6 @@ export function InteriorIntroHero() {
           </div>
         </div>
 
-        <PlaceholderNotice tone="light" />
       </div>
     </section>
   );

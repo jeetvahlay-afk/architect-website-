@@ -7,7 +7,6 @@ import {
   EditorialReveal,
   RevealLine,
 } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 import { ResilientImage } from '../ResilientImage.jsx';
 import { GENERATED_MEDIA, SITE_CONFIG } from '../../data/siteConfig.js';
 
@@ -66,12 +65,6 @@ export function AboutHeroSection() {
               </div>
             </EditorialReveal>
 
-            <div className="pt-4">
-              <PlaceholderNotice
-                tone="light"
-                message="Sample edition pending studio sign-off — founding history, named team principals, statutory license numbers, and verified built credentials await formal RK Architect publication."
-              />
-            </div>
           </div>
 
           {/* Right Vertical Architectural Passage Plate */}

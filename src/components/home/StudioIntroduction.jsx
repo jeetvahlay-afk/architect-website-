@@ -7,7 +7,6 @@ import {
   EditorialReveal,
   RevealLine,
 } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function StudioIntroduction() {
   return (
@@ -18,7 +17,6 @@ export function StudioIntroduction() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-14">
         <EditorialReveal>
-          <PlaceholderNotice tone="light" />
         </EditorialReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

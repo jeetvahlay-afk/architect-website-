@@ -2,7 +2,6 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GENERATED_MEDIA } from '../../data/siteConfig.js';
 import { CurtainMedia, DraftRule, EditorialReveal, RevealLine } from '../MotionPrimitives.jsx';
-import { PlaceholderNotice } from '../PlaceholderNotice.jsx';
 
 export function ArchitectureIntroSection() {
   const scrollToMasterplan = () => {
@@ -99,7 +98,6 @@ export function ArchitectureIntroSection() {
         </div>
 
         <div className="pt-4">
-          <PlaceholderNotice tone="light" />
         </div>
       </div>
     </section>
