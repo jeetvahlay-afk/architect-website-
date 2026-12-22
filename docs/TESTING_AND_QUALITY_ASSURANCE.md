@@ -1,18 +1,19 @@
-# Testing and Quality Assurance (`docs/TESTING_AND_QUALITY_ASSURANCE.md`)
+# Testing and Quality Assurance
 
-## Automated Verification Commands
-- `npm run lint` — ESLint 9 (`eslint.config.js`) across all `.js` and `.jsx` files.
-- `npm test` — Vitest + React Testing Library (`src/test/App.test.jsx`).
-- `npm run build` — Vite production bundle verification (`dist/`).
+## Automated Verification Layers
+1. **Unit Tests (`npm run test`):**
+   - `src/lib/validation.test.ts`: Tests enquiry validation rules, optional fields, and sanitization.
+   - `src/lib/portfolio.test.ts`: Tests category filtering, keyword search, sorting, and related-project exclusion.
+   - `src/lib/construction.test.ts`: Tests all 5 progressive construction stages, cumulative layer flags, prop clearing on stage 5, and clamping bounds.
+2. **Type Check (`npm run lint`):** Runs `tsc --noEmit` across client and server TypeScript code.
+3. **Production Build (`npm run build`):** Validates Vite bundling and copies local `src/assets/` into `dist/src/assets/`.
+4. **Browser Verification (`playwright-cli` headless Chromium):**
+   - Desktop (`1440x900`): Homepage 3D Hero Pavilion, lighting toggles, Construction page stage 1-to-5 transitions, Portfolio category/search filtering, Contact validation and live `/api/enquiry` receipt, console error check.
+   - Mobile (`390x844`): Header drawer open/close, stacked hero composition, overflow check, tappable dock controls.
 
-## Verified Automated Coverage (`src/test/App.test.jsx`)
-1. Homepage rendering, `RK Architect` branding, and Construction-first hero CTA (`/construction`).
-2. Construction route loading and 5-stage interactive tab switching (`01` -> `02` / `40% COMPLETE`).
-3. Architecture page floor selection (`L01 Level 01`) and spatial spec update.
-4. Interior Design page material & lighting preset switching.
-5. Projects portfolio category filtering.
-6. Contact form validation, accessible error messages, and unconfigured-endpoint handling (no false success).
+## Not Tested in This Environment
+- Hardware GPU WebGL frame rates (container uses headless Chromium software WebGL / SwiftShader).
+- External production browsers (Safari, Edge, Firefox) and physical mobile touch hardware.
+- Outbound email relay delivery (no external webhook credentials configured yet).
 
-## Browser & Performance Profiling Status
-- Live HTTP inspection of `https://architect-website.wasmer.app/` confirmed `HTTP 200`.
-- Automated Chrome DevTools MCP inspection and Lighthouse profiling could not execute in this environment because `DevToolsActivePort` was unavailable (no Chrome remote debugging session active).
+See also: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).

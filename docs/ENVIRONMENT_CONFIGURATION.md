@@ -1,12 +1,17 @@
-# Environment Configuration (`docs/ENVIRONMENT_CONFIGURATION.md`)
+# Environment Configuration
 
-## Environment Variables (`.env.example`)
-Only `VITE_`-prefixed variables are exposed to the client bundle. Never place server secrets in frontend `.env` files.
+Template variables are committed in `.env.example` with safe placeholder values only. Never commit real secrets or `.env` files.
 
-| Variable | Purpose | Default |
-|---|---|---|
-| `VITE_ENQUIRY_ENDPOINT` | HTTPS POST endpoint for contact/consultation form submissions | Unset (validation preview mode) |
-| `VITE_SITE_URL` | Canonical base URL for SEO metadata | `https://architect-website.wasmer.app` |
-| `VITE_CONTACT_EMAIL` | Verified studio email address (renders `mailto:` link only when set) | Unset |
-| `VITE_CONTACT_PHONE` | Verified studio telephone number (renders `tel:` link only when set) | Unset |
-| `VITE_OFFICE_ADDRESS` | Verified studio office address | Unset |
+| Variable | Exposure | Purpose | Required Now |
+|---|---|---|---|
+| `GEMINI_API_KEY` | Server only | Reserved template variable (not called by RK Architect unless AI features are added) | No |
+| `APP_URL` | Server only | Hosted base URL for self-referential links | Optional |
+| `PORT` | Server only | Express listen port (defaults to `3000`) | No |
+| `ENQUIRY_WEBHOOK_URL` | Server only | Future outbound relay endpoint for forwarding validated enquiries | No (future) |
+| `ENQUIRY_NOTIFY_EMAIL` | Server only | Future notification inbox address paired with outbound relay | No (future) |
+
+## Security Rules
+- Never prefix private keys or webhook URLs with `VITE_`.
+- Restart the server after changing `.env` values.
+
+See also: [SECURITY_GUIDELINES.md](SECURITY_GUIDELINES.md), [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).

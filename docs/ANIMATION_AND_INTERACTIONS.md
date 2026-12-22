@@ -1,28 +1,16 @@
 # Animation and Interactions
 
-## Motion principles
-- Motion should communicate hierarchy, continuity, scale or spatial relationships.
-- Use restrained, consistent easing and duration.
-- Avoid continuous motion that competes with reading.
-- Avoid scroll hijacking and long forced transitions.
-- Respect `prefers-reduced-motion`.
+## Motion System
+- Architectural settling curve: `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-architectural`).
+- Routine UI transitions (button hovers, nav underlines, dock collapse, stage switches) animate strictly compositor-only properties (`transform`, `opacity`) and settle quickly (`160–220ms`).
+- Subtle image hover zoom (`scale(1.03)`) on editorial project frames runs over `600ms`.
 
-## Potential motion patterns
-- Subtle section reveals.
-- Image masks and controlled image transitions.
-- Typographic entrances.
-- Camera transitions tied to meaningful scroll sections.
-- Project gallery transitions.
-- Navigation state transitions.
+## 3D Interpolation
+- Camera transitions, lighting mood cross-fades, water tint, interior emissive glow, and tower crane jib angles interpolate smoothly using frame-rate-independent exponential damping (`1 - Math.exp(-k * dt)`).
+- Scripted camera preset transitions cancel immediately when the user initiates manual orbit interaction (`OrbitControls` `start` event) so automation never fights the pointer.
+- On software WebGL or when `prefers-reduced-motion: reduce` is active, damping snaps immediately to target values to avoid slow multi-frame queues.
 
-Use only patterns that improve the approved design.
+## Reduced Motion Compliance
+`src/index.css` includes a `@media (prefers-reduced-motion: reduce)` rule disabling smooth scroll and reducing CSS transition/animation durations. Essential content is immediately readable in the DOM with no scroll-lock or arrival animation blocking access.
 
-## Engineering
-- Keep animation definitions reusable and configurable.
-- Clean up GSAP timelines, ScrollTriggers and observers.
-- Avoid competing animation libraries on the same element.
-- Ensure animation does not cause layout shifts.
-- Provide non-animated access to all important content.
-
-## QA
-Test reduced motion, touch interaction, interrupted transitions, route changes and lower-powered devices.
+See also: [3D_IMPLEMENTATION.md](3D_IMPLEMENTATION.md), [ACCESSIBILITY.md](ACCESSIBILITY.md).

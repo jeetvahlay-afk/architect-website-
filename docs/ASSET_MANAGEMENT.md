@@ -1,22 +1,24 @@
-# Asset Management (`docs/ASSET_MANAGEMENT.md`)
+# Asset Management
 
-## Local Architectural Visual Assets (`src/assets/images/`)
-All image assets are bundled locally via Vite ES imports in `src/data/projects.js` with explicit width/height attributes to prevent CLS.
+All raster photography in this milestone is locally hosted under `src/assets/images/` and copied into `dist/src/assets/` during build by the `copy-unbundled-src-assets` plugin inside `vite.config.ts`. No unverified external image CDNs are used.
 
-| Filename | Dimensions | Size | Format | Usage | Provenance / Classification |
-|---|---|---|---|---|---|
-| `construction-commercial.jpg` | `1248x832` | `725,185` B | JPEG | Homepage Construction Spotlight, Construction Hero & Study | AI-generated concept visualization (Demonstration) |
-| `residence-monolith.jpg` | `1344x756` | `710,658` B | JPEG | Hero fallback & Monolith Residence Study | AI-generated concept visualization (Demonstration) |
-| `industrial-steel-hub.jpg` | `1344x756` | `634,270` B | JPEG | Atrium Logistics & Industrial Hub Study | AI-generated concept visualization (Demonstration) |
-| `courtyard-pavilion.jpg` | `1248x832` | `745,317` B | JPEG | Architecture Page & Courtyard Pavilion Study | AI-generated concept visualization (Demonstration) |
-| `interior-travertine.jpg` | `1248x832` | `687,392` B | JPEG | Interior Design Page & Travertine Interior Study | AI-generated concept visualization (Demonstration) |
+## Asset Register
 
-## Procedural 3D Textures (`src/scenes/materials/proceduralTextures.js`)
-- `createBoardFormedConcreteTexture()` — 512x512 procedural formwork bands, aggregate grain, and tie-rod recesses.
-- `createTravertineTexture()` — 512x512 procedural sedimentary veining and stone slab joints.
-- `createOakTimberTexture()` — 512x512 procedural smoked oak planks.
+| Path | Aspect | Source / Owner | Role | Status |
+|---|---|---|---|---|
+| `/src/assets/images/hero_pavilion_fallback_1797886148384.jpg` | 16:9 | AI-generated project asset | Hero 3D fallback & Pavilion demo record | Illustrative |
+| `/src/assets/images/construction_execution_1797886150504.jpg` | 16:9 | AI-generated project asset | Construction priority band, QA section, Construction demo fallback | Illustrative |
+| `/src/assets/images/project_civic_concrete_1797886148749.jpg` | 4:3 | AI-generated project asset | Precast Commercial Block demo record | Illustrative |
+| `/src/assets/images/project_courtyard_villa_1797886149625.jpg` | 4:3 | AI-generated project asset | Courtyard Stone Residence demo & Architecture foundation | Illustrative |
+| `/src/assets/images/project_atrium_interior_1797886149081.jpg` | 4:3 | AI-generated project asset | Travertine Atrium demo & Interior Design foundation | Illustrative |
+| `/src/assets/images/studio_drafting_model_1797886150907.jpg` | 16:9 | AI-generated project asset | Homepage intro, About foundation, Massing study demo | Illustrative |
 
-All procedural `THREE.CanvasTexture` and material instances are memoized and explicitly `.dispose()`d on component unmount.
+## 3D Textures
+All 3D textures (board-formed concrete, travertine stone, timber slats, paving slabs, radial contact shadow) are generated procedurally in `src/three/materials.ts` and `src/three/webglSupport.ts` via HTML5 Canvas (`CanvasTexture`). Zero external `.glb`, `.hdr`, or `.png` fetches occur at runtime.
 
-## Replacing With Verified Client Assets
-Replace `.jpg` files in `src/assets/images/` (or update imports in `src/data/projects.js`) and update `projectsData` metadata when verified RK Architect photography or compressed `.glb`/`.gltf` models are supplied.
+## Replacing With Real Client Assets
+1. Add verified photography under `src/assets/images/` using descriptive filenames (prefer WebP/AVIF for production compression).
+2. Update `GENERATED_MEDIA` paths in `src/data/siteConfig.ts` and project entries in `src/data/projects.ts`.
+3. Update `alt` descriptions, set `isIllustrative: false`, and record license/photographer details in this register.
+
+See also: [3D_IMPLEMENTATION.md](3D_IMPLEMENTATION.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).

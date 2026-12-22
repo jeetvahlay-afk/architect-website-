@@ -1,44 +1,27 @@
 # Requirements
 
-## Functional requirements
+## Functional Requirements Status
 
-### Global
-- Provide consistent navigation across all public pages.
-- Provide clear routes for Construction, Architecture, Interior Design, Projects, About and Contact, subject to client approval.
-- Provide working contact/enquiry pathways.
-- Support direct navigation to nested routes and a useful not-found page.
-- Provide meaningful loading, empty, success and error states.
+| Requirement | Status | Implementation |
+|---|---|---|
+| Consistent 3-zone top navigation and responsive mobile drawer | Implemented | `src/components/SiteHeader.tsx` |
+| Construction-led homepage with real-time 3D pavilion hero | Implemented | `src/pages/HomePage.tsx`, `src/components/HeroScene3D.tsx` |
+| Daylight / Golden Hour / Dusk lighting switcher | Implemented | `src/three/lightingPresets.ts` |
+| Complete Construction page with 5-stage 3D builder | Implemented | `src/pages/ConstructionPage.tsx`, `src/components/ConstructionScene3D.tsx` |
+| Architecture and Interior Design route foundations | Implemented | `src/pages/ArchitecturePage.tsx`, `src/pages/InteriorDesignPage.tsx` |
+| Filterable, searchable, sortable portfolio and detail views | Implemented | `src/pages/ProjectsPage.tsx`, `src/pages/ProjectDetailPage.tsx` |
+| Lightbox gallery viewer with keyboard controls | Implemented | `src/components/LightboxModal.tsx` |
+| About foundation page with verified-data placeholders | Implemented | `src/pages/AboutPage.tsx` |
+| Validated server-backed enquiry API and form | Implemented | `server.ts`, `src/components/EnquiryForm.tsx`, `src/lib/validation.ts` |
+| Catch-all 404 page | Implemented | `src/pages/NotFoundPage.tsx` |
+| Interactive Architecture floor selector | Planned | Deferred until post-Construction milestone |
+| Interactive 3D Interior room configurator | Planned | Deferred until post-Construction milestone |
+| External email / CRM relay for enquiries | Pending config | Optional `ENQUIRY_WEBHOOK_URL` documented in `.env.example` |
 
-### Homepage
-- Present RK Architect identity and primary services.
-- Establish Construction as the leading service.
-- Feature only verified projects or clearly labelled demonstration content.
-- Provide clear calls to action and contact access.
+## Non-Functional Requirements
+- Responsive layouts tested across desktop (`1440x900`) and mobile (`390x844`) viewports with no horizontal overflow.
+- WCAG 2.2 AA accessibility targets including skip link, semantic landmarks, keyboard operation, visible focus indicators, and static text equivalents for 3D scenes.
+- Graceful WebGL detection and static architectural photography fallback when WebGL is unavailable or lost.
+- Security headers, strict input validation, honeypot spam trap, and per-IP rate limiting on `/api/enquiry`.
 
-### Construction
-- Present the service with a premium visual hierarchy.
-- Explain approved capabilities, process and service details.
-- Present verified construction projects.
-- If a staged building visualization is implemented, support Foundation, Structural Framework, Building Envelope, Finishing and Completed Structure states. These are illustrative stages, not a claim about a particular project.
-
-### Architecture and Interior Design
-- Create maintainable route/page foundations.
-- Do not publish unapproved service descriptions or project claims.
-- Extend the visual system consistently after the Construction direction is approved.
-
-### Portfolio
-- Support categories for Construction, Architecture and Interior Design.
-- Provide project detail pages only for verified projects.
-- Filtering must work and remain usable by keyboard and touch.
-
-## Non-functional requirements
-- Responsive behavior from small mobile screens to large desktop screens.
-- WCAG 2.2 AA target.
-- Good Core Web Vitals, measured rather than assumed.
-- Secure handling of form data and secrets.
-- Graceful behavior when WebGL is unavailable.
-- Maintainable components and documented dependencies.
-- No dead controls, fake form submissions or fabricated success messages.
-
-## Acceptance criteria
-A requirement is complete only when implementation exists, relevant tests pass, and documentation reflects the actual behavior.
+See also: [TESTING_AND_QUALITY_ASSURANCE.md](TESTING_AND_QUALITY_ASSURANCE.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).

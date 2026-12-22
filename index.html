@@ -3,29 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RK Architect | Construction, Architecture &amp; Interior Design</title>
+    <title>RK Architect — Construction, Architecture &amp; Interior Design</title>
     <meta
       name="description"
-      content="RK Architect delivers integrated civil construction, architectural planning, and interior spatial craft with structural precision."
+      content="Explore RK Architect: a construction-first architectural platform with interactive 3D visualizations, portfolio architecture, and project enquiry workflows."
     />
-    <meta property="og:title" content="RK Architect | Construction, Architecture &amp; Interior Design" />
+    <meta property="og:title" content="RK Architect — Construction, Architecture &amp; Interior Design" />
     <meta
       property="og:description"
-      content="Integrated civil construction, architectural planning, and interior spatial craft."
+      content="Explore RK Architect: a construction-first architectural platform with interactive 3D visualizations, portfolio architecture, and project enquiry workflows."
     />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://architect-website.wasmer.app/" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2313171C'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23F5F3EE' stroke-width='1.5'/%3E%3Ctext x='16' y='20' text-anchor='middle' fill='%23F5F3EE' font-family='monospace' font-size='11' font-weight='600'%3ERK%3C/text%3E%3C/svg%3E"
+    <meta property="og:site_name" content="RK Architect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RK Architect — Construction, Architecture &amp; Interior Design" />
+    <meta
+      name="twitter:description"
+      content="Construction-first architectural practice platform with interactive 3D building stage exploration and project enquiry workflows."
     />
+    <meta name="theme-color" content="#FAF8F4" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rk-architect-theme');
+          var theme = t === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#161618' : '#FAF8F4');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RK Architect",
+        "description": "Construction-first architectural practice platform spanning Construction, Architecture, and Interior Design.",
+        "knowsAbout": [
+          "Construction",
+          "Architectural Design",
+          "Interior Design",
+          "Turnkey Execution"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

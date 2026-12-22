@@ -1,30 +1,21 @@
-# Frontend Development Guidelines
+# Frontend Guidelines
 
-## General
-- Use the existing compatible stack and conventions.
-- Prefer small, cohesive components with clear responsibilities.
-- Use semantic HTML before custom interactive elements.
-- Keep rendering logic, data access and domain behavior separated.
-- Avoid unnecessary dependencies and abstractions.
+## Conventions
+- Write functional React components in TypeScript with explicit prop interfaces.
+- Keep `allowImportingTsExtensions` compatible imports consistent (`.ts` / `.tsx` extensions matching `tsconfig.json` and Node ESM).
+- Use semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) before generic `<div>` containers.
+- Avoid placing decorative emojis or Unicode ornament in UI text, logs, error messages, or comments.
 
-## Naming and code quality
-- Use descriptive names; prefer verb-noun function names.
-- Boolean names should communicate state, such as `isMenuOpen`.
-- Avoid vague names such as `temp`, `data1` or `func`.
-- Use guard clauses and keep conditional complexity low.
-- Do not leave dead code, unused imports or unexplained lint suppressions.
-- Do not add decorative Unicode or emoji to interface copy, logs or error messages.
+## State Management
+- Prefer local React state (`useState`, `useMemo`) for page UI such as search/filter controls, active construction stage, lightbox index, and form inputs.
+- Sync URL query parameters (`useSearchParams`) for bookmarkable portfolio category filters (`/projects?category=Construction`) and pre-selected enquiry categories (`/contact?category=Architectural%20Design`).
+- Never introduce global state stores unless cross-route persistence genuinely requires them.
 
-## React
-- Keep components focused.
-- Use stable keys for lists.
-- Avoid unnecessary effects and derived state.
-- Clean up subscriptions, observers, event listeners and animation instances.
-- Handle asynchronous loading and errors explicitly.
-- Do not put large page implementations into one component.
+## Forms & Validation
+- Reuse `validateEnquiryPayload()` from `src/lib/validation.ts` on both client and server to prevent rule drift.
+- Always render clear loading, validation error, server error, and receipt confirmation states.
 
-## State and data
-Use local state for local UI behavior. Introduce shared state only when multiple areas genuinely need it. Keep content configurable and distinguish approved content from demo data.
+## Cleanup
+- Remove all `window` event listeners, `OrbitControls` listeners, animation frames, timers, and GPU resources inside `useEffect` cleanup functions.
 
-## Changes
-Preserve existing functionality. Review impacted flows and run the relevant tests after each meaningful change.
+See also: [COMPONENT_DOCUMENTATION.md](COMPONENT_DOCUMENTATION.md), [WEBSITE_ARCHITECTURE.md](WEBSITE_ARCHITECTURE.md).

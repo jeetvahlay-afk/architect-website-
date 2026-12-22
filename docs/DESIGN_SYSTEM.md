@@ -1,30 +1,32 @@
-# Design System (`docs/DESIGN_SYSTEM.md`)
+# Design System
 
-## Implemented Visual Tokens (`src/styles/tokens.css`)
+All visual tokens are centralized inside `src/index.css` under Tailwind CSS v4 `@theme` and `:root`.
 
-### Color Palette
-- `--color-paper: #f5f3ee` — Primary limestone paper background
-- `--color-surface: #ffffff` — Elevated gallery white surface
-- `--color-stone: #e8e4da` — Secondary warm travertine surface
-- `--color-slate-dark: #13171c` — Cast-iron charcoal for 3D viewports and technical bands
-- `--color-slate-panel: #1b2128` — Graphite structural control panel
-- `--color-ink: #111315` — Primary typography ink
-- `--color-ink-muted: #4b535c` — Secondary body copy
-- `--color-ink-subtle: #6d757e` — Technical captions and labels
-- `--color-cobalt: #1f4e6c` — Primary technical/engineering accent
-- `--color-cobalt-hover: #173b52` — Hover state
-- `--color-travertine: #9b8462` — Restrained natural stone accent
-- `--color-hairline: rgba(17, 19, 21, 0.11)` — Architectural drafting lines
-- `--color-hairline-dark: rgba(245, 243, 238, 0.14)` — Dark-surface drafting lines
+## Color Palette (60-30-10 Allocation)
+| Token | Value | Role |
+|---|---|---|
+| `--color-canvas` | `#F5F2EC` | Warm ivory dominant canvas (~60%) |
+| `--color-surface` | `#ECE7DE` | Sandstone concrete band and control surface |
+| `--color-surface-elevated` | `#FAF8F4` | Crisp architectural paper panel surface |
+| `--color-ink` | `#1C1B19` | Primary charcoal typography and dark structural bands |
+| `--color-ink-muted` | `#5E5A52` | Secondary weathered concrete copy (WCAG AA compliant) |
+| `--color-ink-subtle` | `#746F66` | Tertiary metadata and captions |
+| `--color-accent` | `#8C6A4A` | Muted architectural bronze for primary CTAs and active states |
+| `--color-accent-hover` | `#735539` | Bronze hover/active state |
+| `--color-dark-canvas` | `#141311` | Hero staging ground and quiet footer canvas |
+| `--color-danger` | `#9B2C2C` | Validation and server error messaging |
+| `--color-success` | `#2F5E41` | Enquiry receipt confirmation messaging |
 
-### Typography (`index.html`)
-- `--font-display`: `'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif`
-- `--font-editorial`: `'Newsreader', Georgia, serif`
-- `--font-sans`: `'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif`
-- `--font-mono`: `'IBM Plex Mono', ui-monospace, monospace`
+## Typography (2+1 Font Discipline)
+Loaded via Google Fonts in `index.html`:
+- **Display (`--font-display`):** `Cormorant Garamond` (`400`, `500`, `600`) for editorial headings and the wordmark. Uses `text-wrap: balance`.
+- **Body & UI (`--font-sans`):** `Manrope` (`400`, `500`, `600`, `700`) for readable body copy (15–16px, line-height 1.6) and crisp single-line controls.
+- **Technical Specs (`--font-mono`):** `IBM Plex Mono` (`400`, `500`) paired with `.tabular-nums` strictly for stage numbers, completion percentages, reference IDs, and specifications.
 
-### Spacing & Structural Grid
-- Max container width: `1440px`
-- Fluid outer gutter: `clamp(1.25rem, 4vw, 3.75rem)`
-- Zero generic rounded cards (`--radius-sharp: 0px`, `--radius-pill: 2px`)
-- Consistent drafting borders (`1px solid var(--color-hairline)`)
+## Restraint & Anti-Slop Standards
+- **Zero-pill metadata:** Category, typology, and status tags render as unboxed inline text separated by `·`.
+- **No decorative dots or pulsing animations:** Clean static typography and hairline rules replace ornamental status dots.
+- **No thick left accent borders:** Notices and callouts use subtle all-around 1px hairline borders (`rgba(28, 27, 25, 0.14)`).
+- **No CSS `backdrop-filter` over WebGL:** Floating controls over Three.js canvases use opaque/semi-opaque `rgba` fills to preserve software-WebGL performance.
+
+See also: [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md), [RESPONSIVE_DESIGN.md](RESPONSIVE_DESIGN.md).

@@ -1,0 +1,593 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAF8F4;
+  --color-surface: #EFEBE3;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-light: #F4F0E8;
+  --color-surface-white: #FFFFFF;
+  --color-concrete: #DDD6C8;
+  --color-concrete-mid: #8A8175;
+  --color-concrete-dark: #524B43;
+  --color-ink: #231F1B;
+  --color-ink-muted: #524B43;
+  --color-ink-subtle: #6E655B;
+  --color-ink-dark: #231F1B;
+  --color-ink-dark-muted: #524B43;
+  --color-accent: #8C6B4A;
+  --color-accent-hover: #73563A;
+  --color-line: rgba(35, 31, 27, 0.12);
+  --color-line-strong: rgba(35, 31, 27, 0.24);
+  --color-line-light: rgba(35, 31, 27, 0.12);
+  --color-danger: #A13D3A;
+  --color-success: #2E6B47;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #FAF8F4;
+  --surface: #EFEBE3;
+  --ink: #231F1B;
+  --ink-muted: #524B43;
+  --accent: #8C6B4A;
+  --concrete: #DDD6C8;
+  --border-hairline: rgba(35, 31, 27, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display-serif {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  /* Visible accessible focus ring in warm espresso */
+  :focus-visible {
+    outline: 2px solid #8C6B4A;
+    outline-offset: 3px;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  background: #231F1B;
+  color: #FAF8F4;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Native OS cursor kept active for crisp pointer precision across 3D and UI controls */
+
+/* Hairline underline hover for navigation links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Natural full-color architectural photography with gentle zoom on hover */
+.editorial-media img {
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-media:hover img,
+.group:hover .editorial-media img {
+  transform: scale(1.035);
+}
+
+/* Warm daylight full-color hero and story plates (no grayscale/darkening) */
+.natural-plate {
+  filter: contrast(1.02) saturate(1.03);
+}
+
+/* Rich full-color cinema hero plate with gentle filmic crispness */
+.cinema-plate {
+  filter: contrast(1.04) saturate(1.06);
+}
+
+/* Soft elliptical cinema vignette keeping full-color highlights luminous */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse 88% 82% at 60% 48%,
+    rgba(12, 10, 8, 0) 24%,
+    rgba(12, 10, 8, 0.32) 72%,
+    rgba(12, 10, 8, 0.78) 100%
+  );
+}
+
+/* Ultra-fine architectural cinema film grain overlay */
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+}
+
+/* Light vellum drafting-paper treatment for comparison slider default mode */
+.blueprint-paper-plate {
+  filter: grayscale(100%) sepia(26%) contrast(1.08) brightness(1.18);
+}
+
+/* Classic darkroom inverted blueprint treatment when user toggles Dark Blueprint */
+.blueprint-xray-plate {
+  filter: grayscale(100%) invert(94%) contrast(1.22) brightness(0.86);
+}
+
+/* Infinite seamless editorial ticker */
+@keyframes rk-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rk-marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.rk-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle warm architectural drafting grid overlay */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 27, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 27, 0.042) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 27, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 27, 0.042) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Warm architectural range slider */
+input[type="range"].rk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(35, 31, 27, 0.28);
+  outline: none;
+}
+
+input[type="range"].rk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #231F1B;
+  border: 2px solid #FAF8F4;
+  box-shadow: 0 1px 4px rgba(35, 31, 27, 0.24);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].rk-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #8C6B4A;
+}
+
+input[type="range"].rk-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #231F1B;
+  border: 2px solid #FAF8F4;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Lightbox backdrop */
+dialog::backdrop {
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(5px);
+}
+
+/* =====================================================================
+   Global Dark Theme ("Architectural Graphite & Brushed Bronze")
+   Light warm stone (#FAF8F4) remains untouched when data-theme="light".
+   Elements inside [data-cinema-hero] and [data-blueprint-keep] preserve
+   their dedicated photographic/drafting polarity regardless of theme.
+   ===================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --dk-canvas: #161618;
+  --dk-surface: #1E1D1B;
+  --dk-surface-alt: #19191B;
+  --dk-elevated: #262523;
+  --dk-hover: #2E2C28;
+  --dk-ink: #F0EDE6;
+  --dk-ink-secondary: #C4BEB4;
+  --dk-ink-muted: #968F85;
+  --dk-accent: #C8A274;
+  --dk-accent-soft: #DBBA91;
+  --dk-accent-hover: #D9B68A;
+  --dk-border: rgba(240, 237, 230, 0.13);
+  --dk-border-subtle: rgba(240, 237, 230, 0.08);
+  --dk-border-strong: rgba(240, 237, 230, 0.28);
+
+  --canvas: var(--dk-canvas);
+  --surface: var(--dk-surface);
+  --ink: var(--dk-ink);
+  --ink-muted: var(--dk-ink-secondary);
+  --accent: var(--dk-accent);
+  --concrete: #2E2C28;
+  --border-hairline: var(--dk-border);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--dk-canvas);
+  color: var(--dk-ink);
+}
+
+/* Subtle architectural transition when toggling theme */
+html[data-theme] body,
+html[data-theme] header,
+html[data-theme] footer,
+html[data-theme] main section {
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Lift flat pitch black bands outside [data-cinema-hero] into balanced studio charcoal/graphite */
+html[data-theme="dark"] :where(.bg-\[\#000000\], .bg-\[\#0A0908\], .bg-\[\#070707\], .bg-\[\#080706\], .bg-\[\#0B0A09\], .bg-\[\#0C0A08\], .bg-\[\#0D0C0B\], .bg-\[\#0E0D0B\], .bg-\[\#0E0D0C\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#11100E\], .bg-\[\#12100E\], .bg-\[\#12110F\], .bg-\[\#131517\], .bg-\[\#141210\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-surface-alt);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#191613\], .bg-\[\#191714\], .bg-\[\#1A1714\], .bg-\[\#1B1E21\], .bg-\[\#1C1814\], .bg-\[\#1D1B18\], .bg-\[\#1E1B18\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-surface);
+}
+
+/* Primary & Secondary Light Canvases -> Deep Architectural Charcoal & Graphite */
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]):not([data-cinema-hero] *):not([data-blueprint-keep] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
+  background-color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/90):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(22, 22, 24, 0.90);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/92):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(22, 22, 24, 0.92);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/94):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(22, 22, 24, 0.94);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/95):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(22, 22, 24, 0.95);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FAF8F4\]\/96):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(22, 22, 24, 0.96);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#EFEBE3\], .bg-\[\#EBE6DC\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-surface);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#FFFFFF\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-elevated);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#EAE5DB\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-surface-alt);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#F4F0E8\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-surface);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#231F1B\]\/10):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(240, 237, 230, 0.10);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#231F1B\]\/12):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(240, 237, 230, 0.12);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#231F1B\]\/14):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(240, 237, 230, 0.14);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#231F1B\]\/25):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  background-color: rgba(240, 237, 230, 0.25);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#8C6B4A\]):not([data-cinema-hero] *) {
+  background-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] :where(.bg-\[\#8C6B4A\]\/65):not([data-cinema-hero] *) {
+  background-color: rgba(200, 162, 116, 0.65);
+}
+
+/* Text colors & hierarchy */
+html[data-theme="dark"] :where(.text-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
+  color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.text-\[\#524B43\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  color: var(--dk-ink-secondary);
+}
+
+html[data-theme="dark"] :where(.text-\[\#524B43\]\/60):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  color: rgba(196, 190, 180, 0.64);
+}
+
+html[data-theme="dark"] :where(.text-\[\#6E655B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  color: var(--dk-ink-muted);
+}
+
+html[data-theme="dark"] :where(.text-\[\#6E563E\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  color: var(--dk-accent-soft);
+}
+
+html[data-theme="dark"] :where(.text-\[\#8C6B4A\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] :where(.text-\[\#FAF8F4\]):not([data-cinema-hero]):not([data-cinema-hero] *):not([data-blueprint-keep]):not([data-blueprint-keep] *):not([class*="bg-[#0"]):not([class*="bg-[#0"] *):not([class*="bg-[#1"]):not([class*="bg-[#1"] *) {
+  color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] :where(.text-\[\#7D7469\]):not([data-cinema-hero] *) {
+  color: var(--dk-ink-muted);
+}
+
+html[data-theme="dark"] :where(.text-\[\#DDD6C8\]):not([data-cinema-hero] *) {
+  color: #46423D;
+}
+
+/* Borders & Structural Dividers */
+html[data-theme="dark"] :where(.border-\[\#231F1B\]):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  border-color: rgba(240, 237, 230, 0.72);
+}
+
+html[data-theme="dark"] :where(.border-\[\#231F1B\]\/8):not([data-cinema-hero] *) {
+  border-color: var(--dk-border-subtle);
+}
+
+html[data-theme="dark"] :where(.border-\[\#231F1B\]\/10, .border-\[\#231F1B\]\/12, .border-\[\#231F1B\]\/14, .border-\[\#231F1B\]\/15, .border-\[\#231F1B\]\/16):not([data-cinema-hero] *) {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] :where(.border-\[\#231F1B\]\/18, .border-\[\#231F1B\]\/20, .border-\[\#231F1B\]\/22, .border-\[\#231F1B\]\/25, .border-\[\#231F1B\]\/28, .border-\[\#231F1B\]\/35):not([data-cinema-hero] *):not([data-blueprint-keep] *) {
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] :where(.border-\[\#231F1B\]\/65):not([data-cinema-hero] *) {
+  border-color: rgba(240, 237, 230, 0.65);
+}
+
+html[data-theme="dark"] :where(.border-\[\#8C6B4A\]):not([data-cinema-hero] *) {
+  border-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] :where(.border-\[\#8C6B4A\]\/40):not([data-cinema-hero] *) {
+  border-color: rgba(200, 162, 116, 0.42);
+}
+
+html[data-theme="dark"] :where(.border-\[\#8C6B4A\]\/55, .border-\[\#8C6B4A\]\/60):not([data-cinema-hero] *) {
+  border-color: rgba(200, 162, 116, 0.58);
+}
+
+html[data-theme="dark"] :where(.divide-\[\#231F1B\]\/10, .divide-\[\#231F1B\]\/12, .divide-\[\#231F1B\]\/15) > :not(:last-child) {
+  border-color: var(--dk-border);
+}
+
+/* Interactive Hover & Focus States */
+html[data-theme="dark"] :where(.hover\:text-\[\#231F1B\]):hover:not([data-cinema-hero] *) {
+  color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.hover\:text-\[\#8C6B4A\]):hover:not([data-cinema-hero] *) {
+  color: var(--dk-accent-hover);
+}
+
+html[data-theme="dark"] :where(.hover\:text-\[\#FAF8F4\]):hover:not([data-cinema-hero] *):not([class*="bg-[#0"] *):not([class*="bg-[#1"] *) {
+  color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#EFEBE3\]):hover:not([data-cinema-hero] *) {
+  background-color: var(--dk-hover);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#EFEBE3\]\/45, .hover\:bg-\[\#EFEBE3\]\/50, .hover\:bg-\[\#EFEBE3\]\/55):hover:not([data-cinema-hero] *) {
+  background-color: rgba(46, 44, 40, 0.65);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#FFFFFF\]):hover:not([data-cinema-hero] *) {
+  background-color: var(--dk-hover);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#FAF8F4\]\/55):hover:not([data-cinema-hero] *) {
+  background-color: rgba(38, 37, 35, 0.72);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#231F1B\]):hover:not([data-cinema-hero] *) {
+  background-color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.hover\:bg-\[\#8C6B4A\]):hover:not([data-cinema-hero] *) {
+  background-color: var(--dk-accent-hover);
+}
+
+html[data-theme="dark"] :where(.hover\:border-\[\#231F1B\]):hover:not([data-cinema-hero] *) {
+  border-color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.hover\:border-\[\#8C6B4A\]):hover:not([data-cinema-hero] *) {
+  border-color: var(--dk-accent-hover);
+}
+
+html[data-theme="dark"] :where(.focus\:bg-\[\#FFFFFF\]):focus {
+  background-color: var(--dk-hover);
+}
+
+html[data-theme="dark"] :where(.focus\:border-\[\#8C6B4A\]):focus {
+  border-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] :where(.group:hover .group-hover\:text-\[\#231F1B\]):not([data-cinema-hero] *) {
+  color: var(--dk-ink);
+}
+
+html[data-theme="dark"] :where(.group:hover .group-hover\:text-\[\#8C6B4A\]):not([data-cinema-hero] *) {
+  color: var(--dk-accent-hover);
+}
+
+html[data-theme="dark"] :where(.group:hover .group-hover\:bg-\[\#8C6B4A\]):not([data-cinema-hero] *) {
+  background-color: var(--dk-accent-hover);
+}
+
+/* Status tint surfaces for forms & alerts */
+html[data-theme="dark"] :where(.bg-\[\#FDF3F3\]) {
+  background-color: rgba(180, 68, 64, 0.16);
+}
+
+html[data-theme="dark"] :where(.text-\[\#A13D3A\]),
+html[data-theme="dark"] :where(.text-\[\#8F2828\]) {
+  color: #E89693;
+}
+
+html[data-theme="dark"] :where(.text-\[\#2E6B47\]) {
+  color: #88CCA2;
+}
+
+/* Drafting grid, slider thumb, skip link, and dialog backdrop in dark theme */
+html[data-theme="dark"] .blueprint-grid,
+html[data-theme="dark"] .blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(240, 237, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 237, 230, 0.045) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] input[type="range"].rk-slider {
+  background: rgba(240, 237, 230, 0.28);
+}
+
+html[data-theme="dark"] input[type="range"].rk-slider::-webkit-slider-thumb {
+  background: var(--dk-ink);
+  border-color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] input[type="range"].rk-slider::-webkit-slider-thumb:hover {
+  background: var(--dk-accent);
+}
+
+html[data-theme="dark"] input[type="range"].rk-slider::-moz-range-thumb {
+  background: var(--dk-ink);
+  border-color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] .skip-link {
+  background: var(--dk-ink);
+  color: var(--dk-canvas);
+}
+
+html[data-theme="dark"] dialog::backdrop {
+  background: rgba(22, 22, 24, 0.94);
+}
+
+html[data-theme="dark"] :focus-visible {
+  outline-color: var(--dk-accent);
+}
+
+/* Ensure form controls use readable dark surfaces */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  color-scheme: dark;
+}
+

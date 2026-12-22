@@ -1,187 +1,94 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
-import { projectCategories, projectsData } from '../data/projects';
-import { siteConfig } from '../data/siteConfig';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { PageMeta } from '../components/PageMeta.jsx';
+import { CategoryExplorationSection } from '../components/projects/CategoryExplorationSection.jsx';
+import { EditorialProjectGrid } from '../components/projects/EditorialProjectGrid.jsx';
+import { FeaturedProjectSpotlight } from '../components/projects/FeaturedProjectSpotlight.jsx';
+import { PortfolioClosingSection } from '../components/projects/PortfolioClosingSection.jsx';
+import { ProjectsIntroSection } from '../components/projects/ProjectsIntroSection.jsx';
+import { PROJECTS_CATALOG } from '../data/projects.js';
+import { filterAndSortProjects } from '../lib/portfolio.js';
+
+const CATEGORY_NAMES = ['All', 'Construction', 'Architecture', 'Interior Design'];
 
 export function ProjectsPage() {
-  useDocumentMeta({
-    title: `Projects Archive | ${siteConfig.brandName}`,
-    description:
-      'Filterable portfolio of demonstration construction, architecture, and interior design studies by RK Architect.',
-    canonicalPath: '/projects',
-  });
-
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'All';
-  const [selectedCategory, setSelectedCategory] = useState(
-    projectCategories.includes(initialCategory) ? initialCategory : 'All'
+  const paramCategory = searchParams.get('category');
+  const validParam = CATEGORY_NAMES.includes(paramCategory) ? paramCategory : 'All';
+
+  const [category, setCategory] = useState(validParam);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('featured');
+
+  useEffect(() => {
+    setCategory(validParam);
+  }, [validParam]);
+
+  const categoriesWithCounts = useMemo(
+    () =>
+      CATEGORY_NAMES.map((name) => ({
+        name,
+        count:
+          name === 'All'
+            ? PROJECTS_CATALOG.length
+            : PROJECTS_CATALOG.filter((p) => p.category === name).length,
+      })),
+    [],
   );
-  const [query, setQuery] = useState('');
-  const [sortBy, setSortBy] = useState('default');
 
-  const filteredProjects = useMemo(() => {
-    let list = projectsData.filter((project) => {
-      const matchesCategory =
-        selectedCategory === 'All' ||
-        project.category === selectedCategory ||
-        project.tags.includes(selectedCategory);
-      const q = query.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
-        project.name.toLowerCase().includes(q) ||
-        project.summary.toLowerCase().includes(q) ||
-        project.category.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
-
-    if (sortBy === 'name-asc') {
-      list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sortBy === 'name-desc') {
-      list = [...list].sort((a, b) => b.name.localeCompare(a.name));
-    }
-    return list;
-  }, [selectedCategory, query, sortBy]);
-
-  const handleCategoryChange = (category) => {
-    setSelectedCategory(category);
-    if (category === 'All') {
-      setSearchParams({});
+  const handleCategoryChange = (nextCategory) => {
+    setCategory(nextCategory);
+    if (nextCategory === 'All') {
+      searchParams.delete('category');
+      setSearchParams(searchParams, { replace: true });
     } else {
-      setSearchParams({ category });
+      setSearchParams({ category: nextCategory }, { replace: true });
     }
   };
 
+  const handleReset = () => {
+    setSearchQuery('');
+    setSortBy('featured');
+    handleCategoryChange('All');
+  };
+
+  const results = useMemo(
+    () => filterAndSortProjects(PROJECTS_CATALOG, { category, searchQuery, sortBy }),
+    [category, searchQuery, sortBy],
+  );
+
   return (
     <>
-      <section className="band band--surface" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
-        <div className="container">
-          <span className="spec-label">Demonstration Archive</span>
-          <h1 className="display-title" style={{ fontSize: 'var(--text-hero)' }}>
-            Selected Works &amp; Studies
-          </h1>
-          <p className="lead-text" style={{ marginTop: '1.25rem', marginBottom: 0 }}>
-            Concept visualizations across construction, architecture, and interior spatial craft.
-            Verified completed client case studies will populate this index upon approval.
-          </p>
-        </div>
-      </section>
+      <PageMeta
+        title="Projects & Study Archive"
+        description="Filter, search, and inspect RK Architect's asymmetric architectural portfolio archive across Construction, Architecture, and Interior Design."
+        path="/projects"
+      />
 
-      <section className="band">
-        <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              gap: '1.25rem',
-              paddingBottom: '2rem',
-              marginBottom: '2.5rem',
-              borderBottom: '1px solid var(--color-hairline)',
-            }}
-          >
-            <div
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
-              role="group"
-              aria-label="Filter projects by category"
-            >
-              {projectCategories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`btn ${selectedCategory === cat ? 'btn--primary' : 'btn--outline'}`}
-                  style={{ minHeight: '40px', padding: '0.5rem 1rem' }}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+      {/* Section 01 — Editorial Portfolio Introduction */}
+      <ProjectsIntroSection />
 
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <label style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
-                <span className="sr-only">Search projects</span>
-                <Search
-                  size={15}
-                  style={{ position: 'absolute', left: '0.75rem', color: 'var(--color-ink-subtle)' }}
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search studies..."
-                  style={{
-                    minHeight: '40px',
-                    padding: '0.5rem 0.75rem 0.5rem 2.25rem',
-                    border: '1px solid var(--color-hairline-strong)',
-                    background: 'var(--color-surface)',
-                  }}
-                />
-              </label>
+      {/* Sections 02 & 03 — Project Discovery, Filtering & Asymmetric Editorial Grid */}
+      <EditorialProjectGrid
+        categories={categoriesWithCounts}
+        category={category}
+        onCategoryChange={handleCategoryChange}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        results={results}
+        onReset={handleReset}
+      />
 
-              <label>
-                <span className="sr-only">Sort projects</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  style={{
-                    minHeight: '40px',
-                    padding: '0.5rem 0.75rem',
-                    border: '1px solid var(--color-hairline-strong)',
-                    background: 'var(--color-surface)',
-                  }}
-                >
-                  <option value="default">Featured Order</option>
-                  <option value="name-asc">Title (A-Z)</option>
-                  <option value="name-desc">Title (Z-A)</option>
-                </select>
-              </label>
-            </div>
-          </div>
+      {/* Section 04 — Featured Project Experience */}
+      <FeaturedProjectSpotlight />
 
-          {filteredProjects.length === 0 ? (
-            <p style={{ color: 'var(--color-ink-muted)' }}>
-              No demonstration studies match the current filter.
-            </p>
-          ) : (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
-                gap: '2.5rem',
-              }}
-            >
-              {filteredProjects.map((project) => (
-                <Link
-                  key={project.slug}
-                  to={`/projects/${project.slug}`}
-                  className="project-entry"
-                >
-                  <div className="project-entry__media">
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      width={1248}
-                      height={832}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="project-entry__meta">
-                    <span>{project.category}</span>
-                    <span>{project.area}</span>
-                    <span>{project.status}</span>
-                  </div>
-                  <h2 className="project-entry__title">{project.name}</h2>
-                  <p style={{ color: 'var(--color-ink-muted)', fontSize: 'var(--text-sm)', margin: 0 }}>
-                    {project.summary}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Sections 05, 06 & 07 — Category Exhibition & Complete Metadata Register */}
+      <CategoryExplorationSection onSelectCategory={handleCategoryChange} />
+
+      {/* Section 08 — Portfolio Closing Experience */}
+      <PortfolioClosingSection />
     </>
   );
 }

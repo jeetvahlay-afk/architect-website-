@@ -1,40 +1,18 @@
 # Development Roadmap
 
-This is a proposed sequence. Reorder it when repository audit or client approvals require it.
+## Completed in Milestone 1 (Current)
+- Warm ivory, concrete, charcoal, and muted bronze editorial design system.
+- Construction-led homepage with real-time 3D Hero Pavilion and lighting switcher.
+- Complete Construction service page with interactive 5-stage 3D building visualizer.
+- Data-driven portfolio listing (`/projects`), filters, search, sorting, detail view, and Lightbox viewer.
+- Structural foundation routes for `/architecture`, `/interior-design`, and `/about`.
+- Server-backed `/api/enquiry` workflow with validation, honeypot trap, rate limiting, and receipt IDs.
+- Complete 25-file developer documentation suite under `/docs`.
 
-## Phase 1 — Discovery and audit
-- Inspect all supplied references, beginning with the primary Korda reference.
-- Record what is accessible and what could not be inspected.
-- Audit repository, stack, dependencies, routes and existing functionality.
-- Collect approved logo, brand assets, contact details and project content.
+## Next Planned Milestones (Pending Client Approval)
+1. **Milestone 2 — Client Content & Reference Alignment:** Supply approved RK Architect logo, copy, verified metrics, real project photography, contact details, and (optionally) screenshots of the intended Korda layout.
+2. **Milestone 3 — Architecture Interactive Experience:** Add interactive multi-floor 3D building selection and verified architectural case studies to `/architecture`.
+3. **Milestone 4 — Interior Design Interactive Experience:** Add 360-degree 3D room configurator with wall, flooring, and lighting finish switching to `/interior-design`.
+4. **Milestone 5 — Persistent Enquiry Delivery & Production Hardening:** Connect `/api/enquiry` to a persistent database and/or transactional email provider, add production domain sitemap URLs, and capture field Core Web Vitals.
 
-## Phase 2 — Design foundation
-- Define design tokens and typography.
-- Establish responsive grid, navigation and component foundations.
-- Review visual direction with the client before expanding pages.
-
-## Phase 3 — Homepage and Construction
-- Implement responsive homepage.
-- Build Construction as the first complete service page.
-- Add approved project content and meaningful 3D interaction.
-- Validate visual quality and core journeys.
-
-## Phase 4 — Portfolio
-- Implement project listing, category filtering and detail templates.
-- Populate only verified projects.
-
-## Phase 5 — Architecture and Interior Design
-- Complete service pages using approved content and the established design system.
-
-## Phase 6 — Business functionality
-- Implement and verify enquiry forms and integrations.
-- Configure analytics only with approval and appropriate privacy handling.
-
-## Phase 7 — Quality and release
-- Complete responsive, accessibility, performance, security and cross-browser testing.
-- Fix critical and high-severity issues.
-- Prepare deployment and rollback instructions.
-- Complete developer handover and documentation audit.
-
-## Gate
-Do not mark a phase complete based only on a visual mockup. Require working implementation and appropriate verification.
+See also: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).

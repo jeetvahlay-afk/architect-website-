@@ -1,25 +1,12 @@
 # Responsive Design
 
-## Principle
-Design deliberate layouts for mobile, tablet and desktop. Do not merely shrink the desktop composition.
+## Layout Strategy
+Layouts are deliberately composed for desktop, tablet, and mobile rather than uniformly scaled down:
+- **Desktop (`>= 1024px`):** Full-width editorial grids up to `max-w-[1440px]`, 3-zone single-row header, hero semantic headline positioned on the left flank over a measured gradient scrim leaving the 3D pavilion center unobstructed, Construction 3D canvas paired side-by-side (`8 / 4` columns) with the stage specification panel.
+- **Tablet (`768px–1023px`):** Balanced 2-column capability and project grids, stacked Construction viewer above full-width stage specification card, single-row top navigation.
+- **Mobile (`< 768px`):** Compact `68px` sticky header (under 9% of an 844px mobile viewport height), accessible slide-down navigation drawer, Hero intro text stacked cleanly **above** the `460px` 3D canvas so mobile users never encounter text-over-model crowding, full-width form fields, wrapping toolbar controls inside bottom 3D docks, and generous touch targets.
 
-## Suggested verification widths
-- 360, 375, 390 and 414 px.
-- 768 px.
-- 1024 px.
-- 1280, 1440 and 1920 px.
+## Target Verification Widths
+Verify at: `360px`, `375px`, `390px`, `414px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px`. Enforce `overflow-x: hidden` only as a safety guard while fixing root wrapping/sizing causes directly.
 
-Treat these as test widths, not mandatory CSS breakpoints.
-
-## Requirements
-- No horizontal overflow.
-- Navigation remains usable with touch and keyboard.
-- Typography scales without clipping.
-- Images use appropriate crops and responsive sources.
-- Galleries remain navigable on touch.
-- Forms are usable with mobile keyboards.
-- 3D scenes use simplified settings or static fallbacks where appropriate.
-- Essential content is not hidden behind hover interactions.
-
-## Validation
-Test portrait and landscape orientations, zoom, long content, narrow viewports and real devices when available.
+See also: [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md), [TESTING_AND_QUALITY_ASSURANCE.md](TESTING_AND_QUALITY_ASSURANCE.md).

@@ -1,397 +1,98 @@
-import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { siteConfig } from '../data/siteConfig';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
-
-const INITIAL_FORM = {
-  fullName: '',
-  email: '',
-  phone: '',
-  category: 'Consultation',
-  location: '',
-  budget: '',
-  requirements: '',
-  message: '',
-  website: '',
-};
+import { EnquiryForm } from '../components/EnquiryForm.jsx';
+import { EditorialReveal } from '../components/MotionPrimitives.jsx';
+import { PageMeta } from '../components/PageMeta.jsx';
+import { PlaceholderNotice } from '../components/PlaceholderNotice.jsx';
+import { ContactExpectationsAndFaq } from '../components/contact/ContactExpectationsAndFaq.jsx';
+import { ContactHeroSection } from '../components/contact/ContactHeroSection.jsx';
+import { PROJECTS_CATALOG } from '../data/projects.js';
+import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export function ContactPage() {
-  useDocumentMeta({
-    title: `Contact & Enquiries | ${siteConfig.brandName}`,
-    description:
-      'Submit a construction, architecture, interior design, or consultation enquiry to RK Architect.',
-    canonicalPath: '/contact',
-  });
-
   const [searchParams] = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'Consultation';
+  const requestedCategory = searchParams.get('category') ?? undefined;
+  const requestedBrief = searchParams.get('brief') ?? undefined;
+  const requestedProjectSlug = searchParams.get('project') ?? undefined;
 
-  const [form, setForm] = useState({ ...INITIAL_FORM, category: initialCategory });
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ state: 'idle', message: '' });
-
-  const validate = () => {
-    const nextErrors = {};
-    if (!form.fullName.trim()) nextErrors.fullName = 'Full name is required.';
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      nextErrors.email = 'Enter a valid email address.';
-    }
-    if (!form.phone.trim()) nextErrors.phone = 'Contact phone number is required.';
-    if (!form.requirements.trim()) {
-      nextErrors.requirements = 'Please summarize your project requirements.';
-    }
-    return nextErrors;
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (form.website) {
-      return;
-    }
-
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setStatus({ state: 'error', message: 'Please correct the highlighted fields.' });
-      return;
-    }
-
-    const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT;
-    if (!endpoint) {
-      setStatus({
-        state: 'unconfigured',
-        message:
-          'Validation passed. No submission backend is configured yet (set VITE_ENQUIRY_ENDPOINT in .env to enable live delivery).',
-      });
-      return;
-    }
-
-    setStatus({ state: 'loading', message: 'Submitting enquiry...' });
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          category: form.category,
-          location: form.location.trim(),
-          budget: form.budget.trim(),
-          requirements: form.requirements.trim(),
-          message: form.message.trim(),
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Server responded with ${response.status}`);
-      }
-
-      setForm(INITIAL_FORM);
-      setStatus({
-        state: 'success',
-        message: 'Enquiry received. Our team will review your project brief.',
-      });
-    } catch (err) {
-      setStatus({
-        state: 'error',
-        message: `Submission failed: ${err.message}. Please try again later.`,
-      });
-    }
-  };
-
-  const inputStyle = {
-    width: '100%',
-    minHeight: '46px',
-    padding: '0.7rem 0.85rem',
-    border: '1px solid var(--color-hairline-strong)',
-    background: 'var(--color-surface)',
-    fontSize: 'var(--text-base)',
-  };
-
-  const { email, phone, address, availabilityNote } = siteConfig.contact;
+  const linkedProject = requestedProjectSlug
+    ? PROJECTS_CATALOG.find((item) => item.slug === requestedProjectSlug) ?? null
+    : null;
 
   return (
     <>
-      <section className="band band--surface" style={{ paddingTop: 'calc(var(--nav-height) + 3.5rem)' }}>
-        <div className="container">
-          <span className="spec-label">Project Brief Intake</span>
-          <h1 className="display-title" style={{ fontSize: 'var(--text-hero)' }}>
-            Start a Conversation
-          </h1>
-          <p className="lead-text" style={{ marginTop: '1.25rem', marginBottom: 0 }}>
-            Submit project details for civil construction, architectural planning, or interior
-            design consultations.
-          </p>
-        </div>
-      </section>
+      <PageMeta
+        title="Contact & Project Consultation"
+        description="Submit a validated construction, architecture, or interior design brief to RK Architect through our server-backed consultation workflow."
+        path="/contact"
+      />
 
-      <section className="band">
-        <div className="container editorial-split">
-          <form onSubmit={handleSubmit} noValidate aria-label="Project Enquiry Form">
-            <input
-              type="text"
-              name="website"
-              value={form.website}
-              onChange={handleChange}
-              tabIndex={-1}
-              autoComplete="off"
-              className="sr-only"
-              aria-hidden="true"
-            />
+      <ContactHeroSection />
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1.25rem',
-                marginBottom: '1.25rem',
-              }}
-            >
-              <div>
-                <label
-                  htmlFor="fullName"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Full Name *
-                </label>
-                <input
-                  id="fullName"
-                  name="fullName"
-                  type="text"
-                  value={form.fullName}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.fullName)}
-                  aria-describedby={errors.fullName ? 'err-fullName' : undefined}
-                  style={inputStyle}
-                  required
-                />
-                {errors.fullName && (
-                  <p id="err-fullName" style={{ color: 'var(--color-status-error)', fontSize: 'var(--text-xs)', margin: '0.35rem 0 0' }}>
-                    {errors.fullName}
-                  </p>
-                )}
-              </div>
+      {/* Section 02 — Central Consultation Desk */}
+      <section id="enquiry-desk" className="py-16 lg:py-24 bg-[#FAF8F4] text-[#231F1B]">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-10">
+          <PlaceholderNotice
+            tone="light"
+            message="Sample edition pending studio sign-off — verified studio email, direct telephone, and office location await official RK Architect approval. The server-backed brief form below is live."
+          />
 
-              <div>
-                <label
-                  htmlFor="email"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Email Address *
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'err-email' : undefined}
-                  style={inputStyle}
-                  required
-                />
-                {errors.email && (
-                  <p id="err-email" style={{ color: 'var(--color-status-error)', fontSize: 'var(--text-xs)', margin: '0.35rem 0 0' }}>
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left Studio Channels & Privacy Summary */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-8 border-t border-[#231F1B]/18 pt-6">
+              <EditorialReveal>
+                <div className="space-y-6">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A] mb-1">
+                      Sample Placeholder Email
+                    </p>
+                    <p className="font-display text-2xl text-[#231F1B] break-all">
+                      {SITE_CONFIG.contactPlaceholder.email}
+                    </p>
+                    <p className="text-xs text-[#6E655B] mt-1">
+                      Awaiting verified domain mailbox confirmation before production launch.
+                    </p>
+                  </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1.25rem',
-                marginBottom: '1.25rem',
-              }}
-            >
-              <div>
-                <label
-                  htmlFor="phone"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Phone Number *
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? 'err-phone' : undefined}
-                  style={inputStyle}
-                  required
-                />
-                {errors.phone && (
-                  <p id="err-phone" style={{ color: 'var(--color-status-error)', fontSize: 'var(--text-xs)', margin: '0.35rem 0 0' }}>
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
+                  <div className="border-t border-[#231F1B]/12 pt-5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A] mb-1">
+                      Direct Telephone & Office Address
+                    </p>
+                    <p className="text-sm text-[#524B43]">
+                      {SITE_CONFIG.contactPlaceholder.phone}
+                    </p>
+                    <p className="text-xs text-[#6E655B] mt-1.5">
+                      {SITE_CONFIG.contactPlaceholder.address} ·{' '}
+                      {SITE_CONFIG.contactPlaceholder.hours}
+                    </p>
+                  </div>
 
-              <div>
-                <label
-                  htmlFor="category"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Project Category
-                </label>
-                <select id="category" name="category" value={form.category} onChange={handleChange} style={inputStyle}>
-                  <option value="Consultation">Consultation</option>
-                  <option value="Construction">Construction</option>
-                  <option value="Architecture">Architecture</option>
-                  <option value="Interior Design">Interior Design</option>
-                  <option value="General">General Enquiry</option>
-                </select>
-              </div>
-            </div>
+                  <div className="border-t border-[#231F1B]/12 pt-5 space-y-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C6B4A]">
+                      Submission Privacy & Handling
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#524B43]">
+                      Enquiry fields are strictly validated on client and server (`POST /api/enquiry`),
+                      protected against automated spam, and never shared with external third
+                      parties. Only details required to assess your architectural brief are collected.
+                    </p>
+                  </div>
+                </div>
+              </EditorialReveal>
+            </aside>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1.25rem',
-                marginBottom: '1.25rem',
-              }}
-            >
-              <div>
-                <label
-                  htmlFor="location"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Project Location
-                </label>
-                <input id="location" name="location" type="text" value={form.location} onChange={handleChange} style={inputStyle} />
-              </div>
-              <div>
-                <label
-                  htmlFor="budget"
-                  style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-                >
-                  Estimated Budget
-                </label>
-                <input id="budget" name="budget" type="text" value={form.budget} onChange={handleChange} style={inputStyle} />
-              </div>
-            </div>
-
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label
-                htmlFor="requirements"
-                style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-              >
-                Project Requirements *
-              </label>
-              <textarea
-                id="requirements"
-                name="requirements"
-                rows={3}
-                value={form.requirements}
-                onChange={handleChange}
-                aria-invalid={Boolean(errors.requirements)}
-                aria-describedby={errors.requirements ? 'err-requirements' : undefined}
-                style={inputStyle}
-                required
+            {/* Right Interactive Brief Form */}
+            <div className="lg:col-span-8">
+              <EnquiryForm
+                defaultCategory={requestedCategory}
+                defaultRequirements={requestedBrief}
+                linkedProject={linkedProject}
               />
-              {errors.requirements && (
-                <p id="err-requirements" style={{ color: 'var(--color-status-error)', fontSize: 'var(--text-xs)', margin: '0.35rem 0 0' }}>
-                  {errors.requirements}
-                </p>
-              )}
             </div>
-
-            <div style={{ marginBottom: '1.5rem' }}>
-              <label
-                htmlFor="message"
-                style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 500, marginBottom: '0.4rem' }}
-              >
-                Additional Notes
-              </label>
-              <textarea id="message" name="message" rows={3} value={form.message} onChange={handleChange} style={inputStyle} />
-            </div>
-
-            {status.state !== 'idle' && (
-              <div
-                role="status"
-                aria-live="polite"
-                style={{
-                  padding: '0.9rem 1rem',
-                  marginBottom: '1.25rem',
-                  border: '1px solid currentColor',
-                  color:
-                    status.state === 'error'
-                      ? 'var(--color-status-error)'
-                      : status.state === 'success'
-                        ? 'var(--color-status-success)'
-                        : 'var(--color-ink)',
-                  fontSize: 'var(--text-sm)',
-                }}
-              >
-                {status.message}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="btn btn--primary"
-              disabled={status.state === 'loading'}
-            >
-              {status.state === 'loading' ? 'Submitting...' : 'Submit Enquiry'}
-            </button>
-          </form>
-
-          <aside className="editorial-split__aside">
-            <span className="spec-label">Studio Coordinates</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', margin: '0 0 1rem' }}>
-              {siteConfig.brandName}
-            </h2>
-            {email || phone || address ? (
-              <dl style={{ margin: 0 }}>
-                {email && (
-                  <>
-                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
-                      Email
-                    </dt>
-                    <dd style={{ margin: '0.25rem 0 1.25rem' }}>
-                      <a href={`mailto:${email}`}>{email}</a>
-                    </dd>
-                  </>
-                )}
-                {phone && (
-                  <>
-                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
-                      Telephone
-                    </dt>
-                    <dd style={{ margin: '0.25rem 0 1.25rem' }}>
-                      <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
-                    </dd>
-                  </>
-                )}
-                {address && (
-                  <>
-                    <dt style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', color: 'var(--color-ink-subtle)' }}>
-                      Office Address
-                    </dt>
-                    <dd style={{ margin: '0.25rem 0 0' }}>{address}</dd>
-                  </>
-                )}
-              </dl>
-            ) : (
-              <p style={{ color: 'var(--color-ink-muted)', margin: 0 }}>{availabilityNote}</p>
-            )}
-          </aside>
+          </div>
         </div>
       </section>
+
+      <ContactExpectationsAndFaq />
     </>
   );
 }
