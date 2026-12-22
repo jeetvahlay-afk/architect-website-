@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
-import { PROJECTS } from '../data/projects.js';
+import { useContentStore } from '../context/contentStore.js';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
@@ -14,22 +14,23 @@ const PAGE_SIZE = 6;
  * 3x2 pagination, and KORDA-inspired architectural cards.
  */
 export function ProjectsPage() {
+  const { projects } = useContentStore();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const sectionRef = useRef(null);
 
   const categoryCounts = useMemo(() => {
-    const counts = { All: PROJECTS.length };
+    const counts = { All: projects.length };
     for (const cat of CATEGORY_OPTIONS.slice(1)) {
-      counts[cat] = PROJECTS.filter((p) => p.categories.includes(cat)).length;
+      counts[cat] = projects.filter((p) => p.categories.includes(cat)).length;
     }
     return counts;
-  }, []);
+  }, [projects]);
 
   const filteredProjects = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-    return PROJECTS.filter((project) => {
+    return projects.filter((project) => {
       const matchesCategory =
         selectedCategory === 'All' || project.categories.includes(selectedCategory);
       if (!matchesCategory) return false;
@@ -40,7 +41,7 @@ export function ProjectsPage() {
         project.subtitle.toLowerCase().includes(trimmed)
       );
     });
-  }, [selectedCategory, query]);
+  }, [projects, selectedCategory, query]);
 
   const isFiltered = selectedCategory !== 'All' || query.trim().length > 0;
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
@@ -71,7 +72,7 @@ export function ProjectsPage() {
               </h1>
             </div>
             <p className="div-subtitle">
-              Built architecture, bespoke interiors, and turnkey civil works across {PROJECTS.length} documented studio commissions.
+              Built architecture, bespoke interiors, and turnkey civil works across {projects.length} documented studio commissions.
             </p>
           </div>
 
@@ -215,7 +216,7 @@ export function ProjectsPage() {
           {isFiltered && filteredProjects.length > 0 && (
             <div className="proj-results-foot">
               <span>
-                Showing {filteredProjects.length} of {PROJECTS.length} works
+                Showing {filteredProjects.length} of {projects.length} works
               </span>
               <button type="button" onClick={resetFilters} className="proj-reset-link">
                 Reset Filters

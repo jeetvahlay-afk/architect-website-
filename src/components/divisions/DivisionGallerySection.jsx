@@ -50,7 +50,11 @@ export function DivisionGallerySection({
           {pageItems.map((item, idx) => (
             <Link
               key={`${safePage}-${item.title}-${idx}`}
-              to={getGalleryStudyHref(divisionSlug, item)}
+              to={
+                item.projectSlug
+                  ? `/projects/${item.projectSlug}`
+                  : getGalleryStudyHref(divisionSlug, item)
+              }
               className="div-project-card"
               data-cursor-label="VIEW STUDY"
             >

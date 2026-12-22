@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { StudioProvider } from '../../context/StudioContext.jsx';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll.js';
 import { ArcheaLoader } from '../ui/ArcheaLoader.jsx';
@@ -5,7 +6,7 @@ import { ArchitectCursor } from '../ui/ArchitectCursor.jsx';
 import { SiteHeader } from './SiteHeader.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 
-function ShellInner({ children }) {
+function PublicShell({ children }) {
   useSmoothScroll();
 
   return (
@@ -22,12 +23,22 @@ function ShellInner({ children }) {
 }
 
 /**
- * Root application chrome wrapping preloader, cursor, liquid navbar, routes, and footer.
+ * Root application chrome; renders standalone Admin Panel on /admin without
+ * public navbar, preloader, footer, or custom CAD cursor.
  */
 export function SiteShell({ children }) {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+
   return (
     <StudioProvider>
-      <ShellInner>{children}</ShellInner>
+      {isAdmin ? (
+        <div className="korda ap-root">
+          <main>{children}</main>
+        </div>
+      ) : (
+        <PublicShell>{children}</PublicShell>
+      )}
     </StudioProvider>
   );
 }

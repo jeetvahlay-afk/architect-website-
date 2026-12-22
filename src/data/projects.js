@@ -1,5 +1,6 @@
 /**
  * Curated studio project portfolio entries displayed across the homepage strip and archive.
+ * Every image URL here is unique and reserved exclusively for PROJECTS.
  */
 export const PROJECTS = [
   {
@@ -12,7 +13,8 @@ export const PROJECTS = [
     year: '2025',
     size: '6,400 SQ.FT.',
     categories: ['Architecture', 'Construction'],
-    image: '/assets/architecture-residence.jpg',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'A cantilevered limestone and teak-screened family residence organized around a sunlit central garden court and double-height living pavilion.',
   },
   {
@@ -25,7 +27,8 @@ export const PROJECTS = [
     year: '2025',
     size: '4,100 SQ.FT.',
     categories: ['Interior Design'],
-    image: '/assets/hero-ceiling-night.jpg',
+    image:
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Warm linear teak ceiling planes, book-matched travertine feature walls, and layered 2700K architectural lighting transform a sea-facing residence.',
   },
   {
@@ -38,7 +41,8 @@ export const PROJECTS = [
     year: '2024',
     size: '5,800 SQ.FT.',
     categories: ['Construction', 'Architecture'],
-    image: '/assets/construction-craft.jpg',
+    image:
+      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Ground-up hybrid construction pairing board-formed architectural concrete columns and cantilevered stairs with precision-milled structural timber.',
   },
   {
@@ -51,7 +55,8 @@ export const PROJECTS = [
     year: '2024',
     size: '3,200 SQ.FT.',
     categories: ['Interior Design', 'Architecture'],
-    image: '/assets/studio-interior.png',
+    image:
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Sculptural arched portals, lime-washed plaster volumes, and charred oak furniture shaped around dramatic shafts of natural daylight.',
   },
   {
@@ -65,7 +70,7 @@ export const PROJECTS = [
     size: '7,200 SQ.FT.',
     categories: ['Architecture'],
     image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&h=1066&q=85',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Interlocking white-stucco volumes and double-height curtain glazing designed to glow like a lantern over a reflecting lap pool at dusk.',
   },
   {
@@ -79,7 +84,7 @@ export const PROJECTS = [
     size: '28,000 SQ.FT.',
     categories: ['Architecture', 'Construction'],
     image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&h=1066&q=85',
+      'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'A crisp unitized glass-and-aluminum commercial headquarters engineered for column-free floor plates, daylight autonomy, and LEED Gold efficiency.',
   },
   {
@@ -93,7 +98,7 @@ export const PROJECTS = [
     size: '3,600 SQ.FT.',
     categories: ['Interior Design'],
     image:
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&h=1066&q=85',
+      'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Warm stone textures, bespoke fluted oak cabinetry, and low-slung contemporary seating crafted for effortless entertaining.',
   },
   {
@@ -107,7 +112,7 @@ export const PROJECTS = [
     size: '45,000 SQ.FT.',
     categories: ['Construction'],
     image:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&h=1066&q=85',
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'Full civil contracting, tower-crane RCC framing, seismic shear cores, and envelope waterproofing for a mixed-use urban development.',
   },
   {
@@ -120,7 +125,8 @@ export const PROJECTS = [
     year: '2023',
     size: '4,400 SQ.FT.',
     categories: ['Interior Design', 'Architecture'],
-    image: '/assets/hero-ceiling-facade.jpg',
+    image:
+      'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1600&h=1066&q=85',
     desc: 'CNC-fluted natural travertine monoliths, concealed pocket doors, and warm perimeter cove illumination shaping a serene private gallery.',
   },
 ];

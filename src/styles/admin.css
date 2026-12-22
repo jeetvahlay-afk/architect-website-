@@ -1,0 +1,1028 @@
+/* ============================================================
+   STANDALONE ADMIN PANEL — FK ARCHITECTS
+   ============================================================ */
+
+.ap-lock-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f4f6fc;
+  background-image:
+    linear-gradient(rgba(0, 3, 146, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 3, 146, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.ap-lock-card {
+  width: min(430px, 100%);
+  background: #ffffff;
+  border: 1px solid #dce3f2;
+  border-top: 3px solid var(--fk-blue);
+  border-radius: 6px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 56px rgba(3, 6, 56, 0.08);
+}
+
+.ap-lock-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ap-lock-logo {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  border-radius: 6px;
+  background: var(--fk-blue);
+  object-fit: contain;
+}
+
+.ap-lock-brand h2 {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--k-black);
+}
+
+.ap-lock-brand p {
+  margin-top: 2px !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--fk-blue);
+}
+
+.ap-lock-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--k-black);
+  letter-spacing: -0.02em;
+}
+
+.ap-lock-desc {
+  margin-top: 6px !important;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--k-grey);
+}
+
+.ap-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ap-pass-wrap input {
+  padding-right: 40px !important;
+}
+
+.korda button.ap-pass-toggle {
+  position: absolute;
+  right: 10px;
+  color: var(--k-grey-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+/* ---------- Main Shell & Grouped Sidebar ---------- */
+.ap-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  background: #f6f8fc;
+  color: var(--k-black);
+}
+
+.ap-sidebar {
+  background: #030638;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  border-right: 1px solid rgba(147, 197, 253, 0.14);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.ap-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px 18px;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+}
+
+.ap-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-brand-mark {
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 5px;
+  background: var(--fk-blue);
+  object-fit: contain;
+}
+
+.ap-brand-title {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.ap-brand-sub {
+  margin-top: 2px !important;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: #93c5fd;
+}
+
+.korda button.ap-close-btn {
+  display: none;
+  color: #ffffff;
+}
+
+.ap-nav-groups {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ap-nav-group-label {
+  padding: 0 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.55);
+}
+
+.ap-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.korda button.ap-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: 5px;
+  border-left: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.korda button.ap-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.korda button.ap-nav-btn.is-active {
+  background: rgba(147, 197, 253, 0.12);
+  border-left-color: #93c5fd;
+  color: #ffffff;
+}
+
+.ap-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-nav-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #bfdbfe;
+}
+
+.ap-sidebar-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(147, 197, 253, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.korda a.ap-foot-link,
+.korda button.ap-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.74);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.korda a.ap-foot-link:hover,
+.korda button.ap-foot-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+/* ---------- Topbar ---------- */
+.ap-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ap-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 68px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ap-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-breadcrumb {
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-breadcrumb span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-grey-2);
+}
+
+.ap-breadcrumb h1 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--k-black);
+  line-height: 1.2;
+}
+
+.ap-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-search-box {
+  position: relative;
+  width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.ap-search-box svg {
+  position: absolute;
+  left: 11px;
+  color: var(--k-grey-2);
+  pointer-events: none;
+}
+
+.ap-search-box input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #f6f8fc;
+  font-size: 13px;
+  color: var(--k-black);
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ap-search-box input:focus {
+  border-color: var(--fk-blue);
+  background: #ffffff;
+}
+
+.korda button.ap-btn-primary,
+.korda a.ap-btn-primary {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 5px;
+  background: var(--fk-blue);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.korda button.ap-btn-primary:hover,
+.korda a.ap-btn-primary:hover {
+  background: var(--fk-blue-accent);
+  color: #ffffff;
+}
+
+.korda button.ap-btn-secondary,
+.korda a.ap-btn-secondary {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #ffffff;
+  color: var(--k-black);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.ap-btn-secondary:hover,
+.korda a.ap-btn-secondary:hover {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+}
+
+.korda button.ap-menu-btn {
+  display: none;
+  padding: 7px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #ffffff;
+  color: var(--k-black);
+}
+
+/* ---------- Workspace Content ---------- */
+.ap-content {
+  padding: 26px 28px 48px;
+  max-width: 1480px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ap-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.korda button.ap-kpi-card {
+  text-align: left;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f4;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(3, 6, 56, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.korda button.ap-kpi-card:hover {
+  border-color: var(--fk-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(3, 6, 56, 0.06);
+}
+
+.ap-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.ap-kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: #f4f6fc;
+  color: var(--fk-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-kpi-val {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--k-black);
+}
+
+.ap-kpi-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.ap-kpi-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--k-grey-2);
+}
+
+.ap-panel {
+  margin-top: 20px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f4;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(3, 6, 56, 0.03);
+  overflow: hidden;
+}
+
+.ap-panel-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e2e8f4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-panel-head h2 {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.ap-view-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #f6f8fc;
+  gap: 2px;
+}
+
+.korda button.ap-view-btn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: var(--k-grey);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.korda button.ap-view-btn.is-active {
+  background: #ffffff;
+  color: var(--fk-blue);
+  box-shadow: 0 1px 2px rgba(3, 6, 56, 0.08);
+}
+
+/* ---------- Data Table ---------- */
+.ap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ap-table th {
+  padding: 12px 18px;
+  background: #f8faff;
+  border-bottom: 1px solid #e2e8f4;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--k-grey-2);
+  white-space: nowrap;
+}
+
+.ap-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #eef2f9;
+  vertical-align: middle;
+  font-size: 13.5px;
+  color: var(--k-black);
+}
+
+.ap-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ap-table tr:hover td {
+  background: #f9fbff;
+}
+
+.ap-table-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ap-table-thumb {
+  width: 64px;
+  height: 44px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f4;
+}
+
+.ap-table-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--k-black);
+}
+
+.ap-table-sub {
+  margin-top: 2px !important;
+  font-size: 12px;
+  color: var(--k-grey-2);
+}
+
+.ap-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ap-pill {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #eef2ff;
+  color: var(--fk-blue);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.ap-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--k-grey);
+  white-space: nowrap;
+}
+
+.ap-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.korda button.ap-icon-btn,
+.korda a.ap-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f4;
+  background: #ffffff;
+  color: var(--k-grey);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.korda button.ap-icon-btn:hover:not(:disabled),
+.korda a.ap-icon-btn:hover {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+  background: #f4f6fc;
+}
+
+.korda button.ap-icon-btn.is-danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.korda button.ap-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- Visual Card Grid Mode ---------- */
+.ap-card-grid {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ap-card {
+  border: 1px solid #e2e8f4;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-card-img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #030638;
+}
+
+.ap-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ap-card-body {
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ap-card-foot {
+  padding: 10px 14px;
+  border-top: 1px solid #eef2f9;
+  background: #f9fbff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Two-Pane Enquiries Inbox ---------- */
+.ap-inbox-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(300px, 1.15fr);
+  min-height: 460px;
+}
+
+.ap-inbox-list {
+  border-right: 1px solid #e2e8f4;
+  display: flex;
+  flex-direction: column;
+}
+
+.korda button.ap-inbox-row {
+  text-align: left;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eef2f9;
+  border-left: 2px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.korda button.ap-inbox-row:hover {
+  background: #f8faff;
+}
+
+.korda button.ap-inbox-row.is-active {
+  background: #f4f6fc;
+  border-left-color: var(--fk-blue);
+}
+
+.ap-inbox-reader {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ap-inbox-message {
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f4;
+  background: #f8faff;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--k-black);
+  white-space: pre-wrap;
+}
+
+/* ---------- Slide-Over Editor Drawer ---------- */
+.ap-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 6, 56, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ap-drawer {
+  width: min(500px, 100vw);
+  height: 100%;
+  background: #ffffff;
+  border-left: 1px solid #dce3f2;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 48px rgba(3, 6, 56, 0.16);
+}
+
+.ap-drawer-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ap-drawer-head h2 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.ap-drawer-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ap-upload-zone {
+  padding: 14px;
+  border: 1px dashed #b9c6e8;
+  border-radius: 5px;
+  background: #f8faff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Toast Notification ---------- */
+.ap-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #030638;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(3, 6, 56, 0.24);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+}
+
+@media (max-width: 1180px) {
+  .ap-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ap-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .ap-shell {
+    grid-template-columns: 1fr;
+  }
+  .ap-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .ap-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .korda button.ap-close-btn,
+  .korda button.ap-menu-btn {
+    display: inline-flex;
+  }
+  .ap-search-box {
+    display: none;
+  }
+  .ap-inbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .ap-inbox-list {
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f4;
+  }
+}
+
+@media (max-width: 640px) {
+  .ap-kpi-grid,
+  .ap-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .ap-content,
+  .ap-topbar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+
+/* ---------- Self-Contained Admin Form Controls ---------- */
+.ap-lock-card .admin-form,
+.ap-drawer .admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ap-lock-card .admin-field,
+.ap-drawer .admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ap-lock-card .admin-field > span,
+.ap-drawer .admin-field > span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-grey);
+}
+
+.ap-lock-card .admin-field input[type='text'],
+.ap-lock-card .admin-field input[type='password'],
+.ap-drawer .admin-field input[type='text'],
+.ap-drawer .admin-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #ffffff;
+  font-size: 13.5px;
+  color: var(--k-black);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ap-lock-card .admin-field input:focus,
+.ap-drawer .admin-field input:focus,
+.ap-drawer .admin-field textarea:focus {
+  border-color: var(--fk-blue);
+}
+
+.ap-drawer .admin-field-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ap-drawer .admin-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.korda button.admin-cat-btn {
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid #dce3f2;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--k-grey);
+}
+
+.korda button.admin-cat-btn.is-active {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+}
+
+.ap-drawer .admin-file-input {
+  font-size: 12px;
+  color: var(--k-grey);
+}
+
+.ap-drawer .admin-preview {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+}
+
+.ap-drawer .admin-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ap-drawer .admin-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .ap-drawer .admin-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- Admin 3x2 Pagination ---------- */
+.ap-pagination {
+  padding: 16px 20px;
+  border-top: 1px solid #e2e8f4;
+  background: #f9fbff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.korda button.ap-page-btn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 5px;
+  border: 1px solid #dce3f2;
+  background: #ffffff;
+  color: var(--k-black);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.korda button.ap-page-btn:hover:not(:disabled) {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+}
+
+.korda button.ap-page-btn.is-active {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+}
+
+.korda button.ap-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

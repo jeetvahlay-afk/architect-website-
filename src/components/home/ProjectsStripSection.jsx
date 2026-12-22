@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { PROJECTS } from '../../data/projects.js';
+import { useContentStore } from '../../context/contentStore.js';
 import { useStudio } from '../../context/studioContextStore.js';
-
-const FEATURED_PROJECTS = PROJECTS.slice(0, 4);
 
 /**
  * Image-only sticky architectural blade gallery scrubbing through featured projects.
  */
 export function ProjectsStripSection() {
+  const { projects } = useContentStore();
+  const FEATURED_PROJECTS = projects.slice(0, 4);
   const { activeProject, setActiveProject } = useStudio();
   const sectionRef = useRef(null);
   const lastIdxRef = useRef(-1);
@@ -48,7 +48,7 @@ export function ProjectsStripSection() {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [setActiveProject]);
+  }, [FEATURED_PROJECTS.length, setActiveProject]);
 
   const progressRatio = ((activeProject + 1) / FEATURED_PROJECTS.length) * 100;
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { INTERIOR_CONTENT } from '../data/divisions.js';
+import { useContentStore } from '../context/contentStore.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
@@ -11,6 +12,7 @@ import '../styles/divisions.css';
  */
 export function InteriorDesignPage() {
   const [activeMat, setActiveMat] = useState(0);
+  const { getDivisionFeed } = useContentStore();
   const current = INTERIOR_CONTENT.materials[activeMat];
 
   return (
@@ -118,7 +120,7 @@ export function InteriorDesignPage() {
         divisionSlug="interior-design"
         title="Interior Architecture Gallery."
         subtitle="Selected living pavilions, custom millwork, stone detailing, and lighting compositions."
-        items={INTERIOR_CONTENT.gallery}
+        items={getDivisionFeed('interior-design')}
         surface="light"
       />
 

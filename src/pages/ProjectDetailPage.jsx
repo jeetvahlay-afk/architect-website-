@@ -1,25 +1,43 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/projects.js';
-import { findDivisionStudy, getGalleryStudyHref } from '../data/divisions.js';
+import { useContentStore } from '../context/contentStore.js';
+import { getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
 
+const DIVISION_LABELS = {
+  construction: 'Construction',
+  architecture: 'Architecture',
+  'interior-design': 'Interior Design',
+};
+
 /**
  * Unified detail page for both /projects/:slug and /studies/:division/:slug,
- * displaying full-bleed imagery, verified specs, and 3 recommended works.
+ * resolving live from ContentStore with 3 recommended works.
  */
 export function ProjectDetailPage() {
   const { division, slug } = useParams();
+  const { projects, galleries } = useContentStore();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [division, slug]);
 
-  const projectMatch = !division ? PROJECTS.find((p) => p.slug === slug) : null;
-  const studyMatch = division ? findDivisionStudy(division, slug) : null;
+  const projectMatch = !division ? projects.find((p) => p.slug === slug) : null;
+  const divisionList = division ? galleries[division] || [] : [];
+  const studyItem = division
+    ? divisionList.find((g) => toStudySlug(g.title) === slug)
+    : null;
+  const studyMatch = studyItem
+    ? {
+        divisionSlug: division,
+        divisionLabel: DIVISION_LABELS[division] || division,
+        item: studyItem,
+        related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 3),
+      }
+    : null;
 
   if (!projectMatch && !studyMatch) {
     return (
@@ -54,7 +72,8 @@ export function ProjectDetailPage() {
     : projectMatch.subtitle;
   const heroImage = isStudy ? studyMatch.item.src : projectMatch.image;
   const desc = isStudy
-    ? `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
+    ? studyMatch.item.desc ||
+      `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
     : projectMatch.desc;
 
   const specs = isStudy
@@ -80,7 +99,8 @@ export function ProjectDetailPage() {
         meta: item.location,
         alt: `${item.title} — ${item.location}`,
       }))
-    : PROJECTS.filter((p) => p.slug !== projectMatch.slug)
+    : projects
+        .filter((p) => p.slug !== projectMatch.slug)
         .sort((a, b) => {
           const aMatch = a.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;
           const bMatch = b.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;

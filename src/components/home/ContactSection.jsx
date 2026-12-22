@@ -1,6 +1,8 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
+import { useContentStore } from '../../context/contentStore.js';
+import { validateContactForm } from '../../lib/validation.js';
 import { SocialIconLinks } from '../ui/SocialIconLinks.jsx';
 
 /**
@@ -14,9 +16,19 @@ export function ContactSection() {
     updateContactField,
     submitContact,
   } = useStudio();
+  const { addEnquiry } = useContentStore();
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const validation = validateContactForm(contactForm);
+    if (validation.ok) {
+      addEnquiry({
+        name: contactForm.name.trim(),
+        email: contactForm.email.trim(),
+        phone: contactForm.phone?.trim() || '',
+        message: contactForm.message.trim(),
+      });
+    }
     submitContact();
   };
 

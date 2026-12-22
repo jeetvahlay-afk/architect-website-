@@ -40,3 +40,21 @@ test('heroMath clamp and lut interpolate bounds cleanly', () => {
   assert.equal(lut([0, 10, 20], 0, 5), 20);
   assert.equal(lut([0, 10, 20], 2, 1), 0);
 });
+
+
+import { findDivisionStudy, getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
+
+test('toStudySlug and getGalleryStudyHref map division studies and linked projects cleanly', () => {
+  assert.equal(toStudySlug('Board-Formed Concrete Columns'), 'board-formed-concrete-columns');
+  assert.equal(
+    getGalleryStudyHref('architecture', { title: 'The Courtyard Villa', location: 'Ahmedabad' }),
+    '/projects/the-courtyard-villa'
+  );
+  assert.equal(
+    getGalleryStudyHref('construction', { title: 'Tower Crane RCC Framing', location: 'Hyderabad' }),
+    '/studies/construction/tower-crane-rcc-framing'
+  );
+  const found = findDivisionStudy('construction', 'tower-crane-rcc-framing');
+  assert.equal(found?.item.location, 'Hyderabad');
+  assert.equal(found?.related.length, 3);
+});

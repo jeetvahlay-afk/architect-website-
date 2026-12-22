@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ARCHITECTURE_CONTENT } from '../data/divisions.js';
+import { useContentStore } from '../context/contentStore.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
@@ -11,6 +12,7 @@ import '../styles/divisions.css';
  */
 export function ArchitecturePage() {
   const [activePhase, setActivePhase] = useState(0);
+  const { getDivisionFeed } = useContentStore();
   const current = ARCHITECTURE_CONTENT.designPhases[activePhase];
 
   return (
@@ -167,7 +169,7 @@ export function ArchitecturePage() {
         divisionSlug="architecture"
         title="Architecture & Spatial Gallery."
         subtitle="Selected residential villas, commercial landmarks, and masterplanning studies."
-        items={ARCHITECTURE_CONTENT.gallery}
+        items={getDivisionFeed('architecture')}
         surface="tinted"
       />
 

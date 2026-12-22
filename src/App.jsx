@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ContentStoreProvider } from './context/ContentStoreContext.jsx';
 import { SiteShell } from './components/layout/SiteShell.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ConstructionPage } from './pages/ConstructionPage.jsx';
@@ -7,13 +8,15 @@ import { InteriorDesignPage } from './pages/InteriorDesignPage.jsx';
 import { ProjectsPage } from './pages/ProjectsPage.jsx';
 import { ProjectDetailPage } from './pages/ProjectDetailPage.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
+import { AdminPage } from './pages/AdminPage.jsx';
 import { PlaceholderSectionPage } from './pages/PlaceholderSectionPage.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <SiteShell>
-        <Routes>
+      <ContentStoreProvider>
+        <SiteShell>
+          <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/construction" element={<ConstructionPage />} />
           <Route path="/architecture" element={<ArchitecturePage />} />
@@ -25,12 +28,14 @@ export default function App() {
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/studies/:division/:slug" element={<ProjectDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route
             path="*"
             element={<PlaceholderSectionPage title="Page Not Found" eyebrow="404" />}
           />
         </Routes>
-      </SiteShell>
+        </SiteShell>
+      </ContentStoreProvider>
     </BrowserRouter>
   );
 }

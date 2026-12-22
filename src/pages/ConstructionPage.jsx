@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CONSTRUCTION_CONTENT } from '../data/divisions.js';
+import { useContentStore } from '../context/contentStore.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
@@ -11,6 +12,7 @@ import '../styles/divisions.css';
  */
 export function ConstructionPage() {
   const [activeStage, setActiveStage] = useState(0);
+  const { getDivisionFeed } = useContentStore();
   const current = CONSTRUCTION_CONTENT.stages[activeStage];
 
   return (
@@ -123,7 +125,7 @@ export function ConstructionPage() {
         divisionSlug="construction"
         title="Construction & Site Gallery."
         subtitle="Selected RCC framing, steelwork, envelope cladding, and site execution studies."
-        items={CONSTRUCTION_CONTENT.gallery}
+        items={getDivisionFeed('construction')}
         surface="light"
       />
 

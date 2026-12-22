@@ -1341,3 +1341,598 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---------- Admin Panel (/admin) ---------- */
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--k-line-light);
+}
+
+.admin-global-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.korda button.admin-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--k-black);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.admin-tool-btn:hover {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+}
+
+.admin-tabs {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-status {
+  margin-top: 16px !important;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fk-blue);
+}
+
+.admin-workspace {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 28px 40px;
+  align-items: start;
+}
+
+.admin-form-card {
+  position: sticky;
+  top: 96px;
+  padding: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  border-top: 2px solid var(--fk-blue);
+  background: var(--k-card-light);
+}
+
+.admin-form-card h2,
+.admin-list-bar h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.admin-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-field > span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-grey);
+}
+
+.admin-field input[type='text'],
+.admin-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  font-size: 13.5px;
+  color: var(--k-black);
+  outline: none;
+}
+
+.admin-field input[type='text']:focus,
+.admin-field textarea:focus {
+  border-color: var(--fk-blue);
+}
+
+.admin-field-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.korda button.admin-cat-btn {
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--k-grey);
+}
+
+.korda button.admin-cat-btn.is-active {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+}
+
+.admin-file-input {
+  font-size: 12px;
+  color: var(--k-grey);
+}
+
+.admin-preview {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+}
+
+.admin-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.korda button.admin-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 4px;
+  background: var(--fk-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.korda button.admin-cancel-btn {
+  padding: 11px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--k-grey);
+}
+
+.admin-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--k-line-light);
+}
+
+.admin-items-stack {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+}
+
+.admin-item-thumb {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.admin-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-item-info h3 {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--k-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-item-info p {
+  margin-top: 2px !important;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--k-grey-2);
+}
+
+.admin-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.korda button.admin-icon-btn,
+.korda a.admin-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  color: var(--k-black);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.admin-icon-btn:hover,
+.korda a.admin-icon-btn:hover {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+}
+
+.korda button.admin-icon-btn.is-danger:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+@media (max-width: 960px) {
+  .admin-workspace {
+    grid-template-columns: 1fr;
+  }
+  .admin-form-card {
+    position: static;
+  }
+  .admin-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.admin-lock-box {
+  max-width: 440px;
+  margin: 40px auto;
+  padding: 36px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  border-top: 2px solid var(--fk-blue);
+  background: var(--k-card-light);
+}
+
+.admin-lock-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--fk-blue);
+  color: #ffffff;
+}
+
+.admin-field input[type='password'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  font-size: 13.5px;
+  color: var(--k-black);
+  outline: none;
+}
+
+.korda button.admin-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+/* ---------- Standalone Admin Panel Shell ---------- */
+.ap-lock-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--k-card-light);
+}
+
+.ap-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  background: var(--k-card-light);
+}
+
+.ap-sidebar {
+  background: var(--k-black);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  border-right: 1px solid rgba(147, 197, 253, 0.16);
+}
+
+.ap-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 20px;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+}
+
+.ap-brand-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.ap-brand-sub {
+  margin-top: 3px !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #93c5fd;
+}
+
+.korda button.ap-close-btn {
+  display: none;
+  color: #ffffff;
+}
+
+.ap-nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.korda button.ap-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.ap-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.korda button.ap-nav-btn.is-active {
+  background: var(--fk-blue);
+  color: #ffffff;
+}
+
+.ap-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-nav-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.ap-sidebar-foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(147, 197, 253, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.korda a.ap-foot-link,
+.korda button.ap-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.korda a.ap-foot-link:hover,
+.korda button.ap-foot-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.ap-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ap-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  padding: 0 28px;
+  background: var(--k-white);
+  border-bottom: 1px solid var(--k-line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ap-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-topbar-left h1 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.korda button.ap-menu-btn {
+  display: none;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  color: var(--k-black);
+}
+
+.ap-content {
+  padding: 28px;
+}
+
+.ap-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.korda button.ap-kpi-card {
+  text-align: left;
+  padding: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.korda button.ap-kpi-card:hover {
+  border-color: var(--fk-blue);
+}
+
+.ap-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--k-grey-2);
+}
+
+.ap-kpi-val {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--k-black);
+}
+
+.ap-kpi-hint {
+  font-size: 12px;
+  color: var(--fk-blue);
+  font-weight: 500;
+}
+
+.ap-overview-panel {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-white);
+}
+
+@media (max-width: 1120px) {
+  .ap-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .ap-shell {
+    grid-template-columns: 1fr;
+  }
+  .ap-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .ap-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .korda button.ap-close-btn,
+  .korda button.ap-menu-btn {
+    display: inline-flex;
+  }
+  .ap-content,
+  .ap-topbar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

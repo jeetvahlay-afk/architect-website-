@@ -1,0 +1,1227 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Database,
+  Download,
+  Eye,
+  EyeOff,
+  FolderKanban,
+  Hammer,
+  Inbox,
+  LayoutDashboard,
+  Lock,
+  Mail,
+  Menu,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Search,
+  Sofa,
+  Trash2,
+  Unlock,
+  Upload,
+  X,
+} from 'lucide-react';
+import { useContentStore } from '../context/contentStore.js';
+import { getGalleryStudyHref } from '../data/divisions.js';
+import '../styles/admin.css';
+
+const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || '2014';
+const AUTH_SESSION_KEY = 'fk_admin_unlocked_v1';
+
+const NAV_GROUPS = [
+  {
+    group: 'Workspace',
+    items: [
+      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+      { id: 'enquiries', label: 'Enquiries', icon: Inbox },
+    ],
+  },
+  {
+    group: 'Content',
+    items: [
+      { id: 'projects', label: 'Projects', icon: FolderKanban, livePath: '/projects' },
+      { id: 'construction', label: 'Construction', icon: Hammer, livePath: '/construction' },
+      { id: 'architecture', label: 'Architecture', icon: Building2, livePath: '/architecture' },
+      { id: 'interior-design', label: 'Interior Design', icon: Sofa, livePath: '/interior-design' },
+    ],
+  },
+  {
+    group: 'System',
+    items: [{ id: 'backup', label: 'Backup / JSON', icon: Database }],
+  },
+];
+
+const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+const PROJECT_CATEGORIES = ['Architecture', 'Interior Design', 'Construction'];
+const PAGE_SIZE = 6;
+
+const EMPTY_PROJECT_FORM = {
+  name: '',
+  subtitle: '',
+  location: '',
+  year: '2025',
+  size: '',
+  categories: ['Architecture'],
+  image: '/assets/architecture-residence.jpg',
+  desc: '',
+};
+
+const EMPTY_STUDY_FORM = {
+  title: '',
+  location: '',
+  src: '/assets/construction-craft.jpg',
+  desc: '',
+};
+
+function compressImageFile(file, maxWidth = 1400, quality = 0.82) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Dedicated architectural Admin Panel (/admin) with grouped sidebar, topbar search,
+ * data table / visual grid views, slide-over editor drawer, and Enquiries reader.
+ */
+export function AdminPage() {
+  const {
+    projects,
+    galleries,
+    enquiries,
+    storageError,
+    getDivisionFeed,
+    addProject,
+    updateProject,
+    deleteProject,
+    moveProject,
+    addGalleryItem,
+    updateGalleryItem,
+    deleteGalleryItem,
+    moveGalleryItem,
+    deleteEnquiry,
+    resetAllDefaults,
+    importAllJson,
+  } = useContentStore();
+
+  const [unlocked, setUnlocked] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
+  });
+  const [passcodeInput, setPasscodeInput] = useState('');
+  const [showPass, setShowPass] = useState(false);
+  const [authError, setAuthError] = useState('');
+
+  const [activeNav, setActiveNav] = useState('overview');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editingKey, setEditingKey] = useState(null);
+  const [projectForm, setProjectForm] = useState(EMPTY_PROJECT_FORM);
+  const [studyForm, setStudyForm] = useState(EMPTY_STUDY_FORM);
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
+  const [toast, setToast] = useState('');
+  const importInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const id = window.setTimeout(() => setToast(''), 3000);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  const activeToast = storageError || toast;
+
+  const counts = useMemo(
+    () => ({
+      projects: projects.length,
+      construction: getDivisionFeed('construction').length,
+      architecture: getDivisionFeed('architecture').length,
+      'interior-design': getDivisionFeed('interior-design').length,
+      enquiries: enquiries.length,
+    }),
+    [projects.length, enquiries.length, getDivisionFeed]
+  );
+
+  const currentNavMeta = ALL_NAV_ITEMS.find((i) => i.id === activeNav) || ALL_NAV_ITEMS[0];
+  const isProjectsTab = activeNav === 'projects';
+  const isDivisionTab =
+    activeNav === 'construction' ||
+    activeNav === 'architecture' ||
+    activeNav === 'interior-design';
+
+  const visibleItems = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (isProjectsTab) {
+      return projects.filter(
+        (p) =>
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.categories.some((c) => c.toLowerCase().includes(q))
+      );
+    }
+    if (isDivisionTab) {
+      const list = galleries[activeNav] || [];
+      return list
+        .map((item, idx) => ({ ...item, _index: idx }))
+        .filter(
+          (item) =>
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.location.toLowerCase().includes(q)
+        );
+    }
+    return [];
+  }, [activeNav, galleries, isDivisionTab, isProjectsTab, projects, search]);
+
+  const totalPages = Math.max(1, Math.ceil(visibleItems.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const paginatedItems = visibleItems.slice(pageStart, pageStart + PAGE_SIZE);
+
+  const activeEnquiry =
+    enquiries.find((e) => e.id === selectedEnquiryId) || enquiries[0] || null;
+
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (passcodeInput.trim() === String(ADMIN_PASSCODE)) {
+      window.sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+      setUnlocked(true);
+      setAuthError('');
+      setPasscodeInput('');
+    } else {
+      setAuthError('Incorrect PIN.');
+    }
+  };
+
+  const handleLock = () => {
+    window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+    setUnlocked(false);
+  };
+
+  const switchSection = (id) => {
+    setActiveNav(id);
+    setSidebarOpen(false);
+    setSearch('');
+    setPage(1);
+    setDrawerOpen(false);
+    setEditingKey(null);
+  };
+
+  const openAddDrawer = (targetTab = activeNav) => {
+    if (targetTab === 'overview' || targetTab === 'enquiries' || targetTab === 'backup') {
+      setActiveNav('projects');
+    }
+    setEditingKey(null);
+    setProjectForm(EMPTY_PROJECT_FORM);
+    setStudyForm(EMPTY_STUDY_FORM);
+    setDrawerOpen(true);
+  };
+
+  const openEditProject = (p) => {
+    setActiveNav('projects');
+    setEditingKey(p.slug);
+    setProjectForm({
+      name: p.name,
+      subtitle: p.subtitle,
+      location: p.location,
+      year: p.year,
+      size: p.size,
+      categories: p.categories,
+      image: p.image,
+      desc: p.desc,
+    });
+    setDrawerOpen(true);
+  };
+
+  const openEditStudy = (item) => {
+    setEditingKey(item._index);
+    setStudyForm({
+      title: item.title,
+      location: item.location,
+      src: item.src,
+      desc: item.desc || '',
+    });
+    setDrawerOpen(true);
+  };
+
+  const handleImageUpload = async (event, targetType) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const compressed = await compressImageFile(file);
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({ ...prev, image: compressed }));
+    } else {
+      setStudyForm((prev) => ({ ...prev, src: compressed }));
+    }
+  };
+
+  const toggleProjectCategory = (cat) => {
+    setProjectForm((prev) => {
+      const exists = prev.categories.includes(cat);
+      const next = exists
+        ? prev.categories.filter((c) => c !== cat)
+        : [...prev.categories, cat];
+      return { ...prev, categories: next.length ? next : [cat] };
+    });
+  };
+
+  const handleProjectSubmit = (e) => {
+    e.preventDefault();
+    if (!projectForm.name.trim() || !projectForm.location.trim()) return;
+    const payload = {
+      ...projectForm,
+      name: projectForm.name.trim(),
+      subtitle: projectForm.subtitle.trim() || 'Architectural Commission',
+      location: projectForm.location.trim().toUpperCase(),
+      year: projectForm.year.trim() || '2025',
+      size: projectForm.size.trim() || 'Studio Spec',
+      image: projectForm.image.trim() || '/assets/architecture-residence.jpg',
+      desc:
+        projectForm.desc.trim() ||
+        `${projectForm.name.trim()} in ${projectForm.location.trim()}.`,
+    };
+    if (editingKey) {
+      updateProject(editingKey, payload);
+      setToast(`Updated "${payload.name}"`);
+    } else {
+      addProject(payload);
+      setToast(`Added "${payload.name}" to Projects`);
+    }
+    setDrawerOpen(false);
+    setEditingKey(null);
+  };
+
+  const handleStudySubmit = (e) => {
+    e.preventDefault();
+    if (!studyForm.title.trim() || !studyForm.location.trim()) return;
+    const payload = {
+      title: studyForm.title.trim(),
+      location: studyForm.location.trim(),
+      src: studyForm.src.trim() || '/assets/construction-craft.jpg',
+      desc: studyForm.desc.trim(),
+    };
+    if (editingKey !== null) {
+      updateGalleryItem(activeNav, editingKey, payload);
+      setToast(`Updated "${payload.title}"`);
+    } else {
+      addGalleryItem(activeNav, payload);
+      setToast(`Added "${payload.title}" to ${currentNavMeta.label}`);
+    }
+    setDrawerOpen(false);
+    setEditingKey(null);
+  };
+
+  const handleExport = () => {
+    const payload = JSON.stringify({ projects, galleries, enquiries }, null, 2);
+    const blob = new Blob([payload], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fk-architects-admin-export.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    setToast('Exported catalog JSON');
+  };
+
+  const handleImportFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        importAllJson(String(reader.result || ''));
+        setToast('Imported catalog JSON');
+      } catch {
+        setToast('Invalid JSON file');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  if (!unlocked) {
+    return (
+      <div className="ap-lock-screen" aria-label="Admin Panel Login">
+        <div className="ap-lock-card">
+          <div className="ap-lock-brand">
+            <img src="/assets/fk-logo.png" alt="" className="ap-lock-logo" />
+          </div>
+
+          <h1 className="ap-lock-title">Sign In</h1>
+          <p className="ap-lock-desc">
+            Enter your studio PIN to manage Projects, Construction, Architecture, Interior Design, and client Enquiries.
+          </p>
+
+          <form onSubmit={handleUnlock} className="admin-form" style={{ marginTop: 22 }}>
+            <label className="admin-field">
+              <span>Admin PIN</span>
+              <div className="ap-pass-wrap">
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  value={passcodeInput}
+                  onChange={(e) => setPasscodeInput(e.target.value)}
+                  placeholder="Enter PIN (default: 2014)"
+                  autoFocus
+                  required
+                />
+                <button
+                  type="button"
+                  className="ap-pass-toggle"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? 'Hide PIN' : 'Show PIN'}
+                >
+                  {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </div>
+            </label>
+
+            {authError && (
+              <p className="contact-feedback is-error" role="alert">
+                {authError}
+              </p>
+            )}
+
+            <div
+              className="admin-form-actions"
+              style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}
+            >
+              <button type="submit" className="ap-btn-primary">
+                <Unlock size={14} aria-hidden="true" />
+                <span>Unlock Panel</span>
+              </button>
+              <Link to="/" className="ap-btn-secondary">
+                <ArrowLeft size={14} />
+                <span>Website</span>
+              </Link>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ap-shell">
+      <aside className={`ap-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Admin Navigation">
+        <div className="ap-brand">
+          <div className="ap-brand-lockup">
+            <img src="/assets/fk-logo.png" alt="" className="ap-brand-mark" />
+            <div>
+              <p className="ap-brand-title">FK ARCHITECTS</p>
+              <p className="ap-brand-sub">ADMIN PANEL</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="ap-close-btn"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="ap-nav-groups">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.group}>
+              <p className="ap-nav-group-label">{group.group}</p>
+              <div className="ap-nav-list">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = item.id === activeNav;
+                  const badgeCount = counts[item.id];
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`ap-nav-btn ${active ? 'is-active' : ''}`}
+                      onClick={() => switchSection(item.id)}
+                    >
+                      <span className="ap-nav-left">
+                        <Icon size={16} strokeWidth={1.8} />
+                        <span>{item.label}</span>
+                      </span>
+                      {typeof badgeCount === 'number' && (
+                        <span className="ap-nav-count">{badgeCount}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="ap-sidebar-foot">
+          <Link to="/" className="ap-foot-link">
+            <ArrowLeft size={15} />
+            <span>Back to Website</span>
+          </Link>
+          <button type="button" className="ap-foot-btn" onClick={handleLock}>
+            <Lock size={15} />
+            <span>Lock Panel</span>
+          </button>
+        </div>
+      </aside>
+
+      <div className="ap-main">
+        <header className="ap-topbar">
+          <div className="ap-topbar-left">
+            <button
+              type="button"
+              className="ap-menu-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open sidebar"
+            >
+              <Menu size={18} />
+            </button>
+            <div className="ap-breadcrumb">
+              <span>Admin / {currentNavMeta.label}</span>
+              <h1>{currentNavMeta.label}</h1>
+            </div>
+          </div>
+
+          <div className="ap-topbar-right">
+            {(isProjectsTab || isDivisionTab) && (
+              <div className="ap-search-box">
+                <Search size={14} aria-hidden="true" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder={`Search ${currentNavMeta.label.toLowerCase()}...`}
+                />
+              </div>
+            )}
+
+            {currentNavMeta.livePath && (
+              <Link to={currentNavMeta.livePath} className="ap-btn-secondary">
+                <span>View Page</span>
+                <ArrowUpRight size={14} />
+              </Link>
+            )}
+
+            {(isProjectsTab || isDivisionTab || activeNav === 'overview') && (
+              <button
+                type="button"
+                className="ap-btn-primary"
+                onClick={() => openAddDrawer(activeNav)}
+              >
+                <Plus size={15} />
+                <span>Add {isDivisionTab ? 'Study' : 'Project'}</span>
+              </button>
+            )}
+          </div>
+        </header>
+
+        <div className="ap-content">
+          {activeNav === 'overview' && (
+            <>
+              <div className="ap-kpi-grid">
+                {[
+                  { id: 'projects', label: 'Projects', val: counts.projects, hint: 'Portfolio index', icon: FolderKanban },
+                  { id: 'construction', label: 'Construction', val: counts.construction, hint: 'Synced + gallery', icon: Hammer },
+                  { id: 'architecture', label: 'Architecture', val: counts.architecture, hint: 'Synced + gallery', icon: Building2 },
+                  { id: 'interior-design', label: 'Interior Design', val: counts['interior-design'], hint: 'Synced + gallery', icon: Sofa },
+                  { id: 'enquiries', label: 'Enquiries', val: counts.enquiries, hint: 'Client inbox', icon: Inbox },
+                ].map((kpi) => {
+                  const Icon = kpi.icon;
+                  return (
+                    <button
+                      key={kpi.id}
+                      type="button"
+                      className="ap-kpi-card"
+                      onClick={() => switchSection(kpi.id)}
+                    >
+                      <div className="ap-kpi-top">
+                        <span className="ap-kpi-icon">
+                          <Icon size={17} />
+                        </span>
+                        <ArrowUpRight size={14} color="#6b7699" />
+                      </div>
+                      <strong className="ap-kpi-val">{kpi.val}</strong>
+                      <span className="ap-kpi-label">{kpi.label}</span>
+                      <span className="ap-kpi-hint">{kpi.hint}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="ap-panel">
+                <div className="ap-panel-head">
+                  <h2>Recent Projects</h2>
+                  <button
+                    type="button"
+                    className="ap-btn-secondary"
+                    onClick={() => switchSection('projects')}
+                  >
+                    <span>Manage All ({projects.length})</span>
+                  </button>
+                </div>
+                <div className="ap-card-grid">
+                  {projects.slice(0, 6).map((p) => (
+                    <div key={p.slug} className="ap-card">
+                      <div className="ap-card-img">
+                        <img src={p.image} alt={p.name} loading="lazy" />
+                      </div>
+                      <div className="ap-card-body">
+                        <div className="ap-table-title">{p.name}</div>
+                        <span className="ap-mono">
+                          {p.year} &middot; {p.location}
+                        </span>
+                        <div className="ap-pill-row">
+                          {p.categories.map((cat) => (
+                            <span key={cat} className="ap-pill">
+                              {cat}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="ap-card-foot">
+                        <Link
+                          to={`/projects/${p.slug}`}
+                          className="ap-icon-btn"
+                          title="Open live detail"
+                        >
+                          <ArrowUpRight size={14} />
+                        </Link>
+                        <button
+                          type="button"
+                          className="ap-icon-btn"
+                          onClick={() => openEditProject(p)}
+                          title="Edit"
+                        >
+                          <Pencil size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {(isProjectsTab || isDivisionTab) && (
+            <div className="ap-panel" style={{ marginTop: 0 }}>
+              <div className="ap-panel-head">
+                <h2>
+                  {currentNavMeta.label} ({visibleItems.length})
+                </h2>
+              </div>
+
+              <div className="ap-card-grid">
+                {isProjectsTab
+                  ? paginatedItems.map((p, idx) => {
+                      const realIdx = pageStart + idx;
+                      return (
+                      <div key={p.slug} className="ap-card">
+                        <div className="ap-card-img">
+                          <img src={p.image} alt={p.name} loading="lazy" />
+                        </div>
+                        <div className="ap-card-body">
+                          <div className="ap-table-title">{p.name}</div>
+                          <span className="ap-mono">
+                            {p.year} &middot; {p.location} &middot; {p.size}
+                          </span>
+                          <div className="ap-pill-row">
+                            {p.categories.map((cat) => (
+                              <span key={cat} className="ap-pill">
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="ap-card-foot">
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            {!search && (
+                              <>
+                                <button
+                                  type="button"
+                                  className="ap-icon-btn"
+                                  disabled={realIdx === 0}
+                                  onClick={() => moveProject(p.slug, -1)}
+                                  title="Move up"
+                                >
+                                  <ChevronUp size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="ap-icon-btn"
+                                  disabled={realIdx === visibleItems.length - 1}
+                                  onClick={() => moveProject(p.slug, 1)}
+                                  title="Move down"
+                                >
+                                  <ChevronDown size={14} />
+                                </button>
+                              </>
+                            )}
+                            <Link to={`/projects/${p.slug}`} className="ap-icon-btn" title="Open">
+                              <ArrowUpRight size={14} />
+                            </Link>
+                          </div>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            <button
+                              type="button"
+                              className="ap-icon-btn"
+                              onClick={() => openEditProject(p)}
+                              title="Edit"
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              className="ap-icon-btn is-danger"
+                              onClick={() => {
+                                deleteProject(p.slug);
+                                setToast(`Deleted "${p.name}"`);
+                              }}
+                              title="Delete"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      );
+                    })
+                  : paginatedItems.map((item, idx) => {
+                      const realIdx = pageStart + idx;
+                      return (
+                      <div key={`${item.title}-${item._index}`} className="ap-card">
+                        <div className="ap-card-img">
+                          <img src={item.src} alt={item.title} loading="lazy" />
+                        </div>
+                        <div className="ap-card-body">
+                          <div className="ap-table-title">{item.title}</div>
+                          <span className="ap-mono">{item.location}</span>
+                        </div>
+                        <div className="ap-card-foot">
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            {!search && (
+                              <>
+                                <button
+                                  type="button"
+                                  className="ap-icon-btn"
+                                  disabled={realIdx === 0}
+                                  onClick={() => moveGalleryItem(activeNav, item._index, -1)}
+                                  title="Move up"
+                                >
+                                  <ChevronUp size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="ap-icon-btn"
+                                  disabled={realIdx === visibleItems.length - 1}
+                                  onClick={() => moveGalleryItem(activeNav, item._index, 1)}
+                                  title="Move down"
+                                >
+                                  <ChevronDown size={14} />
+                                </button>
+                              </>
+                            )}
+                            <Link
+                              to={getGalleryStudyHref(activeNav, item)}
+                              className="ap-icon-btn"
+                              title="Open"
+                            >
+                              <ArrowUpRight size={14} />
+                            </Link>
+                          </div>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            <button
+                              type="button"
+                              className="ap-icon-btn"
+                              onClick={() => openEditStudy(item)}
+                              title="Edit"
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              className="ap-icon-btn is-danger"
+                              onClick={() => {
+                                deleteGalleryItem(activeNav, item._index);
+                                setToast(`Deleted "${item.title}"`);
+                              }}
+                              title="Delete"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      );
+                    })}
+              </div>
+
+              {totalPages > 1 && (
+                <nav className="ap-pagination" aria-label="Admin grid pagination">
+                  <span className="ap-mono">
+                    Page {String(safePage).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
+                  </span>
+
+                  <div className="ap-pagination-pages">
+                    <button
+                      type="button"
+                      className="ap-page-btn"
+                      onClick={() => setPage(Math.max(1, safePage - 1))}
+                      disabled={safePage === 1}
+                    >
+                      <ChevronLeft size={14} />
+                      <span>Prev</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        className={`ap-page-btn ${num === safePage ? 'is-active' : ''}`}
+                        onClick={() => setPage(num)}
+                      >
+                        {String(num).padStart(2, '0')}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      className="ap-page-btn"
+                      onClick={() => setPage(Math.min(totalPages, safePage + 1))}
+                      disabled={safePage === totalPages}
+                    >
+                      <span>Next</span>
+                      <ChevronRight size={14} />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </div>
+          )}
+
+          {activeNav === 'enquiries' && (
+            <div className="ap-panel" style={{ marginTop: 0 }}>
+              <div className="ap-panel-head">
+                <h2>Client Enquiries ({enquiries.length})</h2>
+              </div>
+              {enquiries.length === 0 ? (
+                <div style={{ padding: 32 }}>
+                  <p className="ap-lock-desc" style={{ marginTop: 0 }}>
+                    No enquiries submitted yet. Submissions from the website Get in Touch form appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="ap-inbox-grid">
+                  <div className="ap-inbox-list">
+                    {enquiries.map((enq) => {
+                      const active = activeEnquiry?.id === enq.id;
+                      return (
+                        <button
+                          key={enq.id}
+                          type="button"
+                          className={`ap-inbox-row ${active ? 'is-active' : ''}`}
+                          onClick={() => setSelectedEnquiryId(enq.id)}
+                        >
+                          <div className="ap-table-title">{enq.name}</div>
+                          <p className="ap-table-sub">{enq.email}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {activeEnquiry && (
+                    <div className="ap-inbox-reader">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
+                        <div>
+                          <h3 className="ap-lock-title" style={{ fontSize: 22 }}>
+                            {activeEnquiry.name}
+                          </h3>
+                          <p className="ap-mono" style={{ marginTop: 6 }}>
+                            {activeEnquiry.email}
+                            {activeEnquiry.phone ? ` · ${activeEnquiry.phone}` : ''}
+                          </p>
+                          <p className="ap-mono" style={{ marginTop: 4 }}>
+                            {new Date(activeEnquiry.createdAt).toLocaleString()}
+                          </p>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <a
+                            href={`mailto:${activeEnquiry.email}?subject=Re:%20FK%20Architects%20Enquiry`}
+                            className="ap-btn-primary"
+                          >
+                            <Mail size={14} />
+                            <span>Reply</span>
+                          </a>
+                          <button
+                            type="button"
+                            className="ap-icon-btn is-danger"
+                            onClick={() => {
+                              deleteEnquiry(activeEnquiry.id);
+                              setToast('Enquiry deleted');
+                            }}
+                            title="Delete enquiry"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="ap-inbox-message">{activeEnquiry.message}</div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeNav === 'backup' && (
+            <div className="ap-panel" style={{ marginTop: 0, padding: 28 }}>
+              <h2 className="ap-lock-title" style={{ fontSize: 20 }}>
+                Catalog Backup &amp; Restore
+              </h2>
+              <p className="ap-lock-desc" style={{ maxWidth: '58ch' }}>
+                Export all Projects, Construction, Architecture, Interior Design, and Enquiry records as JSON, import a saved snapshot, or restore default studio data.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
+                <button type="button" className="ap-btn-primary" onClick={handleExport}>
+                  <Download size={14} />
+                  <span>Export JSON</span>
+                </button>
+                <button
+                  type="button"
+                  className="ap-btn-secondary"
+                  onClick={() => importInputRef.current?.click()}
+                >
+                  <Upload size={14} />
+                  <span>Import JSON</span>
+                </button>
+                <input
+                  ref={importInputRef}
+                  type="file"
+                  accept="application/json"
+                  className="sr-only"
+                  onChange={handleImportFile}
+                />
+                <button
+                  type="button"
+                  className="ap-btn-secondary"
+                  onClick={() => {
+                    resetAllDefaults();
+                    setToast('Restored default studio catalog');
+                  }}
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset Defaults</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Slide-Over Add / Edit Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            className="ap-drawer-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setDrawerOpen(false);
+            }}
+          >
+            <motion.div
+              className="ap-drawer"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="ap-drawer-head">
+                <h2>
+                  {editingKey !== null
+                    ? `Edit ${currentNavMeta.label}`
+                    : `New ${isDivisionTab ? currentNavMeta.label : 'Project'}`}
+                </h2>
+                <button
+                  type="button"
+                  className="ap-icon-btn"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close drawer"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="ap-drawer-body">
+                {isProjectsTab || activeNav === 'overview' ? (
+                  <form className="admin-form" onSubmit={handleProjectSubmit}>
+                    <label className="admin-field">
+                      <span>Project Name *</span>
+                      <input
+                        type="text"
+                        value={projectForm.name}
+                        onChange={(e) =>
+                          setProjectForm((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                        placeholder="e.g. Horizon Courtyard Villa"
+                        required
+                      />
+                    </label>
+
+                    <label className="admin-field">
+                      <span>Subtitle / Scope</span>
+                      <input
+                        type="text"
+                        value={projectForm.subtitle}
+                        onChange={(e) =>
+                          setProjectForm((prev) => ({ ...prev, subtitle: e.target.value }))
+                        }
+                        placeholder="e.g. Architecture & Turnkey Build"
+                      />
+                    </label>
+
+                    <div className="admin-field-row">
+                      <label className="admin-field">
+                        <span>Location *</span>
+                        <input
+                          type="text"
+                          value={projectForm.location}
+                          onChange={(e) =>
+                            setProjectForm((prev) => ({ ...prev, location: e.target.value }))
+                          }
+                          placeholder="AHMEDABAD"
+                          required
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Year</span>
+                        <input
+                          type="text"
+                          value={projectForm.year}
+                          onChange={(e) =>
+                            setProjectForm((prev) => ({ ...prev, year: e.target.value }))
+                          }
+                          placeholder="2025"
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Area</span>
+                        <input
+                          type="text"
+                          value={projectForm.size}
+                          onChange={(e) =>
+                            setProjectForm((prev) => ({ ...prev, size: e.target.value }))
+                          }
+                          placeholder="5,200 SQ.FT."
+                        />
+                      </label>
+                    </div>
+
+                    <div className="admin-field">
+                      <span>Synced Divisions</span>
+                      <div className="admin-cat-pills">
+                        {PROJECT_CATEGORIES.map((cat) => {
+                          const checked = projectForm.categories.includes(cat);
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              className={`admin-cat-btn ${checked ? 'is-active' : ''}`}
+                              onClick={() => toggleProjectCategory(cat)}
+                            >
+                              {cat}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="admin-field">
+                      <span>Image URL or File Upload</span>
+                      <div className="ap-upload-zone">
+                        <input
+                          type="text"
+                          value={projectForm.image}
+                          onChange={(e) =>
+                            setProjectForm((prev) => ({ ...prev, image: e.target.value }))
+                          }
+                          placeholder="/assets/architecture-residence.jpg"
+                        />
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handleImageUpload(e, 'project')}
+                          className="admin-file-input"
+                        />
+                      </div>
+                    </div>
+
+                    {projectForm.image && (
+                      <div className="admin-preview">
+                        <img src={projectForm.image} alt="Preview" />
+                      </div>
+                    )}
+
+                    <label className="admin-field">
+                      <span>Description</span>
+                      <textarea
+                        rows={3}
+                        value={projectForm.desc}
+                        onChange={(e) =>
+                          setProjectForm((prev) => ({ ...prev, desc: e.target.value }))
+                        }
+                        placeholder="Brief architectural overview..."
+                      />
+                    </label>
+
+                    <div className="admin-form-actions" style={{ marginTop: 8 }}>
+                      <button type="submit" className="ap-btn-primary">
+                        <span>{editingKey ? 'Save Changes' : 'Create Project'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ap-btn-secondary"
+                        onClick={() => setDrawerOpen(false)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <form className="admin-form" onSubmit={handleStudySubmit}>
+                    <label className="admin-field">
+                      <span>Title *</span>
+                      <input
+                        type="text"
+                        value={studyForm.title}
+                        onChange={(e) =>
+                          setStudyForm((prev) => ({ ...prev, title: e.target.value }))
+                        }
+                        placeholder="e.g. Post-Tensioned Cantilever Deck"
+                        required
+                      />
+                    </label>
+
+                    <label className="admin-field">
+                      <span>Location *</span>
+                      <input
+                        type="text"
+                        value={studyForm.location}
+                        onChange={(e) =>
+                          setStudyForm((prev) => ({ ...prev, location: e.target.value }))
+                        }
+                        placeholder="e.g. Ahmedabad"
+                        required
+                      />
+                    </label>
+
+                    <div className="admin-field">
+                      <span>Image URL or File Upload</span>
+                      <div className="ap-upload-zone">
+                        <input
+                          type="text"
+                          value={studyForm.src}
+                          onChange={(e) =>
+                            setStudyForm((prev) => ({ ...prev, src: e.target.value }))
+                          }
+                          placeholder="/assets/construction-craft.jpg"
+                        />
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handleImageUpload(e, 'study')}
+                          className="admin-file-input"
+                        />
+                      </div>
+                    </div>
+
+                    {studyForm.src && (
+                      <div className="admin-preview">
+                        <img src={studyForm.src} alt="Preview" />
+                      </div>
+                    )}
+
+                    <label className="admin-field">
+                      <span>Description (optional)</span>
+                      <textarea
+                        rows={3}
+                        value={studyForm.desc}
+                        onChange={(e) =>
+                          setStudyForm((prev) => ({ ...prev, desc: e.target.value }))
+                        }
+                        placeholder="Optional study notes..."
+                      />
+                    </label>
+
+                    <div className="admin-form-actions" style={{ marginTop: 8 }}>
+                      <button type="submit" className="ap-btn-primary">
+                        <span>{editingKey !== null ? 'Save Changes' : 'Create Study'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ap-btn-secondary"
+                        onClick={() => setDrawerOpen(false)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Toast Notification */}
+      <AnimatePresence>
+        {activeToast && (
+          <motion.div
+            className="ap-toast"
+            role="status"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+          >
+            <CheckCircle2 size={16} color="#93c5fd" />
+            <span>{activeToast}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
