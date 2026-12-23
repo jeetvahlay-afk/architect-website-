@@ -135,7 +135,7 @@ export function ProjectDetailPage() {
           </div>
 
           <div className="proj-detail-hero-plate">
-            <img src={heroImage} alt={`${title} — ${subtitle}`} />
+            <img src={heroImage} alt={`${title} — ${subtitle}`} decoding="async" fetchPriority="high" />
           </div>
 
           <div className="proj-detail-grid">

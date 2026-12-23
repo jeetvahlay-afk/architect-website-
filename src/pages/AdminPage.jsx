@@ -212,6 +212,29 @@ export function AdminPage() {
   const activeEnquiry =
     enquiries.find((e) => e.id === selectedEnquiryId) || enquiries[0] || null;
 
+  const isDuplicateImageUrl = (url, ignoreKind, ignoreKey) => {
+    const clean = (url || '').trim().split('?')[0];
+    if (!clean || clean.startsWith('data:')) return '';
+    for (const p of projects) {
+      if (ignoreKind === 'project' && p.slug === ignoreKey) continue;
+      if (p.image.split('?')[0] === clean) return `Projects (${p.name})`;
+    }
+    for (const [divKey, list] of Object.entries(galleries)) {
+      for (let i = 0; i < (list || []).length; i += 1) {
+        if (ignoreKind === divKey && i === ignoreKey) continue;
+        if (list[i].src.split('?')[0] === clean) return `${divKey} (${list[i].title})`;
+      }
+    }
+    return '';
+  };
+
+  const projectDupTarget = drawerOpen
+    ? isDuplicateImageUrl(projectForm.image, 'project', editingKey)
+    : '';
+  const studyDupTarget = drawerOpen
+    ? isDuplicateImageUrl(studyForm.src, activeNav, editingKey)
+    : '';
+
   const handleUnlock = (e) => {
     e.preventDefault();
     if (passcodeInput.trim() === String(ADMIN_PASSCODE)) {
@@ -374,7 +397,7 @@ export function AdminPage() {
       <div className="ap-lock-screen" aria-label="Admin Panel Login">
         <div className="ap-lock-card">
           <div className="ap-lock-brand">
-            <img src="/assets/fk-logo.png" alt="" className="ap-lock-logo" />
+            <img src="/assets/fk-logo.png" alt="" className="ap-lock-logo" decoding="async" />
           </div>
 
           <h1 className="ap-lock-title">Sign In</h1>
@@ -435,7 +458,7 @@ export function AdminPage() {
       <aside className={`ap-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Admin Navigation">
         <div className="ap-brand">
           <div className="ap-brand-lockup">
-            <img src="/assets/fk-logo.png" alt="" className="ap-brand-mark" />
+            <img src="/assets/fk-logo.png" alt="" className="ap-brand-mark" decoding="async" />
             <div>
               <p className="ap-brand-title">FK ARCHITECTS</p>
               <p className="ap-brand-sub">ADMIN PANEL</p>
@@ -1092,8 +1115,13 @@ export function AdminPage() {
 
                     {projectForm.image && (
                       <div className="admin-preview">
-                        <img src={projectForm.image} alt="Preview" />
+                        <img src={projectForm.image} alt="Preview" loading="lazy" decoding="async" />
                       </div>
+                    )}
+                    {projectDupTarget && (
+                      <p className="contact-feedback is-error" role="alert">
+                        This image is already used in {projectDupTarget}. Use a unique image.
+                      </p>
                     )}
 
                     <label className="admin-field">
@@ -1171,8 +1199,13 @@ export function AdminPage() {
 
                     {studyForm.src && (
                       <div className="admin-preview">
-                        <img src={studyForm.src} alt="Preview" />
+                        <img src={studyForm.src} alt="Preview" loading="lazy" decoding="async" />
                       </div>
+                    )}
+                    {studyDupTarget && (
+                      <p className="contact-feedback is-error" role="alert">
+                        This image is already used in {studyDupTarget}. Use a unique image.
+                      </p>
                     )}
 
                     <label className="admin-field">

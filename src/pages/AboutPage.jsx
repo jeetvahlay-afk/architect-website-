@@ -22,7 +22,8 @@ const DISCIPLINES = [
     to: '/architecture',
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image: '/assets/architecture-residence.jpg',
+    image:
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&h=1000&q=85',
   },
   {
     num: '02',
@@ -31,7 +32,8 @@ const DISCIPLINES = [
     to: '/interior-design',
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
-    image: '/assets/hero-ceiling-night.jpg',
+    image:
+      'https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&w=1400&h=1000&q=85',
   },
   {
     num: '03',
@@ -40,7 +42,94 @@ const DISCIPLINES = [
     to: '/construction',
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image: '/assets/construction-craft.jpg',
+    image:
+      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&h=1000&q=85',
+  },
+];
+
+const PHILOSOPHY_PILLARS = [
+  {
+    label: 'Vision',
+    title: 'Architecture built as one continuous craft.',
+    detail:
+      'To redefine contemporary Indian residential and commercial environments by unifying architectural thinking, interior materiality, and civil engineering under one studio roof.',
+  },
+  {
+    label: 'Mission',
+    title: 'Zero gap between drawing board and job site.',
+    detail:
+      'To deliver climate-responsive, structurally honest, and finely detailed spaces with transparent BOQs, disciplined QA hold points, and single-point handover.',
+  },
+];
+
+const JOURNEY_MILESTONES = [
+  {
+    year: '2014',
+    title: 'Studio Founded in Ahmedabad',
+    highlight: 'Architectural Practice',
+    detail:
+      'Established FK Architects as an independent design studio focused on courtyard residences and climate-responsive spatial planning across Gujarat.',
+  },
+  {
+    year: '2017',
+    title: 'BIM & 3D Visualization Cell',
+    highlight: 'Clash-Free Documentation',
+    detail:
+      'Integrated full-scope BIM modeling and photorealistic daylight simulation so structural, MEP, and interior millwork sets align before excavation.',
+  },
+  {
+    year: '2020',
+    title: 'In-House Turnkey Construction',
+    highlight: 'Design–Build Model',
+    detail:
+      'Expanded into dedicated RCC, structural steel, and site QA supervision, giving clients a single contract from initial massing to final keys.',
+  },
+  {
+    year: '2023',
+    title: 'Multi-City Landmark Portfolio',
+    highlight: '12 Cities Across India',
+    detail:
+      'Scaled bespoke residential villas, hospitality spaces, and corporate headquarters across Mumbai, Pune, Bengaluru, Delhi NCR, Jaipur, and Hyderabad.',
+  },
+  {
+    year: '2025',
+    title: 'Meridian Square Studio & Craft Lab',
+    highlight: 'Integrated Material Library',
+    detail:
+      'Inaugurated our consolidated Ahmedabad studio featuring a live travertine, timber joinery, and 2700K architectural lighting mock-up lab.',
+  },
+];
+
+const CORE_VALUES = [
+  {
+    num: '01',
+    title: 'Precision',
+    detail: 'Millimeter joinery tolerances, laser-plumbed RCC frames, and coordinated 1:5 construction details.',
+  },
+  {
+    num: '02',
+    title: 'Accountability',
+    detail: 'One integrated team owns budget, milestone schedule, structural QA, and final handover.',
+  },
+  {
+    num: '03',
+    title: 'Material Honesty',
+    detail: 'Natural stone, quarter-sawn timber, and fair-face concrete detailed to age gracefully without masking.',
+  },
+  {
+    num: '04',
+    title: 'Climate Logic',
+    detail: 'Solar orientation, deep overhangs, and cross-ventilating courtyards engineered for Indian summers.',
+  },
+  {
+    num: '05',
+    title: 'Collaboration',
+    detail: 'Architects, interior designers, structural engineers, and site supervisors working at one table.',
+  },
+  {
+    num: '06',
+    title: 'Enduring Craft',
+    detail: 'Restraint over fleeting trends — spaces proportioned to stay relevant across decades.',
   },
 ];
 
@@ -83,6 +172,7 @@ export function AboutPage() {
   const shouldReduceMotion = useReducedMotion();
   const plateRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [journeyIndex, setJourneyIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: plateRef,
@@ -101,6 +191,7 @@ export function AboutPage() {
   );
 
   const activeDiscipline = DISCIPLINES[activeIndex];
+  const activeMilestone = JOURNEY_MILESTONES[journeyIndex];
 
   return (
     <div className="korda">
@@ -156,7 +247,7 @@ export function AboutPage() {
 
             <div ref={plateRef} className="about-story-plate">
               <motion.img
-                src="/assets/studio-interior.png"
+                src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&h=1000&q=85"
                 alt="FK Architects studio interior space with arched limestone threshold"
                 style={{ scale: imageScale, y: imageY }}
               />
@@ -165,7 +256,136 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Three Disciplines. One Studio. */}
+      {/* 2. Our Philosophy: Vision & Mission */}
+      <section className="div-section is-tinted" aria-label="Our Philosophy">
+        <div className="div-inner">
+          <div className="div-head">
+            <div>
+              <h2 className="div-title">Our Philosophy.</h2>
+            </div>
+            <p className="div-subtitle">
+              Spaces should go beyond shelter — elevating daily rituals, natural daylight, and structural permanence.
+            </p>
+          </div>
+
+          <div className="about-philosophy-grid">
+            {PHILOSOPHY_PILLARS.map((pillar, idx) => (
+              <motion.article
+                key={pillar.label}
+                className="about-philosophy-card"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.5,
+                  delay: shouldReduceMotion ? 0 : idx * 0.08,
+                  ease: EASE,
+                }}
+              >
+                <span className="about-philosophy-tag">{pillar.label}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.detail}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Our Journey: Interactive Milestone Timeline */}
+      <section className="div-section is-dark" aria-label="Our Journey">
+        <div className="div-inner">
+          <div className="div-head">
+            <div>
+              <h2 className="div-title">Our Journey.</h2>
+            </div>
+            <p className="div-subtitle">
+              Over a decade of evolving from an architectural drawing studio into an integrated design–build practice.
+            </p>
+          </div>
+
+          <div className="about-journey-tabs" role="tablist" aria-label="Studio milestones">
+            {JOURNEY_MILESTONES.map((milestone, idx) => {
+              const isSelected = idx === journeyIndex;
+              return (
+                <button
+                  key={milestone.year}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`about-journey-tab${isSelected ? ' is-active' : ''}`}
+                  onClick={() => setJourneyIndex(idx)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="aboutJourneyBg"
+                      className="about-journey-tab-bg"
+                      transition={{ duration: 0.3, ease: EASE }}
+                    />
+                  )}
+                  <span className="about-journey-year">{milestone.year}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="about-journey-stage" role="tabpanel">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMilestone.year}
+                className="about-journey-card"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.3, ease: EASE }}
+              >
+                <div className="about-journey-num">{activeMilestone.year}</div>
+                <div className="about-journey-copy">
+                  <span className="about-journey-tag">{activeMilestone.highlight}</span>
+                  <h3>{activeMilestone.title}</h3>
+                  <p>{activeMilestone.detail}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Core Values */}
+      <section className="div-section" aria-label="Core Values">
+        <div className="div-inner">
+          <div className="div-head">
+            <div>
+              <h2 className="div-title">Core Values.</h2>
+            </div>
+            <p className="div-subtitle">
+              Six operating principles guiding every drawing, material specification, and site inspection.
+            </p>
+          </div>
+
+          <div className="about-values-grid">
+            {CORE_VALUES.map((val, idx) => (
+              <motion.article
+                key={val.num}
+                className="about-value-card"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                  ease: EASE,
+                }}
+              >
+                <span className="about-value-num">{val.num}</span>
+                <h3>{val.title}</h3>
+                <p>{val.detail}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Three Disciplines. One Studio. */}
       <section className="div-section is-dark" aria-label="Three Disciplines">
         <div className="div-inner">
           <div className="div-head">

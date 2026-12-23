@@ -5,7 +5,8 @@
 export const CONSTRUCTION_CONTENT = {
   title: 'Structure, Craft & Execution.',
   lead: 'Ground-up civil contracting, reinforced concrete and steel framing, waterproofing, and disciplined site supervision — engineered to build architectural intent without compromise.',
-  heroImage: '/assets/construction-craft.jpg',
+  heroImage:
+    'https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=1920&h=1080&q=85',
   heroAlt: 'Exposed concrete slab and timber structural framing at construction site',
   metrics: [
     { label: 'Concrete Grade', value: 'M35 – M50' },
@@ -22,7 +23,7 @@ export const CONSTRUCTION_CONTENT = {
       summary:
         'Controlled earthwork, dewatering, PCC blinding, and high-grade reinforced footings calibrated to geotechnical reports and groundwater tables.',
       image:
-        'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&h=1000&q=85',
+        'https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '02',
@@ -31,7 +32,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Rebar spacing inspection, cube crush testing (7/28-day), and laser plumb checks.',
       summary:
         'Precision formwork for architectural fair-face concrete, seismic shear cores, and long-span structural steel roof assemblies.',
-      image: '/assets/construction-craft.jpg',
+      image:
+        'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '03',
@@ -40,7 +42,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '72-hour ponding tests on terraces/wet areas and facade air-water seal audits.',
       summary:
         'Thermal-break curtain glazing, ventilated stone rain-screens, and multi-coat crystalline waterproofing protecting the structural shell.',
-      image: '/assets/architecture-residence.jpg',
+      image:
+        'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '04',
@@ -49,7 +52,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Hydrostatic pressure tests, megger insulation checks, and millimeter joinery dry-fits.',
       summary:
         'Clash-free service routing coordinated through BIM before wall closure, followed by honed stone flooring and bespoke timber millwork.',
-      image: '/assets/hero-ceiling-day.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '05',
@@ -58,20 +62,23 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '300-point snag-free walkthrough and full MEP load commissioning.',
       summary:
         'Complete architectural, structural, and MEP as-built documentation delivered alongside warranty schedules and post-handover support.',
-      image: '/assets/hero-ceiling-night.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   editorialPair: [
     {
       title: 'Structure & craftsmanship',
       tag: 'CONSTRUCTION STUDY',
-      image: '/assets/construction-craft.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1400&h=1000&q=85',
       alt: 'Precision timber and concrete framing under natural daylight',
     },
     {
       title: 'Materials brought together',
       tag: 'DESIGN STUDY',
-      image: '/assets/architecture-residence.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&h=1000&q=85',
       alt: 'Limestone, teak cladding, and landscaped courtyard threshold',
     },
   ],
@@ -119,7 +126,7 @@ export const ARCHITECTURE_CONTENT = {
   title: 'Site, Proportion & Light.',
   lead: 'Climate-responsive residential villas, commercial landmarks, and masterplans shaped by daylight, natural ventilation, and honest structural expression.',
   heroImage:
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&h=1080&q=85',
+    'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1920&h=1080&q=85',
   heroAlt: 'Contemporary architectural residence with cantilevered volumes and twilight pool reflection',
   philosophy: [
     {
@@ -143,7 +150,8 @@ export const ARCHITECTURE_CONTENT = {
       detail: 'Pocketed glazing, shaded verandas, and water courts dissolve the threshold between built volume and landscape.',
     },
   ],
-  philosophyImage: '/assets/architecture-residence.jpg',
+  philosophyImage:
+    'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1400&h=1000&q=85',
   designPhases: [
     {
       num: '01',
@@ -151,7 +159,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
       summary:
         'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
-      image: '/assets/architecture-residence.jpg',
+      image:
+        'https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '02',
@@ -159,7 +168,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Adjacency matrices, circulation diagrams & Vastu grid',
       summary:
         'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
-      image: '/assets/studio-interior.png',
+      image:
+        'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '03',
@@ -168,7 +178,7 @@ export const ARCHITECTURE_CONTENT = {
       summary:
         'Testing proportions, double-height volumes, and overhang depths in real-time 3D before committing to elevations.',
       image:
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&h=1000&q=85',
+        'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '04',
@@ -176,7 +186,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Good-for-Construction (GFC) architectural, structural & MEP sets',
       summary:
         'Coordinating every beam drop, slab sleeve, and window sill across disciplines to prevent on-site clashes.',
-      image: '/assets/construction-craft.jpg',
+      image:
+        'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '05',
@@ -184,7 +195,8 @@ export const ARCHITECTURE_CONTENT = {
       output: '1:5 / 1:20 section details, stone joints & glazing schedules',
       summary:
         'Resolving drip edges, parapet copings, louver brackets, and thermal breaks so facades weather cleanly over decades.',
-      image: '/assets/hero-ceiling-facade.jpg',
+      image:
+        'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   typologies: [
@@ -230,7 +242,8 @@ export const ARCHITECTURE_CONTENT = {
 export const INTERIOR_CONTENT = {
   title: 'Materiality, Light & Craft.',
   lead: 'Tactile residential and hospitality interiors composed with natural stone, quarter-sawn timber, lime plaster, and layered 2700K architectural lighting.',
-  heroImage: '/assets/hero-ceiling-night.jpg',
+  heroImage:
+    'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1920&h=1080&q=85',
   heroAlt: 'Warm evening interior with linear timber ceiling slats and concealed cove lighting',
   materials: [
     {
@@ -240,7 +253,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Open-pore matte honed, 18 mm slab',
       application: 'Feature walls, plinths, fireplace hearths & vanity monoliths',
       lighting: 'Grazed by 2700K linear wall-washers to reveal sedimentary veining.',
-      image: '/assets/hero-ceiling-facade.jpg',
+      image:
+        'https://images.unsplash.com/photo-1616486701797-0f33f61038ec?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'teak',
@@ -249,7 +263,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Natural oil-rubbed, acoustic felt-backed slats',
       application: 'Coffered ceilings, concealed pivot doors & bespoke cabinetry',
       lighting: 'Recessed perimeter coves soften grain transitions across ceiling planes.',
-      image: '/assets/hero-ceiling-day.jpg',
+      image:
+        'https://images.unsplash.com/photo-1616593969747-4797dc75033e?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'plaster',
@@ -258,7 +273,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-troweled matte slaked lime',
       application: 'Arched portals, gallery corridors & double-height living volumes',
       lighting: 'Captures shifting daylight shadows without glare or synthetic sheen.',
-      image: '/assets/studio-interior.png',
+      image:
+        'https://images.unsplash.com/photo-1615529328331-f8917597711f?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'bronze',
@@ -268,20 +284,22 @@ export const INTERIOR_CONTENT = {
       application: 'Slimline curtain mullions, stair balustrades & custom hardware',
       lighting: 'Creates crisp dark shadow reveals framing exterior landscape views.',
       image:
-        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&h=1000&q=85',
+        'https://images.unsplash.com/photo-1618221469555-7f3ad97540d6?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   editorialPair: [
     {
       title: 'Spatial continuity & light',
       tag: 'INTERIOR STUDY',
-      image: '/assets/studio-interior.png',
+      image:
+        'https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&w=1400&h=1000&q=85',
       alt: 'Sculptural arched plaster doorway and dark oak dining table in natural light',
     },
     {
       title: 'Bespoke millwork & acoustics',
       tag: 'CRAFT STUDY',
-      image: '/assets/hero-ceiling-day.jpg',
+      image:
+        'https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1400&h=1000&q=85',
       alt: 'Linear timber slat ceiling and concealed lighting in contemporary living room',
     },
   ],

@@ -12,9 +12,9 @@ export const BLUEPRINT_DISCIPLINES = [
   {
     slug: 'interior-design',
     shortName: 'Interior Design',
-    beforeImage: '/assets/hero-ceiling-day.jpg',
-    image: '/assets/hero-ceiling-night.jpg',
-    compareAlt: 'Linear teak ceiling and travertine living space daylight vs 2700K lighting comparison',
+    beforeImage: '/assets/before-interior.jpg',
+    image: '/assets/hero-ceiling-day.jpg',
+    compareAlt: 'Linear teak ceiling and travertine living space before and after comparison',
   },
   {
     slug: 'construction',

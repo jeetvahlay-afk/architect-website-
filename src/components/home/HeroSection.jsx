@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
 import { smoothScrollBy, smoothScrollTo } from '../../lib/smoothScroll.js';
@@ -534,8 +535,8 @@ export function HeroSection({
     >
       <div ref={heroRef} className="hero ceiling-hero">
         <div ref={worldRef} className="ceiling-world">
-          <img ref={plateDayRef} alt={title} />
-          <img ref={plateNightRef} alt="" style={{ opacity: 0 }} />
+          <img ref={plateDayRef} alt={title} decoding="async" fetchPriority="high" />
+          <img ref={plateNightRef} alt="" decoding="async" style={{ opacity: 0 }} />
         </div>
 
         <div ref={layersRef} className="ceiling-layers" />
@@ -543,48 +544,38 @@ export function HeroSection({
 
         <div ref={introOverlayRef} className="ceiling-intro-overlay">
           <div className="ceiling-intro-copy">
-            <span className="ceiling-intro-eyebrow">{eyebrow}</span>
-            <h2 className="ceiling-intro-heading">{title}</h2>
+            {isPageHero ? (
+              <>
+                <span className="ceiling-intro-eyebrow">{eyebrow}</span>
+                <h2 className="ceiling-intro-heading">{title}</h2>
+              </>
+            ) : (
+              <h1 className="ceiling-intro-heading ceiling-intro-heading--hero">
+                {title}
+              </h1>
+            )}
             <p className="ceiling-intro-desc">{description}</p>
-          </div>
-          <div className="ceiling-intro-actions">
-            <button
-              ref={cueRef}
-              type="button"
-              className="ceiling-scroll-cue"
-              onClick={() =>
-                smoothScrollBy(window.innerHeight * 0.78, { duration: 1.05 })
-              }
-            >
-              <span>{scrollLabel}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 5v14M6 13l6 6 6-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="ceiling-intro-cta"
-              onClick={handlePrimaryAction}
-            >
-              <span>{ctaLabel}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 4v16M6 14l6 6 6-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+            <div className="ceiling-intro-actions">
+              <button
+                type="button"
+                className="ceiling-intro-cta"
+                onClick={handlePrimaryAction}
+              >
+                <span>{ctaLabel}</span>
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <button
+                ref={cueRef}
+                type="button"
+                className="ceiling-scroll-cue"
+                onClick={() =>
+                  smoothScrollBy(window.innerHeight * 0.78, { duration: 1.05 })
+                }
+              >
+                <span>{isPageHero ? scrollLabel : 'Scroll'}</span>
+                <ArrowDown size={14} strokeWidth={1.8} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -615,10 +606,10 @@ export function HeroSection({
         </div>
 
         <div ref={halfLRef} className="ceiling-half l">
-          <img ref={facLRef} alt="" aria-hidden="true" />
+          <img ref={facLRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
         </div>
         <div ref={halfRRef} className="ceiling-half r">
-          <img ref={facRRef} alt="" aria-hidden="true" />
+          <img ref={facRRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
         </div>
       </div>
     </section>

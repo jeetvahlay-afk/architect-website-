@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getGalleryStudyHref } from '../../data/divisions.js';
 import { Reveal } from '../ui/Reveal.jsx';
 
+const ARCH_EASE = [0.22, 1, 0.36, 1];
+
 const PAGE_SIZE = 6;
 
 /**
- * 3x2 paginated architectural image gallery with clickable cards opening into study detail.
+ * 3x2 paginated architectural image gallery with animated page transitions.
  */
 export function DivisionGallerySection({
   divisionSlug,
@@ -18,6 +21,7 @@ export function DivisionGallerySection({
 }) {
   const [page, setPage] = useState(1);
   const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -46,32 +50,55 @@ export function DivisionGallerySection({
           </div>
         </Reveal>
 
-        <div className="div-gallery-grid">
-          {pageItems.map((item, idx) => (
-            <Link
-              key={`${safePage}-${item.title}-${idx}`}
-              to={
-                item.projectSlug
-                  ? `/projects/${item.projectSlug}`
-                  : getGalleryStudyHref(divisionSlug, item)
-              }
-              className="div-project-card"
-              data-cursor-label="VIEW STUDY"
-            >
-              <div className="div-project-thumb">
-                <img src={item.src} alt={`${item.title} — ${item.location}`} loading="lazy" />
-              </div>
-              <div className="div-project-bar">
-                <span>View More</span>
-                <ArrowUpRight size={13} strokeWidth={1.8} />
-              </div>
-              <div className="div-project-info">
-                <h3>{item.title}</h3>
-                <p className="div-project-meta">{item.location}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${divisionSlug}-page-${safePage}`}
+            className="div-gallery-grid"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: ARCH_EASE }}
+          >
+            {pageItems.map((item, idx) => (
+              <motion.div
+                key={`${safePage}-${item.title}-${idx}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.42,
+                  delay: shouldReduceMotion ? 0 : idx * 0.045,
+                  ease: ARCH_EASE,
+                }}
+              >
+                <Link
+                  to={
+                    item.projectSlug
+                      ? `/projects/${item.projectSlug}`
+                      : getGalleryStudyHref(divisionSlug, item)
+                  }
+                  className="div-project-card"
+                  data-cursor-label="VIEW STUDY"
+                >
+                  <div className="div-project-thumb">
+                    <img
+                      src={item.src}
+                      alt={`${item.title} — ${item.location}`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="div-project-bar">
+                    <span>View More</span>
+                    <ArrowUpRight size={13} strokeWidth={1.8} />
+                  </div>
+                  <div className="div-project-info">
+                    <h3>{item.title}</h3>
+                    <p className="div-project-meta">{item.location}</p>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
         {totalPages > 1 && (
           <nav className="div-pagination" aria-label="Gallery Pagination">

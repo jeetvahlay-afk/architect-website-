@@ -172,7 +172,7 @@
   color: rgba(191, 219, 254, 0.92);
 }
 
-.korda button.ceiling-band-cta {
+.korda .ceiling-band-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -182,7 +182,7 @@
   text-transform: uppercase;
   color: #ffffff;
   padding: 10px 20px;
-  border-radius: 9999px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -191,19 +191,19 @@
   cursor: pointer;
 }
 
-.korda button.ceiling-band-cta:hover {
+.korda .ceiling-band-cta:hover {
   background: var(--fk-blue);
   border-color: rgba(191, 219, 254, 0.65);
   transform: translateY(-1px);
 }
 
-.korda button.ceiling-band-cta svg {
+.korda .ceiling-band-cta svg {
   width: 14px;
   height: 14px;
   transition: transform 0.3s var(--k-ease);
 }
 
-.korda button.ceiling-band-cta:hover svg {
+.korda .ceiling-band-cta:hover svg {
   transform: translateY(3px);
 }
 
@@ -225,13 +225,14 @@
 .korda button.ceiling-scroll-cue {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 20px;
-  border-radius: 9999px;
-  background: rgba(2, 5, 69, 0.68);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(191, 219, 254, 0.32);
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: rgba(3, 6, 56, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   color: #ffffff;
   font-family: var(--font-ui);
   font-size: 11px;
@@ -240,7 +241,6 @@
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 3, 146, 0.28);
   transition:
     background 0.25s ease,
     border-color 0.25s ease,
@@ -248,8 +248,8 @@
 }
 
 .korda button.ceiling-scroll-cue:hover {
-  background: rgba(0, 3, 146, 0.88);
-  border-color: rgba(191, 219, 254, 0.6);
+  background: rgba(3, 6, 56, 0.88);
+  border-color: rgba(255, 255, 255, 0.55);
   transform: translateY(-2px);
 }
 
@@ -262,11 +262,11 @@
 .ceiling-bottom-vignette {
   position: absolute;
   inset: auto 0 0 0;
-  height: 46%;
+  height: 56%;
   background: linear-gradient(
     to top,
-    rgba(8, 10, 14, 0.76) 0%,
-    rgba(8, 10, 14, 0.36) 52%,
+    rgba(3, 6, 56, 0.9) 0%,
+    rgba(3, 6, 56, 0.54) 48%,
     transparent 100%
   );
   pointer-events: none;
@@ -275,7 +275,7 @@
 
 .ceiling-intro-overlay {
   position: absolute;
-  inset: auto 0 clamp(28px, 5dvh, 52px) 0;
+  inset: auto 0 clamp(28px, 5dvh, 48px) 0;
   z-index: 2;
   padding: 0 var(--k-pad);
   display: flex;
@@ -286,7 +286,7 @@
 }
 
 .ceiling-intro-copy {
-  max-width: 460px;
+  max-width: 560px;
 }
 
 .ceiling-intro-eyebrow {
@@ -304,56 +304,72 @@
   font-family: var(--font-heading);
   font-size: var(--section-title-size);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   color: #ffffff;
 }
 
+.ceiling-intro-heading--hero {
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+
 .ceiling-intro-desc {
   margin-top: 12px;
-  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 500px;
 }
 
 .ceiling-intro-actions {
+  margin-top: 22px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.korda button.ceiling-intro-cta {
+.korda .ceiling-intro-cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 22px;
-  border-radius: 9999px;
-  background: rgba(0, 3, 146, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(147, 197, 253, 0.52);
-  color: #ffffff;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: var(--k-black);
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.korda button.ceiling-intro-cta:hover {
+.korda .ceiling-intro-cta:hover {
   background: var(--fk-blue);
-  border-color: #ffffff;
+  border-color: var(--fk-blue);
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
-.korda button.ceiling-intro-cta svg {
+.korda .ceiling-intro-cta svg {
   width: 14px;
   height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.korda .ceiling-intro-cta:hover svg {
+  transform: translate(2px, -2px);
 }
 
 @keyframes ceilingCueBounce {
@@ -370,10 +386,11 @@
   .ceiling-intro-overlay {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
-    bottom: 24px;
+    gap: 16px;
+    bottom: 22px;
   }
-  .ceiling-intro-heading {
+  .ceiling-intro-heading,
+  .ceiling-intro-heading--hero {
     font-size: clamp(28px, 8.5vw, 42px);
   }
   .ceiling-intro-desc {
@@ -394,9 +411,10 @@
     font-size: clamp(32px, 11vw, 56px);
   }
   .korda button.ceiling-scroll-cue,
-  .korda button.ceiling-intro-cta {
+  .korda .ceiling-intro-cta {
     font-size: 10px;
-    padding: 9px 16px;
+    height: 36px;
+    padding: 0 14px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -407,7 +425,7 @@
     width: 100%;
   }
   .korda button.ceiling-scroll-cue,
-  .korda button.ceiling-intro-cta {
+  .korda .ceiling-intro-cta {
     flex: 1 1 auto;
     justify-content: center;
   }

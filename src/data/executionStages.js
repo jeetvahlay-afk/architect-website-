@@ -34,7 +34,7 @@ export const EXECUTION_STAGES = [
       'Facade cadence, window proportions, overhang depths, and elevation datums refined into a cohesive architectural language.',
     artifact: 'Facade proportion & overhang study',
     image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&h=1000&q=85',
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&h=1000&q=85',
     imageAlt: 'Contemporary glass and stucco architectural volumes at dusk',
   },
   {
@@ -43,7 +43,8 @@ export const EXECUTION_STAGES = [
     summary:
       'Column grids, shear cores, foundation depths, and cantilevered transfers aligned with structural engineering calculations.',
     artifact: 'RCC frame & structural grid coordination',
-    image: '/assets/construction-craft.jpg',
+    image:
+      'https://images.unsplash.com/photo-1503387837-b154d5074bd2?auto=format&fit=crop&w=1600&h=1000&q=85',
     imageAlt: 'Exposed concrete slab and timber structural framing during build',
   },
   {
@@ -71,7 +72,8 @@ export const EXECUTION_STAGES = [
     summary:
       'Final millwork installation, DALI lighting commissioning, and turnkey handover ready for living and working.',
     artifact: 'Commissioned interior & turnkey handover',
-    image: '/assets/hero-ceiling-night.jpg',
+    image:
+      'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&h=1000&q=85',
     imageAlt: 'Completed evening interior with linear teak slats and warm cove lighting',
   },
 ];

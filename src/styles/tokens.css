@@ -160,8 +160,19 @@ html.lenis body {
   transform: none;
 }
 
+.route-fallback {
+  min-height: 60vh;
+  background: var(--k-black);
+}
+
 @media (max-width: 809px) {
   :root {
     --k-pad: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --k-pad: 16px;
   }
 }

@@ -168,6 +168,7 @@ export function SiteHeader() {
             src="/assets/fk-logo.png"
             alt=""
             className="liquid-logo-mark"
+            decoding="async"
             aria-hidden="true"
           />
           <span className="liquid-logo-text">

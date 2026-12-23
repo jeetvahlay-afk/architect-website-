@@ -51,10 +51,79 @@ test('toStudySlug and getGalleryStudyHref map division studies and linked projec
     '/projects/the-courtyard-villa'
   );
   assert.equal(
-    getGalleryStudyHref('construction', { title: 'Tower Crane RCC Framing', location: 'Hyderabad' }),
-    '/studies/construction/tower-crane-rcc-framing'
+    getGalleryStudyHref('construction', { title: 'Tower Crane Material Hoist', location: 'Hyderabad' }),
+    '/studies/construction/tower-crane-material-hoist'
   );
-  const found = findDivisionStudy('construction', 'tower-crane-rcc-framing');
+  const found = findDivisionStudy('construction', 'tower-crane-material-hoist');
   assert.equal(found?.item.location, 'Hyderabad');
   assert.equal(found?.related.length, 3);
+});
+
+import { PROJECTS } from '../data/projects.js';
+import {
+  ARCHITECTURE_CONTENT,
+  CONSTRUCTION_CONTENT,
+  INTERIOR_CONTENT,
+} from '../data/divisions.js';
+import { DISCIPLINES } from '../data/disciplines.js';
+import { BLUEPRINT_DISCIPLINES } from '../data/blueprints.js';
+import { EXECUTION_STAGES } from '../data/executionStages.js';
+import { ABOUT_GALLERY, HERO_CONTENT, SERVICES } from '../data/studio.js';
+
+test('all 63 project and division gallery images are unique with zero overlap', () => {
+  const normalize = (url) => url.split('?')[0];
+  const catalogUrls = [
+    ...PROJECTS.map((p) => normalize(p.image)),
+    ...CONSTRUCTION_CONTENT.gallery.map((g) => normalize(g.src)),
+    ...ARCHITECTURE_CONTENT.gallery.map((g) => normalize(g.src)),
+    ...INTERIOR_CONTENT.gallery.map((g) => normalize(g.src)),
+  ];
+
+  assert.equal(catalogUrls.length, 63);
+  assert.equal(new Set(catalogUrls).size, 63);
+
+  const reservedUrls = new Set([
+    normalize(HERO_CONTENT.dayImage),
+    normalize(HERO_CONTENT.bandImage),
+    ...DISCIPLINES.map((d) => normalize(d.image)),
+    ...BLUEPRINT_DISCIPLINES.flatMap((b) => [normalize(b.beforeImage), normalize(b.image)]),
+  ]);
+
+  for (const url of catalogUrls) {
+    assert.equal(reservedUrls.has(url), false, `Catalog image overlaps reserved asset: ${url}`);
+  }
+});
+
+test('all site-wide section, page, and project images are 100% unique', () => {
+  const normalize = (url) => url.split('?')[0];
+  const allSiteUrls = [
+    normalize(HERO_CONTENT.dayImage),
+    normalize(HERO_CONTENT.bandImage),
+    ...DISCIPLINES.map((d) => normalize(d.image)),
+    ...BLUEPRINT_DISCIPLINES.flatMap((b) => [normalize(b.beforeImage), normalize(b.image)]),
+    ...EXECUTION_STAGES.map((s) => normalize(s.image)),
+    ...ABOUT_GALLERY.leftColumn.map(normalize),
+    ...ABOUT_GALLERY.rightColumn.map(normalize),
+    ...SERVICES.map((s) => normalize(s.image)),
+    normalize(CONSTRUCTION_CONTENT.heroImage),
+    ...CONSTRUCTION_CONTENT.stages.map((s) => normalize(s.image)),
+    ...CONSTRUCTION_CONTENT.editorialPair.map((e) => normalize(e.image)),
+    normalize(ARCHITECTURE_CONTENT.heroImage),
+    normalize(ARCHITECTURE_CONTENT.philosophyImage),
+    ...ARCHITECTURE_CONTENT.designPhases.map((p) => normalize(p.image)),
+    normalize(INTERIOR_CONTENT.heroImage),
+    ...INTERIOR_CONTENT.materials.map((m) => normalize(m.image)),
+    ...INTERIOR_CONTENT.editorialPair.map((e) => normalize(e.image)),
+    ...PROJECTS.map((p) => normalize(p.image)),
+    ...CONSTRUCTION_CONTENT.gallery.map((g) => normalize(g.src)),
+    ...ARCHITECTURE_CONTENT.gallery.map((g) => normalize(g.src)),
+    ...INTERIOR_CONTENT.gallery.map((g) => normalize(g.src)),
+  ];
+
+  const counts = new Map();
+  for (const url of allSiteUrls) {
+    counts.set(url, (counts.get(url) || 0) + 1);
+  }
+  const duplicates = [...counts.entries()].filter(([, count]) => count > 1);
+  assert.deepEqual(duplicates, [], `Duplicate site images found: ${JSON.stringify(duplicates)}`);
 });

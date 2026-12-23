@@ -8,7 +8,7 @@ import {
   toStudySlug,
 } from '../data/divisions.js';
 
-const STORAGE_KEY = 'fk_architects_cms_v1';
+const STORAGE_KEY = 'fk_architects_cms_v2';
 const ENQUIRIES_KEY = 'fk_architects_enquiries_v1';
 
 const DIVISION_TO_CATEGORY = {

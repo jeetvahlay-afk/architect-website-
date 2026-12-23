@@ -1,17 +1,20 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
-import { Reveal } from '../components/ui/Reveal.jsx';
+import { HairlineRule, MaskedHeadline } from '../components/ui/MotionPrimitives.jsx';
 import '../styles/divisions.css';
+
+const ARCH_EASE = [0.22, 1, 0.36, 1];
 
 const CATEGORY_OPTIONS = ['All', 'Architecture', 'Interior Design', 'Construction'];
 const PAGE_SIZE = 6;
 
 /**
- * Studio project archive with live category filtering, location/name search,
- * 3x2 pagination, and KORDA-inspired architectural cards.
+ * Studio project archive with live category filtering, layoutId sliding pill,
+ * 3x2 animated pagination, and KORDA-inspired architectural cards.
  */
 export function ProjectsPage() {
   const { projects } = useContentStore();
@@ -19,6 +22,7 @@ export function ProjectsPage() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const categoryCounts = useMemo(() => {
     const counts = { All: projects.length };
@@ -65,16 +69,22 @@ export function ProjectsPage() {
     <div className="korda">
       <section ref={sectionRef} className="div-hero-light" aria-label="Projects Archive">
         <div className="div-inner">
-          <div className="div-head" style={{ paddingBottom: 32 }}>
+          <div className="div-head" style={{ paddingBottom: 32, borderBottom: 0 }}>
             <div>
-              <h1 className="div-hero-h1" style={{ marginTop: 0 }}>
+              <MaskedHeadline className="div-hero-h1" style={{ marginTop: 0 }}>
                 Projects.
-              </h1>
+              </MaskedHeadline>
             </div>
-            <p className="div-subtitle">
+            <motion.p
+              className="div-subtitle"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: ARCH_EASE }}
+            >
               Built architecture, bespoke interiors, and turnkey civil works across {projects.length} documented studio commissions.
-            </p>
+            </motion.p>
           </div>
+          <HairlineRule />
 
           <div className="proj-toolbar">
             <div className="proj-filter-tabs" role="tablist" aria-label="Project categories">
@@ -92,7 +102,14 @@ export function ProjectsPage() {
                       setPage(1);
                     }}
                   >
-                    <span>{category}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="proj-active-pill"
+                        className="proj-filter-bg"
+                        transition={{ duration: 0.32, ease: ARCH_EASE }}
+                      />
+                    )}
+                    <span className="proj-filter-label">{category}</span>
                     <span className="proj-filter-count">
                       {String(categoryCounts[category]).padStart(2, '0')}
                     </span>
@@ -138,35 +155,54 @@ export function ProjectsPage() {
               </button>
             </div>
           ) : (
-            <div className="div-projects-grid" style={{ marginTop: 36 }}>
-              {paginatedProjects.map((project, idx) => (
-                <Reveal key={`${safePage}-${project.slug}`} delay={Math.min(idx * 0.04, 0.24)}>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="div-project-card"
-                    data-cursor-label="VIEW STUDY"
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${selectedCategory}-${safePage}-${query.trim()}`}
+                className="div-projects-grid"
+                style={{ marginTop: 36 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: ARCH_EASE }}
+              >
+                {paginatedProjects.map((project, idx) => (
+                  <motion.div
+                    key={project.slug}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: shouldReduceMotion ? 0 : idx * 0.045,
+                      ease: ARCH_EASE,
+                    }}
                   >
-                    <div className="div-project-thumb">
-                      <img
-                        src={project.image}
-                        alt={`${project.name} — ${project.subtitle}`}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="div-project-bar">
-                      <span>View More</span>
-                      <ArrowUpRight size={13} strokeWidth={1.8} />
-                    </div>
-                    <div className="div-project-info">
-                      <h3>{project.name}</h3>
-                      <p className="div-project-meta">
-                        {project.year} &middot; {project.location} &middot; {project.size}
-                      </p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="div-project-card"
+                      data-cursor-label="VIEW STUDY"
+                    >
+                      <div className="div-project-thumb">
+                        <img
+                          src={project.image}
+                          alt={`${project.name} — ${project.subtitle}`}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="div-project-bar">
+                        <span>View More</span>
+                        <ArrowUpRight size={13} strokeWidth={1.8} />
+                      </div>
+                      <div className="div-project-info">
+                        <h3>{project.name}</h3>
+                        <p className="div-project-meta">
+                          {project.year} &middot; {project.location} &middot; {project.size}
+                        </p>
+                      </div>
+                    </Link>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           )}
 
           {totalPages > 1 && (

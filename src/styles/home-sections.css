@@ -133,12 +133,15 @@
   outline-offset: 5px;
 }
 
-/* ---------- 2. Sticky Horizontal Built Works (Image-Only Blades) ---------- */
+/* ---------- 2. Built Works Scroll-Driven Spotlight (5 Fixed Projects) ---------- */
 .projects {
   background: var(--k-black);
   color: var(--k-white);
-  min-height: 185dvh;
-  overflow-x: clip;
+  position: relative;
+}
+
+.projects--scroll-track {
+  height: 280vh;
 }
 
 .projects-sticky {
@@ -146,173 +149,288 @@
   top: 0;
   height: 100vh;
   height: 100dvh;
-  min-height: 600px;
   display: flex;
   align-items: center;
-  padding: 88px var(--k-pad) 48px;
-  overflow-x: clip;
+  padding: 0 var(--k-pad);
+  overflow: hidden;
 }
 
-.projects-head {
-  flex: 0 0 auto;
-  width: clamp(148px, 15vw, 220px);
-  margin-right: clamp(24px, 3.5vw, 52px);
+.projects-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.projects-spotlight-shell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.projects-spotlight-aside {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: left;
-  z-index: 2;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--k-black);
+  padding-right: 16px;
 }
 
-.projects-head .label {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fk-blue-ice);
-  margin: 0 0 10px 0;
-  line-height: 1;
-}
-
-.projects-head h2 {
+.projects-spotlight-aside h2 {
   font-family: var(--font-heading);
-  font-size: var(--section-title-size);
+  font-size: clamp(32px, 3vw, 44px);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   color: #ffffff;
-  margin: 0;
 }
 
-.projects-progress {
-  margin-top: 20px;
+.projects-spotlight-meta {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 16px;
 }
 
-.projects-progress-count {
+.projects-spotlight-counter {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
+  color: #93c5fd;
+}
+
+.projects-spotlight-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .projects-progress-track {
-  width: 100%;
-  max-width: 140px;
+  width: 148px;
   height: 2px;
-  background: rgba(147, 197, 253, 0.22);
+  border-radius: 2px;
+  background: rgba(147, 197, 253, 0.18);
   overflow: hidden;
 }
 
 .projects-progress-fill {
+  display: block;
+  width: 100%;
   height: 100%;
-  background: var(--fk-blue-ice);
-  transition: width 0.55s var(--k-ease);
+  background: #93c5fd;
+  transform-origin: left center;
+  transform: scaleX(0.06);
+  will-change: transform;
 }
 
-.projects-all-link {
+.korda button.projects-step-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 18px;
-  font-size: 11.5px;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.korda button.projects-step-btn:hover {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+}
+
+.korda a.projects-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  font-family: var(--font-ui);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--fk-blue-ice);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.projects-all-link:hover {
-  opacity: 0.85;
-  transform: translateX(2px);
+.korda a.projects-all-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--fk-blue);
 }
 
-.projects-strip {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  width: 100%;
-  height: clamp(420px, 66dvh, 680px);
-}
-
-.project {
-  position: relative;
-  flex: 1 1 0;
+.projects-track-viewport {
   min-width: 0;
-  height: 100%;
-  transition: flex-grow 0.85s var(--k-ease);
+  overflow: hidden;
+  padding: 10px 0 10px 10px;
+  margin: -10px 0 -10px -10px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, #000 22px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0px, #000 22px, #000 100%);
 }
 
-.project.is-active {
-  flex-grow: 2.6;
+.projects-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  will-change: transform;
 }
 
-.project-media {
+.projects-fixed-card {
+  flex: 0 0 172px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: left center;
+  will-change: transform, opacity;
+  transition: flex-basis 0.55s var(--k-ease);
+}
+
+.projects-fixed-card.is-active {
+  flex-basis: clamp(300px, 27vw, 380px);
+}
+
+.korda button.projects-fixed-plate {
   position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.35s ease, transform 0.35s var(--k-ease);
+}
+
+.projects-fixed-card.is-active button.projects-fixed-plate,
+.korda button.projects-fixed-plate:hover {
+  opacity: 1;
+}
+
+.projects-fixed-media {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(147, 197, 253, 0.14);
+  border-radius: 4px;
+  border: 1px solid rgba(147, 197, 253, 0.22);
   background: var(--fk-blue-deep);
-  transition: border-color 0.55s var(--k-ease), box-shadow 0.55s var(--k-ease);
 }
 
-.project.is-active .project-media {
-  border-color: rgba(147, 197, 253, 0.65);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+.projects-fixed-card.is-active .projects-fixed-media {
+  border-color: rgba(191, 219, 254, 0.65);
 }
 
-.project-media > img,
-.project-media > video {
-  position: absolute;
-  inset: 0;
+.projects-fixed-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.55) saturate(0.82);
-  transform: scale(1);
-  transition: filter 0.7s var(--k-ease), transform 1s var(--k-ease);
+  display: block;
 }
 
-.project.is-active .project-media img,
-.project.is-active .project-media video {
-  filter: brightness(1) saturate(1);
-  transform: scale(1.03);
-}
-
-.corner {
+.projects-bracket {
   position: absolute;
   width: 12px;
   height: 12px;
-  border-color: var(--fk-blue-ice);
-  border-style: solid;
-  opacity: 0;
+  pointer-events: none;
   z-index: 2;
-  transition: opacity 0.45s, transform 0.55s var(--k-ease);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.corner.tr {
-  top: 12px;
-  right: 12px;
-  border-width: 1.5px 1.5px 0 0;
-  transform: translate(-6px, 6px);
-}
-
-.corner.bl {
-  bottom: 12px;
-  left: 12px;
-  border-width: 0 0 1.5px 1.5px;
-  transform: translate(6px, -6px);
-}
-
-.project.is-active .corner {
+.projects-fixed-card.is-active .projects-bracket {
   opacity: 1;
-  transform: none;
+}
+
+.projects-bracket--tr {
+  top: -6px;
+  right: -6px;
+  border-top: 1.5px solid rgba(191, 219, 254, 0.78);
+  border-right: 1.5px solid rgba(191, 219, 254, 0.78);
+}
+
+.projects-bracket--bl {
+  bottom: -6px;
+  left: -6px;
+  border-bottom: 1.5px solid rgba(191, 219, 254, 0.78);
+  border-left: 1.5px solid rgba(191, 219, 254, 0.78);
+}
+
+.projects-fixed-caption {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.35s ease, max-height 0.35s ease, margin-top 0.35s ease;
+}
+
+.projects-fixed-card.is-active .projects-fixed-caption {
+  max-height: 120px;
+  margin-top: 16px;
+  opacity: 1;
+}
+
+.projects-fixed-caption h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.projects-fixed-caption p {
+  margin-top: 5px !important;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 340px;
+}
+
+@media (max-width: 960px) {
+  .projects--scroll-track {
+    height: auto;
+    padding: clamp(56px, 8vw, 84px) var(--k-pad);
+  }
+  .projects-sticky {
+    position: static;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .projects-spotlight-shell {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .projects-spotlight-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0;
+  }
+  .projects-track-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .projects-track-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-track {
+    align-items: flex-start;
+  }
+  .projects-fixed-card {
+    flex: 0 0 180px;
+  }
+  .projects-fixed-card.is-active {
+    flex-basis: clamp(250px, 72vw, 340px);
+  }
 }
 
 /* ---------- 3. Interactive CAD Blueprints ---------- */
@@ -2269,6 +2387,16 @@
   .supersil-certs-grid {
     grid-template-columns: 1fr;
   }
+  .projects-active-wrap {
+    width: 100%;
+  }
+  .korda button.projects-thumb-btn {
+    flex: 0 0 116px;
+  }
+  .korda button.projects-step-btn {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2279,8 +2407,12 @@
     gap: 6px;
   }
   .korda .cad-system-tabs button {
+    min-height: 40px;
     padding: 8px 12px;
     font-size: 11.5px;
+  }
+  .korda .discipline-card {
+    height: 440px;
   }
 }
 
@@ -2291,6 +2423,9 @@
     margin-top: 16px;
     opacity: 1;
     transform: none;
+  }
+  .korda button.projects-thumb-btn {
+    opacity: 1;
   }
 }
 

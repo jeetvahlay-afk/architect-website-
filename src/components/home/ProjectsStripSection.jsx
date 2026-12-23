@@ -1,99 +1,232 @@
-import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useContentStore } from '../../context/contentStore.js';
-import { useStudio } from '../../context/studioContextStore.js';
+import { smoothScrollTo } from '../../lib/smoothScroll.js';
+
+const DESKTOP_BREAKPOINT = 960;
+const CARD_STEP_PX = 190; // 172px inactive square + 18px gap
 
 /**
- * Image-only sticky architectural blade gallery scrubbing through featured projects.
+ * Scroll-driven sticky horizontal spotlight across 5 fixed projects on #030638.
  */
 export function ProjectsStripSection() {
   const { projects } = useContentStore();
-  const FEATURED_PROJECTS = projects.slice(0, 4);
-  const { activeProject, setActiveProject } = useStudio();
+  const featured = projects.slice(0, 5);
+  const total = featured.length;
+
+  const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
-  const lastIdxRef = useRef(-1);
+  const trackRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const cardRefs = useRef([]);
+  const shouldReduceMotion = useReducedMotion();
+  const navigate = useNavigate();
+
+  const safeIndex = total ? activeIndex % total : 0;
 
   useEffect(() => {
+    if (total <= 1 || shouldReduceMotion) return undefined;
+
     let rafId = 0;
 
-    const updateActiveFromScroll = () => {
+    const syncFromScroll = () => {
       rafId = 0;
-      const el = sectionRef.current;
-      if (!el || window.innerWidth < 810) return;
+      const sectionEl = sectionRef.current;
+      const trackEl = trackRef.current;
+      if (!sectionEl || !trackEl) return;
 
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
+      if (window.innerWidth <= DESKTOP_BREAKPOINT) {
+        trackEl.style.transform = '';
+        cardRefs.current.forEach((cardEl) => {
+          if (!cardEl) return;
+          cardEl.style.opacity = '';
+          cardEl.style.transform = '';
+          cardEl.style.pointerEvents = '';
+        });
+        return;
+      }
 
-      const progress = Math.min(1, Math.max(0, -rect.top / total));
-      const nextIndex = Math.min(
-        FEATURED_PROJECTS.length - 1,
-        Math.floor(progress * (FEATURED_PROJECTS.length - 0.01))
-      );
+      const lenis = window.__lenis;
+      const scrollY = lenis ? lenis.scroll : window.scrollY;
+      const top = sectionEl.offsetTop;
+      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, (scrollY - top) / span));
 
-      if (nextIndex !== lastIdxRef.current) {
-        lastIdxRef.current = nextIndex;
-        setActiveProject(nextIndex);
+      const activeFloat = progress * (total - 1);
+      const translateX = -activeFloat * CARD_STEP_PX;
+      trackEl.style.transform = `translate3d(${translateX}px, 0, 0)`;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, progress)})`;
+      }
+
+      cardRefs.current.forEach((cardEl, idx) => {
+        if (!cardEl) return;
+        const delta = idx - activeFloat;
+        if (delta < -0.15) {
+          const exitAlpha = Math.max(0, 1 + delta * 1.45);
+          const exitScale = 0.88 + exitAlpha * 0.12;
+          cardEl.style.opacity = String(exitAlpha);
+          cardEl.style.transform = `scale(${exitScale})`;
+          cardEl.style.pointerEvents = exitAlpha < 0.15 ? 'none' : 'auto';
+        } else {
+          const prox = Math.max(0, 1 - Math.min(1, Math.abs(delta)));
+          cardEl.style.opacity = String(0.68 + prox * 0.32);
+          cardEl.style.transform = `scale(${0.96 + prox * 0.04})`;
+          cardEl.style.pointerEvents = 'auto';
+        }
+      });
+
+      const nextIdx = Math.round(activeFloat);
+      setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const requestSync = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    syncFromScroll();
+
+    let unbindLenis = null;
+    const attachLenis = () => {
+      if (unbindLenis) unbindLenis();
+      const lenis = window.__lenis;
+      if (lenis && typeof lenis.on === 'function') {
+        unbindLenis = lenis.on('scroll', requestSync);
       }
     };
+    attachLenis();
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateActiveFromScroll);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    updateActiveFromScroll();
+    window.addEventListener('korda-lenis-ready', attachLenis);
+    window.addEventListener('scroll', requestSync, { passive: true });
+    window.addEventListener('resize', requestSync, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
+      if (unbindLenis) unbindLenis();
+      window.removeEventListener('korda-lenis-ready', attachLenis);
+      window.removeEventListener('scroll', requestSync);
+      window.removeEventListener('resize', requestSync);
     };
-  }, [FEATURED_PROJECTS.length, setActiveProject]);
+  }, [total, shouldReduceMotion]);
 
-  const progressRatio = ((activeProject + 1) / FEATURED_PROJECTS.length) * 100;
+  if (!total) return null;
+
+  const scrollToProject = (targetIdx) => {
+    const clamped = (targetIdx + total) % total;
+    const sectionEl = sectionRef.current;
+    if (
+      sectionEl &&
+      window.innerWidth > DESKTOP_BREAKPOINT &&
+      !shouldReduceMotion &&
+      total > 1
+    ) {
+      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
+      const targetY = sectionEl.offsetTop + (clamped / (total - 1)) * span;
+      smoothScrollTo(targetY, { duration: 0.8 });
+    } else {
+      setActiveIndex(clamped);
+    }
+  };
 
   return (
-    <section id="projects" data-section className="projects" ref={sectionRef}>
+    <section
+      id="projects"
+      data-section
+      ref={sectionRef}
+      className="projects projects--scroll-track"
+    >
       <div className="projects-sticky">
-        <div className="projects-head">
-          <h2>Built Works.</h2>
+        <div className="projects-inner projects-spotlight-shell">
+          <div className="projects-spotlight-aside">
+            <h2>Built Works.</h2>
 
-          <div className="projects-progress" aria-hidden="true">
-            <span className="projects-progress-count">
-              {String(activeProject + 1).padStart(2, '0')} /{' '}
-              {String(FEATURED_PROJECTS.length).padStart(2, '0')}
-            </span>
-            <div className="projects-progress-track">
-              <div
-                className="projects-progress-fill"
-                style={{ width: `${progressRatio}%` }}
-              />
+            <div className="projects-spotlight-meta">
+              <span className="projects-spotlight-counter">
+                {String(safeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+              <div className="projects-spotlight-nav">
+                <button
+                  type="button"
+                  className="projects-step-btn"
+                  aria-label="Previous project"
+                  onClick={() => scrollToProject(safeIndex - 1)}
+                >
+                  <ChevronLeft size={14} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="projects-step-btn"
+                  aria-label="Next project"
+                  onClick={() => scrollToProject(safeIndex + 1)}
+                >
+                  <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
             </div>
+
+            <div className="projects-progress-track" aria-hidden="true">
+              <span ref={progressBarRef} className="projects-progress-fill" />
+            </div>
+
+            <Link to="/projects" className="projects-all-btn">
+              <span>All {projects.length} Projects</span>
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
           </div>
 
-          <Link to="/projects" className="projects-all-link">
-            <span>All Our Projects</span>
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
+          <div className="projects-track-viewport">
+            <div ref={trackRef} className="projects-track">
+              {featured.map((project, idx) => {
+                const isActive = idx === safeIndex;
+                return (
+                  <article
+                    key={project.slug}
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    className={`projects-fixed-card${isActive ? ' is-active' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      className="projects-fixed-plate"
+                      data-cursor-label={isActive ? 'VIEW PROJECT' : 'FOCUS'}
+                      aria-label={
+                        isActive
+                          ? `Open ${project.name}`
+                          : `Scroll to ${project.name}`
+                      }
+                      onClick={() => {
+                        if (isActive) {
+                          navigate(`/projects/${project.slug}`);
+                        } else {
+                          scrollToProject(idx);
+                        }
+                      }}
+                    >
+                      <span className="projects-bracket projects-bracket--tr" aria-hidden="true" />
+                      <span className="projects-bracket projects-bracket--bl" aria-hidden="true" />
+                      <span className="projects-fixed-media">
+                        <img
+                          src={project.image}
+                          alt={`${project.name} — ${project.subtitle}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                    </button>
 
-        <div className="projects-strip">
-          {FEATURED_PROJECTS.map((project, idx) => (
-            <Link
-              key={project.slug}
-              to={`/projects/${project.slug}`}
-              aria-label={`View project ${project.name}`}
-              className={`project ${idx === activeProject ? 'is-active' : ''}`}
-              onMouseEnter={() => setActiveProject(idx)}
-              onFocus={() => setActiveProject(idx)}
-            >
-              <div className="project-media">
-                <img src={project.image} alt={project.name} loading="lazy" />
-                <span className="corner tr" aria-hidden="true" />
-                <span className="corner bl" aria-hidden="true" />
-              </div>
-            </Link>
-          ))}
+                    <div className="projects-fixed-caption">
+                      <h3>{project.name}</h3>
+                      <p>{project.subtitle || `${project.year} · ${project.location}`}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

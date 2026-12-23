@@ -1,44 +1,58 @@
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INTERIOR_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
+import {
+  HairlineRule,
+  MaskedHeadline,
+  ParallaxPlate,
+} from '../components/ui/MotionPrimitives.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
 
+const ARCH_EASE = [0.22, 1, 0.36, 1];
+
 /**
- * Interior Design division page: atmospheric hero, interactive material & texture library,
- * spatial environments, and selected interior architecture projects.
+ * Interior Design division page: parallax twilight hero, tactile material
+ * switcher with AnimatePresence dissolves, environments matrix, and 3x2 gallery.
  */
 export function InteriorDesignPage() {
   const [activeMat, setActiveMat] = useState(0);
   const { getDivisionFeed } = useContentStore();
+  const shouldReduceMotion = useReducedMotion();
   const current = INTERIOR_CONTENT.materials[activeMat];
 
   return (
     <div className="korda">
       <section className="div-hero-dark discipline-hero is-dark" aria-label="Interior Design Division">
         <div className="div-hero-grid">
-          <Reveal>
-            <h1 className="div-hero-h1">{INTERIOR_CONTENT.title}</h1>
-            <p className="div-hero-lead">{INTERIOR_CONTENT.lead}</p>
-          </Reveal>
+          <div>
+            <MaskedHeadline className="div-hero-h1" style={{ marginTop: 0 }}>
+              {INTERIOR_CONTENT.title}
+            </MaskedHeadline>
+            <motion.p
+              className="div-hero-lead"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: ARCH_EASE }}
+            >
+              {INTERIOR_CONTENT.lead}
+            </motion.p>
+          </div>
 
-          <Reveal delay={0.08}>
-            <div className="div-hero-plate">
-              <img
-                src={INTERIOR_CONTENT.heroImage}
-                alt={INTERIOR_CONTENT.heroAlt}
-              />
-            </div>
-          </Reveal>
+          <ParallaxPlate
+            src={INTERIOR_CONTENT.heroImage}
+            alt={INTERIOR_CONTENT.heroAlt}
+          />
         </div>
       </section>
 
       <section className="div-section" aria-label="Material and Texture Library">
         <div className="div-inner">
           <Reveal>
-            <div className="div-head">
+            <div className="div-head" style={{ borderBottom: 0 }}>
               <div>
                 <h2 className="div-title">Honest Surfaces Built to Age.</h2>
               </div>
@@ -47,6 +61,7 @@ export function InteriorDesignPage() {
               </p>
             </div>
           </Reveal>
+          <HairlineRule />
 
           <div className="div-interactive-grid">
             <div className="div-selector-list" role="tablist" aria-label="Interior Materials">
@@ -61,13 +76,25 @@ export function InteriorDesignPage() {
                     className={`div-selector-btn ${active ? 'is-active' : ''}`}
                     onClick={() => setActiveMat(idx)}
                   >
+                    {active && (
+                      <motion.span
+                        layoutId="int-mat-rail"
+                        className="div-selector-rail"
+                        transition={{ duration: 0.32, ease: ARCH_EASE }}
+                      />
+                    )}
                     <span className="div-selector-num">0{idx + 1}</span>
                     <div>
                       <span className="div-selector-title">{mat.name}</span>
                       {active && (
-                        <p className="div-selector-detail">
+                        <motion.p
+                          className="div-selector-detail"
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.25, ease: ARCH_EASE }}
+                        >
                           {mat.finish} &mdash; {mat.application}
-                        </p>
+                        </motion.p>
                       )}
                     </div>
                   </button>
@@ -76,17 +103,27 @@ export function InteriorDesignPage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <div className="div-detail-media">
-                <img src={current.image} alt={current.name} />
-              </div>
-              <div className="div-detail-body">
-                <p className="div-detail-meta">
-                  {current.category} &middot; {current.finish}
-                </p>
-                <p className="div-detail-note">
-                  <strong>Lighting Pairing:</strong> {current.lighting}
-                </p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.35, ease: ARCH_EASE }}
+                >
+                  <div className="div-detail-media">
+                    <img src={current.image} alt={current.name} loading="lazy" decoding="async" />
+                  </div>
+                  <div className="div-detail-body">
+                    <p className="div-detail-meta">
+                      {current.category} &middot; {current.finish}
+                    </p>
+                    <p className="div-detail-note">
+                      <strong>Lighting Pairing:</strong> {current.lighting}
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
@@ -95,7 +132,7 @@ export function InteriorDesignPage() {
       <section className="div-section is-tinted" aria-label="Interior Environments">
         <div className="div-inner">
           <Reveal>
-            <div className="div-head">
+            <div className="div-head" style={{ borderBottom: 0 }}>
               <div>
                 <h2 className="div-title">Joinery, Daylight &amp; Atmosphere.</h2>
               </div>
@@ -104,13 +141,14 @@ export function InteriorDesignPage() {
               </p>
             </div>
           </Reveal>
+          <HairlineRule />
 
           <div className="div-matrix-grid">
-            {INTERIOR_CONTENT.environments.map((env) => (
-              <div key={env.title} className="div-matrix-cell">
+            {INTERIOR_CONTENT.environments.map((env, idx) => (
+              <Reveal key={env.title} delay={idx * 0.05} className="div-matrix-cell">
                 <h3>{env.title}</h3>
                 <p>{env.detail}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
