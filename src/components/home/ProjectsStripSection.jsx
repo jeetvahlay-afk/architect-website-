@@ -172,7 +172,7 @@ export function ProjectsStripSection() {
             </div>
 
             <Link to="/projects" className="projects-all-btn">
-              <span>All {projects.length} Projects</span>
+              <span>All Projects</span>
               <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
