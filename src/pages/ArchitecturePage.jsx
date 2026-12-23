@@ -85,7 +85,7 @@ export function ArchitecturePage() {
                     <p
                       style={{
                         marginTop: 6,
-                        fontSize: 14.5,
+                        fontSize: 'var(--body-text-size)',
                         lineHeight: 1.55,
                         color: '#cbd5e1',
                       }}

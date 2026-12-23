@@ -29,11 +29,7 @@ export function AboutShowcaseSection() {
         <MarqueeColumn images={ABOUT_GALLERY.leftColumn} direction="up" />
 
         <div className="about-text">
-          <Reveal as="p" className="label">
-            WHO ARE WE
-          </Reveal>
-
-          <Reveal as="h2" delay={60} className="about-headline">
+          <Reveal as="h2" className="about-headline">
             Integrated Architecture, Interiors &amp; Turnkey Build.
           </Reveal>
 

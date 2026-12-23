@@ -282,7 +282,6 @@ export function AboutPage() {
                   ease: EASE,
                 }}
               >
-                <span className="about-philosophy-tag">{pillar.label}</span>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.detail}</p>
               </motion.article>
@@ -340,7 +339,6 @@ export function AboutPage() {
               >
                 <div className="about-journey-num">{activeMilestone.year}</div>
                 <div className="about-journey-copy">
-                  <span className="about-journey-tag">{activeMilestone.highlight}</span>
                   <h3>{activeMilestone.title}</h3>
                   <p>{activeMilestone.detail}</p>
                 </div>

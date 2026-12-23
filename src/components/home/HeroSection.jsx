@@ -584,7 +584,6 @@ export function HeroSection({
             </>
           ) : (
             <div className="ceiling-intro-copy">
-              <span className="ceiling-intro-eyebrow">{eyebrow}</span>
               <h2 className="ceiling-intro-heading">{title}</h2>
               <p className="ceiling-intro-desc">{description}</p>
               <div className="ceiling-intro-actions">
@@ -615,7 +614,6 @@ export function HeroSection({
         <div ref={bandRef} className="ceiling-band">
           <div className="ceiling-band-inner">
             <div className="ceiling-band-meta">
-              <p className="ceiling-band-kicker">{bandKicker}</p>
               <button
                 type="button"
                 className="ceiling-band-cta"

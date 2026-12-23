@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 /**
  * Clean fallback route view for subpages not yet implemented in this phase.
  */
-export function PlaceholderSectionPage({ title, eyebrow = 'SECTION UNDER CONSTRUCTION' }) {
+export function PlaceholderSectionPage({ title }) {
   const { slug } = useParams();
 
   return (
@@ -12,11 +12,13 @@ export function PlaceholderSectionPage({ title, eyebrow = 'SECTION UNDER CONSTRU
       aria-label={title}
     >
       <div className="max-w-xl w-full border border-[#dde3f2] bg-white p-10 space-y-4">
-        <p className="label text-[#000392]">{eyebrow}</p>
-        <h1 className="text-3xl sm:text-4xl font-medium tracking-tight">
+        <h1
+          className="font-semibold tracking-tight"
+          style={{ fontSize: 'var(--headline-size)', lineHeight: 1.04 }}
+        >
           {slug ? `${title}: ${slug}` : title}
         </h1>
-        <p className="text-sm leading-relaxed text-[#4b5678]">
+        <p className="text-base leading-relaxed text-[#4b5678]">
           Homepage and navigation are active. This secondary division route will be built next following the modular component structure.
         </p>
         <div className="pt-2">

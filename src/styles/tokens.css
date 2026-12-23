@@ -12,7 +12,9 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  --section-title-size: clamp(26px, 2.6vw, 38px);
+  --headline-size: clamp(36px, 4.5vw, 65px);
+  --section-title-size: clamp(26px, 2.5vw, 35px);
+  --body-text-size: 16px;
 
   --tracking-tighter: -0.04em;
   --tracking-tight: -0.02em;

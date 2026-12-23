@@ -54,7 +54,7 @@
 }
 
 .discipline-card h2 {
-  font-size: 32px;
+  font-size: var(--section-title-size);
   line-height: 1.1;
   letter-spacing: 0;
   transition: transform 0.55s var(--k-ease);
@@ -67,7 +67,7 @@
   opacity: 0;
   overflow: hidden;
   transform: translateY(20px);
-  font-size: 15px;
+  font-size: var(--body-text-size);
   line-height: 1.5;
   max-width: 340px;
   transition:
@@ -181,7 +181,7 @@
 
 .projects-spotlight-aside h2 {
   font-family: var(--font-heading);
-  font-size: clamp(32px, 3vw, 44px);
+  font-size: var(--section-title-size);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -387,7 +387,7 @@
 
 .projects-fixed-caption p {
   margin-top: 5px !important;
-  font-size: 13.5px;
+  font-size: var(--body-text-size);
   line-height: 1.45;
   color: #cbd5e1;
   max-width: 340px;
@@ -484,7 +484,7 @@
 
 .cad-subtitle {
   margin-top: 8px !important;
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   line-height: 1.5;
   color: var(--k-grey);
 }
@@ -934,7 +934,7 @@
 
 .cad-specs-head p {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: var(--body-text-size);
   line-height: 1.48;
   color: #475569;
   display: -webkit-box;
@@ -1162,7 +1162,7 @@
 }
 
 .exec-subtitle {
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   line-height: 1.55;
   color: #cbd5e1;
   max-width: 440px;
@@ -1242,7 +1242,7 @@
 
 .exec-item-summary {
   margin-top: 8px !important;
-  font-size: 14px;
+  font-size: var(--body-text-size);
   line-height: 1.55;
   color: #cbd5e1;
   max-width: 52ch;
@@ -1346,7 +1346,7 @@
 }
 
 .services-subtitle {
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   line-height: 1.55;
   color: var(--k-grey);
   max-width: 440px;
@@ -1444,7 +1444,7 @@
 
 .service-desc {
   max-width: 450px;
-  font-size: 16px;
+  font-size: var(--body-text-size);
   line-height: 1.32;
   color: var(--k-grey);
   font-weight: 400;
@@ -1588,7 +1588,7 @@
 
 .about-headline {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.1vw, 3rem);
+  font-size: var(--section-title-size);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -1603,14 +1603,14 @@
 }
 
 .about-lead {
-  font-size: clamp(16.5px, 1.35vw, 19px);
+  font-size: var(--body-text-size);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.94);
 }
 
 .about-body {
   margin-top: 14px !important;
-  font-size: clamp(14.5px, 1.1vw, 16px);
+  font-size: var(--body-text-size);
   line-height: 1.6;
   color: #cbd5e1;
 }
@@ -1683,7 +1683,7 @@
 }
 
 .partners-note {
-  font-size: 15.5px;
+  font-size: var(--body-text-size);
   line-height: 1.6;
   color: var(--k-grey);
   max-width: 460px;
@@ -1966,7 +1966,7 @@
 
 .contact-intro {
   margin-top: 12px !important;
-  font-size: 15px;
+  font-size: var(--body-text-size);
   line-height: 1.55;
   color: var(--k-grey);
   max-width: 440px;
@@ -2045,7 +2045,7 @@
 }
 
 .contact-detail-address {
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   line-height: 1.55;
   color: var(--k-black);
   max-width: 420px;
@@ -2082,14 +2082,14 @@
 
 .contact-form-head h3 {
   font-family: var(--font-heading);
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: var(--section-title-size);
   font-weight: 600;
   color: var(--fk-blue);
 }
 
 .contact-form-head p {
   margin-top: 8px !important;
-  font-size: 14px;
+  font-size: var(--body-text-size);
   line-height: 1.5;
   color: var(--k-grey);
 }
@@ -2195,10 +2195,10 @@
     bottom: 24px;
   }
   .discipline-card h2 {
-    font-size: 26px;
+    font-size: var(--section-title-size);
   }
   .discipline-card p {
-    font-size: 14px;
+    font-size: var(--body-text-size);
   }
   .discipline-card:hover p,
   .discipline-card:focus-visible p {
@@ -2240,7 +2240,7 @@
     height: 480px;
   }
   .discipline-card h2 {
-    font-size: 32px;
+    font-size: var(--section-title-size);
   }
   .discipline-card p {
     max-height: none;
@@ -2248,7 +2248,7 @@
     margin-top: 16px;
     opacity: 1;
     transform: none;
-    font-size: 15px;
+    font-size: var(--body-text-size);
   }
   .discipline-card-content {
     inset: auto 24px 28px;

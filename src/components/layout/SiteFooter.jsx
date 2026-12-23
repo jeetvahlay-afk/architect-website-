@@ -82,10 +82,6 @@ export function SiteFooter() {
         <div className="rk-footer-grid">
           {/* Column 1: Studio Ethos */}
           <div className="rk-footer-brand-col">
-            <div className="rk-footer-kicker">
-              <span className="rk-footer-dot" aria-hidden="true" />
-              <span>ARCHITECTURE · INTERIORS · CONSTRUCTION</span>
-            </div>
             <p className="rk-footer-summary">
               {STUDIO_INFO.aboutLead}
             </p>

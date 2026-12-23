@@ -13,9 +13,25 @@ const DIVISION_LABELS = {
   'interior-design': 'Interior Design',
 };
 
+const CATEGORY_TO_GALLERY = {
+  Architecture: 'architecture',
+  'Interior Design': 'interior-design',
+  Construction: 'construction',
+};
+
+function getNarrativeHeading(categories = []) {
+  if (categories.includes('Construction')) {
+    return 'Disciplined Site Engineering';
+  }
+  if (categories.includes('Interior Design')) {
+    return 'Materiality, Light & Joinery';
+  }
+  return 'Spatial Proportion & Context';
+}
+
 /**
- * Unified detail page for both /projects/:slug and /studies/:division/:slug,
- * resolving live from ContentStore with 3 recommended works.
+ * Unified editorial case-study page for /projects/:slug and /studies/:division/:slug
+ * featuring a sticky specification sidebar, stacked architectural plates, and prev/next navigation.
  */
 export function ProjectDetailPage() {
   const { division, slug } = useParams();
@@ -25,11 +41,15 @@ export function ProjectDetailPage() {
     window.scrollTo(0, 0);
   }, [division, slug]);
 
-  const projectMatch = !division ? projects.find((p) => p.slug === slug) : null;
+  const projectIdx = !division ? projects.findIndex((p) => p.slug === slug) : -1;
+  const projectMatch = projectIdx >= 0 ? projects[projectIdx] : null;
+
   const divisionList = division ? galleries[division] || [] : [];
-  const studyItem = division
-    ? divisionList.find((g) => toStudySlug(g.title) === slug)
-    : null;
+  const studyIdx = division
+    ? divisionList.findIndex((g) => toStudySlug(g.title) === slug)
+    : -1;
+  const studyItem = studyIdx >= 0 ? divisionList[studyIdx] : null;
+
   const studyMatch = studyItem
     ? {
         divisionSlug: division,
@@ -66,6 +86,29 @@ export function ProjectDetailPage() {
   const backTo = isStudy ? `/${studyMatch.divisionSlug}` : '/projects';
   const backLabel = isStudy ? `Back to ${studyMatch.divisionLabel}` : 'All Projects';
 
+  // Prev / Next links
+  const activeList = isStudy ? divisionList : projects;
+  const activeIdx = isStudy ? studyIdx : projectIdx;
+  const prevItem =
+    activeList.length > 1
+      ? activeList[(activeIdx - 1 + activeList.length) % activeList.length]
+      : null;
+  const nextItem =
+    activeList.length > 1
+      ? activeList[(activeIdx + 1) % activeList.length]
+      : null;
+
+  const prevTo = prevItem
+    ? isStudy
+      ? getGalleryStudyHref(studyMatch.divisionSlug, prevItem)
+      : `/projects/${prevItem.slug}`
+    : null;
+  const nextTo = nextItem
+    ? isStudy
+      ? getGalleryStudyHref(studyMatch.divisionSlug, nextItem)
+      : `/projects/${nextItem.slug}`
+    : null;
+
   const title = isStudy ? studyMatch.item.title : projectMatch.name;
   const subtitle = isStudy
     ? `${studyMatch.divisionLabel} Study`
@@ -76,19 +119,42 @@ export function ProjectDetailPage() {
       `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
     : projectMatch.desc;
 
+  const categories = isStudy
+    ? [studyMatch.divisionLabel]
+    : projectMatch.categories;
+
   const specs = isStudy
     ? [
-        { label: 'Location', value: studyMatch.item.location },
         { label: 'Discipline', value: studyMatch.divisionLabel },
+        { label: 'Location', value: studyMatch.item.location },
         { label: 'Studio', value: 'FK Architects' },
       ]
     : [
+        { label: 'Discipline', value: projectMatch.subtitle },
+        { label: 'Built-Up Area', value: projectMatch.size },
         { label: 'Location', value: projectMatch.location },
         { label: 'Year', value: projectMatch.year },
-        { label: 'Built Area', value: projectMatch.size },
-        { label: 'Disciplines', value: projectMatch.categories.join(' · ') },
+        { label: 'Scope', value: projectMatch.categories.join(' · ') },
         { label: 'Project Code', value: projectMatch.code },
       ];
+
+  const primaryGalleryKey = isStudy
+    ? studyMatch.divisionSlug
+    : CATEGORY_TO_GALLERY[projectMatch.categories[0]] || 'architecture';
+
+  const galleryPool = (galleries[primaryGalleryKey] || [])
+    .filter((item) => item.src !== heroImage)
+    .slice(0, 3);
+
+  const stackedPlates = [
+    { src: heroImage, alt: `${title} — Primary View` },
+    ...galleryPool.map((item) => ({
+      src: item.src,
+      alt: `${item.title} — ${item.location}`,
+    })),
+  ];
+
+  const narrativeHeading = getNarrativeHeading(categories);
 
   const recommended = isStudy
     ? studyMatch.related.map((item) => ({
@@ -118,49 +184,95 @@ export function ProjectDetailPage() {
 
   return (
     <div className="korda">
-      <section className="div-hero-light" aria-label={title}>
+      <section className="proj-case-section" aria-label={title}>
         <div className="div-inner">
-          <Link to={backTo} className="proj-back-link">
-            <ArrowLeft size={14} strokeWidth={1.9} />
-            <span>{backLabel}</span>
-          </Link>
+          {/* Top Bar: All Projects + Prev / Next */}
+          <div className="proj-topbar">
+            <Link to={backTo} className="proj-back-link">
+              <ArrowLeft size={14} strokeWidth={1.9} />
+              <span>{backLabel}</span>
+            </Link>
 
-          <div className="proj-detail-head">
-            <h1 className="div-hero-h1" style={{ marginTop: 0 }}>
-              {title}
-            </h1>
-            <p className="div-hero-lead" style={{ marginTop: 0 }}>
-              {subtitle}
-            </p>
+            {(prevTo || nextTo) && (
+              <div className="proj-prev-next">
+                {prevTo && (
+                  <Link to={prevTo} className="proj-pn-link">
+                    Prev
+                  </Link>
+                )}
+                {nextTo && (
+                  <Link to={nextTo} className="proj-pn-link">
+                    Next
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
 
-          <div className="proj-detail-hero-plate">
-            <img src={heroImage} alt={`${title} — ${subtitle}`} decoding="async" fetchPriority="high" />
-          </div>
+          {/* 2-Column Sticky Editorial Split */}
+          <div className="proj-split-layout">
+            {/* Left Sticky Specification Card */}
+            <aside className="proj-sticky-card">
+              <h1 className="proj-sidebar-title">{title}</h1>
+              <p className="proj-sidebar-desc">{desc}</p>
 
-          <div className="proj-detail-grid">
-            <div className="proj-detail-narrative">
-              <h2 className="div-title">Overview.</h2>
-              <p className="proj-detail-desc">{desc}</p>
+              <dl className="proj-detail-specs">
+                {specs.map((spec) => (
+                  <div key={spec.label} className="proj-spec-row">
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <Link to="/#contact" className="proj-sidebar-cta">
+                <span>Discuss a Similar Project</span>
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </aside>
+
+            {/* Right Main Visual & Narrative Column */}
+            <div className="proj-main-col">
+              <div className="proj-main-hero-plate">
+                <img
+                  src={heroImage}
+                  alt={`${title} — ${subtitle}`}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </div>
+
+              <div className="proj-narrative-block">
+                <h2 className="div-title">{narrativeHeading}</h2>
+                <p className="proj-narrative-p">{desc}</p>
+                <p className="proj-narrative-p">
+                  Delivered through FK Architects&apos; integrated studio workflow — uniting architectural massing, bespoke interior detailing, and disciplined civil execution under one accountable team from concept to handover.
+                </p>
+              </div>
+
+              <div className="proj-stacked-plates">
+                {stackedPlates.map((plate, idx) => (
+                  <Reveal key={`${plate.src}-${idx}`} delay={idx * 0.05} className="proj-stack-plate">
+                    <img
+                      src={plate.src}
+                      alt={plate.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Reveal>
+                ))}
+              </div>
             </div>
-
-            <dl className="proj-detail-specs">
-              {specs.map((spec) => (
-                <div key={spec.label} className="proj-spec-row">
-                  <dt>{spec.label}</dt>
-                  <dd>{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>
 
-      <section className="div-section" aria-label="Recommended Projects">
+      {/* Explore More Built Projects */}
+      <section className="div-section is-tinted" aria-label="Explore More Built Projects">
         <div className="div-inner">
           <div className="div-head">
             <div>
-              <h2 className="div-title">Recommended Projects.</h2>
+              <h2 className="div-title">Explore More Built Projects.</h2>
             </div>
             <p className="div-subtitle">
               Additional built studies across residential, interior, and civil construction.

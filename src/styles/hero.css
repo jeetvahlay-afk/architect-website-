@@ -210,7 +210,7 @@
 .ceiling-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(30px, min(8.2dvh, 6vw), 72px);
+  font-size: var(--headline-size);
   font-weight: 700;
   line-height: 0.92;
   color: #ffffff;
@@ -310,11 +310,11 @@
 }
 
 .ceiling-intro-heading--hero {
-  font-size: clamp(36px, 4.4vw, 64px);
+  font-size: var(--headline-size);
 }
 
 .ceiling-intro-heading--statement {
-  font-size: clamp(28px, 3.2vw, 48px);
+  font-size: var(--headline-size);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -396,7 +396,7 @@
 
 .ceiling-intro-desc {
   margin-top: 12px;
-  font-size: clamp(14px, 1.15vw, 16px);
+  font-size: var(--body-text-size);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.88);
   max-width: 500px;
@@ -475,7 +475,7 @@
     font-size: clamp(28px, 8.5vw, 42px);
   }
   .ceiling-intro-desc {
-    font-size: 13.5px;
+    font-size: var(--body-text-size);
   }
   .ceiling-band-inner {
     flex-direction: column-reverse;

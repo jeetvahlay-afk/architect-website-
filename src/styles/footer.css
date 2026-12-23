@@ -42,7 +42,7 @@
 }
 
 .rk-footer-summary {
-  font-size: 14px;
+  font-size: var(--body-text-size);
   line-height: 1.6;
   color: var(--k-grey);
   max-width: 360px;
@@ -71,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   color: var(--k-black);
   transition: color 0.25s ease;
 }
@@ -106,7 +106,7 @@
 }
 
 .rk-footer-direct {
-  font-size: 14.5px;
+  font-size: var(--body-text-size);
   font-weight: 500;
   color: var(--k-black);
   width: fit-content;
@@ -118,7 +118,7 @@
 }
 
 .rk-footer-hours {
-  font-size: 13px;
+  font-size: var(--body-text-size);
   color: var(--k-grey);
 }
 
