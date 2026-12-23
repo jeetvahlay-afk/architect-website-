@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
@@ -543,27 +544,32 @@ export function HeroSection({
         <div className="ceiling-bottom-vignette" aria-hidden="true" />
 
         <div ref={introOverlayRef} className="ceiling-intro-overlay">
-          <div className="ceiling-intro-copy">
-            {isPageHero ? (
-              <>
-                <span className="ceiling-intro-eyebrow">{eyebrow}</span>
-                <h2 className="ceiling-intro-heading">{title}</h2>
-              </>
-            ) : (
-              <h1 className="ceiling-intro-heading ceiling-intro-heading--hero">
-                {title}
-              </h1>
-            )}
-            <p className="ceiling-intro-desc">{description}</p>
-            <div className="ceiling-intro-actions">
-              <button
-                type="button"
-                className="ceiling-intro-cta"
-                onClick={handlePrimaryAction}
-              >
-                <span>{ctaLabel}</span>
-                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-              </button>
+          {!isPageHero ? (
+            <>
+              <div className="ceiling-intro-copy">
+                <h1 className="ceiling-intro-heading ceiling-intro-heading--statement">
+                  {HERO_CONTENT.titleLine1}
+                  <br />
+                  {HERO_CONTENT.titleLine2}
+                </h1>
+                <p className="ceiling-intro-desc">{description}</p>
+                <div className="ceiling-hero-cta-cluster">
+                  <button
+                    type="button"
+                    className="ceiling-cluster-btn is-primary"
+                    onClick={() => scrollToSection('contact')}
+                  >
+                    <span>GET A QUOTE</span>
+                  </button>
+                  <Link to="/about" className="ceiling-cluster-btn is-navy">
+                    <span>OUR STORY</span>
+                  </Link>
+                  <Link to="/projects" className="ceiling-cluster-btn is-outline">
+                    <span>EXPLORE PORTFOLIO</span>
+                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
               <button
                 ref={cueRef}
                 type="button"
@@ -572,11 +578,38 @@ export function HeroSection({
                   smoothScrollBy(window.innerHeight * 0.78, { duration: 1.05 })
                 }
               >
-                <span>{isPageHero ? scrollLabel : 'Scroll'}</span>
+                <span>Scroll</span>
                 <ArrowDown size={14} strokeWidth={1.8} aria-hidden="true" />
               </button>
+            </>
+          ) : (
+            <div className="ceiling-intro-copy">
+              <span className="ceiling-intro-eyebrow">{eyebrow}</span>
+              <h2 className="ceiling-intro-heading">{title}</h2>
+              <p className="ceiling-intro-desc">{description}</p>
+              <div className="ceiling-intro-actions">
+                <button
+                  type="button"
+                  className="ceiling-intro-cta"
+                  onClick={handlePrimaryAction}
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                  ref={cueRef}
+                  type="button"
+                  className="ceiling-scroll-cue"
+                  onClick={() =>
+                    smoothScrollBy(window.innerHeight * 0.78, { duration: 1.05 })
+                  }
+                >
+                  <span>{scrollLabel}</span>
+                  <ArrowDown size={14} strokeWidth={1.8} aria-hidden="true" />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div ref={bandRef} className="ceiling-band">

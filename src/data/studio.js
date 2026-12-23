@@ -49,8 +49,10 @@ export const HERO_CONTENT = {
   bandImage: '/assets/hero-ceiling-band.jpg',
   eyebrow: 'FK ARCHITECTS // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
+  titleLine1: 'DESIGNED WITH PRECISION.',
+  titleLine2: 'BUILT TO ENDURE.',
   description:
-    'Integrated architecture, bespoke interiors, and turnkey civil construction from concept to handover.',
+    'FK Architects crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from concept to handover.',
   bandTitle: 'FK ARCHITECTS',
   bandKicker: 'ARCHITECTURE • INTERIOR DESIGN • TURNKEY CONSTRUCTION',
   scrollLabel: 'SCROLL TO EXPLORE',

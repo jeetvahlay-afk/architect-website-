@@ -313,6 +313,87 @@
   font-size: clamp(36px, 4.4vw, 64px);
 }
 
+.ceiling-intro-heading--statement {
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ceiling-hero-cta-cluster {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 380px;
+}
+
+.korda .ceiling-cluster-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.korda .ceiling-cluster-btn.is-primary {
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: var(--k-black);
+}
+
+.korda .ceiling-cluster-btn.is-primary:hover {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.korda .ceiling-cluster-btn.is-navy {
+  background: rgba(3, 6, 56, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  color: #ffffff;
+}
+
+.korda .ceiling-cluster-btn.is-navy:hover {
+  background: var(--fk-blue);
+  border-color: rgba(191, 219, 254, 0.72);
+  transform: translateY(-2px);
+}
+
+.korda .ceiling-cluster-btn.is-outline {
+  grid-column: 1 / -1;
+  background: rgba(3, 6, 56, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+}
+
+.korda .ceiling-cluster-btn.is-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
 .ceiling-intro-desc {
   margin-top: 12px;
   font-size: clamp(14px, 1.15vw, 16px);
