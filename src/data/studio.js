@@ -3,13 +3,13 @@
  */
 
 export const STUDIO_INFO = {
-  brand: 'FK ARCHITECTS',
-  legalName: 'FK Architects',
+  brand: 'JP build_tech',
+  legalName: 'JP build_tech',
   tagline: 'Architecture · Interior Design · Turnkey Construction',
   foundedYear: 2014,
-  collaboration: 'Integrated Design–Build Studio: Concept to Handover',
+  collaboration: 'Integrated Design–Build Studio: From Dreams to Reality',
   aboutLead:
-    'FK Architects is an integrated architecture, interior design, and turnkey construction practice crafting residential, commercial, and hospitality environments with single-point accountability.',
+    'JP build_tech is an integrated architecture, interior design, and turnkey construction practice crafting residential, commercial, and hospitality environments with single-point accountability.',
   aboutBody:
     'By uniting architectural massing, bespoke interior detailing, and ground-up civil execution under one studio roof, we eliminate the gap between drawing board and job site — ensuring every proportion, structural span, material joint, and lighting cue is realized as envisioned.',
   studioOffice:
@@ -18,14 +18,14 @@ export const STUDIO_INFO = {
   designDeskTitle: 'Architecture & Interior Studio',
   designDeskDetail:
     'Concept Design, BIM/3D Visualization, Spatial Planning & Bespoke Millwork Detailing.',
-  designDeskEmail: 'design@fkarchitects.in',
+  designDeskEmail: 'design@jpbuildtech.in',
   buildDeskTitle: 'Construction & Site Engineering',
   buildDeskDetail:
     'Turnkey Civil Works, RCC & Steel Framing, MEP Integration & On-Site QA Supervision.',
-  buildDeskEmail: 'build@fkarchitects.in',
-  website: 'https://www.fkarchitects.in',
-  websiteLabel: 'www.fkarchitects.in',
-  email: 'studio@fkarchitects.in',
+  buildDeskEmail: 'build@jpbuildtech.in',
+  website: 'https://www.jpbuildtech.in',
+  websiteLabel: 'www.jpbuildtech.in',
+  email: 'studio@jpbuildtech.in',
   cities: [
     'Ahmedabad',
     'Mumbai',
@@ -47,13 +47,13 @@ export const HERO_CONTENT = {
   nightImage: '/assets/home-hero-landmark.jpg',
   facadeImage: '/assets/home-hero-landmark.jpg',
   bandImage: '/assets/hero-ceiling-band.jpg',
-  eyebrow: 'FK ARCHITECTS // ARCHITECTURE · INTERIORS · CONSTRUCTION',
+  eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION.',
   titleLine2: 'BUILT TO ENDURE.',
   description:
-    'FK Architects crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from concept to handover.',
-  bandTitle: 'FK ARCHITECTS',
+    'JP build_tech crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from dreams to reality.',
+  bandTitle: 'JP build_tech',
   bandKicker: 'ARCHITECTURE • INTERIOR DESIGN • TURNKEY CONSTRUCTION',
   scrollLabel: 'SCROLL TO EXPLORE',
   ctaLabel: 'VIEW PROJECTS',

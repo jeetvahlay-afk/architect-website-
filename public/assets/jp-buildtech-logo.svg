@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 132" fill="none" role="img" aria-label="JP build_tech — from dreams to reality">
+  <!-- Architectural JP Monogram -->
+  <g fill="#000392">
+    <!-- Left J stroke -->
+    <path d="M52 10h42L68 88H22l11-26h11l-7 15h21L79 21H48l4-11z" />
+    <!-- Right P frame -->
+    <path d="M106 10h54l-14 48H92l4-11h41l8-26h-43l4-11z" />
+    <!-- Stair steps inside / descending -->
+    <rect x="103" y="25" width="24" height="8" rx="1" />
+    <rect x="97" y="38" width="24" height="8" rx="1" />
+    <rect x="85" y="64" width="24" height="8" rx="1" />
+    <rect x="79" y="77" width="24" height="8" rx="1" />
+    <rect x="73" y="90" width="24" height="8" rx="1" />
+  </g>
+
+  <!-- build_tech wordmark -->
+  <text
+    x="146"
+    y="86"
+    fill="#000392"
+    font-family="Jost, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="44"
+    font-weight="700"
+    letter-spacing="1.5"
+  >build_tech</text>
+
+  <!-- Baseline Rule -->
+  <rect x="18" y="102" width="384" height="4.5" rx="1" fill="#000392" />
+
+  <!-- Tagline -->
+  <text
+    x="210"
+    y="124"
+    text-anchor="middle"
+    fill="#000392"
+    font-family="Jost, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="16"
+    font-weight="600"
+    letter-spacing="6.5"
+  >from dreams to reality</text>
+</svg>

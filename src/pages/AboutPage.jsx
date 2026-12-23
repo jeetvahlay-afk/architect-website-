@@ -68,7 +68,7 @@ const JOURNEY_MILESTONES = [
     title: 'Studio Founded in Ahmedabad',
     highlight: 'Architectural Practice',
     detail:
-      'Established FK Architects as an independent design studio focused on courtyard residences and climate-responsive spatial planning across Gujarat.',
+      'Established JP build_tech as an independent design studio focused on courtyard residences and climate-responsive spatial planning across Gujarat.',
   },
   {
     year: '2017',
@@ -248,7 +248,7 @@ export function AboutPage() {
             <div ref={plateRef} className="about-story-plate">
               <motion.img
                 src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&h=1000&q=85"
-                alt="FK Architects studio interior space with arched limestone threshold"
+                alt="JP build_tech studio interior space with arched limestone threshold"
                 style={{ scale: imageScale, y: imageY }}
               />
             </div>

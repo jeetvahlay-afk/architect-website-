@@ -39,9 +39,8 @@
 .korda a.liquid-logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   flex-shrink: 0;
-  padding: 4px 2px;
+  padding: 2px 0;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -51,13 +50,18 @@
 }
 
 .korda .liquid-logo-mark {
-  width: 34px;
-  height: 34px;
-  padding: 4px;
-  background: var(--fk-blue);
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 180px;
+  padding: 0;
+  background: transparent;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 4px;
+}
+
+.korda .liquid-nav.is-scrolled .liquid-logo-mark {
+  height: 38px;
 }
 
 .korda .liquid-logo-text {
@@ -417,8 +421,8 @@
   }
 
   .korda .liquid-logo-mark {
-    width: 30px;
-    height: 30px;
+    height: 34px;
+    max-width: 160px;
   }
 
   .korda .liquid-logo-name {

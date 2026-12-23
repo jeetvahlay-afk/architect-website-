@@ -162,19 +162,14 @@ export function SiteHeader() {
           to="/"
           className="liquid-logo"
           onClick={closeMenu}
-          aria-label="FK Architects Home"
+          aria-label="JP build_tech Home"
         >
           <img
-            src="/assets/fk-logo.png"
-            alt=""
+            src="/assets/jp-buildtech-logo.svg"
+            alt="JP build_tech — from dreams to reality"
             className="liquid-logo-mark"
             decoding="async"
-            aria-hidden="true"
           />
-          <span className="liquid-logo-text">
-            <span className="liquid-logo-name">{STUDIO_INFO.brand}</span>
-            <span className="liquid-logo-sub">ARCHITECTURE &middot; INTERIORS</span>
-          </span>
         </Link>
 
         <nav

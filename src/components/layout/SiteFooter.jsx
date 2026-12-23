@@ -31,7 +31,7 @@ function FooterNavLink({ to, label }) {
 
 /**
  * Editorial 4-column studio footer combining RK layout, Social Media links,
- * and a right-sized FK ARCHITECTS wordmark band with subtle pointer spotlight.
+ * and a right-sized JP build_tech wordmark band with subtle pointer spotlight.
  */
 export function SiteFooter() {
   const shouldReduceMotion = useReducedMotion();

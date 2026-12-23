@@ -127,7 +127,7 @@ export function ProjectDetailPage() {
     ? [
         { label: 'Discipline', value: studyMatch.divisionLabel },
         { label: 'Location', value: studyMatch.item.location },
-        { label: 'Studio', value: 'FK Architects' },
+        { label: 'Studio', value: 'JP build_tech' },
       ]
     : [
         { label: 'Discipline', value: projectMatch.subtitle },
@@ -246,7 +246,7 @@ export function ProjectDetailPage() {
                 <h2 className="div-title">{narrativeHeading}</h2>
                 <p className="proj-narrative-p">{desc}</p>
                 <p className="proj-narrative-p">
-                  Delivered through FK Architects&apos; integrated studio workflow — uniting architectural massing, bespoke interior detailing, and disciplined civil execution under one accountable team from concept to handover.
+                  Delivered through JP build_tech&apos;s integrated studio workflow — uniting architectural massing, bespoke interior detailing, and disciplined civil execution under one accountable team from concept to handover.
                 </p>
               </div>
 
