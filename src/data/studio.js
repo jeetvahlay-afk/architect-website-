@@ -25,7 +25,7 @@ export const STUDIO_INFO = {
   buildDeskEmail: 'build@jpbuildtech.in',
   website: 'https://www.jpbuildtech.in',
   websiteLabel: 'www.jpbuildtech.in',
-  email: 'studio@jpbuildtech.in',
+  // email: 'studio@jpbuildtech.in',
   cities: [
     'Anand',
     'Vadodara',
@@ -62,19 +62,19 @@ export const HERO_CONTENT = {
 
 export const PRACTICE_STANDARDS = [
   {
-    code: '01 // ARCHITECTURE',
+    code: '01 // CONSTRUCTION',
+    title: 'Turnkey Civil Execution',
+    detail: 'RCC & steel structures, architectural concrete, waterproofing & site QA.',
+  },
+  {
+    code: '02 // ARCHITECTURE',
     title: 'Spatial & Structural Design',
     detail: 'Site-responsive planning, Vastu alignment, massing studies & working drawings.',
   },
   {
-    code: '02 // INTERIORS',
+    code: '03 // INTERIORS',
     title: 'Bespoke Spatial Craft',
     detail: 'Custom joinery, stone & timber palettes, layered lighting & turnkey styling.',
-  },
-  {
-    code: '03 // CONSTRUCTION',
-    title: 'Turnkey Civil Execution',
-    detail: 'RCC & steel structures, architectural concrete, waterproofing & site QA.',
   },
   {
     code: 'BIM & 3D STUDIO',
@@ -161,7 +161,15 @@ export const ABOUT_GALLERY = {
 
 export const SERVICES = [
   {
-    title: '01 · Architectural Design & Masterplanning',
+    title: '01 · Turnkey Civil Construction & Structural Build',
+    price: 'RCC · Facade · Site QA',
+    routeTo: '/construction',
+    routeLabel: 'Explore Construction Division',
+    image: '/assets/justdial/jd-13.jpg',
+    desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
+  },
+  {
+    title: '02 · Architectural Design & Masterplanning',
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
@@ -169,20 +177,12 @@ export const SERVICES = [
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {
-    title: '02 · Interior Architecture & Bespoke Fit-Outs',
+    title: '03 · Interior Architecture & Bespoke Fit-Outs',
     price: 'Spatial · Millwork · Lighting',
     routeTo: '/interior-design',
     routeLabel: 'Explore Interior Design Division',
     image: '/assets/justdial/jd-06.jpg',
     desc: 'Tailored floor layouts, custom timber & stone joinery, layered architectural lighting, acoustic comfort, furniture curation, and turnkey interior execution.',
-  },
-  {
-    title: '03 · Turnkey Civil Construction & Structural Build',
-    price: 'RCC · Facade · Site QA',
-    routeTo: '/construction',
-    routeLabel: 'Explore Construction Division',
-    image: '/assets/justdial/jd-13.jpg',
-    desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
     title: '04 · Integrated Design–Build Management',

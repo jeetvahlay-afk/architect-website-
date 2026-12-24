@@ -62,7 +62,7 @@ const NAV_GROUPS = [
 ];
 
 const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
-const PROJECT_CATEGORIES = ['Architecture', 'Interior Design', 'Construction'];
+const PROJECT_CATEGORIES = ['Construction', 'Architecture', 'Interior Design'];
 const PAGE_SIZE = 6;
 
 const EMPTY_PROJECT_FORM = {
@@ -72,14 +72,14 @@ const EMPTY_PROJECT_FORM = {
   year: '2025',
   size: '',
   categories: ['Architecture'],
-  image: '/assets/architecture-residence.jpg',
+  image: '/assets/justdial/jd-01.jpg',
   desc: '',
 };
 
 const EMPTY_STUDY_FORM = {
   title: '',
   location: '',
-  src: '/assets/construction-craft.jpg',
+  src: '/assets/justdial/jd-10.jpg',
   desc: '',
 };
 
@@ -150,8 +150,22 @@ export function AdminPage() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
+  const [confirmDialog, setConfirmDialog] = useState(null);
   const [toast, setToast] = useState('');
   const importInputRef = useRef(null);
+
+  const requestConfirm = ({ title, message, confirmLabel = 'Confirm', tone = 'primary', onConfirm }) => {
+    setConfirmDialog({ title, message, confirmLabel, tone, onConfirm });
+  };
+
+  useEffect(() => {
+    if (!confirmDialog) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setConfirmDialog(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirmDialog]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -248,8 +262,16 @@ export function AdminPage() {
   };
 
   const handleLock = () => {
-    window.sessionStorage.removeItem(AUTH_SESSION_KEY);
-    setUnlocked(false);
+    requestConfirm({
+      title: 'Lock Admin Panel?',
+      message: 'You will need your studio PIN to sign back into the console.',
+      confirmLabel: 'Lock Panel',
+      onConfirm: () => {
+        window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+        setUnlocked(false);
+        setPasscodeInput('');
+      },
+    });
   };
 
   const switchSection = (id) => {
@@ -329,20 +351,29 @@ export function AdminPage() {
       location: projectForm.location.trim().toUpperCase(),
       year: projectForm.year.trim() || '2025',
       size: projectForm.size.trim() || 'Studio Spec',
-      image: projectForm.image.trim() || '/assets/architecture-residence.jpg',
+      image: projectForm.image.trim() || '/assets/justdial/jd-01.jpg',
       desc:
         projectForm.desc.trim() ||
         `${projectForm.name.trim()} in ${projectForm.location.trim()}.`,
     };
-    if (editingKey) {
-      updateProject(editingKey, payload);
-      setToast(`Updated "${payload.name}"`);
-    } else {
-      addProject(payload);
-      setToast(`Added "${payload.name}" to Projects`);
-    }
-    setDrawerOpen(false);
-    setEditingKey(null);
+    requestConfirm({
+      title: editingKey ? 'Save Project Changes?' : 'Add New Project?',
+      message: editingKey
+        ? `Update "${payload.name}" in your live portfolio catalog?`
+        : `Publish "${payload.name}" to your live portfolio catalog?`,
+      confirmLabel: editingKey ? 'Save Changes' : 'Add Project',
+      onConfirm: () => {
+        if (editingKey) {
+          updateProject(editingKey, payload);
+          setToast(`Updated "${payload.name}"`);
+        } else {
+          addProject(payload);
+          setToast(`Added "${payload.name}" to Projects`);
+        }
+        setDrawerOpen(false);
+        setEditingKey(null);
+      },
+    });
   };
 
   const handleStudySubmit = (e) => {
@@ -351,30 +382,46 @@ export function AdminPage() {
     const payload = {
       title: studyForm.title.trim(),
       location: studyForm.location.trim(),
-      src: studyForm.src.trim() || '/assets/construction-craft.jpg',
+      src: studyForm.src.trim() || '/assets/justdial/jd-10.jpg',
       desc: studyForm.desc.trim(),
     };
-    if (editingKey !== null) {
-      updateGalleryItem(activeNav, editingKey, payload);
-      setToast(`Updated "${payload.title}"`);
-    } else {
-      addGalleryItem(activeNav, payload);
-      setToast(`Added "${payload.title}" to ${currentNavMeta.label}`);
-    }
-    setDrawerOpen(false);
-    setEditingKey(null);
+    requestConfirm({
+      title: editingKey !== null ? 'Save Study Changes?' : `Add to ${currentNavMeta.label}?`,
+      message: editingKey !== null
+        ? `Save updates to "${payload.title}" in ${currentNavMeta.label}?`
+        : `Add "${payload.title}" to the top of ${currentNavMeta.label}?`,
+      confirmLabel: editingKey !== null ? 'Save Changes' : 'Add Study',
+      onConfirm: () => {
+        if (editingKey !== null) {
+          updateGalleryItem(activeNav, editingKey, payload);
+          setToast(`Updated "${payload.title}"`);
+        } else {
+          addGalleryItem(activeNav, payload);
+          setToast(`Added "${payload.title}" to ${currentNavMeta.label}`);
+        }
+        setDrawerOpen(false);
+        setEditingKey(null);
+      },
+    });
   };
 
   const handleExport = () => {
-    const payload = JSON.stringify({ projects, galleries, enquiries }, null, 2);
-    const blob = new Blob([payload], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'jp-buildtech-admin-export.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    setToast('Exported catalog JSON');
+    requestConfirm({
+      title: 'Export Catalog JSON?',
+      message: 'Download a full backup of Projects, Construction, Architecture, Interior Design, and Enquiries.',
+      confirmLabel: 'Export JSON',
+      onConfirm: () => {
+        const payload = JSON.stringify({ projects, galleries, enquiries }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'jp-buildtech-admin-export.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        setToast('Exported catalog JSON');
+      },
+    });
   };
 
   const handleImportFile = (e) => {
@@ -382,72 +429,110 @@ export function AdminPage() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      try {
-        importAllJson(String(reader.result || ''));
-        setToast('Imported catalog JSON');
-      } catch {
-        setToast('Invalid JSON file');
-      }
+      const content = String(reader.result || '');
+      requestConfirm({
+        title: 'Import & Overwrite Catalog?',
+        message: `Replace current catalog data with "${file.name}"? This cannot be undone.`,
+        confirmLabel: 'Import JSON',
+        tone: 'danger',
+        onConfirm: () => {
+          try {
+            importAllJson(content);
+            setToast('Imported catalog JSON');
+          } catch {
+            setToast('Invalid JSON file');
+          }
+        },
+      });
     };
     reader.readAsText(file);
+    e.target.value = '';
   };
 
   if (!unlocked) {
     return (
-      <div className="ap-lock-screen" aria-label="Admin Panel Login">
-        <div className="ap-lock-card">
-          <div className="ap-lock-brand">
-            <img src="/assets/jp-buildtech-logo.svg" alt="" className="ap-lock-logo" decoding="async" />
+      <div className="ap-auth-shell" aria-label="Admin Panel Login">
+        <div className="ap-auth-visual">
+          <img
+            src="/assets/justdial/jd-12.jpg"
+            alt="JP build_tech residential architecture"
+            className="ap-auth-visual-img"
+            decoding="async"
+          />
+          <div className="ap-auth-visual-scrim" aria-hidden="true" />
+          <div className="ap-auth-visual-content">
+            <span className="ap-auth-visual-tag">ANAND, GUJARAT</span>
+            <h2 className="ap-auth-visual-heading">
+              Design, Build &amp;
+              <br />
+              Portfolio Archive.
+            </h2>
+            <p className="ap-auth-visual-meta">
+              208, Devshikhar Commercial Complex · Ganesh Chowkdi, Anand
+            </p>
           </div>
+        </div>
 
-          <h1 className="ap-lock-title">Sign In</h1>
-          <p className="ap-lock-desc">
-            Enter your studio PIN to manage Projects, Construction, Architecture, Interior Design, and client Enquiries.
-          </p>
-
-          <form onSubmit={handleUnlock} className="admin-form" style={{ marginTop: 22 }}>
-            <label className="admin-field">
-              <span>Admin PIN</span>
-              <div className="ap-pass-wrap">
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  value={passcodeInput}
-                  onChange={(e) => setPasscodeInput(e.target.value)}
-                  placeholder="Enter PIN (default: 2014)"
-                  autoFocus
-                  required
-                />
-                <button
-                  type="button"
-                  className="ap-pass-toggle"
-                  onClick={() => setShowPass((v) => !v)}
-                  aria-label={showPass ? 'Hide PIN' : 'Show PIN'}
-                >
-                  {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
-                </button>
-              </div>
-            </label>
-
-            {authError && (
-              <p className="contact-feedback is-error" role="alert">
-                {authError}
-              </p>
-            )}
-
-            <div
-              className="admin-form-actions"
-              style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}
-            >
-              <button type="submit" className="ap-btn-primary">
-                <Unlock size={14} aria-hidden="true" />
-                <span>Unlock Panel</span>
-              </button>
-              <Link to="/" className="ap-btn-secondary">
-                <ArrowLeft size={14} />
-                <span>Website</span>
-              </Link>
+        <div className="ap-auth-panel">
+          <div className="ap-auth-panel-inner">
+            <div className="ap-auth-logo-wrap">
+              <img
+                src="/assets/jp-buildtech-logo.svg"
+                alt="JP build_tech"
+                className="ap-auth-logo"
+                decoding="async"
+              />
             </div>
-          </form>
+
+            <div className="ap-auth-header">
+              <span className="ap-auth-eyebrow">ADMINISTRATION</span>
+              <h1 className="ap-auth-title">Sign In</h1>
+              <p className="ap-auth-desc">
+                Enter your studio PIN to manage Projects, Construction, Architecture, Interior Design, and client Enquiries.
+              </p>
+            </div>
+
+            <form onSubmit={handleUnlock} className="admin-form ap-auth-form">
+              <label className="admin-field">
+                <span>Studio PIN</span>
+                <div className="ap-pass-wrap">
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    value={passcodeInput}
+                    onChange={(e) => setPasscodeInput(e.target.value)}
+                    placeholder="Enter studio PIN"
+                    autoFocus
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="ap-pass-toggle"
+                    onClick={() => setShowPass((v) => !v)}
+                    aria-label={showPass ? 'Hide PIN' : 'Show PIN'}
+                  >
+                    {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </label>
+
+              {authError && (
+                <p className="contact-feedback is-error" role="alert">
+                  {authError}
+                </p>
+              )}
+
+              <div className="ap-auth-actions">
+                <button type="submit" className="ap-btn-primary ap-auth-submit">
+                  <Unlock size={14} aria-hidden="true" />
+                  <span>Unlock Console</span>
+                </button>
+                <Link to="/" className="ap-btn-secondary">
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  <span>Back to Website</span>
+                </Link>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     );
@@ -458,11 +543,8 @@ export function AdminPage() {
       <aside className={`ap-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Admin Navigation">
         <div className="ap-brand">
           <div className="ap-brand-lockup">
-            <img src="/assets/jp-buildtech-logo.svg" alt="" className="ap-brand-mark" decoding="async" />
-            <div>
-              <p className="ap-brand-title">JP build_tech</p>
-              <p className="ap-brand-sub">ADMIN PANEL</p>
-            </div>
+            <img src="/assets/jp-buildtech-logo.svg" alt="JP build_tech" className="ap-brand-mark" decoding="async" />
+            <p className="ap-brand-sub">ADMIN PANEL</p>
           </div>
           <button
             type="button"
@@ -695,7 +777,17 @@ export function AdminPage() {
                                   type="button"
                                   className="ap-icon-btn"
                                   disabled={realIdx === 0}
-                                  onClick={() => moveProject(p.slug, -1)}
+                                  onClick={() =>
+                                    requestConfirm({
+                                      title: 'Move Project Up?',
+                                      message: `Move "${p.name}" higher in the portfolio order?`,
+                                      confirmLabel: 'Move Up',
+                                      onConfirm: () => {
+                                        moveProject(p.slug, -1);
+                                        setToast(`Moved "${p.name}" up`);
+                                      },
+                                    })
+                                  }
                                   title="Move up"
                                 >
                                   <ChevronUp size={14} />
@@ -704,7 +796,17 @@ export function AdminPage() {
                                   type="button"
                                   className="ap-icon-btn"
                                   disabled={realIdx === visibleItems.length - 1}
-                                  onClick={() => moveProject(p.slug, 1)}
+                                  onClick={() =>
+                                    requestConfirm({
+                                      title: 'Move Project Down?',
+                                      message: `Move "${p.name}" lower in the portfolio order?`,
+                                      confirmLabel: 'Move Down',
+                                      onConfirm: () => {
+                                        moveProject(p.slug, 1);
+                                        setToast(`Moved "${p.name}" down`);
+                                      },
+                                    })
+                                  }
                                   title="Move down"
                                 >
                                   <ChevronDown size={14} />
@@ -727,10 +829,18 @@ export function AdminPage() {
                             <button
                               type="button"
                               className="ap-icon-btn is-danger"
-                              onClick={() => {
-                                deleteProject(p.slug);
-                                setToast(`Deleted "${p.name}"`);
-                              }}
+                              onClick={() =>
+                                requestConfirm({
+                                  title: 'Delete Project?',
+                                  message: `Permanently remove "${p.name}" from Projects?`,
+                                  confirmLabel: 'Delete',
+                                  tone: 'danger',
+                                  onConfirm: () => {
+                                    deleteProject(p.slug);
+                                    setToast(`Deleted "${p.name}"`);
+                                  },
+                                })
+                              }
                               title="Delete"
                             >
                               <Trash2 size={14} />
@@ -759,7 +869,17 @@ export function AdminPage() {
                                   type="button"
                                   className="ap-icon-btn"
                                   disabled={realIdx === 0}
-                                  onClick={() => moveGalleryItem(activeNav, item._index, -1)}
+                                  onClick={() =>
+                                    requestConfirm({
+                                      title: 'Move Study Up?',
+                                      message: `Move "${item.title}" higher in ${currentNavMeta.label}?`,
+                                      confirmLabel: 'Move Up',
+                                      onConfirm: () => {
+                                        moveGalleryItem(activeNav, item._index, -1);
+                                        setToast(`Moved "${item.title}" up`);
+                                      },
+                                    })
+                                  }
                                   title="Move up"
                                 >
                                   <ChevronUp size={14} />
@@ -768,7 +888,17 @@ export function AdminPage() {
                                   type="button"
                                   className="ap-icon-btn"
                                   disabled={realIdx === visibleItems.length - 1}
-                                  onClick={() => moveGalleryItem(activeNav, item._index, 1)}
+                                  onClick={() =>
+                                    requestConfirm({
+                                      title: 'Move Study Down?',
+                                      message: `Move "${item.title}" lower in ${currentNavMeta.label}?`,
+                                      confirmLabel: 'Move Down',
+                                      onConfirm: () => {
+                                        moveGalleryItem(activeNav, item._index, 1);
+                                        setToast(`Moved "${item.title}" down`);
+                                      },
+                                    })
+                                  }
                                   title="Move down"
                                 >
                                   <ChevronDown size={14} />
@@ -795,10 +925,18 @@ export function AdminPage() {
                             <button
                               type="button"
                               className="ap-icon-btn is-danger"
-                              onClick={() => {
-                                deleteGalleryItem(activeNav, item._index);
-                                setToast(`Deleted "${item.title}"`);
-                              }}
+                              onClick={() =>
+                                requestConfirm({
+                                  title: 'Delete Study?',
+                                  message: `Remove "${item.title}" from ${currentNavMeta.label}?`,
+                                  confirmLabel: 'Delete',
+                                  tone: 'danger',
+                                  onConfirm: () => {
+                                    deleteGalleryItem(activeNav, item._index);
+                                    setToast(`Deleted "${item.title}"`);
+                                  },
+                                })
+                              }
                               title="Delete"
                             >
                               <Trash2 size={14} />
@@ -910,10 +1048,18 @@ export function AdminPage() {
                           <button
                             type="button"
                             className="ap-icon-btn is-danger"
-                            onClick={() => {
-                              deleteEnquiry(activeEnquiry.id);
-                              setToast('Enquiry deleted');
-                            }}
+                            onClick={() =>
+                              requestConfirm({
+                                title: 'Delete Enquiry?',
+                                message: `Delete enquiry from ${activeEnquiry.name}?`,
+                                confirmLabel: 'Delete',
+                                tone: 'danger',
+                                onConfirm: () => {
+                                  deleteEnquiry(activeEnquiry.id);
+                                  setToast('Enquiry deleted');
+                                },
+                              })
+                            }
                             title="Delete enquiry"
                           >
                             <Trash2 size={14} />
@@ -931,10 +1077,10 @@ export function AdminPage() {
 
           {activeNav === 'backup' && (
             <div className="ap-panel" style={{ marginTop: 0, padding: 28 }}>
-              <h2 className="ap-lock-title" style={{ fontSize: 20 }}>
+              <h2 className="ap-section-heading">
                 Catalog Backup &amp; Restore
               </h2>
-              <p className="ap-lock-desc" style={{ maxWidth: '58ch' }}>
+              <p className="ap-section-copy" style={{ maxWidth: '58ch' }}>
                 Export all Projects, Construction, Architecture, Interior Design, and Enquiry records as JSON, import a saved snapshot, or restore default studio data.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
@@ -960,10 +1106,18 @@ export function AdminPage() {
                 <button
                   type="button"
                   className="ap-btn-secondary"
-                  onClick={() => {
-                    resetAllDefaults();
-                    setToast('Restored default studio catalog');
-                  }}
+                  onClick={() =>
+                    requestConfirm({
+                      title: 'Reset All Catalog Data?',
+                      message: 'Restore default Projects, Construction, Architecture, and Interior Design data? Custom edits will be lost.',
+                      confirmLabel: 'Reset Defaults',
+                      tone: 'danger',
+                      onConfirm: () => {
+                        resetAllDefaults();
+                        setToast('Restored default studio catalog');
+                      },
+                    })
+                  }
                 >
                   <RotateCcw size={14} />
                   <span>Reset Defaults</span>
@@ -1234,6 +1388,63 @@ export function AdminPage() {
                     </div>
                   </form>
                 )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Confirmation Modal */}
+      <AnimatePresence>
+        {confirmDialog && (
+          <motion.div
+            className="ap-confirm-backdrop"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setConfirmDialog(null)}
+          >
+            <motion.div
+              className="ap-confirm-modal"
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="ap-confirm-title"
+              aria-describedby="ap-confirm-desc"
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="ap-confirm-eyebrow">CONFIRM ACTION</span>
+              <h3 id="ap-confirm-title" className="ap-confirm-title">
+                {confirmDialog.title}
+              </h3>
+              <p id="ap-confirm-desc" className="ap-confirm-message">
+                {confirmDialog.message}
+              </p>
+              <div className="ap-confirm-actions">
+                <button
+                  type="button"
+                  className="ap-btn-secondary"
+                  onClick={() => setConfirmDialog(null)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className={
+                    confirmDialog.tone === 'danger' ? 'ap-btn-danger' : 'ap-btn-primary'
+                  }
+                  onClick={() => {
+                    const fn = confirmDialog.onConfirm;
+                    setConfirmDialog(null);
+                    fn?.();
+                  }}
+                >
+                  {confirmDialog.confirmLabel}
+                </button>
               </div>
             </motion.div>
           </motion.div>

@@ -2,7 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { EMPTY_CONTACT_FORM, isValidEmail, validateContactForm } from './validation.js';
+import {
+  EMPTY_CONTACT_FORM,
+  getContactFormErrors,
+  isValidEmail,
+  isValidPhone,
+  validateContactForm,
+} from './validation.js';
 import { clamp, lut } from './heroMath.js';
 
 test('isValidEmail accepts clean studio emails and rejects malformed input', () => {
@@ -32,6 +38,34 @@ test('validateContactForm requires trimmed name, valid email, and brief message'
       message: 'Brief',
     }),
     false
+  );
+});
+
+test('isValidPhone and getContactFormErrors enforce per-field rules cleanly', () => {
+  assert.equal(isValidPhone(''), true);
+  assert.equal(isValidPhone('+91 91067 71667'), true);
+  assert.equal(isValidPhone('12345'), false);
+  assert.equal(isValidPhone('abc1234567'), false);
+
+  const errors = getContactFormErrors({
+    name: 'A',
+    email: 'bad-email',
+    phone: '123',
+    message: 'Too short',
+  });
+  assert.ok(errors.name);
+  assert.ok(errors.email);
+  assert.ok(errors.phone);
+  assert.ok(errors.message);
+
+  assert.deepEqual(
+    getContactFormErrors({
+      name: 'Arjun Patel',
+      email: 'arjun@example.com',
+      phone: '+91 98765 43210',
+      message: 'Need architectural design for a 4,000 sq.ft. plot in Anand.',
+    }),
+    {}
   );
 });
 

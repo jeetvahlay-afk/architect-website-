@@ -1,13 +1,14 @@
+import { useState } from 'react';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
 import { useContentStore } from '../../context/contentStore.js';
-import { validateContactForm } from '../../lib/validation.js';
+import { getContactFormErrors } from '../../lib/validation.js';
 import { SocialIconLinks } from '../ui/SocialIconLinks.jsx';
 
 /**
  * Clean Get in Touch section ordered Mail -> Phone -> Social Media -> Location
- * paired with a focused 4-field consultation form card.
+ * paired with a focused 4-field consultation form card with per-field validation.
  */
 export function ContactSection() {
   const {
@@ -17,17 +18,38 @@ export function ContactSection() {
     submitContact,
   } = useStudio();
   const { addEnquiry } = useContentStore();
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched] = useState({});
+
+  const handleFieldChange = (field, value) => {
+    updateContactField(field, value);
+    if (touched[field]) {
+      const nextErrors = getContactFormErrors({ ...contactForm, [field]: value });
+      setFieldErrors((prev) => ({ ...prev, [field]: nextErrors[field] }));
+    }
+  };
+
+  const handleFieldBlur = (field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const nextErrors = getContactFormErrors(contactForm);
+    setFieldErrors((prev) => ({ ...prev, [field]: nextErrors[field] }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const validation = validateContactForm(contactForm);
-    if (validation.ok) {
+    const errors = getContactFormErrors(contactForm);
+    setTouched({ name: true, email: true, phone: true, message: true });
+    setFieldErrors(errors);
+
+    if (Object.keys(errors).length === 0) {
       addEnquiry({
         name: contactForm.name.trim(),
         email: contactForm.email.trim(),
         phone: contactForm.phone?.trim() || '',
         message: contactForm.message.trim(),
       });
+      setTouched({});
+      setFieldErrors({});
     }
     submitContact();
   };
@@ -108,49 +130,81 @@ export function ContactSection() {
           </div>
 
           <form className="contact-simple-form" onSubmit={handleSubmit} noValidate>
-            <label className="contact-field">
+            <label className={`contact-field ${fieldErrors.name ? 'is-invalid' : ''}`}>
               <span>Name *</span>
               <input
                 type="text"
                 value={contactForm.name}
-                onChange={(e) => updateContactField('name', e.target.value)}
+                onChange={(e) => handleFieldChange('name', e.target.value)}
+                onBlur={() => handleFieldBlur('name')}
+                aria-invalid={Boolean(fieldErrors.name)}
                 placeholder="Your full name"
                 required
               />
+              {fieldErrors.name && (
+                <p className="contact-field-error" role="alert">
+                  {fieldErrors.name}
+                </p>
+              )}
             </label>
 
             <div className="contact-field-pair">
-              <label className="contact-field">
+              <label className={`contact-field ${fieldErrors.email ? 'is-invalid' : ''}`}>
                 <span>Email *</span>
                 <input
                   type="email"
                   value={contactForm.email}
-                  onChange={(e) => updateContactField('email', e.target.value)}
+                  onChange={(e) => handleFieldChange('email', e.target.value)}
+                  onBlur={() => handleFieldBlur('email')}
+                  aria-invalid={Boolean(fieldErrors.email)}
                   placeholder="you@domain.com"
                   required
                 />
+                  {fieldErrors.email && (
+                    <p className="contact-field-error" role="alert">
+                      {fieldErrors.email}
+                    </p>
+                  )}
               </label>
 
-              <label className="contact-field">
+              <label className={`contact-field ${fieldErrors.phone ? 'is-invalid' : ''}`}>
                 <span>Phone Number</span>
                 <input
                   type="tel"
+                  inputMode="tel"
+                  maxLength={18}
                   value={contactForm.phone}
-                  onChange={(e) => updateContactField('phone', e.target.value)}
+                  onChange={(e) =>
+                    handleFieldChange('phone', e.target.value.replace(/[^+\d\s()-]/g, ''))
+                  }
+                  onBlur={() => handleFieldBlur('phone')}
+                  aria-invalid={Boolean(fieldErrors.phone)}
                   placeholder="+91 98XXX XXXXX"
                 />
+                {fieldErrors.phone && (
+                  <p className="contact-field-error" role="alert">
+                    {fieldErrors.phone}
+                  </p>
+                )}
               </label>
             </div>
 
-            <label className="contact-field">
+            <label className={`contact-field ${fieldErrors.message ? 'is-invalid' : ''}`}>
               <span>Query *</span>
               <textarea
                 rows={4}
                 value={contactForm.message}
-                onChange={(e) => updateContactField('message', e.target.value)}
+                onChange={(e) => handleFieldChange('message', e.target.value)}
+                onBlur={() => handleFieldBlur('message')}
+                aria-invalid={Boolean(fieldErrors.message)}
                 placeholder="Tell us about your site, scope (Architecture, Interior, Construction), or question"
                 required
               />
+              {fieldErrors.message && (
+                <p className="contact-field-error" role="alert">
+                  {fieldErrors.message}
+                </p>
+              )}
             </label>
 
             <button

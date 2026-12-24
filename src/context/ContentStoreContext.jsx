@@ -222,7 +222,7 @@ export function ContentStoreProvider({ children }) {
       const standalone = baseGallery.filter(
         (item) => !seenTitles.has(item.title.toLowerCase())
       );
-      return [...projectEntries, ...standalone];
+      return [...standalone, ...projectEntries];
     },
     [data.galleries, data.projects]
   );

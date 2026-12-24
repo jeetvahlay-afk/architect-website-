@@ -25,6 +25,7 @@ const ProjectDetailPage = lazyNamed(
   'ProjectDetailPage'
 );
 const AboutPage = lazyNamed(() => import('./pages/AboutPage.jsx'), 'AboutPage');
+const ContactPage = lazyNamed(() => import('./pages/ContactPage.jsx'), 'ContactPage');
 const AdminPage = lazyNamed(() => import('./pages/AdminPage.jsx'), 'AdminPage');
 const PlaceholderSectionPage = lazyNamed(
   () => import('./pages/PlaceholderSectionPage.jsx'),
@@ -53,6 +54,7 @@ export default function App() {
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="/studies/:division/:slug" element={<ProjectDetailPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route
                 path="*"

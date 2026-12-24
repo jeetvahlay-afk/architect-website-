@@ -1,81 +1,167 @@
 /* ============================================================
-   STANDALONE ADMIN PANEL — FK ARCHITECTS
+   STANDALONE ADMIN PANEL — JP BUILD TECH
    ============================================================ */
 
-.ap-lock-screen {
+.ap-auth-shell {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 520px);
+  background: #ffffff;
+}
+
+.ap-auth-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--k-black);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(32px, 5vw, 56px);
+}
+
+.ap-auth-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ap-auth-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(3, 6, 56, 0.92) 0%,
+    rgba(3, 6, 56, 0.45) 52%,
+    rgba(3, 6, 56, 0.25) 100%
+  );
+}
+
+.ap-auth-visual-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.ap-auth-visual-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fk-blue-ice);
+}
+
+.ap-auth-visual-heading {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.ap-auth-visual-meta {
+  margin-top: 14px !important;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ap-auth-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background-color: #f4f6fc;
-  background-image:
-    linear-gradient(rgba(0, 3, 146, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 3, 146, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.ap-lock-card {
-  width: min(430px, 100%);
+  padding: clamp(32px, 5vw, 56px);
   background: #ffffff;
-  border: 1px solid #dce3f2;
-  border-top: 3px solid var(--fk-blue);
-  border-radius: 6px;
-  padding: 36px 32px;
-  box-shadow: 0 20px 56px rgba(3, 6, 56, 0.08);
+  border-left: 1px solid var(--k-line-light);
 }
 
-.ap-lock-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+.ap-auth-panel-inner {
+  width: min(380px, 100%);
 }
 
-.ap-lock-logo {
-  width: 38px;
-  height: 38px;
-  padding: 5px;
-  border-radius: 6px;
-  background: var(--fk-blue);
+.ap-auth-logo-wrap {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--k-line-light);
+}
+
+.ap-auth-logo {
+  height: 44px;
+  width: auto;
+  display: block;
   object-fit: contain;
 }
 
-.ap-lock-brand h2 {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--k-black);
+.ap-auth-header {
+  margin-top: 26px;
 }
 
-.ap-lock-brand p {
-  margin-top: 2px !important;
+.ap-auth-eyebrow {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--fk-blue);
 }
 
-.ap-lock-title {
+.ap-auth-title {
+  margin-top: 8px;
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
   color: var(--k-black);
   letter-spacing: -0.02em;
 }
 
-.ap-lock-desc {
-  margin-top: 6px !important;
-  font-size: 14px;
+.ap-auth-desc {
+  margin-top: 8px !important;
+  font-size: 14.5px;
   line-height: 1.55;
   color: var(--k-grey);
+}
+
+.ap-auth-form {
+  margin-top: 26px;
+}
+
+.ap-auth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ap-auth-submit {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .ap-auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .ap-auth-visual {
+    min-height: 220px;
+    padding: 24px;
+  }
+  .ap-auth-panel {
+    border-left: none;
+    border-top: 1px solid var(--k-line-light);
+    padding: 32px 24px;
+  }
 }
 
 .ap-pass-wrap {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .ap-pass-wrap input {
@@ -125,34 +211,26 @@
 
 .ap-brand-lockup {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .ap-brand-mark {
-  width: 36px;
-  height: 36px;
-  max-width: 36px;
-  max-height: 36px;
+  height: 40px;
+  width: auto;
+  max-width: 170px;
   flex-shrink: 0;
-  padding: 4px;
-  border-radius: 5px;
-  background: var(--fk-blue);
+  display: block;
   object-fit: contain;
-}
-
-.ap-brand-title {
-  font-family: var(--font-heading);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  filter: brightness(0) invert(1);
 }
 
 .ap-brand-sub {
-  margin-top: 2px !important;
+  margin-top: 0 !important;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: #93c5fd;
 }
 
@@ -877,14 +955,14 @@
   gap: 14px;
 }
 
-.ap-lock-card .admin-field,
+.ap-auth-form .admin-field,
 .ap-drawer .admin-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.ap-lock-card .admin-field > span,
+.ap-auth-form .admin-field > span,
 .ap-drawer .admin-field > span {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -894,23 +972,23 @@
   color: var(--k-grey);
 }
 
-.ap-lock-card .admin-field input[type='text'],
-.ap-lock-card .admin-field input[type='password'],
+.ap-auth-form .admin-field input[type='text'],
+.ap-auth-form .admin-field input[type='password'],
 .ap-drawer .admin-field input[type='text'],
 .ap-drawer .admin-field textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 11px 14px;
   border-radius: 5px;
   border: 1px solid #dce3f2;
   background: #ffffff;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--k-black);
   outline: none;
   transition: border-color 0.2s ease;
 }
 
-.ap-lock-card .admin-field input:focus,
+.ap-auth-form .admin-field input:focus,
 .ap-drawer .admin-field input:focus,
 .ap-drawer .admin-field textarea:focus {
   border-color: var(--fk-blue);
@@ -1025,4 +1103,99 @@
 .korda button.ap-page-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.ap-section-heading {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--k-black);
+  letter-spacing: -0.02em;
+}
+
+.ap-section-copy {
+  margin-top: 6px !important;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--k-grey);
+}
+
+/* ---------- Confirmation Modal ---------- */
+.ap-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(3, 6, 56, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ap-confirm-modal {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border: 1px solid var(--k-line-light);
+  border-top: 3px solid var(--fk-blue);
+  border-radius: 4px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 24px 60px rgba(3, 6, 56, 0.22);
+}
+
+.ap-confirm-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--fk-blue);
+}
+
+.ap-confirm-title {
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--k-black);
+  letter-spacing: -0.02em;
+}
+
+.ap-confirm-message {
+  margin-top: 8px !important;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--k-grey);
+}
+
+.ap-confirm-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.korda button.ap-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 5px;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.korda button.ap-btn-danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
 }

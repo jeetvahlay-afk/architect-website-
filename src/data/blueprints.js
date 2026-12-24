@@ -3,24 +3,24 @@
  */
 export const BLUEPRINT_DISCIPLINES = [
   {
+    slug: 'construction',
+    shortName: 'Construction',
+    beforeImage: '/assets/justdial/jd-10-before.jpg',
+    image: '/assets/justdial/jd-10.jpg',
+    compareAlt: 'Active RCC structural frame and finished multi-level residence comparison',
+  },
+  {
     slug: 'architecture',
     shortName: 'Architecture',
-    beforeImage: '/assets/before-architecture.jpg?v=3',
-    image: '/assets/after-architecture.jpg?v=3',
-    compareAlt: 'Cantilevered limestone and teak villa before and after comparison',
+    beforeImage: '/assets/justdial/jd-01-before.jpg',
+    image: '/assets/justdial/jd-01.jpg',
+    compareAlt: 'Modern two-story duplex residence raw construction and finished exterior comparison',
   },
   {
     slug: 'interior-design',
     shortName: 'Interior Design',
-    beforeImage: '/assets/before-interior.jpg',
-    image: '/assets/hero-ceiling-day.jpg',
-    compareAlt: 'Linear teak ceiling and travertine living space before and after comparison',
-  },
-  {
-    slug: 'construction',
-    shortName: 'Construction',
-    beforeImage: '/assets/before-construction.jpg?v=3',
-    image: '/assets/after-construction.jpg?v=3',
-    compareAlt: 'Exposed concrete and structural steel pavilion before and after comparison',
+    beforeImage: '/assets/justdial/jd-05-before.jpg',
+    image: '/assets/justdial/jd-05.jpg',
+    compareAlt: 'Bare interior concrete shell and completed furnished living room comparison',
   },
 ];

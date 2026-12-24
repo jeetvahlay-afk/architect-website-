@@ -179,7 +179,7 @@ export function SiteFooter() {
             <Link to="/about" className="rk-footer-bottom-link">
               Studio Profile
             </Link>
-            <Link to="/#contact" className="rk-footer-bottom-link">
+            <Link to="/contact" className="rk-footer-bottom-link">
               Enquire
             </Link>
             <button

@@ -17,6 +17,15 @@ const EASE = [0.22, 1, 0.36, 1];
 const DISCIPLINES = [
   {
     num: '01',
+    id: 'construction',
+    label: 'Turnkey Construction',
+    to: '/construction',
+    summary:
+      'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
+    image: '/assets/justdial/jd-13.jpg',
+  },
+  {
+    num: '02',
     id: 'architecture',
     label: 'Architecture',
     to: '/architecture',
@@ -25,22 +34,13 @@ const DISCIPLINES = [
     image: '/assets/justdial/jd-01.jpg',
   },
   {
-    num: '02',
+    num: '03',
     id: 'interiors',
     label: 'Interior Design',
     to: '/interior-design',
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
     image: '/assets/justdial/jd-05.jpg',
-  },
-  {
-    num: '03',
-    id: 'construction',
-    label: 'Turnkey Construction',
-    to: '/construction',
-    summary:
-      'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image: '/assets/justdial/jd-13.jpg',
   },
 ];
 
@@ -458,7 +458,7 @@ export function AboutPage() {
                 <Mail size={15} aria-hidden="true" />
                 <span>{STUDIO_INFO.email}</span>
               </a>
-              <Link to="/#contact" className="div-btn-primary">
+              <Link to="/contact" className="div-btn-primary">
                 <span>Enquire With Studio</span>
                 <ArrowUpRight size={14} strokeWidth={2} />
               </Link>
