@@ -9,8 +9,8 @@ export const DISCIPLINES = [
     number: '01',
     description:
       'Turnkey civil contracting, RCC & steel structural engineering, architectural fair-face concrete, waterproofing, and disciplined site supervision.',
-    image: '/assets/construction-craft.jpg',
-    alt: 'Exposed concrete slab and timber structural framing overlooking blue river and city skyline',
+    image: '/assets/justdial/jd-19.jpg',
+    alt: 'Gated residential township entrance and turnkey civil infrastructure by JP Build Tech',
   },
   {
     slug: 'architecture',
@@ -19,9 +19,8 @@ export const DISCIPLINES = [
     number: '02',
     description:
       'Site-responsive masterplanning, bespoke residential villas, commercial landmarks, 3D/BIM visualization, and complete working drawings.',
-    image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&h=1080&q=85',
-    alt: 'Contemporary glass and concrete architectural residence illuminated at twilight',
+    image: '/assets/justdial/jd-01.jpg',
+    alt: 'Contemporary two-story grey and white duplex residence designed by JP Build Tech',
   },
   {
     slug: 'interior-design',
@@ -30,7 +29,7 @@ export const DISCIPLINES = [
     number: '03',
     description:
       'Tailored residential and commercial interiors, custom millwork, natural stone & timber palettes, layered lighting, and turnkey fit-outs.',
-    image: '/assets/hero-ceiling-night.jpg',
-    alt: 'Evening luxury interior with linear teak slats, cove lighting, and twilight garden views',
+    image: '/assets/justdial/jd-05.jpg',
+    alt: 'Furnished luxury living room with wooden false-ceiling panel and recessed lighting',
   },
 ];

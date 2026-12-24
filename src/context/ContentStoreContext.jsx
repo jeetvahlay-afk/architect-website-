@@ -122,7 +122,7 @@ export function ContentStoreProvider({ children }) {
         ...project,
         slug: uniqueSlug,
         shortName: project.shortName || project.name,
-        code: project.code || `FK-${String(prev.projects.length + 1).padStart(2, '0')}`,
+        code: project.code || `JP-${String(prev.projects.length + 1).padStart(2, '0')}`,
       };
       return { ...prev, projects: [entry, ...prev.projects] };
     });

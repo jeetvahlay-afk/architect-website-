@@ -5,21 +5,20 @@
 export const PROJECTS = [
   {
     slug: 'the-courtyard-villa',
-    code: 'FK-ARC-01',
+    code: 'JP-ARC-01',
     name: 'The Courtyard Villa',
     shortName: 'Courtyard Villa',
     subtitle: 'Architecture & Turnkey Build',
-    location: 'AHMEDABAD',
+    location: 'ANAND',
     year: '2025',
     size: '6,400 SQ.FT.',
     categories: ['Architecture', 'Construction'],
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-24.jpg',
     desc: 'A cantilevered limestone and teak-screened family residence organized around a sunlit central garden court and double-height living pavilion.',
   },
   {
     slug: 'veranda-penthouse',
-    code: 'FK-INT-02',
+    code: 'JP-INT-02',
     name: 'Veranda Residence',
     shortName: 'Veranda Residence',
     subtitle: 'Luxury Residential Interiors',
@@ -27,13 +26,12 @@ export const PROJECTS = [
     year: '2025',
     size: '4,100 SQ.FT.',
     categories: ['Interior Design'],
-    image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-33.jpg',
     desc: 'Warm linear teak ceiling planes, book-matched travertine feature walls, and layered 2700K architectural lighting transform a sea-facing residence.',
   },
   {
     slug: 'timber-frame-pavilion',
-    code: 'FK-CON-03',
+    code: 'JP-CON-03',
     name: 'Timber & Concrete House',
     shortName: 'Timber & Concrete',
     subtitle: 'Turnkey Civil & Structural Build',
@@ -41,13 +39,12 @@ export const PROJECTS = [
     year: '2024',
     size: '5,800 SQ.FT.',
     categories: ['Construction', 'Architecture'],
-    image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-04.jpg',
     desc: 'Ground-up hybrid construction pairing board-formed architectural concrete columns and cantilevered stairs with precision-milled structural timber.',
   },
   {
     slug: 'atelier-limestone-loft',
-    code: 'FK-INT-04',
+    code: 'JP-INT-04',
     name: 'Atelier Limestone Loft',
     shortName: 'Limestone Loft',
     subtitle: 'Minimalist Architectural Interior',
@@ -55,13 +52,12 @@ export const PROJECTS = [
     year: '2024',
     size: '3,200 SQ.FT.',
     categories: ['Interior Design', 'Architecture'],
-    image:
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-35.jpg',
     desc: 'Sculptural arched portals, lime-washed plaster volumes, and charred oak furniture shaped around dramatic shafts of natural daylight.',
   },
   {
     slug: 'twilight-glass-villa',
-    code: 'FK-ARC-05',
+    code: 'JP-ARC-05',
     name: 'Twilight Glass Villa',
     shortName: 'Twilight Villa',
     subtitle: 'Contemporary Residence Architecture',
@@ -69,13 +65,12 @@ export const PROJECTS = [
     year: '2024',
     size: '7,200 SQ.FT.',
     categories: ['Architecture'],
-    image:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-31.jpg',
     desc: 'Interlocking white-stucco volumes and double-height curtain glazing designed to glow like a lantern over a reflecting lap pool at dusk.',
   },
   {
     slug: 'monolith-commercial-hub',
-    code: 'FK-ARC-06',
+    code: 'JP-ARC-06',
     name: 'Monolith Commercial Hub',
     shortName: 'Monolith Hub',
     subtitle: 'Commercial Architecture & Facade',
@@ -83,13 +78,12 @@ export const PROJECTS = [
     year: '2024',
     size: '28,000 SQ.FT.',
     categories: ['Architecture', 'Construction'],
-    image:
-      'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-17.jpg',
     desc: 'A crisp unitized glass-and-aluminum commercial headquarters engineered for column-free floor plates, daylight autonomy, and LEED Gold efficiency.',
   },
   {
     slug: 'travertine-living-suite',
-    code: 'FK-INT-07',
+    code: 'JP-INT-07',
     name: 'Travertine Living Suite',
     shortName: 'Travertine Suite',
     subtitle: 'Hospitality & Residential Interiors',
@@ -97,13 +91,12 @@ export const PROJECTS = [
     year: '2024',
     size: '3,600 SQ.FT.',
     categories: ['Interior Design'],
-    image:
-      'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-42.jpg',
     desc: 'Warm stone textures, bespoke fluted oak cabinetry, and low-slung contemporary seating crafted for effortless entertaining.',
   },
   {
     slug: 'apex-skyline-build',
-    code: 'FK-CON-08',
+    code: 'JP-CON-08',
     name: 'Apex Structural Build',
     shortName: 'Apex Build',
     subtitle: 'Multi-Storey Civil Construction',
@@ -111,13 +104,12 @@ export const PROJECTS = [
     year: '2023',
     size: '45,000 SQ.FT.',
     categories: ['Construction'],
-    image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-21.jpg',
     desc: 'Full civil contracting, tower-crane RCC framing, seismic shear cores, and envelope waterproofing for a mixed-use urban development.',
   },
   {
     slug: 'fluted-stone-gallery',
-    code: 'FK-INT-09',
+    code: 'JP-INT-09',
     name: 'Fluted Stone Gallery',
     shortName: 'Fluted Gallery',
     subtitle: 'Interior Architecture & Stone Craft',
@@ -125,8 +117,7 @@ export const PROJECTS = [
     year: '2023',
     size: '4,400 SQ.FT.',
     categories: ['Interior Design', 'Architecture'],
-    image:
-      'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1600&h=1066&q=85',
+    image: '/assets/justdial/jd-43.jpg',
     desc: 'CNC-fluted natural travertine monoliths, concealed pocket doors, and warm perimeter cove illumination shaping a serene private gallery.',
   },
 ];

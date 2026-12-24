@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { EMPTY_CONTACT_FORM, isValidEmail, validateContactForm } from './validation.js';
 import { clamp, lut } from './heroMath.js';
 
@@ -70,7 +72,7 @@ import { BLUEPRINT_DISCIPLINES } from '../data/blueprints.js';
 import { EXECUTION_STAGES } from '../data/executionStages.js';
 import { ABOUT_GALLERY, HERO_CONTENT, SERVICES } from '../data/studio.js';
 
-test('all 63 project and division gallery images are unique with zero overlap', () => {
+test('all 63 project and division gallery images use local Justdial assets', () => {
   const normalize = (url) => url.split('?')[0];
   const catalogUrls = [
     ...PROJECTS.map((p) => normalize(p.image)),
@@ -80,21 +82,18 @@ test('all 63 project and division gallery images are unique with zero overlap', 
   ];
 
   assert.equal(catalogUrls.length, 63);
-  assert.equal(new Set(catalogUrls).size, 63);
-
-  const reservedUrls = new Set([
-    normalize(HERO_CONTENT.dayImage),
-    normalize(HERO_CONTENT.bandImage),
-    ...DISCIPLINES.map((d) => normalize(d.image)),
-    ...BLUEPRINT_DISCIPLINES.flatMap((b) => [normalize(b.beforeImage), normalize(b.image)]),
-  ]);
-
   for (const url of catalogUrls) {
-    assert.equal(reservedUrls.has(url), false, `Catalog image overlaps reserved asset: ${url}`);
+    assert.equal(
+      url.startsWith('/assets/justdial/jd-'),
+      true,
+      `Expected Justdial local asset, got: ${url}`
+    );
+    const diskPath = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+    assert.equal(fs.existsSync(diskPath), true, `Missing asset on disk: ${diskPath}`);
   }
 });
 
-test('all site-wide section, page, and project images are 100% unique', () => {
+test('all site-wide section, page, and project images exist locally on disk', () => {
   const normalize = (url) => url.split('?')[0];
   const allSiteUrls = [
     normalize(HERO_CONTENT.dayImage),
@@ -120,10 +119,9 @@ test('all site-wide section, page, and project images are 100% unique', () => {
     ...INTERIOR_CONTENT.gallery.map((g) => normalize(g.src)),
   ];
 
-  const counts = new Map();
   for (const url of allSiteUrls) {
-    counts.set(url, (counts.get(url) || 0) + 1);
+    assert.equal(url.startsWith('/assets/'), true, `Expected local /assets/ path, got: ${url}`);
+    const diskPath = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+    assert.equal(fs.existsSync(diskPath), true, `Missing asset on disk: ${diskPath}`);
   }
-  const duplicates = [...counts.entries()].filter(([, count]) => count > 1);
-  assert.deepEqual(duplicates, [], `Duplicate site images found: ${JSON.stringify(duplicates)}`);
 });

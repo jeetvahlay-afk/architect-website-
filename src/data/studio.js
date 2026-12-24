@@ -13,8 +13,8 @@ export const STUDIO_INFO = {
   aboutBody:
     'By uniting architectural massing, bespoke interior detailing, and ground-up civil execution under one studio roof, we eliminate the gap between drawing board and job site — ensuring every proportion, structural span, material joint, and lighting cue is realized as envisioned.',
   studioOffice:
-    'Studio 402, Meridian Square, Near Ashram Road, Ahmedabad - 380 009, Gujarat, India.',
-  studioTel: '+91 79 4008 4200',
+    '208, Devshikhar Commercial Complex, Near La-Casa Inn, Ganesh Circle (Ganesh Chowkdi), Popati Nagar, Anand, Gujarat - 388001.',
+  studioTel: '+91 91067 71667',
   designDeskTitle: 'Architecture & Interior Studio',
   designDeskDetail:
     'Concept Design, BIM/3D Visualization, Spatial Planning & Bespoke Millwork Detailing.',
@@ -27,26 +27,26 @@ export const STUDIO_INFO = {
   websiteLabel: 'www.jpbuildtech.in',
   email: 'studio@jpbuildtech.in',
   cities: [
-    'Ahmedabad',
-    'Mumbai',
-    'Surat',
+    'Anand',
     'Vadodara',
+    'Ahmedabad',
+    'Surat',
+    'Nadiad',
+    'Rajkot',
+    'Mumbai',
     'Pune',
     'Bengaluru',
-    'Delhi NCR',
     'Jaipur',
     'Udaipur',
-    'Rajkot',
     'Hyderabad',
-    'Goa',
   ],
 };
 
 export const HERO_CONTENT = {
-  dayImage: '/assets/home-hero-landmark.jpg',
-  nightImage: '/assets/home-hero-landmark.jpg',
-  facadeImage: '/assets/home-hero-landmark.jpg',
-  bandImage: '/assets/hero-ceiling-band.jpg',
+  dayImage: '/assets/justdial/jd-02.jpg',
+  nightImage: '/assets/justdial/jd-02.jpg',
+  facadeImage: '/assets/justdial/jd-02.jpg',
+  bandImage: '/assets/justdial/jd-14.jpg',
   eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION.',
@@ -144,18 +144,18 @@ export const PROJECT_SECTORS = [
 export const ABOUT_GALLERY = {
   leadParagraphs: [STUDIO_INFO.aboutLead, STUDIO_INFO.aboutBody],
   leftColumn: [
-    'https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=900&h=1100&q=85',
+    '/assets/justdial/jd-08.jpg',
+    '/assets/justdial/jd-09.jpg',
+    '/assets/justdial/jd-11.jpg',
+    '/assets/justdial/jd-15.jpg',
+    '/assets/justdial/jd-16.jpg',
   ],
   rightColumn: [
-    'https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&h=1100&q=85',
+    '/assets/justdial/jd-20.jpg',
+    '/assets/justdial/jd-25.jpg',
+    '/assets/justdial/jd-27.jpg',
+    '/assets/justdial/jd-29.jpg',
+    '/assets/justdial/jd-32.jpg',
   ],
 };
 
@@ -165,8 +165,7 @@ export const SERVICES = [
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
-    image:
-      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/justdial/jd-10.jpg',
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {
@@ -174,8 +173,7 @@ export const SERVICES = [
     price: 'Spatial · Millwork · Lighting',
     routeTo: '/interior-design',
     routeLabel: 'Explore Interior Design Division',
-    image:
-      'https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/justdial/jd-06.jpg',
     desc: 'Tailored floor layouts, custom timber & stone joinery, layered architectural lighting, acoustic comfort, furniture curation, and turnkey interior execution.',
   },
   {
@@ -183,8 +181,7 @@ export const SERVICES = [
     price: 'RCC · Facade · Site QA',
     routeTo: '/construction',
     routeLabel: 'Explore Construction Division',
-    image:
-      'https://images.unsplash.com/photo-1590642916589-592bca10dfbf?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/justdial/jd-13.jpg',
     desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
@@ -192,8 +189,7 @@ export const SERVICES = [
     price: 'Single-Point Turnkey',
     routeTo: '/projects',
     routeLabel: 'View Built Portfolio',
-    image:
-      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/justdial/jd-18.jpg',
     desc: 'One accountable team bridging architecture, interiors, and construction — eliminating contractor friction, cost overruns, and site-to-drawing compromises.',
   },
 ];
@@ -205,7 +201,7 @@ export const CONTACT_CONTENT = {
   studioOffice: STUDIO_INFO.studioOffice,
   studioTel: STUDIO_INFO.studioTel,
   hours: 'Mon – Sat · By appointment',
-  mapHref: 'https://maps.google.com/?q=Meridian+Square+Ashram+Road+Ahmedabad',
+  mapHref: 'https://maps.google.com/?q=208+Devshikhar+Commercial+Complex+Ganesh+Chowkdi+Anand+Gujarat+388001',
   designDeskTitle: STUDIO_INFO.designDeskTitle,
   designDeskDetail: STUDIO_INFO.designDeskDetail,
   designDeskEmail: STUDIO_INFO.designDeskEmail,

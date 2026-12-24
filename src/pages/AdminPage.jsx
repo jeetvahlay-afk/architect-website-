@@ -371,7 +371,7 @@ export function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'fk-architects-admin-export.json';
+    a.download = 'jp-buildtech-admin-export.json';
     a.click();
     URL.revokeObjectURL(url);
     setToast('Exported catalog JSON');
@@ -397,7 +397,7 @@ export function AdminPage() {
       <div className="ap-lock-screen" aria-label="Admin Panel Login">
         <div className="ap-lock-card">
           <div className="ap-lock-brand">
-            <img src="/assets/fk-logo.png" alt="" className="ap-lock-logo" decoding="async" />
+            <img src="/assets/jp-buildtech-logo.svg" alt="" className="ap-lock-logo" decoding="async" />
           </div>
 
           <h1 className="ap-lock-title">Sign In</h1>
@@ -458,9 +458,9 @@ export function AdminPage() {
       <aside className={`ap-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Admin Navigation">
         <div className="ap-brand">
           <div className="ap-brand-lockup">
-            <img src="/assets/fk-logo.png" alt="" className="ap-brand-mark" decoding="async" />
+            <img src="/assets/jp-buildtech-logo.svg" alt="" className="ap-brand-mark" decoding="async" />
             <div>
-              <p className="ap-brand-title">FK ARCHITECTS</p>
+              <p className="ap-brand-title">JP build_tech</p>
               <p className="ap-brand-sub">ADMIN PANEL</p>
             </div>
           </div>
@@ -1046,7 +1046,7 @@ export function AdminPage() {
                           onChange={(e) =>
                             setProjectForm((prev) => ({ ...prev, location: e.target.value }))
                           }
-                          placeholder="AHMEDABAD"
+                          placeholder="ANAND"
                           required
                         />
                       </label>
@@ -1172,7 +1172,7 @@ export function AdminPage() {
                         onChange={(e) =>
                           setStudyForm((prev) => ({ ...prev, location: e.target.value }))
                         }
-                        placeholder="e.g. Ahmedabad"
+                        placeholder="e.g. Anand"
                         required
                       />
                     </label>

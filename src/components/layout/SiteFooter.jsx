@@ -121,6 +121,13 @@ export function SiteFooter() {
               >
                 {CONTACT_CONTENT.email}
               </a>
+              <a
+                href={`tel:${CONTACT_CONTENT.studioTel.replace(/\s+/g, '')}`}
+                className="rk-footer-direct"
+              >
+                {CONTACT_CONTENT.studioTel}
+              </a>
+              <p className="rk-footer-hours">{CONTACT_CONTENT.studioOffice}</p>
               <p className="rk-footer-hours">{CONTACT_CONTENT.hours}</p>
 
               <SocialIconLinks

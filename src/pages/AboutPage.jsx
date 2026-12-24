@@ -22,8 +22,7 @@ const DISCIPLINES = [
     to: '/architecture',
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image:
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&h=1000&q=85',
+    image: '/assets/justdial/jd-01.jpg',
   },
   {
     num: '02',
@@ -32,8 +31,7 @@ const DISCIPLINES = [
     to: '/interior-design',
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
-    image:
-      'https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&w=1400&h=1000&q=85',
+    image: '/assets/justdial/jd-05.jpg',
   },
   {
     num: '03',
@@ -42,8 +40,7 @@ const DISCIPLINES = [
     to: '/construction',
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image:
-      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&h=1000&q=85',
+    image: '/assets/justdial/jd-13.jpg',
   },
 ];
 
@@ -65,7 +62,7 @@ const PHILOSOPHY_PILLARS = [
 const JOURNEY_MILESTONES = [
   {
     year: '2014',
-    title: 'Studio Founded in Ahmedabad',
+    title: 'Studio Founded in Anand',
     highlight: 'Architectural Practice',
     detail:
       'Established JP build_tech as an independent design studio focused on courtyard residences and climate-responsive spatial planning across Gujarat.',
@@ -93,10 +90,10 @@ const JOURNEY_MILESTONES = [
   },
   {
     year: '2025',
-    title: 'Meridian Square Studio & Craft Lab',
+    title: 'Ganesh Chowkdi Studio & Craft Lab',
     highlight: 'Integrated Material Library',
     detail:
-      'Inaugurated our consolidated Ahmedabad studio featuring a live travertine, timber joinery, and 2700K architectural lighting mock-up lab.',
+      'Inaugurated our consolidated Anand studio at Devshikhar Commercial Complex featuring a live travertine, timber joinery, and 2700K architectural lighting mock-up lab.',
   },
 ];
 
@@ -247,7 +244,7 @@ export function AboutPage() {
 
             <div ref={plateRef} className="about-story-plate">
               <motion.img
-                src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&h=1000&q=85"
+                src="/assets/justdial/jd-06.jpg"
                 alt="JP build_tech studio interior space with arched limestone threshold"
                 style={{ scale: imageScale, y: imageY }}
               />
@@ -451,7 +448,7 @@ export function AboutPage() {
         <div className="div-inner">
           <div className="about-studio-band">
             <div>
-              <h2 className="div-title">Ahmedabad &amp; Beyond.</h2>
+              <h2 className="div-title">Anand &amp; Beyond.</h2>
               <p className="about-studio-address">{STUDIO_INFO.studioOffice}</p>
               <p className="about-studio-cities">{STUDIO_INFO.cities.join(' · ')}</p>
             </div>
