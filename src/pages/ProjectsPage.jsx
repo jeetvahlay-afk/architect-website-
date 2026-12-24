@@ -195,7 +195,9 @@ export function ProjectsPage() {
                       <div className="div-project-info">
                         <h3>{project.name}</h3>
                         <p className="div-project-meta">
-                          {project.year} &middot; {project.location} &middot; {project.size}
+                          {[project.subtitle, project.location, project.size]
+                            .filter(Boolean)
+                            .join(' · ')}
                         </p>
                       </div>
                     </Link>

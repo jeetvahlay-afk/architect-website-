@@ -65,18 +65,20 @@ export function ContactSection() {
           </p>
 
           <div className="contact-details-stack">
-            <div className="contact-detail-block">
-              <span className="contact-detail-label">
-                <Mail size={13} aria-hidden="true" />
-                <span>Mail</span>
-              </span>
-              <a
-                href={`mailto:${CONTACT_CONTENT.email}`}
-                className="contact-detail-value is-link"
-              >
-                {CONTACT_CONTENT.email}
-              </a>
-            </div>
+            {CONTACT_CONTENT.email && (
+              <div className="contact-detail-block">
+                <span className="contact-detail-label">
+                  <Mail size={13} aria-hidden="true" />
+                  <span>Mail</span>
+                </span>
+                <a
+                  href={`mailto:${CONTACT_CONTENT.email}`}
+                  className="contact-detail-value is-link"
+                >
+                  {CONTACT_CONTENT.email}
+                </a>
+              </div>
+            )}
 
             <div className="contact-detail-block">
               <span className="contact-detail-label">
@@ -133,7 +135,10 @@ export function ContactSection() {
             <label className={`contact-field ${fieldErrors.name ? 'is-invalid' : ''}`}>
               <span>Name *</span>
               <input
+                id="contact-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 value={contactForm.name}
                 onChange={(e) => handleFieldChange('name', e.target.value)}
                 onBlur={() => handleFieldBlur('name')}
@@ -152,7 +157,10 @@ export function ContactSection() {
               <label className={`contact-field ${fieldErrors.email ? 'is-invalid' : ''}`}>
                 <span>Email *</span>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   value={contactForm.email}
                   onChange={(e) => handleFieldChange('email', e.target.value)}
                   onBlur={() => handleFieldBlur('email')}
@@ -170,7 +178,10 @@ export function ContactSection() {
               <label className={`contact-field ${fieldErrors.phone ? 'is-invalid' : ''}`}>
                 <span>Phone Number</span>
                 <input
+                  id="contact-phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   inputMode="tel"
                   maxLength={18}
                   value={contactForm.phone}
@@ -192,6 +203,8 @@ export function ContactSection() {
             <label className={`contact-field ${fieldErrors.message ? 'is-invalid' : ''}`}>
               <span>Query *</span>
               <textarea
+                id="contact-message"
+                name="message"
                 rows={4}
                 value={contactForm.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}

@@ -285,24 +285,8 @@
   opacity: 0;
 }
 
-.ceiling-track:not(.is-page) .ceiling-intro-overlay {
-  flex-direction: row-reverse;
-}
-
-.ceiling-track:not(.is-page) .ceiling-intro-copy {
-  text-align: right;
-}
-
-.ceiling-track:not(.is-page) .ceiling-intro-desc {
-  margin-left: auto;
-}
-
-.ceiling-track:not(.is-page) .ceiling-hero-cta-cluster {
-  margin-left: auto;
-}
-
 .ceiling-intro-copy {
-  max-width: 720px;
+  max-width: 640px;
 }
 
 .ceiling-intro-eyebrow {
@@ -350,11 +334,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 4px;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -480,19 +464,34 @@
 }
 
 @media (max-width: 809px) {
-  .ceiling-intro-overlay,
-  .ceiling-track:not(.is-page) .ceiling-intro-overlay {
+  .ceiling-track {
+    height: 145dvh;
+  }
+  .ceiling-track.is-page {
+    height: 125dvh;
+  }
+  .ceiling-bottom-vignette {
+    height: 70%;
+    background: linear-gradient(
+      to top,
+      rgba(4, 10, 32, 0.92) 0%,
+      rgba(4, 10, 32, 0.68) 48%,
+      rgba(4, 10, 32, 0.22) 78%,
+      transparent 100%
+    );
+  }
+  .ceiling-intro-overlay {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    bottom: 22px;
+    gap: 14px;
+    bottom: 20px;
   }
-  .ceiling-track:not(.is-page) .ceiling-intro-copy {
-    text-align: left;
+  .ceiling-hero-cta-cluster {
+    max-width: 100%;
+    gap: 8px;
   }
-  .ceiling-track:not(.is-page) .ceiling-intro-desc,
-  .ceiling-track:not(.is-page) .ceiling-hero-cta-cluster {
-    margin-left: 0;
+  .korda .ceiling-cluster-btn {
+    min-height: 44px;
   }
   .ceiling-intro-heading,
   .ceiling-intro-heading--hero {
@@ -513,13 +512,15 @@
     letter-spacing: 0.14em;
   }
   .ceiling-title {
-    font-size: clamp(32px, 11vw, 56px);
+    font-size: clamp(24px, 7.2vw, 52px);
   }
   .korda button.ceiling-scroll-cue,
-  .korda .ceiling-intro-cta {
-    font-size: 10px;
-    height: 36px;
-    padding: 0 14px;
+  .korda .ceiling-intro-cta,
+  .korda .ceiling-band-cta {
+    font-size: 12px;
+    min-height: 44px;
+    height: auto;
+    padding: 10px 16px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -554,6 +555,6 @@
     padding: 12px var(--k-pad) 16px;
   }
   .ceiling-title {
-    font-size: clamp(28px, 9dvh, 48px);
+    font-size: clamp(22px, 6.8vw, 40px);
   }
 }

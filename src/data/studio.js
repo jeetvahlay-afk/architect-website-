@@ -43,10 +43,10 @@ export const STUDIO_INFO = {
 };
 
 export const HERO_CONTENT = {
-  dayImage: '/assets/justdial/jd-02.jpg',
-  nightImage: '/assets/justdial/jd-02.jpg',
-  facadeImage: '/assets/justdial/jd-02.jpg',
-  bandImage: '/assets/justdial/jd-14.jpg',
+  dayImage: '/assets/jp-hero-landmark.jpg',
+  nightImage: '/assets/jp-hero-landmark.jpg',
+  facadeImage: '/assets/jp-hero-landmark.jpg',
+  bandImage: '/assets/hero-ceiling-band.jpg',
   eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION.',
@@ -144,18 +144,18 @@ export const PROJECT_SECTORS = [
 export const ABOUT_GALLERY = {
   leadParagraphs: [STUDIO_INFO.aboutLead, STUDIO_INFO.aboutBody],
   leftColumn: [
-    '/assets/justdial/jd-08.jpg',
-    '/assets/justdial/jd-09.jpg',
-    '/assets/justdial/jd-11.jpg',
-    '/assets/justdial/jd-15.jpg',
-    '/assets/justdial/jd-16.jpg',
+    'https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=900&h=1100&q=85',
   ],
   rightColumn: [
-    '/assets/justdial/jd-20.jpg',
-    '/assets/justdial/jd-25.jpg',
-    '/assets/justdial/jd-27.jpg',
-    '/assets/justdial/jd-29.jpg',
-    '/assets/justdial/jd-32.jpg',
+    'https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=900&h=1100&q=85',
+    'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&h=1100&q=85',
   ],
 };
 
@@ -165,7 +165,8 @@ export const SERVICES = [
     price: 'RCC · Facade · Site QA',
     routeTo: '/construction',
     routeLabel: 'Explore Construction Division',
-    image: '/assets/justdial/jd-13.jpg',
+    image:
+      'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1200&h=900&q=85',
     desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
@@ -173,7 +174,8 @@ export const SERVICES = [
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
-    image: '/assets/justdial/jd-10.jpg',
+    image:
+      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=900&q=85',
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {
@@ -181,7 +183,8 @@ export const SERVICES = [
     price: 'Spatial · Millwork · Lighting',
     routeTo: '/interior-design',
     routeLabel: 'Explore Interior Design Division',
-    image: '/assets/justdial/jd-06.jpg',
+    image:
+      'https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&h=900&q=85',
     desc: 'Tailored floor layouts, custom timber & stone joinery, layered architectural lighting, acoustic comfort, furniture curation, and turnkey interior execution.',
   },
   {
@@ -189,7 +192,8 @@ export const SERVICES = [
     price: 'Single-Point Turnkey',
     routeTo: '/projects',
     routeLabel: 'View Built Portfolio',
-    image: '/assets/justdial/jd-18.jpg',
+    image:
+      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&h=900&q=85',
     desc: 'One accountable team bridging architecture, interiors, and construction — eliminating contractor friction, cost overruns, and site-to-drawing compromises.',
   },
 ];

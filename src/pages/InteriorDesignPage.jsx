@@ -74,6 +74,7 @@ export function InteriorDesignPage() {
                     role="tab"
                     aria-selected={active}
                     className={`div-selector-btn ${active ? 'is-active' : ''}`}
+                    onMouseEnter={() => setActiveMat(idx)}
                     onClick={() => setActiveMat(idx)}
                   >
                     {active && (
@@ -146,6 +147,12 @@ export function InteriorDesignPage() {
           <div className="div-matrix-grid">
             {INTERIOR_CONTENT.environments.map((env, idx) => (
               <Reveal key={env.title} delay={idx * 0.05} className="div-matrix-cell">
+                <div className="div-matrix-top">
+                  <span className="div-matrix-code">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="div-matrix-tag">INTERIOR ENVIRONMENT</span>
+                </div>
                 <h3>{env.title}</h3>
                 <p>{env.detail}</p>
               </Reveal>

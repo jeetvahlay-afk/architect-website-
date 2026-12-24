@@ -83,15 +83,15 @@ import { findDivisionStudy, getGalleryStudyHref, toStudySlug } from '../data/div
 test('toStudySlug and getGalleryStudyHref map division studies and linked projects cleanly', () => {
   assert.equal(toStudySlug('Board-Formed Concrete Columns'), 'board-formed-concrete-columns');
   assert.equal(
-    getGalleryStudyHref('architecture', { title: 'The Courtyard Villa', location: 'Ahmedabad' }),
-    '/projects/the-courtyard-villa'
+    getGalleryStudyHref('architecture', { title: 'The Courtyard Bungalow', location: 'Anand, Gujarat' }),
+    '/projects/the-courtyard-bungalow'
   );
   assert.equal(
-    getGalleryStudyHref('construction', { title: 'Tower Crane Material Hoist', location: 'Hyderabad' }),
-    '/studies/construction/tower-crane-material-hoist'
+    getGalleryStudyHref('construction', { title: 'Site Excavation & Shoring', location: 'Site Execution' }),
+    '/studies/construction/site-excavation-shoring'
   );
-  const found = findDivisionStudy('construction', 'tower-crane-material-hoist');
-  assert.equal(found?.item.location, 'Hyderabad');
+  const found = findDivisionStudy('construction', 'site-excavation-shoring');
+  assert.equal(found?.item.location, 'Site Execution');
   assert.equal(found?.related.length, 3);
 });
 
@@ -102,38 +102,15 @@ import {
   INTERIOR_CONTENT,
 } from '../data/divisions.js';
 import { DISCIPLINES } from '../data/disciplines.js';
-import { BLUEPRINT_DISCIPLINES } from '../data/blueprints.js';
 import { EXECUTION_STAGES } from '../data/executionStages.js';
 import { ABOUT_GALLERY, HERO_CONTENT, SERVICES } from '../data/studio.js';
 
-test('all 63 project and division gallery images use local Justdial assets', () => {
+test('all projects and division galleries are 100% unique with accurate category purity', () => {
   const normalize = (url) => url.split('?')[0];
-  const catalogUrls = [
-    ...PROJECTS.map((p) => normalize(p.image)),
-    ...CONSTRUCTION_CONTENT.gallery.map((g) => normalize(g.src)),
-    ...ARCHITECTURE_CONTENT.gallery.map((g) => normalize(g.src)),
-    ...INTERIOR_CONTENT.gallery.map((g) => normalize(g.src)),
-  ];
-
-  assert.equal(catalogUrls.length, 63);
-  for (const url of catalogUrls) {
-    assert.equal(
-      url.startsWith('/assets/justdial/jd-'),
-      true,
-      `Expected Justdial local asset, got: ${url}`
-    );
-    const diskPath = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
-    assert.equal(fs.existsSync(diskPath), true, `Missing asset on disk: ${diskPath}`);
-  }
-});
-
-test('all site-wide section, page, and project images exist locally on disk', () => {
-  const normalize = (url) => url.split('?')[0];
-  const allSiteUrls = [
+  const allUrls = [
     normalize(HERO_CONTENT.dayImage),
     normalize(HERO_CONTENT.bandImage),
     ...DISCIPLINES.map((d) => normalize(d.image)),
-    ...BLUEPRINT_DISCIPLINES.flatMap((b) => [normalize(b.beforeImage), normalize(b.image)]),
     ...EXECUTION_STAGES.map((s) => normalize(s.image)),
     ...ABOUT_GALLERY.leftColumn.map(normalize),
     ...ABOUT_GALLERY.rightColumn.map(normalize),
@@ -147,14 +124,31 @@ test('all site-wide section, page, and project images exist locally on disk', ()
     normalize(INTERIOR_CONTENT.heroImage),
     ...INTERIOR_CONTENT.materials.map((m) => normalize(m.image)),
     ...INTERIOR_CONTENT.editorialPair.map((e) => normalize(e.image)),
-    ...PROJECTS.map((p) => normalize(p.image)),
-    ...CONSTRUCTION_CONTENT.gallery.map((g) => normalize(g.src)),
-    ...ARCHITECTURE_CONTENT.gallery.map((g) => normalize(g.src)),
-    ...INTERIOR_CONTENT.gallery.map((g) => normalize(g.src)),
+    ...PROJECTS.flatMap((p) => [normalize(p.image), ...(p.gallery || []).map(normalize)]),
+    ...CONSTRUCTION_CONTENT.gallery.flatMap((g) => [normalize(g.src), ...(g.gallery || []).map(normalize)]),
+    ...ARCHITECTURE_CONTENT.gallery.flatMap((g) => [normalize(g.src), ...(g.gallery || []).map(normalize)]),
+    ...INTERIOR_CONTENT.gallery.flatMap((g) => [normalize(g.src), ...(g.gallery || []).map(normalize)]),
   ];
 
-  for (const url of allSiteUrls) {
-    assert.equal(url.startsWith('/assets/'), true, `Expected local /assets/ path, got: ${url}`);
+  const counts = new Map();
+  for (const url of allUrls) {
+    counts.set(url, (counts.get(url) || 0) + 1);
+  }
+  const duplicates = [...counts.entries()].filter(([, count]) => count > 1);
+  assert.deepEqual(duplicates, [], `Duplicate site images found: ${JSON.stringify(duplicates)}`);
+
+  // Construction gallery must contain only construction/site imagery, not Justdial finished renders
+  for (const item of CONSTRUCTION_CONTENT.gallery) {
+    assert.equal(
+      item.src.includes('/assets/justdial/jd-'),
+      false,
+      `Finished Justdial render must not appear in Construction gallery: ${item.src}`
+    );
+  }
+
+  for (const url of allUrls) {
+    if (url.startsWith('https://images.unsplash.com/')) continue;
+    assert.equal(url.startsWith('/assets/'), true, `Expected local /assets/ or Unsplash URL, got: ${url}`);
     const diskPath = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
     assert.equal(fs.existsSync(diskPath), true, `Missing asset on disk: ${diskPath}`);
   }

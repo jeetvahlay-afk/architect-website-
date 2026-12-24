@@ -102,6 +102,7 @@ export function ConstructionPage() {
                     role="tab"
                     aria-selected={active}
                     className={`div-selector-btn ${active ? 'is-active' : ''}`}
+                    onMouseEnter={() => setActiveStage(idx)}
                     onClick={() => setActiveStage(idx)}
                   >
                     {active && (
@@ -174,6 +175,12 @@ export function ConstructionPage() {
           <div className="div-matrix-grid">
             {CONSTRUCTION_CONTENT.systems.map((sys, idx) => (
               <Reveal key={sys.title} delay={idx * 0.05} className="div-matrix-cell">
+                <div className="div-matrix-top">
+                  <span className="div-matrix-code">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="div-matrix-tag">CIVIL SPECIFICATION</span>
+                </div>
                 <h3>{sys.title}</h3>
                 <p>{sys.detail}</p>
               </Reveal>

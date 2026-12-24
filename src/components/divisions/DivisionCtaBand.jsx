@@ -19,12 +19,12 @@ export function DivisionCtaBand({
             </p>
           </div>
           <div className="div-cta-actions">
-            <Link to="/#contact" className="div-btn-primary">
+            <Link to="/contact" className="div-btn-primary">
               <span>Enquire With Studio</span>
               <ArrowUpRight size={14} strokeWidth={2} />
             </Link>
             <Link to="/projects" className="div-btn-ghost">
-              <span>All 9 Projects</span>
+              <span>All Projects</span>
             </Link>
           </div>
         </div>

@@ -9,8 +9,8 @@ export const DISCIPLINES = [
     number: '01',
     description:
       'Turnkey civil contracting, RCC & steel structural engineering, architectural fair-face concrete, waterproofing, and disciplined site supervision.',
-    image: '/assets/justdial/jd-19.jpg',
-    alt: 'Gated residential township entrance and turnkey civil infrastructure by JP Build Tech',
+    image: '/assets/construction-craft.jpg',
+    alt: 'Exposed concrete slab and timber structural framing at construction site',
   },
   {
     slug: 'architecture',
@@ -19,8 +19,8 @@ export const DISCIPLINES = [
     number: '02',
     description:
       'Site-responsive masterplanning, bespoke residential villas, commercial landmarks, 3D/BIM visualization, and complete working drawings.',
-    image: '/assets/justdial/jd-01.jpg',
-    alt: 'Contemporary two-story grey and white duplex residence designed by JP Build Tech',
+    image: '/assets/justdial/jd-12.jpg',
+    alt: 'Modern multi-story residence with vertical stone cladding and rooftop pergola designed by JP Build Tech',
   },
   {
     slug: 'interior-design',

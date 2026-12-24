@@ -536,8 +536,8 @@ export function HeroSection({
     >
       <div ref={heroRef} className="hero ceiling-hero">
         <div ref={worldRef} className="ceiling-world">
-          <img ref={plateDayRef} alt={title} decoding="async" fetchPriority="high" />
-          <img ref={plateNightRef} alt="" decoding="async" style={{ opacity: 0 }} />
+          <img ref={plateDayRef} src={resolvedDay} alt={title} decoding="async" fetchPriority="high" />
+          <img ref={plateNightRef} src={resolvedNight} alt="" decoding="async" style={{ opacity: 0 }} />
         </div>
 
         <div ref={layersRef} className="ceiling-layers" />

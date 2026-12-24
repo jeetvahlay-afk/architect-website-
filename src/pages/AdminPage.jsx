@@ -36,7 +36,7 @@ import { getGalleryStudyHref } from '../data/divisions.js';
 import '../styles/admin.css';
 
 const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || '2014';
-const AUTH_SESSION_KEY = 'fk_admin_unlocked_v1';
+const AUTH_SESSION_KEY = 'jp_admin_unlocked_v1';
 
 const NAV_GROUPS = [
   {
@@ -72,14 +72,16 @@ const EMPTY_PROJECT_FORM = {
   year: '2025',
   size: '',
   categories: ['Architecture'],
-  image: '/assets/justdial/jd-01.jpg',
+  image: '',
+  gallery: [],
   desc: '',
 };
 
 const EMPTY_STUDY_FORM = {
   title: '',
   location: '',
-  src: '/assets/justdial/jd-10.jpg',
+  src: '',
+  gallery: [],
   desc: '',
 };
 
@@ -147,6 +149,7 @@ export function AdminPage() {
   const [editingKey, setEditingKey] = useState(null);
   const [projectForm, setProjectForm] = useState(EMPTY_PROJECT_FORM);
   const [studyForm, setStudyForm] = useState(EMPTY_STUDY_FORM);
+  const [extraGalleryUrl, setExtraGalleryUrl] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
@@ -290,6 +293,7 @@ export function AdminPage() {
     setEditingKey(null);
     setProjectForm(EMPTY_PROJECT_FORM);
     setStudyForm(EMPTY_STUDY_FORM);
+    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
@@ -304,8 +308,10 @@ export function AdminPage() {
       size: p.size,
       categories: p.categories,
       image: p.image,
+      gallery: Array.isArray(p.gallery) ? p.gallery : [],
       desc: p.desc,
     });
+    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
@@ -315,8 +321,10 @@ export function AdminPage() {
       title: item.title,
       location: item.location,
       src: item.src,
+      gallery: Array.isArray(item.gallery) ? item.gallery : [],
       desc: item.desc || '',
     });
+    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
@@ -328,6 +336,55 @@ export function AdminPage() {
       setProjectForm((prev) => ({ ...prev, image: compressed }));
     } else {
       setStudyForm((prev) => ({ ...prev, src: compressed }));
+    }
+  };
+
+  const handleMultiGalleryUpload = async (event, targetType) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const compressed = await Promise.all(files.map((f) => compressImageFile(f)));
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        gallery: [...(prev.gallery || []), ...compressed],
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        gallery: [...(prev.gallery || []), ...compressed],
+      }));
+    }
+    event.target.value = '';
+  };
+
+  const handleAddGalleryUrl = (targetType) => {
+    const url = extraGalleryUrl.trim();
+    if (!url) return;
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        gallery: [...(prev.gallery || []), url],
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        gallery: [...(prev.gallery || []), url],
+      }));
+    }
+    setExtraGalleryUrl('');
+  };
+
+  const handleRemoveGalleryImage = (targetType, removeIdx) => {
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        gallery: (prev.gallery || []).filter((_, i) => i !== removeIdx),
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        gallery: (prev.gallery || []).filter((_, i) => i !== removeIdx),
+      }));
     }
   };
 
@@ -352,6 +409,7 @@ export function AdminPage() {
       year: projectForm.year.trim() || '2025',
       size: projectForm.size.trim() || 'Studio Spec',
       image: projectForm.image.trim() || '/assets/justdial/jd-01.jpg',
+      gallery: Array.isArray(projectForm.gallery) ? projectForm.gallery : [],
       desc:
         projectForm.desc.trim() ||
         `${projectForm.name.trim()} in ${projectForm.location.trim()}.`,
@@ -383,6 +441,7 @@ export function AdminPage() {
       title: studyForm.title.trim(),
       location: studyForm.location.trim(),
       src: studyForm.src.trim() || '/assets/justdial/jd-10.jpg',
+      gallery: Array.isArray(studyForm.gallery) ? studyForm.gallery : [],
       desc: studyForm.desc.trim(),
     };
     requestConfirm({
@@ -1248,7 +1307,7 @@ export function AdminPage() {
                     </div>
 
                     <div className="admin-field">
-                      <span>Image URL or File Upload</span>
+                      <span>Display Picture (Cover)</span>
                       <div className="ap-upload-zone">
                         <input
                           type="text"
@@ -1256,27 +1315,110 @@ export function AdminPage() {
                           onChange={(e) =>
                             setProjectForm((prev) => ({ ...prev, image: e.target.value }))
                           }
-                          placeholder="/assets/architecture-residence.jpg"
+                          placeholder="/assets/justdial/jd-01.jpg"
                         />
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => handleImageUpload(e, 'project')}
-                          className="admin-file-input"
-                        />
+                        <label className="ap-upload-btn">
+                          <Upload size={13} aria-hidden="true" />
+                          <span>Upload</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleImageUpload(e, 'project')}
+                            className="sr-only"
+                          />
+                        </label>
                       </div>
                     </div>
 
-                    {projectForm.image && (
-                      <div className="admin-preview">
-                        <img src={projectForm.image} alt="Preview" loading="lazy" decoding="async" />
+                    <div className="admin-field">
+                      <span>Additional Gallery Images (Multiple)</span>
+                      <div className="ap-upload-zone">
+                        <input
+                          type="text"
+                          value={extraGalleryUrl}
+                          onChange={(e) => setExtraGalleryUrl(e.target.value)}
+                          placeholder="Paste image URL and click Add..."
+                        />
+                        <button
+                          type="button"
+                          className="ap-upload-btn"
+                          onClick={() => handleAddGalleryUrl('project')}
+                        >
+                          <Plus size={13} aria-hidden="true" />
+                          <span>Add</span>
+                        </button>
+                        <label className="ap-upload-btn">
+                          <Upload size={13} aria-hidden="true" />
+                          <span>Files</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={(e) => handleMultiGalleryUpload(e, 'project')}
+                            className="sr-only"
+                          />
+                        </label>
                       </div>
-                    )}
+
+                      {Array.isArray(projectForm.gallery) && projectForm.gallery.length > 0 && (
+                        <div className="ap-multi-gallery-grid">
+                          {projectForm.gallery.map((imgUrl, idx) => (
+                            <div key={`${idx}-${imgUrl.slice(0, 24)}`} className="ap-multi-thumb">
+                              <img src={imgUrl} alt={`Gallery ${idx + 1}`} loading="lazy" />
+                              <button
+                                type="button"
+                                className="ap-multi-remove"
+                                onClick={() => handleRemoveGalleryImage('project', idx)}
+                                aria-label={`Remove gallery image ${idx + 1}`}
+                              >
+                                <X size={12} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                     {projectDupTarget && (
                       <p className="contact-feedback is-error" role="alert">
                         This image is already used in {projectDupTarget}. Use a unique image.
                       </p>
                     )}
+
+                    <div className="ap-live-preview" aria-label="Live card preview">
+                      <span className="ap-live-preview-label">LIVE CARD PREVIEW</span>
+                      <div className="ap-live-preview-card">
+                        <div className="ap-live-preview-media">
+                          {projectForm.image ? (
+                            <img src={projectForm.image} alt="Preview" loading="lazy" decoding="async" />
+                          ) : (
+                            <div className="ap-live-preview-empty">Image Preview (16:9)</div>
+                          )}
+                        </div>
+                        <div className="ap-live-preview-body">
+                          <div className="ap-live-preview-title">
+                            {projectForm.name.trim() || 'Horizon Courtyard Villa'}
+                          </div>
+                          <div className="ap-live-preview-meta">
+                            <span>{(projectForm.location.trim() || 'ANAND').toUpperCase()}</span>
+                            <span>{projectForm.year.trim() || '2025'}</span>
+                            {projectForm.size.trim() && <span>{projectForm.size.trim()}</span>}
+                          </div>
+                          <div className="ap-live-preview-tags">
+                            {projectForm.categories.map((cat) => (
+                              <span key={cat} className="ap-live-preview-tag">
+                                {cat}
+                              </span>
+                            ))}
+                            {projectForm.gallery?.length > 0 && (
+                              <span className="ap-live-preview-tag">
+                                +{projectForm.gallery.length} Photos
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
                     <label className="admin-field">
                       <span>Description</span>
@@ -1332,7 +1474,7 @@ export function AdminPage() {
                     </label>
 
                     <div className="admin-field">
-                      <span>Image URL or File Upload</span>
+                      <span>Display Picture (Cover)</span>
                       <div className="ap-upload-zone">
                         <input
                           type="text"
@@ -1340,27 +1482,100 @@ export function AdminPage() {
                           onChange={(e) =>
                             setStudyForm((prev) => ({ ...prev, src: e.target.value }))
                           }
-                          placeholder="/assets/construction-craft.jpg"
+                          placeholder="/assets/justdial/jd-10.jpg"
                         />
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => handleImageUpload(e, 'study')}
-                          className="admin-file-input"
-                        />
+                        <label className="ap-upload-btn">
+                          <Upload size={13} aria-hidden="true" />
+                          <span>Upload</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleImageUpload(e, 'study')}
+                            className="sr-only"
+                          />
+                        </label>
                       </div>
                     </div>
 
-                    {studyForm.src && (
-                      <div className="admin-preview">
-                        <img src={studyForm.src} alt="Preview" loading="lazy" decoding="async" />
+                    <div className="admin-field">
+                      <span>Additional Gallery Images (Multiple)</span>
+                      <div className="ap-upload-zone">
+                        <input
+                          type="text"
+                          value={extraGalleryUrl}
+                          onChange={(e) => setExtraGalleryUrl(e.target.value)}
+                          placeholder="Paste image URL and click Add..."
+                        />
+                        <button
+                          type="button"
+                          className="ap-upload-btn"
+                          onClick={() => handleAddGalleryUrl('study')}
+                        >
+                          <Plus size={13} aria-hidden="true" />
+                          <span>Add</span>
+                        </button>
+                        <label className="ap-upload-btn">
+                          <Upload size={13} aria-hidden="true" />
+                          <span>Files</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={(e) => handleMultiGalleryUpload(e, 'study')}
+                            className="sr-only"
+                          />
+                        </label>
                       </div>
-                    )}
+
+                      {Array.isArray(studyForm.gallery) && studyForm.gallery.length > 0 && (
+                        <div className="ap-multi-gallery-grid">
+                          {studyForm.gallery.map((imgUrl, idx) => (
+                            <div key={`${idx}-${imgUrl.slice(0, 24)}`} className="ap-multi-thumb">
+                              <img src={imgUrl} alt={`Gallery ${idx + 1}`} loading="lazy" />
+                              <button
+                                type="button"
+                                className="ap-multi-remove"
+                                onClick={() => handleRemoveGalleryImage('study', idx)}
+                                aria-label={`Remove gallery image ${idx + 1}`}
+                              >
+                                <X size={12} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                     {studyDupTarget && (
                       <p className="contact-feedback is-error" role="alert">
                         This image is already used in {studyDupTarget}. Use a unique image.
                       </p>
                     )}
+
+                    <div className="ap-live-preview" aria-label="Live study preview">
+                      <span className="ap-live-preview-label">LIVE CARD PREVIEW</span>
+                      <div className="ap-live-preview-card">
+                        <div className="ap-live-preview-media">
+                          {studyForm.src ? (
+                            <img src={studyForm.src} alt="Preview" loading="lazy" decoding="async" />
+                          ) : (
+                            <div className="ap-live-preview-empty">Image Preview (16:9)</div>
+                          )}
+                        </div>
+                        <div className="ap-live-preview-body">
+                          <div className="ap-live-preview-title">
+                            {studyForm.title.trim() || 'Post-Tensioned Cantilever Deck'}
+                          </div>
+                          <div className="ap-live-preview-meta">
+                            <span>{studyForm.location.trim() || 'Anand'}</span>
+                            <span>{currentNavMeta.label}</span>
+                            {studyForm.gallery?.length > 0 && (
+                              <span>+{studyForm.gallery.length} Photos</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
                     <label className="admin-field">
                       <span>Description (optional)</span>

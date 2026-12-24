@@ -49,7 +49,7 @@ export function DivisionProjectsSection({
                 <div className="div-project-info">
                   <h3>{project.name}</h3>
                   <p className="div-project-meta">
-                    {project.year} &middot; {project.location}
+                    {[project.subtitle, project.location].filter(Boolean).join(' · ')}
                   </p>
                 </div>
               </Link>

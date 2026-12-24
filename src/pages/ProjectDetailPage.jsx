@@ -13,12 +13,6 @@ const DIVISION_LABELS = {
   'interior-design': 'Interior Design',
 };
 
-const CATEGORY_TO_GALLERY = {
-  Architecture: 'architecture',
-  'Interior Design': 'interior-design',
-  Construction: 'construction',
-};
-
 function getNarrativeHeading(categories = []) {
   if (categories.includes('Construction')) {
     return 'Disciplined Site Engineering';
@@ -131,28 +125,25 @@ export function ProjectDetailPage() {
       ]
     : [
         { label: 'Discipline', value: projectMatch.subtitle },
-        { label: 'Built-Up Area', value: projectMatch.size },
+        ...(projectMatch.size ? [{ label: 'Built-Up Area', value: projectMatch.size }] : []),
         { label: 'Location', value: projectMatch.location },
-        { label: 'Year', value: projectMatch.year },
+        ...(projectMatch.year ? [{ label: 'Year', value: projectMatch.year }] : []),
         { label: 'Scope', value: projectMatch.categories.join(' · ') },
         { label: 'Project Code', value: projectMatch.code },
       ];
 
-  const primaryGalleryKey = isStudy
-    ? studyMatch.divisionSlug
-    : CATEGORY_TO_GALLERY[projectMatch.categories[0]] || 'architecture';
+  const customGallery = Array.isArray(
+    isStudy ? studyMatch.item.gallery : projectMatch.gallery
+  )
+    ? (isStudy ? studyMatch.item.gallery : projectMatch.gallery).filter(
+        (src) => src && src !== heroImage
+      )
+    : [];
 
-  const galleryPool = (galleries[primaryGalleryKey] || [])
-    .filter((item) => item.src !== heroImage)
-    .slice(0, 3);
-
-  const stackedPlates = [
-    { src: heroImage, alt: `${title} — Primary View` },
-    ...galleryPool.map((item) => ({
-      src: item.src,
-      alt: `${item.title} — ${item.location}`,
-    })),
-  ];
+  const stackedPlates = customGallery.map((src, idx) => ({
+    src,
+    alt: `${title} — View ${idx + 2}`,
+  }));
 
   const narrativeHeading = getNarrativeHeading(categories);
 
@@ -166,19 +157,18 @@ export function ProjectDetailPage() {
         alt: `${item.title} — ${item.location}`,
       }))
     : projects
-        .filter((p) => p.slug !== projectMatch.slug)
-        .sort((a, b) => {
-          const aMatch = a.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;
-          const bMatch = b.categories.some((c) => projectMatch.categories.includes(c)) ? 1 : 0;
-          return bMatch - aMatch;
-        })
+        .filter(
+          (p) =>
+            p.slug !== projectMatch.slug &&
+            p.categories.some((c) => projectMatch.categories.includes(c))
+        )
         .slice(0, 3)
         .map((item) => ({
           key: item.slug,
           to: `/projects/${item.slug}`,
           image: item.image,
           title: item.name,
-          meta: `${item.year} · ${item.location}`,
+          meta: [item.subtitle, item.location].filter(Boolean).join(' · '),
           alt: `${item.name} — ${item.subtitle}`,
         }));
 
@@ -225,7 +215,7 @@ export function ProjectDetailPage() {
                 ))}
               </dl>
 
-              <Link to="/#contact" className="proj-sidebar-cta">
+              <Link to="/contact" className="proj-sidebar-cta">
                 <span>Discuss a Similar Project</span>
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </Link>
@@ -250,18 +240,20 @@ export function ProjectDetailPage() {
                 </p>
               </div>
 
-              <div className="proj-stacked-plates">
-                {stackedPlates.map((plate, idx) => (
-                  <Reveal key={`${plate.src}-${idx}`} delay={idx * 0.05} className="proj-stack-plate">
-                    <img
-                      src={plate.src}
-                      alt={plate.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </Reveal>
-                ))}
-              </div>
+              {stackedPlates.length > 0 && (
+                <div className="proj-stacked-plates">
+                  {stackedPlates.map((plate, idx) => (
+                    <Reveal key={`${plate.src}-${idx}`} delay={idx * 0.05} className="proj-stack-plate">
+                      <img
+                        src={plate.src}
+                        alt={plate.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

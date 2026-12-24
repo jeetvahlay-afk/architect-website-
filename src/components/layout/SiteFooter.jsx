@@ -115,12 +115,14 @@ export function SiteFooter() {
           <div className="rk-footer-col">
             <h2 className="rk-footer-col-title">Connect</h2>
             <div className="rk-footer-connect">
-              <a
-                href={`mailto:${CONTACT_CONTENT.email}`}
-                className="rk-footer-direct"
-              >
-                {CONTACT_CONTENT.email}
-              </a>
+              {CONTACT_CONTENT.email && (
+                <a
+                  href={`mailto:${CONTACT_CONTENT.email}`}
+                  className="rk-footer-direct"
+                >
+                  {CONTACT_CONTENT.email}
+                </a>
+              )}
               <a
                 href={`tel:${CONTACT_CONTENT.studioTel.replace(/\s+/g, '')}`}
                 className="rk-footer-direct"

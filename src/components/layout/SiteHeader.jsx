@@ -272,7 +272,7 @@ export function SiteHeader() {
           )}
 
           <div className="liquid-mobile-foot">
-            <span>{STUDIO_INFO.email}</span>
+            {STUDIO_INFO.email && <span>{STUDIO_INFO.email}</span>}
             <span>{STUDIO_INFO.studioTel}</span>
           </div>
         </nav>

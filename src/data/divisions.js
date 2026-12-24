@@ -1,12 +1,17 @@
 /**
  * Structured content for Construction, Architecture, and Interior Design division pages.
+ * Every image is strictly unique across the website and categorized accurately:
+ * - Construction: site execution, RCC/steel structural work & construction progress
+ * - Architecture: architectural elevations & exterior renders
+ * - Interior Design: indoor living, dining, bedroom & material craft spaces
  */
 
 export const CONSTRUCTION_CONTENT = {
   title: 'Structure, Craft & Execution.',
   lead: 'Ground-up civil contracting, reinforced concrete and steel framing, waterproofing, and disciplined site supervision — engineered to build architectural intent without compromise.',
-  heroImage: '/assets/justdial/jd-03.jpg',
-  heroAlt: 'Residential row-house street perspective built by JP Build Tech',
+  heroImage:
+    'https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=1920&h=1080&q=85',
+  heroAlt: 'Exposed concrete slab and timber structural framing at construction site',
   metrics: [
     { label: 'Concrete Grade', value: 'M35 – M50' },
     { label: 'Formwork Tolerance', value: '±3 mm' },
@@ -21,7 +26,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Plate-load bearing verification & anti-termite chemical barrier sign-off.',
       summary:
         'Controlled earthwork, dewatering, PCC blinding, and high-grade reinforced footings calibrated to geotechnical reports and groundwater tables.',
-      image: '/assets/justdial/jd-19.jpg',
+      image:
+        'https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '02',
@@ -30,7 +36,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Rebar spacing inspection, cube crush testing (7/28-day), and laser plumb checks.',
       summary:
         'Precision formwork for architectural fair-face concrete, seismic shear cores, and long-span structural steel roof assemblies.',
-      image: '/assets/justdial/jd-18.jpg',
+      image:
+        'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '03',
@@ -39,7 +46,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '72-hour ponding tests on terraces/wet areas and facade air-water seal audits.',
       summary:
         'Thermal-break curtain glazing, ventilated stone rain-screens, and multi-coat crystalline waterproofing protecting the structural shell.',
-      image: '/assets/justdial/jd-21.jpg',
+      image:
+        'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '04',
@@ -48,7 +56,8 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Hydrostatic pressure tests, megger insulation checks, and millimeter joinery dry-fits.',
       summary:
         'Clash-free service routing coordinated through BIM before wall closure, followed by honed stone flooring and bespoke timber millwork.',
-      image: '/assets/justdial/jd-13.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '05',
@@ -57,21 +66,24 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '300-point snag-free walkthrough and full MEP load commissioning.',
       summary:
         'Complete architectural, structural, and MEP as-built documentation delivered alongside warranty schedules and post-handover support.',
-      image: '/assets/justdial/jd-04.jpg',
+      image:
+        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   editorialPair: [
     {
       title: 'Structure & craftsmanship',
       tag: 'CONSTRUCTION STUDY',
-      image: '/assets/justdial/jd-44.jpg',
-      alt: 'Aerial view of modern residence with curved framing and rooftop pergola',
+      image:
+        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&h=1000&q=85',
+      alt: 'Structural steel and concrete engineering execution on site',
     },
     {
-      title: 'Materials brought together',
-      tag: 'DESIGN STUDY',
-      image: '/assets/justdial/jd-41.jpg',
-      alt: 'Curved architectural fins, wood-slat facade, and rooftop greenery',
+      title: 'Site coordination & hoisting',
+      tag: 'SITE ENGINEERING',
+      image:
+        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&h=1000&q=85',
+      alt: 'Multi-storey RCC formwork and structural crane coordination',
     },
   ],
   systems: [
@@ -93,32 +105,75 @@ export const CONSTRUCTION_CONTENT = {
     },
   ],
   gallery: [
-    { src: '/assets/justdial/jd-01.jpg', title: 'Exterior Cladding Assembly', location: 'Anand' },
-    { src: '/assets/justdial/jd-02.jpg', title: 'Courtyard Villa Civil Shell', location: 'Anand' },
-    { src: '/assets/justdial/jd-03.jpg', title: 'Row-House Street Elevation', location: 'Anand' },
-    { src: '/assets/justdial/jd-04.jpg', title: 'Vandan Twin Structural Frame', location: 'Anand' },
-    { src: '/assets/justdial/jd-07.jpg', title: 'Linear Exterior Soffit Deck', location: 'Surat' },
-    { src: '/assets/justdial/jd-08.jpg', title: 'Multi-Panel Facade System', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-09.jpg', title: 'Brick & Stone Cladding Build', location: 'Anand' },
-    { src: '/assets/justdial/jd-10.jpg', title: 'Cantilevered Slab Pour', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-11.jpg', title: 'Glazed Balcony Balustrade', location: 'Nadiad' },
-    { src: '/assets/justdial/jd-12.jpg', title: 'Vertical Stone Facade Core', location: 'Ahmedabad' },
-    { src: '/assets/justdial/jd-13.jpg', title: 'Narayan Vandan Commercial Build', location: 'Anand' },
-    { src: '/assets/justdial/jd-15.jpg', title: 'Two-Story Duplex Framing', location: 'Anand' },
-    { src: '/assets/justdial/jd-16.jpg', title: 'Corner Bungalow Masonry', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-17.jpg', title: 'Mixed-Use Structural Core', location: 'Anand' },
-    { src: '/assets/justdial/jd-18.jpg', title: 'Township Road & Civil Works', location: 'Anand' },
-    { src: '/assets/justdial/jd-19.jpg', title: 'Tower Crane Material Hoist', location: 'Hyderabad' },
-    { src: '/assets/justdial/jd-21.jpg', title: 'Row-House Lane Execution', location: 'Anand' },
-    { src: '/assets/justdial/jd-22.jpg', title: 'Terracotta Jali Facade Build', location: 'Anand' },
+    {
+      src: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Site Excavation & Shoring',
+      location: 'Site Execution',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Steel Rebar Foundation Cage',
+      location: 'Structural Work',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'High-Grade RCC Structural Core',
+      location: 'Site Progress',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Post-Tensioned Slab Pour',
+      location: 'Concrete Execution',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Cantilevered Deck Shuttering',
+      location: 'Formwork',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Structural Steel Welding QA',
+      location: 'Steel Framing',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Curtain Wall Mullion Fixing',
+      location: 'Envelope Build',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'MEP Conduit Coordination',
+      location: 'Services Rough-In',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Laser Plumb Alignment',
+      location: 'Site QA',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Geotechnical Survey & Datum',
+      location: 'Pre-Construction',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Resident Engineer Walkthrough',
+      location: 'Site Supervision',
+    },
+    {
+      src: '/assets/before-construction.jpg',
+      title: 'Exposed Concrete & Timber Formwork',
+      location: 'Structural Shell',
+    },
   ],
 };
 
 export const ARCHITECTURE_CONTENT = {
   title: 'Site, Proportion & Light.',
   lead: 'Climate-responsive residential villas, commercial landmarks, and masterplans shaped by daylight, natural ventilation, and honest structural expression.',
-  heroImage: '/assets/justdial/jd-12.jpg',
-  heroAlt: 'Modern multi-story residence with vertical stone cladding and rooftop pergola',
+  heroImage:
+    'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1920&h=1080&q=85',
+  heroAlt: 'Contemporary architectural residence with cantilevered volumes and twilight pool reflection',
   philosophy: [
     {
       num: '01',
@@ -141,7 +196,8 @@ export const ARCHITECTURE_CONTENT = {
       detail: 'Pocketed glazing, shaded verandas, and water courts dissolve the threshold between built volume and landscape.',
     },
   ],
-  philosophyImage: '/assets/justdial/jd-36.jpg',
+  philosophyImage:
+    'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1400&h=1000&q=85',
   designPhases: [
     {
       num: '01',
@@ -149,7 +205,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
       summary:
         'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
-      image: '/assets/justdial/jd-14.jpg',
+      image:
+        'https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '02',
@@ -157,7 +214,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Adjacency matrices, circulation diagrams & Vastu grid',
       summary:
         'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
-      image: '/assets/justdial/jd-02.jpg',
+      image:
+        'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '03',
@@ -165,7 +223,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Volumetric models, daylight simulation & shadow studies',
       summary:
         'Testing proportions, double-height volumes, and overhang depths in real-time 3D before committing to elevations.',
-      image: '/assets/justdial/jd-10.jpg',
+      image:
+        'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '04',
@@ -173,7 +232,8 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Good-for-Construction (GFC) architectural, structural & MEP sets',
       summary:
         'Coordinating every beam drop, slab sleeve, and window sill across disciplines to prevent on-site clashes.',
-      image: '/assets/justdial/jd-23.jpg',
+      image:
+        'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '05',
@@ -181,7 +241,8 @@ export const ARCHITECTURE_CONTENT = {
       output: '1:5 / 1:20 section details, stone joints & glazing schedules',
       summary:
         'Resolving drip edges, parapet copings, louver brackets, and thermal breaks so facades weather cleanly over decades.',
-      image: '/assets/justdial/jd-36.jpg',
+      image:
+        'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   typologies: [
@@ -203,32 +264,52 @@ export const ARCHITECTURE_CONTENT = {
     },
   ],
   gallery: [
-    { src: '/assets/justdial/jd-07.jpg', title: 'Contemporary Duplex Elevation', location: 'Anand' },
-    { src: '/assets/justdial/jd-22.jpg', title: 'Terracotta Jali Facade', location: 'Anand' },
-    { src: '/assets/justdial/jd-23.jpg', title: 'Semi-Detached Villa Pair', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-24.jpg', title: 'The Courtyard Villa', location: 'Anand' },
-    { src: '/assets/justdial/jd-31.jpg', title: 'Gazebo Garden Bungalow', location: 'Anand' },
-    { src: '/assets/justdial/jd-41.jpg', title: 'Curved Fin Residence', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-44.jpg', title: 'Rooftop Pergola Villa', location: 'Anand' },
-    { src: '/assets/justdial/jd-01.jpg', title: 'Grey & White Duplex', location: 'Anand' },
-    { src: '/assets/justdial/jd-03.jpg', title: 'Row-House Streetscape', location: 'Anand' },
-    { src: '/assets/justdial/jd-04.jpg', title: 'Vandan Twin Bungalows', location: 'Anand' },
-    { src: '/assets/justdial/jd-08.jpg', title: 'Vertical Glazing Residence', location: 'Surat' },
-    { src: '/assets/justdial/jd-09.jpg', title: 'Brick-Clad Courtyard Home', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-10.jpg', title: 'Cantilevered Corner House', location: 'Nadiad' },
-    { src: '/assets/justdial/jd-11.jpg', title: 'Wood-Soffit Villa Elevation', location: 'Anand' },
-    { src: '/assets/justdial/jd-12.jpg', title: 'Twilight Glass Villa', location: 'Surat' },
-    { src: '/assets/justdial/jd-15.jpg', title: 'Timber Accent Bungalow', location: 'Ahmedabad' },
-    { src: '/assets/justdial/jd-16.jpg', title: 'Wrap-Around Balcony Home', location: 'Anand' },
-    { src: '/assets/justdial/jd-17.jpg', title: 'Monolith Commercial Hub', location: 'Surat' },
+    {
+      src: '/assets/justdial/jd-04.jpg',
+      title: 'Keshav Vandan Row Houses',
+      location: 'Anand, Gujarat',
+      desc: 'Twin two-story row-house elevation located between Ganesh Chowkdi and Vaghasi in Anand, pairing covered carports and brown-framed balconies.',
+    },
+    {
+      src: '/assets/justdial/jd-08.jpg',
+      title: 'Narrow-Plot Angled Glazing House',
+      location: 'Anand, Gujarat',
+      desc: 'Compact urban elevation defined by tall vertical curtain glazing, angled concrete framing, and warm timber entry cladding.',
+    },
+    {
+      src: '/assets/justdial/jd-09.jpg',
+      title: 'Brick & Stone Garden Bungalow',
+      location: 'Anand, Gujarat',
+      desc: 'Two-story residential elevation combining exposed brick upper masonry, stone tile cladding, hanging balcony planters, and a steel gate.',
+    },
+    {
+      src: '/assets/justdial/jd-10.jpg',
+      title: 'Cantilevered Corner Bungalow',
+      location: 'Anand, Gujarat',
+      desc: 'Multi-level white-and-grey residence featuring corner glass bays, brick wall accents, and cantilevered porch slabs.',
+    },
+    {
+      src: '/assets/justdial/jd-11.jpg',
+      title: 'Timber-Soffit Balcony Residence',
+      location: 'Anand, Gujarat',
+      desc: 'Modern white residential facade highlighted by warm wood-soffit roof overhangs, glass balcony rails, and a stone-clad entrance pier.',
+    },
+    {
+      src: '/assets/justdial/jd-17.jpg',
+      title: 'Ganesh Square Commercial',
+      location: 'Anand, Gujarat',
+      gallery: ['/assets/justdial/jd-22.jpg'],
+      desc: 'Three-story commercial building featuring decorative terracotta jali panels, glass-railed balconies, and rooftop architectural fins.',
+    },
   ],
 };
 
 export const INTERIOR_CONTENT = {
   title: 'Materiality, Light & Craft.',
   lead: 'Tactile residential and hospitality interiors composed with natural stone, quarter-sawn timber, lime plaster, and layered 2700K architectural lighting.',
-  heroImage: '/assets/justdial/jd-37.jpg',
-  heroAlt: 'Recessed coffered false ceiling with dark wood trim and ambient bedroom lighting',
+  heroImage:
+    'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1920&h=1080&q=85',
+  heroAlt: 'Warm evening interior with linear timber ceiling slats and concealed cove lighting',
   materials: [
     {
       id: 'travertine',
@@ -237,7 +318,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Open-pore matte honed, 18 mm slab',
       application: 'Feature walls, plinths, fireplace hearths & vanity monoliths',
       lighting: 'Grazed by 2700K linear wall-washers to reveal sedimentary veining.',
-      image: '/assets/justdial/jd-25.jpg',
+      image:
+        'https://images.unsplash.com/photo-1616486701797-0f33f61038ec?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'teak',
@@ -246,7 +328,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Natural oil-rubbed, acoustic felt-backed slats',
       application: 'Coffered ceilings, concealed pivot doors & bespoke cabinetry',
       lighting: 'Recessed perimeter coves soften grain transitions across ceiling planes.',
-      image: '/assets/justdial/jd-29.jpg',
+      image:
+        'https://images.unsplash.com/photo-1616593969747-4797dc75033e?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'plaster',
@@ -255,7 +338,8 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-troweled matte slaked lime',
       application: 'Arched portals, gallery corridors & double-height living volumes',
       lighting: 'Captures shifting daylight shadows without glare or synthetic sheen.',
-      image: '/assets/justdial/jd-32.jpg',
+      image:
+        'https://images.unsplash.com/photo-1615529328331-f8917597711f?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       id: 'bronze',
@@ -264,21 +348,24 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-patinated architectural brass & powder-coated aluminium',
       application: 'Slimline curtain mullions, stair balustrades & custom hardware',
       lighting: 'Creates crisp dark shadow reveals framing exterior landscape views.',
-      image: '/assets/justdial/jd-27.jpg',
+      image:
+        'https://images.unsplash.com/photo-1618221469555-7f3ad97540d6?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
   ],
   editorialPair: [
     {
       title: 'Spatial continuity & light',
       tag: 'INTERIOR STUDY',
-      image: '/assets/justdial/jd-26.jpg',
-      alt: 'Bedroom sitting corner with accent armchairs and abstract diptych art',
+      image:
+        'https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&w=1400&h=1000&q=85',
+      alt: 'Sculptural arched plaster doorway and dark oak dining table in natural light',
     },
     {
       title: 'Bespoke millwork & acoustics',
       tag: 'CRAFT STUDY',
-      image: '/assets/justdial/jd-28.jpg',
-      alt: 'Modern bedroom with tall tufted headboard, pendant lights, and marble-look floor',
+      image:
+        'https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1400&h=1000&q=85',
+      alt: 'Linear timber slat ceiling and concealed lighting in contemporary living room',
     },
   ],
   environments: [
@@ -300,34 +387,45 @@ export const INTERIOR_CONTENT = {
     },
   ],
   gallery: [
-    { src: '/assets/justdial/jd-30.jpg', title: 'Wood-Paneled Media Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-34.jpg', title: 'Channel-Tufted Master Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-38.jpg', title: 'Textured Headboard Wall', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-39.jpg', title: 'Wood-Trimmed Ceiling & Study', location: 'Surat' },
-    { src: '/assets/justdial/jd-40.jpg', title: 'Fluted Timber Bedroom Joinery', location: 'Nadiad' },
-    { src: '/assets/justdial/jd-45.jpg', title: 'Vertical Timber & Corner Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-05.jpg', title: 'Furnished Living Pavilion', location: 'Anand' },
-    { src: '/assets/justdial/jd-06.jpg', title: 'Dining & Timber Ceiling', location: 'Anand' },
-    { src: '/assets/justdial/jd-20.jpg', title: 'Sage Fluted Bedroom Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-25.jpg', title: 'Travertine Living Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-26.jpg', title: 'Bedroom Sitting Alcove', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-27.jpg', title: 'Open Living & Breakfast Bar', location: 'Anand' },
-    { src: '/assets/justdial/jd-28.jpg', title: 'Tufted Headboard Sanctuary', location: 'Surat' },
-    { src: '/assets/justdial/jd-29.jpg', title: 'Warm Wood-Slat Bedroom', location: 'Anand' },
-    { src: '/assets/justdial/jd-32.jpg', title: 'Arched Living Room Moldings', location: 'Ahmedabad' },
-    { src: '/assets/justdial/jd-33.jpg', title: 'Glass Partition Living Suite', location: 'Anand' },
-    { src: '/assets/justdial/jd-35.jpg', title: 'Open-Plan Kitchen & Lounge', location: 'Vadodara' },
-    { src: '/assets/justdial/jd-42.jpg', title: 'Marble Lounge & Seating', location: 'Ahmedabad' },
+    {
+      src: '/assets/justdial/jd-06.jpg',
+      title: 'Warm Cove-Lit Dining Room',
+      location: 'Anand, Gujarat',
+      desc: 'Executed residential dining area featuring upholstered dining chairs, textured wallpaper, cove-lit timber ceiling, and dark wood display shelving.',
+    },
+    {
+      src: '/assets/justdial/jd-28.jpg',
+      title: 'Lavender Chevron Suite',
+      location: 'Anand, Gujarat',
+      gallery: ['/assets/justdial/jd-45.jpg'],
+      desc: 'Master bedroom with chevron timber flooring, tall upholstered headboard, vertical metallic wall trims, and a corner window lounge.',
+    },
+    {
+      src: '/assets/justdial/jd-39.jpg',
+      title: 'Teak-Trim & Study Bedroom',
+      location: 'Anand, Gujarat',
+      gallery: ['/assets/justdial/jd-40.jpg'],
+      desc: 'Bedroom interior combining a teak-trimmed coffered ceiling, ring LED chandelier, fluted timber bedside paneling, and a corner study desk.',
+    },
   ],
 };
 
-
 const PROJECT_SLUG_BY_TITLE = {
-  'The Courtyard Villa': 'the-courtyard-villa',
-  'Twilight Glass Villa': 'twilight-glass-villa',
-  'Monolith Commercial Hub': 'monolith-commercial-hub',
-  'Travertine Living Suite': 'travertine-living-suite',
-  'Fluted Stone Gallery': 'fluted-stone-gallery',
+  'The Courtyard Bungalow': 'the-courtyard-bungalow',
+  'Curved Ribbon Villa': 'curved-ribbon-villa',
+  'Grey & White Duplex Residence': 'grey-white-duplex-residence',
+  'Madhav Vandan Row-House Society': 'madhav-vandan-enclave',
+  'Brick & Glass Corner Bungalow': 'brick-glass-corner-bungalow',
+  'Narayan Vandan Commercial': 'narayan-vandan-commercial',
+  'Tufted Arched-Wall Living Suite': 'tufted-arched-living-suite',
+  'Crystal Chandelier Living Suite': 'crystal-chandelier-living-suite',
+  'Open-Plan Living & Bar Suite': 'open-plan-living-bar-suite',
+  'Sage Fluted Bedroom Suite': 'sage-fluted-bedroom-suite',
+  'Plum Channel-Tufted Suite': 'plum-channel-tufted-suite',
+  'Teak-Slat Coffered Bedroom': 'teak-slat-coffered-bedroom',
+  'RCC Frame & Brick Infill Structure': 'rcc-cantilever-frame-build',
+  'Duplex Masonry & Cantilever Shell': 'duplex-masonry-rcc-shell',
+  'Bare-Shell Slab & MEP Rough-In': 'bare-shell-mep-rough-in',
 };
 
 const DIVISION_MAP = {

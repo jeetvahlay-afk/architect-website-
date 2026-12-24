@@ -8,8 +8,10 @@ import {
   toStudySlug,
 } from '../data/divisions.js';
 
-const STORAGE_KEY = 'fk_architects_cms_v2';
-const ENQUIRIES_KEY = 'fk_architects_enquiries_v1';
+const STORAGE_KEY = 'jp_buildtech_cms_v3';
+const LEGACY_STORAGE_KEY = 'fk_architects_cms_v2';
+const ENQUIRIES_KEY = 'jp_buildtech_enquiries_v1';
+const LEGACY_ENQUIRIES_KEY = 'fk_architects_enquiries_v1';
 
 const DIVISION_TO_CATEGORY = {
   construction: 'Construction',
@@ -29,6 +31,7 @@ const DEFAULT_DATA = {
 function loadInitialData() {
   if (typeof window === 'undefined') return DEFAULT_DATA;
   try {
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_DATA;
     const parsed = JSON.parse(raw);
@@ -69,7 +72,9 @@ export function ContentStoreProvider({ children }) {
   const [enquiries, setEnquiries] = useState(() => {
     if (typeof window === 'undefined') return [];
     try {
-      const raw = window.localStorage.getItem(ENQUIRIES_KEY);
+      const raw =
+        window.localStorage.getItem(ENQUIRIES_KEY) ||
+        window.localStorage.getItem(LEGACY_ENQUIRIES_KEY);
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -215,6 +220,7 @@ export function ContentStoreProvider({ children }) {
           title: p.name,
           location: p.location,
           desc: p.desc,
+          gallery: Array.isArray(p.gallery) ? p.gallery : [],
           projectSlug: p.slug,
         }));
 

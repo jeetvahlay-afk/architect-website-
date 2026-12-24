@@ -40,6 +40,7 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
                   role="tab"
                   aria-selected={discipline.slug === system.slug}
                   className={discipline.slug === system.slug ? 'is-active' : ''}
+                  onMouseEnter={() => setSelectedSlug(discipline.slug)}
                   onClick={() => setSelectedSlug(discipline.slug)}
                 >
                   {discipline.shortName}

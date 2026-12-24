@@ -22,7 +22,8 @@ const DISCIPLINES = [
     to: '/construction',
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image: '/assets/justdial/jd-13.jpg',
+    image:
+      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&h=1000&q=85',
   },
   {
     num: '02',
@@ -31,7 +32,8 @@ const DISCIPLINES = [
     to: '/architecture',
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image: '/assets/justdial/jd-01.jpg',
+    image:
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&h=1000&q=85',
   },
   {
     num: '03',
@@ -40,7 +42,8 @@ const DISCIPLINES = [
     to: '/interior-design',
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
-    image: '/assets/justdial/jd-05.jpg',
+    image:
+      'https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&w=1400&h=1000&q=85',
   },
 ];
 
@@ -244,7 +247,7 @@ export function AboutPage() {
 
             <div ref={plateRef} className="about-story-plate">
               <motion.img
-                src="/assets/justdial/jd-06.jpg"
+                src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&h=1000&q=85"
                 alt="JP build_tech studio interior space with arched limestone threshold"
                 style={{ scale: imageScale, y: imageY }}
               />
@@ -309,6 +312,7 @@ export function AboutPage() {
                   role="tab"
                   aria-selected={isSelected}
                   className={`about-journey-tab${isSelected ? ' is-active' : ''}`}
+                  onMouseEnter={() => setJourneyIndex(idx)}
                   onClick={() => setJourneyIndex(idx)}
                 >
                   {isSelected && (

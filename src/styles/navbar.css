@@ -2,9 +2,12 @@
 .korda .liquid-nav {
   position: fixed;
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1440px, calc(100vw - 32px));
+  left: 16px;
+  right: 16px;
+  width: auto;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
   height: 64px;
   display: flex;
   align-items: center;
@@ -290,10 +293,15 @@
 .korda .liquid-mobile-menu {
   position: fixed;
   top: 76px;
-  left: 50%;
-  width: calc(100vw - 24px);
+  left: 12px;
+  right: 12px;
+  width: auto;
   max-width: 560px;
-  transform: translateX(-50%) translateY(-16px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  transform: translateY(-14px);
   opacity: 0;
   visibility: hidden;
   padding: 14px;
@@ -316,7 +324,7 @@
 .korda .liquid-mobile-menu.active {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 .korda a.liquid-mobile-link {
@@ -415,9 +423,11 @@
 @media (max-width: 900px) {
   .korda .liquid-nav {
     top: 10px;
-    width: calc(100vw - 20px);
+    left: 10px;
+    right: 10px;
+    width: auto;
     height: 56px;
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .korda .liquid-logo-mark {
@@ -442,5 +452,12 @@
 
   .korda button.liquid-mobile-btn {
     display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  .korda .liquid-logo-mark {
+    height: 30px;
+    max-width: 138px;
   }
 }
