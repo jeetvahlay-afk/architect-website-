@@ -19,6 +19,7 @@ export function ProjectsStripSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  const viewportRef = useRef(null);
   const progressBarRef = useRef(null);
   const cardRefs = useRef([]);
   const shouldReduceMotion = useReducedMotion();
@@ -128,7 +129,33 @@ export function ProjectsStripSection() {
       smoothScrollTo(targetY, { duration: 0.8 });
     } else {
       setActiveIndex(clamped);
+      const viewportEl = viewportRef.current;
+      const cardEl = cardRefs.current[clamped];
+      if (viewportEl && cardEl) {
+        viewportEl.scrollTo({
+          left: Math.max(0, cardEl.offsetLeft - viewportEl.offsetLeft),
+          behavior: 'smooth',
+        });
+      }
     }
+  };
+
+  const handleMobileViewportScroll = () => {
+    if (window.innerWidth > DESKTOP_BREAKPOINT) return;
+    const viewportEl = viewportRef.current;
+    if (!viewportEl) return;
+    const scrollLeft = viewportEl.scrollLeft;
+    let closest = 0;
+    let minDist = Infinity;
+    cardRefs.current.forEach((cardEl, idx) => {
+      if (!cardEl) return;
+      const dist = Math.abs(cardEl.offsetLeft - viewportEl.offsetLeft - scrollLeft);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = idx;
+      }
+    });
+    setActiveIndex((prev) => (prev === closest ? prev : closest));
   };
 
   return (
@@ -168,7 +195,13 @@ export function ProjectsStripSection() {
             </div>
 
             <div className="projects-progress-track" aria-hidden="true">
-              <span ref={progressBarRef} className="projects-progress-fill" />
+              <span
+                ref={progressBarRef}
+                className="projects-progress-fill"
+                style={{
+                  transform: `scaleX(${Math.max(0.06, (safeIndex + 1) / total)})`,
+                }}
+              />
             </div>
 
             <Link to="/projects" className="projects-all-btn">
@@ -177,7 +210,11 @@ export function ProjectsStripSection() {
             </Link>
           </div>
 
-          <div className="projects-track-viewport">
+          <div
+            ref={viewportRef}
+            className="projects-track-viewport"
+            onScroll={handleMobileViewportScroll}
+          >
             <div ref={trackRef} className="projects-track">
               {featured.map((project, idx) => {
                 const isActive = idx === safeIndex;
@@ -199,7 +236,7 @@ export function ProjectsStripSection() {
                           : `Scroll to ${project.name}`
                       }
                       onClick={() => {
-                        if (isActive) {
+                        if (isActive || window.innerWidth <= DESKTOP_BREAKPOINT) {
                           navigate(`/projects/${project.slug}`);
                         } else {
                           scrollToProject(idx);
@@ -213,7 +250,7 @@ export function ProjectsStripSection() {
                           src={project.image}
                           alt={`${project.name} — ${project.subtitle}`}
                           loading="eager"
-                          decoding="async"
+                          decoding="sync"
                         />
                       </span>
                     </button>

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, MapPin, Phone, X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation.js';
 import { CONTACT_CONTENT, STUDIO_INFO } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
+import { SocialIconLinks } from '../ui/SocialIconLinks.jsx';
 
 function isRouteActive(item, currentPath) {
   if (item.hash) return false;
@@ -30,14 +31,6 @@ function resolveNavHref(item) {
 
 const NAV_LINKS = HEADER_NAV_ITEMS.filter((item) => item.label !== 'Contact');
 const CONTACT_ITEM = HEADER_NAV_ITEMS.find((item) => item.label === 'Contact');
-const NAV_SUBTITLES = {
-  '/': 'Studio Overview & Showcase',
-  '/construction': 'Turnkey Civil & RCC Works',
-  '/architecture': 'Design, Massing & BIM',
-  '/interior-design': 'Millwork, Lighting & Interiors',
-  '/projects': 'Complete Built Archive',
-  '/about': 'Practice, Ethos & Cities',
-};
 
 /**
  * Adaptive architectural navigation bar with dual light/dark surface polarity,
@@ -232,9 +225,13 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
-            <span />
-            <span />
-            <span />
+            <span className="liquid-mobile-btn-label">
+              {menuOpen ? 'Close' : 'Menu'}
+            </span>
+            <span className="liquid-mobile-btn-bars" aria-hidden="true">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
 
@@ -252,91 +249,67 @@ export function SiteHeader() {
       />
 
       <div
-        className={`liquid-mobile-menu is-over-light ${
-          menuOpen ? 'active' : ''
-        }`}
+        className={`liquid-mobile-menu ${menuOpen ? 'active' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile and Tablet Navigation"
         aria-hidden={!menuOpen}
       >
-        <div className="liquid-drawer-head">
-          <div className="liquid-drawer-kicker">
-            <span className="liquid-drawer-dot" aria-hidden="true" />
-            <span>NAVIGATION // {STUDIO_INFO.brand.toUpperCase()}</span>
-          </div>
-          <button
-            type="button"
-            className="liquid-drawer-close"
-            onClick={closeMenu}
-            aria-label="Close navigation menu"
-          >
-            <X size={18} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
-
         <nav className="liquid-drawer-nav" aria-label="Mobile Navigation">
           {NAV_LINKS.map((item, idx) => {
             const active = idx === activeIndex;
             const num = String(idx + 1).padStart(2, '0');
-            const sub = NAV_SUBTITLES[item.to];
             return (
               <Link
                 key={item.label}
                 to={resolveNavHref(item)}
                 className={`liquid-mobile-link ${active ? 'active' : ''}`}
+                style={{ '--nav-i': idx }}
                 onClick={(e) => handleLinkClick(item, e)}
               >
                 <span className="liquid-mobile-num">{num}</span>
-                <span className="liquid-mobile-copy">
-                  <span className="liquid-mobile-label">{item.label}</span>
-                  {sub && <span className="liquid-mobile-sub">{sub}</span>}
-                </span>
-                <ArrowUpRight
-                  size={15}
-                  strokeWidth={1.8}
-                  className="liquid-mobile-arrow"
-                  aria-hidden="true"
-                />
+                <span className="liquid-mobile-label">{item.label}</span>
+                <span className="liquid-mobile-active-dot" aria-hidden="true" />
               </Link>
             );
           })}
         </nav>
 
         <div className="liquid-drawer-footer">
-          <div className="liquid-drawer-utils">
-            <a
-              href={`tel:${STUDIO_INFO.studioTel.replace(/\s+/g, '')}`}
-              className="liquid-drawer-util-btn"
-            >
-              <Phone size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>{STUDIO_INFO.studioTel}</span>
-            </a>
-            <a
-              href={CONTACT_CONTENT.mapHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="liquid-drawer-util-btn"
-            >
-              <MapPin size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>Anand Studio</span>
-            </a>
-          </div>
-
           {CONTACT_ITEM && (
             <Link
               to={resolveNavHref(CONTACT_ITEM)}
               className="liquid-mobile-cta"
               onClick={(e) => handleLinkClick(CONTACT_ITEM, e)}
             >
-              <span>Start a Project · {CONTACT_ITEM.label}</span>
-              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+              <span>Start a Project</span>
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
             </Link>
           )}
 
-          <div className="liquid-mobile-foot">
-            {STUDIO_INFO.email && <span>{STUDIO_INFO.email}</span>}
-            <span>{CONTACT_CONTENT.hours}</span>
+          <div className="liquid-drawer-meta">
+            <div className="liquid-drawer-contacts">
+              <a
+                href={`tel:${STUDIO_INFO.studioTel.replace(/\s+/g, '')}`}
+                className="liquid-drawer-contact-link"
+              >
+                {STUDIO_INFO.studioTel}
+              </a>
+              {STUDIO_INFO.email && (
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  className="liquid-drawer-contact-link"
+                >
+                  {STUDIO_INFO.email}
+                </a>
+              )}
+              <span className="liquid-drawer-hours">{CONTACT_CONTENT.hours}</span>
+            </div>
+
+            <SocialIconLinks
+              className="liquid-drawer-socials"
+              linkClassName="liquid-drawer-social-btn"
+            />
           </div>
         </div>
       </div>
