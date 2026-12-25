@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation.js';
-import { STUDIO_INFO } from '../../data/studio.js';
+import { CONTACT_CONTENT, STUDIO_INFO } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
 
 function isRouteActive(item, currentPath) {
@@ -30,6 +30,14 @@ function resolveNavHref(item) {
 
 const NAV_LINKS = HEADER_NAV_ITEMS.filter((item) => item.label !== 'Contact');
 const CONTACT_ITEM = HEADER_NAV_ITEMS.find((item) => item.label === 'Contact');
+const NAV_SUBTITLES = {
+  '/': 'Studio Overview & Showcase',
+  '/construction': 'Turnkey Civil & RCC Works',
+  '/architecture': 'Design, Massing & BIM',
+  '/interior-design': 'Millwork, Lighting & Interiors',
+  '/projects': 'Complete Built Archive',
+  '/about': 'Practice, Ethos & Cities',
+};
 
 /**
  * Adaptive architectural navigation bar with dual light/dark surface polarity,
@@ -238,15 +246,40 @@ export function SiteHeader() {
       </header>
 
       <div
+        className={`liquid-mobile-backdrop ${menuOpen ? 'active' : ''}`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
+
+      <div
         className={`liquid-mobile-menu is-over-light ${
           menuOpen ? 'active' : ''
         }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile and Tablet Navigation"
         aria-hidden={!menuOpen}
       >
-        <nav aria-label="Mobile Navigation">
+        <div className="liquid-drawer-head">
+          <div className="liquid-drawer-kicker">
+            <span className="liquid-drawer-dot" aria-hidden="true" />
+            <span>NAVIGATION // {STUDIO_INFO.brand.toUpperCase()}</span>
+          </div>
+          <button
+            type="button"
+            className="liquid-drawer-close"
+            onClick={closeMenu}
+            aria-label="Close navigation menu"
+          >
+            <X size={18} strokeWidth={2} aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav className="liquid-drawer-nav" aria-label="Mobile Navigation">
           {NAV_LINKS.map((item, idx) => {
             const active = idx === activeIndex;
             const num = String(idx + 1).padStart(2, '0');
+            const sub = NAV_SUBTITLES[item.to];
             return (
               <Link
                 key={item.label}
@@ -255,10 +288,40 @@ export function SiteHeader() {
                 onClick={(e) => handleLinkClick(item, e)}
               >
                 <span className="liquid-mobile-num">{num}</span>
-                <span>{item.label}</span>
+                <span className="liquid-mobile-copy">
+                  <span className="liquid-mobile-label">{item.label}</span>
+                  {sub && <span className="liquid-mobile-sub">{sub}</span>}
+                </span>
+                <ArrowUpRight
+                  size={15}
+                  strokeWidth={1.8}
+                  className="liquid-mobile-arrow"
+                  aria-hidden="true"
+                />
               </Link>
             );
           })}
+        </nav>
+
+        <div className="liquid-drawer-footer">
+          <div className="liquid-drawer-utils">
+            <a
+              href={`tel:${STUDIO_INFO.studioTel.replace(/\s+/g, '')}`}
+              className="liquid-drawer-util-btn"
+            >
+              <Phone size={14} strokeWidth={1.9} aria-hidden="true" />
+              <span>{STUDIO_INFO.studioTel}</span>
+            </a>
+            <a
+              href={CONTACT_CONTENT.mapHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-drawer-util-btn"
+            >
+              <MapPin size={14} strokeWidth={1.9} aria-hidden="true" />
+              <span>Anand Studio</span>
+            </a>
+          </div>
 
           {CONTACT_ITEM && (
             <Link
@@ -266,16 +329,16 @@ export function SiteHeader() {
               className="liquid-mobile-cta"
               onClick={(e) => handleLinkClick(CONTACT_ITEM, e)}
             >
-              <span>{CONTACT_ITEM.label}</span>
-              <ArrowUpRight size={15} strokeWidth={1.9} aria-hidden="true" />
+              <span>Start a Project · {CONTACT_ITEM.label}</span>
+              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
           )}
 
           <div className="liquid-mobile-foot">
             {STUDIO_INFO.email && <span>{STUDIO_INFO.email}</span>}
-            <span>{STUDIO_INFO.studioTel}</span>
+            <span>{CONTACT_CONTENT.hours}</span>
           </div>
-        </nav>
+        </div>
       </div>
     </>
   );

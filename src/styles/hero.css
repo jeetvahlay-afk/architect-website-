@@ -483,19 +483,21 @@
   .ceiling-intro-overlay {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    bottom: 20px;
+    gap: 10px;
+    bottom: 16px;
   }
   .ceiling-hero-cta-cluster {
     max-width: 100%;
     gap: 8px;
+    margin-top: 14px;
   }
   .korda .ceiling-cluster-btn {
     min-height: 44px;
   }
   .ceiling-intro-heading,
-  .ceiling-intro-heading--hero {
-    font-size: clamp(28px, 8.5vw, 42px);
+  .ceiling-intro-heading--hero,
+  .ceiling-intro-heading--statement {
+    font-size: clamp(26px, 7.6vw, 38px);
   }
   .ceiling-intro-desc {
     font-size: var(--body-text-size);

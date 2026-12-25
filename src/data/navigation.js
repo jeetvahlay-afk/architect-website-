@@ -26,6 +26,14 @@ export const FOOTER_STUDIO_LINKS = [
 
 export const SOCIAL_LINKS = [
   {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/jpbuild_tech',
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/share/1AaAdW8tg3/',
+  },
+  {
     label: 'Justdial',
     href: 'https://www.justdial.com/Anand/JP-Build-Tech-Near-La-Casa-Inn-Hotel-Ganesh-Chowkdi/9999P2692-2692-220313211945-V8Z5_BZDET',
   },

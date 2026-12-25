@@ -236,15 +236,61 @@
 
 .div-matrix-cell {
   position: relative;
+  overflow: hidden;
   padding: 22px 20px;
   border-right: 1px solid var(--k-line-light);
   border-bottom: 1px solid var(--k-line-light);
   background: var(--k-white);
-  transition: background-color 0.25s var(--k-ease);
+  z-index: 0;
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.div-matrix-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--k-black);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.div-matrix-cell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--fk-blue-ice);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.div-matrix-cell > * {
+  position: relative;
+  z-index: 1;
 }
 
 .div-matrix-cell:hover {
-  background: var(--k-black);
+  z-index: 2;
+  border-color: rgba(147, 197, 253, 0.25);
+  box-shadow: 0 20px 44px rgba(3, 6, 56, 0.16);
+}
+
+.div-matrix-cell:hover::before {
+  transform: scaleY(1);
+}
+
+.div-matrix-cell:hover::after {
+  transform: scaleX(1);
 }
 
 .div-matrix-top {
@@ -254,7 +300,7 @@
   gap: 8px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--k-line-light);
-  transition: border-color 0.25s var(--k-ease);
+  transition: border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .div-matrix-cell:hover .div-matrix-top {
@@ -267,7 +313,9 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--fk-blue);
-  transition: color 0.25s var(--k-ease);
+  transition:
+    color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .div-matrix-tag {
@@ -277,12 +325,16 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--k-grey-2);
-  transition: color 0.25s var(--k-ease);
+  transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .div-matrix-cell:hover .div-matrix-code,
 .div-matrix-cell:hover .div-matrix-tag {
   color: var(--fk-blue-ice);
+}
+
+.div-matrix-cell:hover .div-matrix-code {
+  transform: translateX(2px);
 }
 
 .div-matrix-cell h3 {
@@ -292,11 +344,14 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--k-black);
-  transition: color 0.25s var(--k-ease);
+  transition:
+    color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .div-matrix-cell:hover h3 {
   color: var(--k-white);
+  transform: translateY(-2px);
 }
 
 .div-matrix-cell p {
@@ -304,11 +359,29 @@
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--k-grey);
-  transition: color 0.25s var(--k-ease);
+  transition:
+    color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .div-matrix-cell:hover p {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .div-matrix-cell::before,
+  .div-matrix-cell::after,
+  .div-matrix-code,
+  .div-matrix-cell h3,
+  .div-matrix-cell p {
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .div-matrix-cell:hover .div-matrix-code,
+  .div-matrix-cell:hover h3,
+  .div-matrix-cell:hover p {
+    transform: none;
+  }
 }
 
 /* ---------- Interactive Stage / Phase / Material Selector ---------- */

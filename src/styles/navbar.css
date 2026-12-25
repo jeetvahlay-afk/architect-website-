@@ -1,19 +1,19 @@
 /* Adaptive Architectural Navigation Bar */
 .korda .liquid-nav {
   position: fixed;
-  top: 12px;
-  left: 16px;
-  right: 16px;
+  top: 14px;
+  left: 20px;
+  right: 20px;
   width: auto;
-  max-width: 1440px;
+  max-width: 1840px;
   margin: 0 auto;
   box-sizing: border-box;
-  height: 64px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
-  border-radius: 4px;
+  padding: 0 28px;
+  border-radius: 12px;
   overflow: hidden;
   background: rgba(3, 6, 56, 0.72);
   backdrop-filter: blur(20px) saturate(140%);
@@ -29,7 +29,7 @@
 }
 
 .korda .liquid-nav.is-scrolled {
-  height: 56px;
+  height: 64px;
 }
 
 .korda .liquid-nav.is-over-light {
@@ -55,16 +55,17 @@
 .korda .liquid-logo-mark {
   display: block;
   width: auto;
-  height: 44px;
-  max-width: 180px;
+  height: 54px;
+  max-width: 240px;
   padding: 0;
   background: transparent;
   object-fit: contain;
   flex-shrink: 0;
+  transition: height 0.3s var(--k-ease);
 }
 
 .korda .liquid-nav.is-scrolled .liquid-logo-mark {
-  height: 38px;
+  height: 46px;
 }
 
 .korda .liquid-logo-text {
@@ -110,16 +111,16 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   height: 100%;
 }
 
 .korda .liquid-indicator {
   position: absolute;
   left: 0;
-  bottom: 8px;
-  height: 2px;
-  border-radius: 1px;
+  bottom: 10px;
+  height: 2.5px;
+  border-radius: 2px;
   background: #93c5fd;
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -134,20 +135,20 @@
 }
 
 .korda a.liquid-nav-item {
-  height: 36px;
-  padding: 0 13px;
+  height: 42px;
+  padding: 0 18px;
   position: relative;
   z-index: 2;
   color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: none;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 4px;
+  border-radius: 8px;
   white-space: nowrap;
   transition:
     color 0.2s ease,
@@ -185,16 +186,16 @@
 }
 
 .korda a.liquid-cta {
-  height: 38px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border-radius: 4px;
+  gap: 8px;
+  border-radius: 10px;
   color: #ffffff;
   font-family: var(--font-ui);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -230,14 +231,20 @@
 /* Bottom Scroll Progress Hairline */
 .korda .liquid-progress-line {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 14px;
+  right: 14px;
   bottom: 0;
   height: 2px;
+  border-radius: 2px;
   transform-origin: left center;
   background: #93c5fd;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.korda .liquid-nav.is-scrolled .liquid-progress-line {
+  opacity: 0.9;
 }
 
 .korda .liquid-nav.is-over-light .liquid-progress-line {
@@ -246,36 +253,62 @@
 
 /* Mobile Hamburger & Architectural Drawer */
 .korda button.liquid-mobile-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 5px;
   cursor: pointer;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(147, 197, 253, 0.24);
-  border-radius: 4px;
+  border-radius: 10px;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .korda .liquid-nav.is-over-light button.liquid-mobile-btn {
-  border-color: var(--k-line-light);
+  background: var(--k-card-light);
+  border-color: rgba(0, 3, 146, 0.14);
+}
+
+.korda button.liquid-mobile-btn:focus-visible,
+.korda button.liquid-drawer-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--fk-blue);
+}
+
+.korda button.liquid-mobile-btn.active,
+.korda .liquid-nav.is-over-light button.liquid-mobile-btn.active {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
 }
 
 .korda button.liquid-mobile-btn span {
-  width: 20px;
+  width: 18px;
   height: 1.75px;
   background: #ffffff;
-  border-radius: 1px;
-  transition: 0.35s var(--k-ease);
+  border-radius: 2px;
+  transition: transform 0.32s var(--k-ease), width 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.korda button.liquid-mobile-btn span:nth-child(2) {
+  width: 12px;
+  align-self: flex-end;
+  margin-right: 12px;
 }
 
 .korda .liquid-nav.is-over-light button.liquid-mobile-btn span {
   background: var(--k-black);
+}
+
+.korda button.liquid-mobile-btn.active span {
+  background: #ffffff !important;
+  width: 18px;
+  align-self: center;
+  margin-right: 0;
 }
 
 .korda button.liquid-mobile-btn.active span:nth-child(1) {
@@ -290,61 +323,137 @@
   transform: rotate(-45deg) translate(4.5px, -4.5px);
 }
 
+.korda .liquid-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 56, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--k-ease), visibility 0.3s ease;
+  z-index: 998;
+}
+
+.korda .liquid-mobile-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 .korda .liquid-mobile-menu {
   position: fixed;
   top: 76px;
-  left: 12px;
-  right: 12px;
+  left: 10px;
+  right: 10px;
   width: auto;
   max-width: 560px;
   margin: 0 auto;
   box-sizing: border-box;
   max-height: calc(100dvh - 88px);
   overflow-y: auto;
-  transform: translateY(-14px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateY(-14px) scale(0.98);
   opacity: 0;
   visibility: hidden;
-  padding: 14px;
-  border-radius: 4px;
+  pointer-events: none;
+  padding: 16px;
+  border-radius: 16px;
   background: rgba(3, 6, 56, 0.96);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
   border: 1px solid rgba(147, 197, 253, 0.22);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-  transition: all 0.35s var(--k-ease);
-  z-index: 999;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  transition: transform 0.34s var(--k-ease), opacity 0.28s ease, visibility 0.28s ease;
+  z-index: 1001;
 }
 
 .korda .liquid-mobile-menu.is-over-light {
   background: rgba(255, 255, 255, 0.98);
-  border-color: var(--k-line-light);
-  box-shadow: 0 20px 52px rgba(3, 6, 56, 0.14);
+  border-color: rgba(0, 3, 146, 0.12);
+  box-shadow: 0 24px 64px rgba(3, 6, 56, 0.18);
 }
 
 .korda .liquid-mobile-menu.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.korda .liquid-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--k-line-light);
+}
+
+.korda .liquid-drawer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--k-grey);
+}
+
+.korda .liquid-drawer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fk-blue);
+}
+
+.korda button.liquid-drawer-close {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--k-card-light);
+  border: 1px solid var(--k-line-light);
+  color: var(--k-black);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.liquid-drawer-close:hover {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+}
+
+.korda .liquid-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .korda a.liquid-mobile-link {
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 50px;
-  padding: 0 14px;
-  color: rgba(255, 255, 255, 0.8);
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.86);
   font-family: var(--font-ui);
-  font-size: 15.5px;
-  font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.14);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .korda .liquid-mobile-menu.is-over-light a.liquid-mobile-link {
   color: var(--k-black);
-  border-bottom-color: var(--k-line-light);
 }
 
 .korda a.liquid-mobile-link:hover,
@@ -360,30 +469,118 @@
 }
 
 .korda .liquid-mobile-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  background: rgba(147, 197, 253, 0.14);
   color: #93c5fd;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .korda .liquid-mobile-menu.is-over-light .liquid-mobile-num {
+  background: #eef2ff;
+  color: var(--fk-blue);
+}
+
+.korda .liquid-mobile-menu.is-over-light a.liquid-mobile-link.active .liquid-mobile-num {
+  background: var(--fk-blue);
+  color: #ffffff;
+}
+
+.korda .liquid-mobile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.korda .liquid-mobile-label {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.korda .liquid-mobile-sub {
+  font-size: 11.5px;
+  color: var(--k-grey-2);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.korda .liquid-mobile-arrow {
+  color: var(--k-grey-2);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.korda a.liquid-mobile-link:hover .liquid-mobile-arrow,
+.korda a.liquid-mobile-link.active .liquid-mobile-arrow {
+  color: var(--fk-blue);
+  transform: translate(2px, -2px);
+}
+
+.korda .liquid-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--k-line-light);
+}
+
+.korda .liquid-drawer-utils {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.korda a.liquid-drawer-util-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--k-black);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.korda a.liquid-drawer-util-btn:hover {
+  border-color: var(--fk-blue);
   color: var(--fk-blue);
 }
 
 .korda a.liquid-mobile-cta {
   width: 100%;
-  height: 48px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 4px;
-  margin-top: 14px;
+  border-radius: 10px;
   color: #ffffff;
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
@@ -396,27 +593,32 @@
 }
 
 .korda .liquid-mobile-foot {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(147, 197, 253, 0.14);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 16px;
+  gap: 4px 12px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.korda .liquid-mobile-menu.is-over-light .liquid-mobile-foot {
-  border-top-color: var(--k-line-light);
-  color: var(--k-grey);
+  color: var(--k-grey-2);
 }
 
 @media (max-width: 1180px) {
+  .korda .liquid-nav {
+    padding: 0 20px;
+    height: 68px;
+  }
+
+  .korda .liquid-logo-mark {
+    height: 46px;
+  }
+
+  .korda .liquid-nav-menu {
+    gap: 4px;
+  }
+
   .korda a.liquid-nav-item {
-    padding: 0 10px;
-    font-size: 12.5px;
+    padding: 0 12px;
+    font-size: 13.5px;
   }
 }
 
@@ -426,8 +628,13 @@
     left: 10px;
     right: 10px;
     width: auto;
-    height: 56px;
-    padding: 0 12px;
+    height: 58px;
+    padding: 0 10px 0 14px;
+    border-radius: 14px;
+  }
+
+  .korda .liquid-nav.is-scrolled {
+    height: 54px;
   }
 
   .korda .liquid-logo-mark {
@@ -445,9 +652,15 @@
     letter-spacing: 0.16em;
   }
 
-  .korda .liquid-nav-menu,
-  .korda a.liquid-cta {
+  .korda .liquid-nav-menu {
     display: none;
+  }
+
+  .korda a.liquid-cta {
+    height: 44px;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 12px;
   }
 
   .korda button.liquid-mobile-btn {
@@ -455,9 +668,46 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 900px) {
+  .korda .liquid-mobile-menu {
+    top: 12px;
+    bottom: 12px;
+    left: auto;
+    right: 12px;
+    width: min(410px, calc(100% - 24px));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 20px;
+    border-radius: 18px;
+    transform: translateX(28px);
+    z-index: 1002;
+  }
+
+  .korda .liquid-mobile-menu.active {
+    transform: translateX(0);
+  }
+
+  .korda .liquid-drawer-nav {
+    margin-bottom: auto;
+    padding-top: 8px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 519px) {
+  .korda a.liquid-cta {
+    display: none;
+  }
+}
+
 @media (max-width: 360px) {
   .korda .liquid-logo-mark {
     height: 30px;
     max-width: 138px;
+  }
+
+  .korda .liquid-drawer-utils {
+    grid-template-columns: 1fr;
   }
 }

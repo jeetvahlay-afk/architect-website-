@@ -25,7 +25,7 @@ export const STUDIO_INFO = {
   buildDeskEmail: 'build@jpbuildtech.in',
   website: 'https://www.jpbuildtech.in',
   websiteLabel: 'www.jpbuildtech.in',
-  // email: 'studio@jpbuildtech.in',
+  email: 'Jpbuildtechanand@gmail.com',
   cities: [
     'Anand',
     'Vadodara',
