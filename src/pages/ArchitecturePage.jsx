@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARCHITECTURE_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
+import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -189,6 +190,13 @@ export function ArchitecturePage() {
                 </motion.div>
               </AnimatePresence>
             </div>
+            <MobileSlideControls
+              count={ARCHITECTURE_CONTENT.designPhases.length}
+              activeIndex={activePhase}
+              onSelect={setActivePhase}
+              surface="light"
+              label="Architecture phase slides"
+            />
           </div>
         </div>
       </section>

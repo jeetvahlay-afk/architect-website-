@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CONSTRUCTION_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
+import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -166,6 +167,13 @@ export function ConstructionPage() {
                 </motion.div>
               </AnimatePresence>
             </div>
+            <MobileSlideControls
+              count={CONSTRUCTION_CONTENT.stages.length}
+              activeIndex={activeStage}
+              onSelect={setActiveStage}
+              surface="light"
+              label="Construction stage slides"
+            />
           </div>
         </div>
       </section>

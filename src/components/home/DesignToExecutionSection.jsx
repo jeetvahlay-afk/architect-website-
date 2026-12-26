@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EXECUTION_HEADER, EXECUTION_STAGES } from '../../data/executionStages.js';
 import { useAutoSlide } from '../../hooks/useAutoSlide.js';
+import { MobileSlideControls } from '../ui/MobileSlideControls.jsx';
 import { smoothScrollTo } from '../../lib/smoothScroll.js';
 
 const STAGE_EASE = [0.22, 1, 0.36, 1];
@@ -163,6 +164,13 @@ export function DesignToExecutionSection() {
                 <span className="exec-plate-artifact">{activeStage.artifact}</span>
               </div>
               <p className="exec-plate-summary-mobile">{activeStage.summary}</p>
+              <MobileSlideControls
+                count={total}
+                activeIndex={activeIndex}
+                onSelect={setActiveIndex}
+                surface="dark"
+                label="Execution stage slides"
+              />
             </div>
           </div>
         </div>

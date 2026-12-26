@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INTERIOR_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
+import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -138,6 +139,13 @@ export function InteriorDesignPage() {
                 </motion.div>
               </AnimatePresence>
             </div>
+            <MobileSlideControls
+              count={INTERIOR_CONTENT.materials.length}
+              activeIndex={activeMat}
+              onSelect={setActiveMat}
+              surface="light"
+              label="Interior material slides"
+            />
           </div>
         </div>
       </section>
