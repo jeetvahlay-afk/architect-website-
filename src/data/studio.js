@@ -165,8 +165,7 @@ export const SERVICES = [
     price: 'RCC · Facade · Site QA',
     routeTo: '/construction',
     routeLabel: 'Explore Construction Division',
-    image:
-      'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/after-construction.jpg',
     desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
@@ -174,8 +173,7 @@ export const SERVICES = [
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
-    image:
-      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=900&q=85',
+    image: '/assets/home-hero-landmark.jpg',
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {

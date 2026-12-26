@@ -36,7 +36,7 @@ export const CONSTRUCTION_CONTENT = {
       summary:
         'Precision formwork for architectural fair-face concrete, seismic shear cores, and long-span structural steel roof assemblies.',
       image:
-        'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1600&h=1000&q=85',
+        'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&h=1000&q=85',
     },
     {
       num: '03',
@@ -77,11 +77,11 @@ export const CONSTRUCTION_CONTENT = {
       alt: 'Structural steel and concrete engineering execution on site',
     },
     {
-      title: 'Site coordination & hoisting',
-      tag: 'SITE ENGINEERING',
+      title: 'Timber formwork & carpentry',
+      tag: 'SITE CRAFT',
       image:
         'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&h=1000&q=85',
-      alt: 'Multi-storey RCC formwork and structural crane coordination',
+      alt: 'Site carpenter measuring structural timber beam beneath steel roof truss frame',
     },
   ],
   systems: [
@@ -105,18 +105,13 @@ export const CONSTRUCTION_CONTENT = {
   gallery: [
     {
       src: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Site Excavation & Shoring',
-      location: 'Site Execution',
+      title: 'Structural Opening & Masonry Prep',
+      location: 'Site Demolition',
     },
     {
       src: '/assets/construction-rebar-cage.jpg',
       title: 'Steel Rebar Foundation Cage',
       location: 'Structural Work',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'High-Grade RCC Structural Core',
-      location: 'Site Progress',
     },
     {
       src: '/assets/construction-slab-pour.jpg',
@@ -125,8 +120,8 @@ export const CONSTRUCTION_CONTENT = {
     },
     {
       src: 'https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Cantilevered Deck Shuttering',
-      location: 'Formwork',
+      title: 'Multi-Storey Slab Shuttering',
+      location: 'RCC Formwork',
     },
     {
       src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=900&q=85',
@@ -135,28 +130,18 @@ export const CONSTRUCTION_CONTENT = {
     },
     {
       src: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Curtain Wall Mullion Fixing',
-      location: 'Envelope Build',
+      title: 'High-Rise Tower & Safety Netting',
+      location: 'Tower Build',
     },
     {
       src: 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'MEP Conduit Coordination',
-      location: 'Services Rough-In',
+      title: 'On-Site Timber Sawing & Formwork',
+      location: 'Carpentry',
     },
     {
-      src: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Laser Plumb Alignment',
-      location: 'Site QA',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Geotechnical Survey & Datum',
+      src: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1200&h=900&q=85',
+      title: 'Technical Drawing & Fixture Review',
       location: 'Pre-Construction',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Resident Engineer Walkthrough',
-      location: 'Site Supervision',
     },
     {
       src: '/assets/before-construction.jpg',
@@ -194,8 +179,7 @@ export const ARCHITECTURE_CONTENT = {
       detail: 'Pocketed glazing, shaded verandas, and water courts dissolve the threshold between built volume and landscape.',
     },
   ],
-  philosophyImage:
-    'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1400&h=1000&q=85',
+  philosophyImage: '/assets/home-hero.jpg',
   designPhases: [
     {
       num: '01',
@@ -203,8 +187,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
       summary:
         'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
-      image:
-        'https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/justdial/jd-14.jpg',
     },
     {
       num: '02',
@@ -212,8 +195,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Adjacency matrices, circulation diagrams & Vastu grid',
       summary:
         'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
-      image:
-        'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/before-interior.jpg',
     },
     {
       num: '03',
@@ -302,8 +284,7 @@ export const ARCHITECTURE_CONTENT = {
 export const INTERIOR_CONTENT = {
   title: 'Materiality, Light & Craft.',
   lead: 'Tactile residential and hospitality interiors composed with natural stone, quarter-sawn timber, lime plaster, and layered 2700K architectural lighting.',
-  heroImage:
-    'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1920&h=1080&q=85',
+  heroImage: '/assets/hero-ceiling-night.jpg',
   heroAlt: 'Warm evening interior with linear timber ceiling slats and concealed cove lighting',
   materials: [
     {
@@ -347,15 +328,13 @@ export const INTERIOR_CONTENT = {
     {
       title: 'Spatial continuity & light',
       tag: 'INTERIOR STUDY',
-      image:
-        'https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&w=1400&h=1000&q=85',
+      image: '/assets/studio-interior.png',
       alt: 'Sculptural arched plaster doorway and dark oak dining table in natural light',
     },
     {
       title: 'Bespoke millwork & acoustics',
       tag: 'CRAFT STUDY',
-      image:
-        'https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1400&h=1000&q=85',
+      image: '/assets/hero-ceiling-day.jpg',
       alt: 'Linear timber slat ceiling and concealed lighting in contemporary living room',
     },
   ],

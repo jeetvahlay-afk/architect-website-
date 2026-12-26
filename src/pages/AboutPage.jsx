@@ -31,8 +31,7 @@ const DISCIPLINES = [
     to: '/architecture',
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image:
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&h=1000&q=85',
+    image: '/assets/architecture-residence.jpg',
   },
   {
     num: '03',

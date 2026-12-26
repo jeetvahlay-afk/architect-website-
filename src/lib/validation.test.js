@@ -87,11 +87,11 @@ test('toStudySlug and getGalleryStudyHref map division studies and linked projec
     '/projects/the-courtyard-bungalow'
   );
   assert.equal(
-    getGalleryStudyHref('construction', { title: 'Site Excavation & Shoring', location: 'Site Execution' }),
-    '/studies/construction/site-excavation-shoring'
+    getGalleryStudyHref('construction', { title: 'Structural Opening & Masonry Prep', location: 'Site Demolition' }),
+    '/studies/construction/structural-opening-masonry-prep'
   );
-  const found = findDivisionStudy('construction', 'site-excavation-shoring');
-  assert.equal(found?.item.location, 'Site Execution');
+  const found = findDivisionStudy('construction', 'structural-opening-masonry-prep');
+  assert.equal(found?.item.location, 'Site Demolition');
   assert.equal(found?.related.length, 3);
 });
 
