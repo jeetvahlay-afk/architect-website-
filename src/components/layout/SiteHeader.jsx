@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  Compass,
+  Home,
+  LayoutGrid,
+  Sofa,
+  Users,
+} from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation.js';
 import { CONTACT_CONTENT, STUDIO_INFO } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
@@ -31,6 +39,14 @@ function resolveNavHref(item) {
 
 const NAV_LINKS = HEADER_NAV_ITEMS.filter((item) => item.label !== 'Contact');
 const CONTACT_ITEM = HEADER_NAV_ITEMS.find((item) => item.label === 'Contact');
+const NAV_ICON_MAP = {
+  '/': Home,
+  '/construction': Building2,
+  '/architecture': Compass,
+  '/interior-design': Sofa,
+  '/projects': LayoutGrid,
+  '/about': Users,
+};
 
 /**
  * Adaptive architectural navigation bar with dual light/dark surface polarity,
@@ -258,7 +274,7 @@ export function SiteHeader() {
         <nav className="liquid-drawer-nav" aria-label="Mobile Navigation">
           {NAV_LINKS.map((item, idx) => {
             const active = idx === activeIndex;
-            const num = String(idx + 1).padStart(2, '0');
+            const Icon = NAV_ICON_MAP[item.to] || Compass;
             return (
               <Link
                 key={item.label}
@@ -267,7 +283,9 @@ export function SiteHeader() {
                 style={{ '--nav-i': idx }}
                 onClick={(e) => handleLinkClick(item, e)}
               >
-                <span className="liquid-mobile-num">{num}</span>
+                <span className="liquid-mobile-num" aria-hidden="true">
+                  <Icon size={18} strokeWidth={1.7} />
+                </span>
                 <span className="liquid-mobile-label">{item.label}</span>
                 <span className="liquid-mobile-active-dot" aria-hidden="true" />
               </Link>

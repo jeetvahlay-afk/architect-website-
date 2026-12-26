@@ -151,6 +151,7 @@ export function DesignToExecutionSection() {
                 </span>
                 <span className="exec-plate-artifact">{activeStage.artifact}</span>
               </div>
+              <p className="exec-plate-summary-mobile">{activeStage.summary}</p>
             </div>
           </div>
         </div>

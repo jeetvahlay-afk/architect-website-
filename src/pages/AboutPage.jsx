@@ -22,8 +22,7 @@ const DISCIPLINES = [
     to: '/construction',
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image:
-      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&h=1000&q=85',
+    image: '/assets/construction-slab-pour.jpg',
   },
   {
     num: '02',

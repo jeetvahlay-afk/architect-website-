@@ -383,7 +383,7 @@
 
 .korda a.liquid-mobile-link {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   min-height: 60px;
   padding: 14px 4px;
@@ -412,15 +412,17 @@
 }
 
 .korda .liquid-mobile-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--k-grey-2);
   flex-shrink: 0;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.25s var(--k-ease);
 }
 
+.korda a.liquid-mobile-link:hover .liquid-mobile-num,
 .korda a.liquid-mobile-link.active .liquid-mobile-num {
   color: var(--fk-blue);
 }
@@ -603,7 +605,7 @@
   }
 
   .korda a.liquid-cta {
-    height: 40px;
+    height: 44px;
     border-radius: 999px;
     padding: 0 18px;
     font-size: 12px;

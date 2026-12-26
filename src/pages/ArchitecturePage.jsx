@@ -172,6 +172,7 @@ export function ArchitecturePage() {
                   </div>
                   <div className="div-detail-body">
                     <p className="div-detail-meta">Phase {current.num} Deliverable</p>
+                    <p className="div-detail-summary-mobile">{current.summary}</p>
                     <p className="div-detail-note">{current.output}</p>
                   </div>
                 </motion.div>

@@ -147,6 +147,7 @@ export function ConstructionPage() {
                     <p className="div-detail-meta">
                       Stage {current.num} &middot; {current.deliverable}
                     </p>
+                    <p className="div-detail-summary-mobile">{current.summary}</p>
                     <p className="div-detail-note">
                       <strong>QA Hold Point:</strong> {current.qaGate}
                     </p>

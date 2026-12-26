@@ -175,7 +175,7 @@
 
 .archea-loader-subtitle {
   font-family: var(--font-ui);
-  font-size: clamp(9px, 2.1vw, 13px);
+  font-size: clamp(11px, 2.1vw, 13px);
   font-weight: var(--font-weight-medium);
   letter-spacing: clamp(0.08em, 0.6vw, 0.2em);
   line-height: 1.5;

@@ -6,7 +6,7 @@ import { ContactSection } from '../components/home/ContactSection.jsx';
  */
 export function ContactPage() {
   return (
-    <div style={{ paddingTop: '88px', background: '#ffffff' }}>
+    <div style={{ paddingTop: 'clamp(44px, 5vw, 72px)', background: '#ffffff' }}>
       <ContactSection />
     </div>
   );

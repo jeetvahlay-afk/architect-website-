@@ -126,9 +126,6 @@ export function ContactSection() {
         <div className="contact-form-card">
           <div className="contact-form-head">
             <h3>Let&apos;s talk</h3>
-            <p>
-              Share your contact details and project query — our studio principals will reply promptly.
-            </p>
           </div>
 
           <form className="contact-simple-form" onSubmit={handleSubmit} noValidate>

@@ -1358,6 +1358,10 @@
   color: #93c5fd;
 }
 
+.exec-plate-summary-mobile {
+  display: none;
+}
+
 @media (max-width: 960px) {
   .exec-section--scroll-track,
   .services--scroll-track {
@@ -1371,24 +1375,85 @@
     max-height: none;
     overflow: visible;
   }
-  .exec-head,
-  .exec-grid {
+  .exec-head {
     grid-template-columns: 1fr;
+  }
+  .exec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
   .exec-subtitle {
     justify-self: start;
   }
-  .exec-plate-col {
-    order: -1;
-    position: static;
-    margin-bottom: 12px;
+  .exec-list {
+    order: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 0;
+    padding: 2px 0 4px;
+  }
+  .exec-list::-webkit-scrollbar {
+    display: none;
   }
   .korda button.exec-item {
-    padding: 13px 14px;
+    flex: 0 0 auto;
+    width: auto;
     min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    border-radius: 999px;
+    background: transparent;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .korda button.exec-item.is-active {
+    background: var(--fk-blue-ice);
+    border-color: var(--fk-blue-ice);
+  }
+  .korda button.exec-item.is-active .exec-item-num {
+    color: var(--k-black);
+  }
+  .korda button.exec-item .exec-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    transform: none;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .korda button.exec-item.is-active .exec-item-title {
+    color: var(--k-black);
+    transform: none;
+  }
+  .exec-item-summary {
+    display: none;
+  }
+  .exec-plate-col {
+    order: 2;
+    position: static;
+    margin-bottom: 0;
+    gap: 10px;
+  }
+  .exec-stage-plate {
+    width: 100%;
+    height: clamp(210px, 42vw, 320px);
+    aspect-ratio: auto;
   }
   .exec-plate-meta {
     font-size: 12px;
+  }
+  .exec-plate-summary-mobile {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
   }
 }
 
@@ -2345,8 +2410,9 @@
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 8px;
-  padding: 12px 26px;
+  padding: 11px 26px;
   border-radius: 4px;
   background: var(--fk-blue);
   color: #ffffff;

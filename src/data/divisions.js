@@ -26,8 +26,7 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Plate-load bearing verification & anti-termite chemical barrier sign-off.',
       summary:
         'Controlled earthwork, dewatering, PCC blinding, and high-grade reinforced footings calibrated to geotechnical reports and groundwater tables.',
-      image:
-        'https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/construction-excavation.jpg',
     },
     {
       num: '02',
@@ -46,8 +45,7 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '72-hour ponding tests on terraces/wet areas and facade air-water seal audits.',
       summary:
         'Thermal-break curtain glazing, ventilated stone rain-screens, and multi-coat crystalline waterproofing protecting the structural shell.',
-      image:
-        'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/construction-envelope-masonry.jpg',
     },
     {
       num: '04',
@@ -111,7 +109,7 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Site Execution',
     },
     {
-      src: 'https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/construction-rebar-cage.jpg',
       title: 'Steel Rebar Foundation Cage',
       location: 'Structural Work',
     },
@@ -121,7 +119,7 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Site Progress',
     },
     {
-      src: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/construction-slab-pour.jpg',
       title: 'Post-Tensioned Slab Pour',
       location: 'Concrete Execution',
     },
@@ -223,8 +221,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Volumetric models, daylight simulation & shadow studies',
       summary:
         'Testing proportions, double-height volumes, and overhang depths in real-time 3D before committing to elevations.',
-      image:
-        'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/arch-phase-03-massing.jpg',
     },
     {
       num: '04',
@@ -232,8 +229,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Good-for-Construction (GFC) architectural, structural & MEP sets',
       summary:
         'Coordinating every beam drop, slab sleeve, and window sill across disciplines to prevent on-site clashes.',
-      image:
-        'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/arch-phase-04-bim.jpg',
     },
     {
       num: '05',
@@ -241,8 +237,7 @@ export const ARCHITECTURE_CONTENT = {
       output: '1:5 / 1:20 section details, stone joints & glazing schedules',
       summary:
         'Resolving drip edges, parapet copings, louver brackets, and thermal breaks so facades weather cleanly over decades.',
-      image:
-        'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/arch-phase-05-facade.jpg',
     },
   ],
   typologies: [
@@ -318,8 +313,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Open-pore matte honed, 18 mm slab',
       application: 'Feature walls, plinths, fireplace hearths & vanity monoliths',
       lighting: 'Grazed by 2700K linear wall-washers to reveal sedimentary veining.',
-      image:
-        'https://images.unsplash.com/photo-1616486701797-0f33f61038ec?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/mat-travertine.jpg',
     },
     {
       id: 'teak',
@@ -328,8 +322,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Natural oil-rubbed, acoustic felt-backed slats',
       application: 'Coffered ceilings, concealed pivot doors & bespoke cabinetry',
       lighting: 'Recessed perimeter coves soften grain transitions across ceiling planes.',
-      image:
-        'https://images.unsplash.com/photo-1616593969747-4797dc75033e?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/mat-burma-teak.jpg',
     },
     {
       id: 'plaster',
@@ -338,8 +331,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-troweled matte slaked lime',
       application: 'Arched portals, gallery corridors & double-height living volumes',
       lighting: 'Captures shifting daylight shadows without glare or synthetic sheen.',
-      image:
-        'https://images.unsplash.com/photo-1615529328331-f8917597711f?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/mat-lime-plaster.jpg',
     },
     {
       id: 'bronze',
@@ -348,8 +340,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-patinated architectural brass & powder-coated aluminium',
       application: 'Slimline curtain mullions, stair balustrades & custom hardware',
       lighting: 'Creates crisp dark shadow reveals framing exterior landscape views.',
-      image:
-        'https://images.unsplash.com/photo-1618221469555-7f3ad97540d6?auto=format&fit=crop&w=1600&h=1000&q=85',
+      image: '/assets/mat-bronze-steel.jpg',
     },
   ],
   editorialPair: [

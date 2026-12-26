@@ -119,6 +119,7 @@ export function InteriorDesignPage() {
                     <p className="div-detail-meta">
                       {current.category} &middot; {current.finish}
                     </p>
+                    <p className="div-detail-summary-mobile">{current.application}</p>
                     <p className="div-detail-note">
                       <strong>Lighting Pairing:</strong> {current.lighting}
                     </p>

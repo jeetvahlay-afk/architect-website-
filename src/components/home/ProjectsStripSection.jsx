@@ -17,6 +17,7 @@ export function ProjectsStripSection() {
   const total = featured.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const viewportRef = useRef(null);
@@ -112,6 +113,28 @@ export function ProjectsStripSection() {
       window.removeEventListener('resize', requestSync);
     };
   }, [total, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (total <= 1 || shouldReduceMotion || isPaused) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden || window.innerWidth > DESKTOP_BREAKPOINT) return;
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % total;
+        const viewportEl = viewportRef.current;
+        const cardEl = cardRefs.current[next];
+        if (viewportEl && cardEl) {
+          viewportEl.scrollTo({
+            left: Math.max(0, cardEl.offsetLeft - viewportEl.offsetLeft),
+            behavior: 'smooth',
+          });
+        }
+        return next;
+      });
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [total, shouldReduceMotion, isPaused]);
 
   if (!total) return null;
 
@@ -214,6 +237,11 @@ export function ProjectsStripSection() {
             ref={viewportRef}
             className="projects-track-viewport"
             onScroll={handleMobileViewportScroll}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            onTouchCancel={() => setIsPaused(false)}
           >
             <div ref={trackRef} className="projects-track">
               {featured.map((project, idx) => {
