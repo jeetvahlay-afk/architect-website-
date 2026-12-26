@@ -178,16 +178,24 @@ export function AdminPage() {
 
   const activeToast = storageError || toast;
 
-  const counts = useMemo(
-    () => ({
+  const counts = useMemo(() => {
+    const conProjects = projects.filter((p) => p.categories.includes('Construction')).length;
+    const arcProjects = projects.filter((p) => p.categories.includes('Architecture')).length;
+    const intProjects = projects.filter((p) => p.categories.includes('Interior Design')).length;
+    return {
       projects: projects.length,
+      conProjects,
+      arcProjects,
+      intProjects,
+      conGallery: (galleries.construction || []).length,
+      arcGallery: (galleries.architecture || []).length,
+      intGallery: (galleries['interior-design'] || []).length,
       construction: getDivisionFeed('construction').length,
       architecture: getDivisionFeed('architecture').length,
       'interior-design': getDivisionFeed('interior-design').length,
       enquiries: enquiries.length,
-    }),
-    [projects.length, enquiries.length, getDivisionFeed]
-  );
+    };
+  }, [projects, galleries, enquiries.length, getDivisionFeed]);
 
   const currentNavMeta = ALL_NAV_ITEMS.find((i) => i.id === activeNav) || ALL_NAV_ITEMS[0];
   const isProjectsTab = activeNav === 'projects';
@@ -623,7 +631,6 @@ export function AdminPage() {
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const active = item.id === activeNav;
-                  const badgeCount = counts[item.id];
                   return (
                     <button
                       key={item.id}
@@ -635,9 +642,6 @@ export function AdminPage() {
                         <Icon size={16} strokeWidth={1.8} />
                         <span>{item.label}</span>
                       </span>
-                      {typeof badgeCount === 'number' && (
-                        <span className="ap-nav-count">{badgeCount}</span>
-                      )}
                     </button>
                   );
                 })}
@@ -716,11 +720,41 @@ export function AdminPage() {
             <>
               <div className="ap-kpi-grid">
                 {[
-                  { id: 'projects', label: 'Projects', val: counts.projects, hint: 'Portfolio index', icon: FolderKanban },
-                  { id: 'construction', label: 'Construction', val: counts.construction, hint: 'Synced + gallery', icon: Hammer },
-                  { id: 'architecture', label: 'Architecture', val: counts.architecture, hint: 'Synced + gallery', icon: Building2 },
-                  { id: 'interior-design', label: 'Interior Design', val: counts['interior-design'], hint: 'Synced + gallery', icon: Sofa },
-                  { id: 'enquiries', label: 'Enquiries', val: counts.enquiries, hint: 'Client inbox', icon: Inbox },
+                  {
+                    id: 'projects',
+                    label: 'Projects',
+                    val: counts.projects,
+                    hint: `${counts.arcProjects} Arc · ${counts.intProjects} Int · ${counts.conProjects} Con`,
+                    icon: FolderKanban,
+                  },
+                  {
+                    id: 'construction',
+                    label: 'Construction',
+                    val: counts.construction,
+                    hint: `${counts.conProjects} projects · ${counts.conGallery} gallery`,
+                    icon: Hammer,
+                  },
+                  {
+                    id: 'architecture',
+                    label: 'Architecture',
+                    val: counts.architecture,
+                    hint: `${counts.arcProjects} projects · ${counts.arcGallery} gallery`,
+                    icon: Building2,
+                  },
+                  {
+                    id: 'interior-design',
+                    label: 'Interior Design',
+                    val: counts['interior-design'],
+                    hint: `${counts.intProjects} projects · ${counts.intGallery} gallery`,
+                    icon: Sofa,
+                  },
+                  {
+                    id: 'enquiries',
+                    label: 'Enquiries',
+                    val: counts.enquiries,
+                    hint: counts.enquiries === 0 ? 'Inbox clear' : `${counts.enquiries} received`,
+                    icon: Inbox,
+                  },
                 ].map((kpi) => {
                   const Icon = kpi.icon;
                   return (
@@ -764,7 +798,7 @@ export function AdminPage() {
                       <div className="ap-card-body">
                         <div className="ap-table-title">{p.name}</div>
                         <span className="ap-mono">
-                          {p.year} &middot; {p.location}
+                          {[p.year || p.code, p.location].filter(Boolean).join(' · ')}
                         </span>
                         <div className="ap-pill-row">
                           {p.categories.map((cat) => (
@@ -818,7 +852,9 @@ export function AdminPage() {
                         <div className="ap-card-body">
                           <div className="ap-table-title">{p.name}</div>
                           <span className="ap-mono">
-                            {p.year} &middot; {p.location} &middot; {p.size}
+                            {[p.year || p.code, p.location, p.size || p.subtitle]
+                              .filter(Boolean)
+                              .join(' · ')}
                           </span>
                           <div className="ap-pill-row">
                             {p.categories.map((cat) => (
