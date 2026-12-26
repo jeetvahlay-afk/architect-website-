@@ -56,6 +56,7 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/*" element={<AdminPage />} />
               <Route
                 path="*"
                 element={<PlaceholderSectionPage title="Page Not Found" eyebrow="404" />}
