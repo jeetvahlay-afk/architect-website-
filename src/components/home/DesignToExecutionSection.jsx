@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EXECUTION_HEADER, EXECUTION_STAGES } from '../../data/executionStages.js';
+import { useAutoSlide } from '../../hooks/useAutoSlide.js';
 import { smoothScrollTo } from '../../lib/smoothScroll.js';
 
 const STAGE_EASE = [0.22, 1, 0.36, 1];
@@ -15,6 +16,11 @@ export function DesignToExecutionSection() {
   const shouldReduceMotion = useReducedMotion();
   const total = EXECUTION_STAGES.length;
   const activeStage = EXECUTION_STAGES[activeIndex] || EXECUTION_STAGES[0];
+  const { tabListRef, bindControls } = useAutoSlide({
+    count: total,
+    activeIndex,
+    setActiveIndex,
+  });
 
   useEffect(() => {
     if (total <= 1 || shouldReduceMotion) return undefined;
@@ -94,8 +100,13 @@ export function DesignToExecutionSection() {
 
           <div className="exec-rule" aria-hidden="true" />
 
-          <div className="exec-grid">
-            <div className="exec-list" role="tablist" aria-label="Execution stages">
+          <div className="exec-grid" {...bindControls}>
+            <div
+              ref={tabListRef}
+              className="exec-list"
+              role="tablist"
+              aria-label="Execution stages"
+            >
               {EXECUTION_STAGES.map((stage, idx) => {
                 const isActive = idx === activeIndex;
                 return (

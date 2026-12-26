@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CONSTRUCTION_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
+import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -23,6 +24,11 @@ export function ConstructionPage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = CONSTRUCTION_CONTENT.stages[activeStage];
+  const { tabListRef, bindControls } = useAutoSlide({
+    count: CONSTRUCTION_CONTENT.stages.length,
+    activeIndex: activeStage,
+    setActiveIndex: setActiveStage,
+  });
 
   return (
     <div className="korda">
@@ -91,8 +97,13 @@ export function ConstructionPage() {
             />
           </div>
 
-          <div className="div-interactive-grid" style={{ marginTop: 24 }}>
-            <div className="div-selector-list" role="tablist" aria-label="Construction Stages">
+          <div className="div-interactive-grid" style={{ marginTop: 24 }} {...bindControls}>
+            <div
+              ref={tabListRef}
+              className="div-selector-list"
+              role="tablist"
+              aria-label="Construction Stages"
+            >
               {CONSTRUCTION_CONTENT.stages.map((stage, idx) => {
                 const active = idx === activeStage;
                 return (

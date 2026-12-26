@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARCHITECTURE_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
+import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -23,6 +24,11 @@ export function ArchitecturePage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = ARCHITECTURE_CONTENT.designPhases[activePhase];
+  const { tabListRef, bindControls } = useAutoSlide({
+    count: ARCHITECTURE_CONTENT.designPhases.length,
+    activeIndex: activePhase,
+    setActiveIndex: setActivePhase,
+  });
 
   return (
     <div className="korda">
@@ -118,8 +124,13 @@ export function ArchitecturePage() {
           </Reveal>
           <HairlineRule />
 
-          <div className="div-interactive-grid">
-            <div className="div-selector-list" role="tablist" aria-label="Design Phases">
+          <div className="div-interactive-grid" {...bindControls}>
+            <div
+              ref={tabListRef}
+              className="div-selector-list"
+              role="tablist"
+              aria-label="Design Phases"
+            >
               {ARCHITECTURE_CONTENT.designPhases.map((phase, idx) => {
                 const active = idx === activePhase;
                 return (

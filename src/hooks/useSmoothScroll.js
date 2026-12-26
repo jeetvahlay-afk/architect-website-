@@ -27,13 +27,10 @@ export function useSmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.075,
+      lerp: 0.08,
       smoothWheel: true,
-      syncTouch: true,
-      syncTouchLerp: 0.08,
-      touchInertiaExponent: 1.5,
+      syncTouch: false,
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.35,
       anchors: false,
     });
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INTERIOR_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
+import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
 import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
@@ -23,6 +24,11 @@ export function InteriorDesignPage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = INTERIOR_CONTENT.materials[activeMat];
+  const { tabListRef, bindControls } = useAutoSlide({
+    count: INTERIOR_CONTENT.materials.length,
+    activeIndex: activeMat,
+    setActiveIndex: setActiveMat,
+  });
 
   return (
     <div className="korda">
@@ -63,8 +69,13 @@ export function InteriorDesignPage() {
           </Reveal>
           <HairlineRule />
 
-          <div className="div-interactive-grid">
-            <div className="div-selector-list" role="tablist" aria-label="Interior Materials">
+          <div className="div-interactive-grid" {...bindControls}>
+            <div
+              ref={tabListRef}
+              className="div-selector-list"
+              role="tablist"
+              aria-label="Interior Materials"
+            >
               {INTERIOR_CONTENT.materials.map((mat, idx) => {
                 const active = idx === activeMat;
                 return (

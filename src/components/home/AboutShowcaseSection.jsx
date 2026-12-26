@@ -10,7 +10,7 @@ function MarqueeColumn({ images, direction }) {
     <div className={`about-col ${direction}`}>
       <div className="about-track">
         {repeated.map((src, idx) => (
-          <img key={`${direction}-${idx}`} src={src} alt="" loading="lazy" />
+          <img key={`${direction}-${idx}`} src={src} alt="" loading="lazy" decoding="async" />
         ))}
       </div>
     </div>
