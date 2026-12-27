@@ -82,11 +82,21 @@
     transform 0.55s var(--k-ease);
 }
 
-.discipline-card:hover p,
-.discipline-card:focus-visible p {
-  max-height: 140px;
-  min-height: 84px;
-  margin-top: 20px;
+@media (min-width: 960px) and (hover: hover) {
+  .discipline-card:hover p,
+  .discipline-card:focus-visible p {
+    max-height: 160px;
+    min-height: 64px;
+    margin-top: 16px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.discipline-card.is-expanded p {
+  max-height: 160px;
+  min-height: 64px;
+  margin-top: 16px;
   opacity: 1;
   transform: translateY(0);
 }
@@ -1861,56 +1871,23 @@
 .partners-marquee {
   position: relative;
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.22) 6%,
-    rgba(0, 0, 0, 0.72) 13%,
-    #000 18%,
-    #000 82%,
-    rgba(0, 0, 0, 0.72) 87%,
-    rgba(0, 0, 0, 0.22) 94%,
+    #000 4%,
+    #000 96%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.22) 6%,
-    rgba(0, 0, 0, 0.72) 13%,
-    #000 18%,
-    #000 82%,
-    rgba(0, 0, 0, 0.72) 87%,
-    rgba(0, 0, 0, 0.22) 94%,
+    #000 4%,
+    #000 96%,
     transparent 100%
   );
-}
-
-.partners-marquee::before,
-.partners-marquee::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(72px, 14vw, 200px);
-  z-index: 3;
-  pointer-events: none;
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-}
-
-.partners-marquee::before {
-  left: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.88) 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
-}
-
-.partners-marquee::after {
-  right: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.88) 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
 }
 
 .partners-track {
@@ -2048,6 +2025,11 @@
   }
   .partners-note {
     justify-self: start;
+  }
+  .partners-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0 var(--k-pad);
   }
 }
 
@@ -2510,79 +2492,77 @@
   }
 }
 
-.discipline-carousel-dots {
-  display: none;
-}
-
 @media (max-width: 959px) {
-  .discipline-cards-section {
-    padding: 32px 0;
-  }
   .discipline-cards-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    grid-template-columns: 1fr;
     gap: 14px;
-    padding: 0 var(--k-pad) 4px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .discipline-cards-grid::-webkit-scrollbar {
-    display: none;
   }
   .korda .discipline-card,
   .korda .discipline-card:last-child:nth-child(odd) {
-    flex: 0 0 48%;
-    min-width: 0;
-    scroll-snap-align: center;
-    height: clamp(260px, 38vw, 310px);
     grid-column: auto;
+    height: clamp(240px, 34vw, 300px);
   }
-  .discipline-carousel-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 14px;
+  .discipline-card:hover p,
+  .discipline-card:hover h2 {
+    max-height: 0;
+    min-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transform: translateY(16px);
   }
-  .korda button.discipline-carousel-dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: rgba(3, 6, 56, 0.2);
-    cursor: pointer;
-    transition: width 0.25s var(--k-ease), background-color 0.25s ease;
+  .discipline-card h2 {
+    font-size: clamp(22px, 5.8vw, 28px);
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(12px);
+    transition: max-height 0.4s var(--k-ease), opacity 0.35s var(--k-ease), transform 0.4s var(--k-ease);
   }
-  .korda button.discipline-carousel-dot.is-active {
-    width: 22px;
-    background: var(--fk-blue);
+  .discipline-card.is-expanded h2 {
+    max-height: 60px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .discipline-card.is-expanded p {
+    max-height: 160px;
+    min-height: 52px;
+    margin-top: 10px;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (max-width: 809px) {
   .discipline-cards-section {
-    padding: 28px 0;
+    padding: 36px var(--k-pad);
+  }
+  .discipline-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .korda .discipline-card,
   .korda .discipline-card:last-child:nth-child(odd) {
-    flex: 0 0 82%;
-    height: clamp(240px, 60vw, 290px);
+    grid-column: auto;
+    height: clamp(250px, 60vw, 310px);
   }
   .discipline-card h2 {
-    font-size: var(--section-title-size);
+    font-size: clamp(22px, 5.8vw, 28px);
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(12px);
+    transition: max-height 0.4s var(--k-ease), opacity 0.35s var(--k-ease), transform 0.4s var(--k-ease);
   }
-  .discipline-card p {
-    max-height: none;
-    min-height: 0;
-    margin-top: 12px;
+  .discipline-card.is-expanded h2,
+  .discipline-card:focus-visible h2 {
+    max-height: 60px;
     opacity: 1;
-    transform: none;
-    font-size: 14px;
+    transform: translateY(0);
   }
   .discipline-card-content {
-    inset: auto 20px 22px;
+    inset: auto 22px 22px;
   }
   .projects {
     min-height: 0;
@@ -2833,12 +2813,24 @@
 }
 
 @media (hover: none), (pointer: coarse) {
-  .discipline-card p {
-    max-height: none;
+  .discipline-card:hover p {
+    max-height: 0;
     min-height: 0;
-    margin-top: 16px;
+    margin-top: 0;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .discipline-card.is-expanded h2 {
+    max-height: 60px;
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
+  }
+  .discipline-card.is-expanded p {
+    max-height: 160px;
+    min-height: 52px;
+    margin-top: 10px;
+    opacity: 1;
+    transform: translateY(0);
   }
   .korda button.projects-thumb-btn {
     opacity: 1;
@@ -2856,5 +2848,228 @@
     max-height: none;
     margin-top: 20px;
     opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Reference-Inspired Mobile & Tablet Section Adaptations (<= 960px)
+   Desktop (> 960px) remains untouched; mobile helpers stay hidden above 960px.
+   ========================================================================== */
+
+.services-mobile-tabs,
+.services-mobile-card,
+.projects-mobile-thumbs,
+.exec-item-chevron,
+.exec-item-mobile-media,
+.contact-quick-chips {
+  display: none;
+}
+
+.exec-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+}
+
+.exec-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  /* 1. Built Works: hide desktop arrows & progress bar on mobile, keep 5-thumb strip */
+  .projects-spotlight-nav,
+  .projects-progress-track {
+    display: none;
+  }
+
+  /* 2. Services: horizontal scrollable discipline tab strip + summary card */
+  .service-list {
+    display: none;
+  }
+  .services-mobile-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--k-line-light);
+    margin-top: 18px;
+  }
+  .services-mobile-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .korda button.services-mobile-tab {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--k-grey);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .korda button.services-mobile-tab.is-active {
+    color: var(--fk-blue);
+    font-weight: 600;
+    background: rgba(0, 3, 146, 0.06);
+    border-bottom-color: var(--fk-blue);
+  }
+  .services-mobile-card {
+    display: block;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--k-card-light);
+    border: 1px solid var(--k-line-light);
+  }
+  .services-mobile-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--k-black);
+    margin: 0 0 12px;
+  }
+  .services-mobile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .services-mobile-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--k-grey);
+    text-transform: uppercase;
+  }
+
+  /* 3. Built Works: interactive thumbnail switcher below card */
+  .projects-mobile-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    width: 100%;
+  }
+  .korda button.projects-mobile-thumb {
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 0.52;
+    cursor: pointer;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .korda button.projects-mobile-thumb.is-active {
+    border-color: #ffffff;
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .projects-mobile-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 4. Design to Execution: vertical inline accordion with 16:9 stage photo */
+  .exec-grid {
+    display: block;
+  }
+  .exec-plate-col {
+    display: none;
+  }
+  .exec-list {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .korda button.exec-item {
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent !important;
+    text-align: left;
+  }
+  .korda button.exec-item:last-child {
+    border-bottom: 0;
+  }
+  .exec-item-row {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .exec-item-chevron {
+    display: inline-block;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.6);
+    transition: transform 0.22s ease, color 0.2s ease;
+  }
+  .exec-item-chevron.is-open {
+    transform: rotate(180deg);
+    color: #ffffff;
+  }
+  .exec-item-mobile-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .exec-item-mobile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 5. Contact: quick-tap chips + elevated form card */
+  .contact-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .korda a.contact-quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--k-white);
+    border: 1px solid var(--k-line-light);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k-black);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .korda a.contact-quick-chip:hover {
+    border-color: var(--fk-blue);
+  }
+  .contact-form-card {
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(3, 6, 56, 0.06);
   }
 }

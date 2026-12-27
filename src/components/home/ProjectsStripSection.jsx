@@ -292,6 +292,24 @@ export function ProjectsStripSection() {
               })}
             </div>
           </div>
+
+          <div className="projects-mobile-thumbs" aria-label="Select project">
+            {featured.map((project, idx) => {
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={`thumb-${project.slug}`}
+                  type="button"
+                  className={`projects-mobile-thumb ${isActive ? 'is-active' : ''}`}
+                  onClick={() => scrollToProject(idx)}
+                  aria-label={`Preview ${project.name}`}
+                  aria-pressed={isActive}
+                >
+                  <img src={project.image} alt={project.shortName || project.name} loading="lazy" />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

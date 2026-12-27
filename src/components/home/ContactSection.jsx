@@ -64,6 +64,34 @@ export function ContactSection() {
             Reach out directly for residential, interior, or turnkey civil commissions, or send a quick brief using the form.
           </p>
 
+          <div className="contact-quick-chips" aria-label="Quick contact actions">
+            <a
+              href={`tel:${CONTACT_CONTENT.studioTel.replace(/\s+/g, '')}`}
+              className="contact-quick-chip"
+            >
+              <Phone size={13} aria-hidden="true" />
+              <span>Call</span>
+            </a>
+            {CONTACT_CONTENT.email && (
+              <a
+                href={`mailto:${CONTACT_CONTENT.email}`}
+                className="contact-quick-chip"
+              >
+                <Mail size={13} aria-hidden="true" />
+                <span>Email</span>
+              </a>
+            )}
+            <a
+              href={CONTACT_CONTENT.mapHref}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-quick-chip"
+            >
+              <MapPin size={13} aria-hidden="true" />
+              <span>Studio Location</span>
+            </a>
+          </div>
+
           <div className="contact-details-stack">
             {CONTACT_CONTENT.email && (
               <div className="contact-detail-block">

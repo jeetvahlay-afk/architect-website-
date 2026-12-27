@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { EXECUTION_HEADER, EXECUTION_STAGES } from '../../data/executionStages.js';
 import { useAutoSlide } from '../../hooks/useAutoSlide.js';
 import { MobileSlideControls } from '../ui/MobileSlideControls.jsx';
@@ -120,19 +121,36 @@ export function DesignToExecutionSection() {
                     onClick={() => handleSelectStage(idx)}
                     className={`exec-item ${isActive ? 'is-active' : ''}`}
                   >
-                    <span className="exec-item-num">{stage.index}</span>
-                    <div className="exec-item-body">
-                      <h3 className="exec-item-title">{stage.title}</h3>
-                      {isActive && (
-                        <motion.p
-                          initial={{ opacity: 0, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.25, ease: STAGE_EASE }}
-                          className="exec-item-summary"
-                        >
-                          {stage.summary}
-                        </motion.p>
-                      )}
+                    <div className="exec-item-row">
+                      <span className="exec-item-num">{stage.index}</span>
+                      <div className="exec-item-body">
+                        <div className="exec-item-head">
+                          <h3 className="exec-item-title">{stage.title}</h3>
+                          <ChevronDown
+                            size={16}
+                            strokeWidth={2}
+                            className={`exec-item-chevron ${isActive ? 'is-open' : ''}`}
+                            aria-hidden="true"
+                          />
+                        </div>
+                        {isActive && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.25, ease: STAGE_EASE }}
+                          >
+                            <p className="exec-item-summary">{stage.summary}</p>
+                            <div className="exec-item-mobile-media">
+                              <img
+                                src={stage.image}
+                                alt={stage.imageAlt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </motion.div>
+                        )}
+                      </div>
                     </div>
                   </button>
                 );
