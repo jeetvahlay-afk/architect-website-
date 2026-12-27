@@ -22,7 +22,7 @@ const DISCIPLINES = [
     to: '/construction',
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image: '/assets/construction-slab-pour.jpg',
+    image: '/assets/construction-slab-pour.webp',
   },
   {
     num: '02',
@@ -31,7 +31,7 @@ const DISCIPLINES = [
     to: '/architecture',
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image: '/assets/architecture-residence.jpg',
+    image: '/assets/architecture-residence.webp',
   },
   {
     num: '03',

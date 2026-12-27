@@ -465,18 +465,22 @@
 
 @media (max-width: 809px) {
   .ceiling-track {
-    height: 145dvh;
+    height: 100dvh;
+    min-height: 580px;
+    max-height: 860px;
   }
   .ceiling-track.is-page {
-    height: 125dvh;
+    height: 100dvh;
+    min-height: 560px;
+    max-height: 820px;
   }
   .ceiling-bottom-vignette {
-    height: 70%;
+    height: 74%;
     background: linear-gradient(
       to top,
-      rgba(4, 10, 32, 0.92) 0%,
-      rgba(4, 10, 32, 0.68) 48%,
-      rgba(4, 10, 32, 0.22) 78%,
+      rgba(5, 13, 56, 0.94) 0%,
+      rgba(5, 13, 56, 0.68) 46%,
+      rgba(5, 13, 56, 0.2) 78%,
       transparent 100%
     );
   }
@@ -484,7 +488,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    bottom: 16px;
+    bottom: max(20px, env(safe-area-inset-bottom));
   }
   .ceiling-hero-cta-cluster {
     max-width: 100%;

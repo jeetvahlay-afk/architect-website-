@@ -43,10 +43,10 @@ export const STUDIO_INFO = {
 };
 
 export const HERO_CONTENT = {
-  dayImage: '/assets/jp-hero-landmark.jpg',
-  nightImage: '/assets/jp-hero-landmark.jpg',
-  facadeImage: '/assets/jp-hero-landmark.jpg',
-  bandImage: '/assets/hero-ceiling-band.jpg',
+  dayImage: '/assets/jp-hero-landmark.webp',
+  nightImage: '/assets/jp-hero-landmark.webp',
+  facadeImage: '/assets/jp-hero-landmark.webp',
+  bandImage: '/assets/hero-ceiling-band.webp',
   eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION.',
@@ -165,7 +165,7 @@ export const SERVICES = [
     price: 'RCC · Facade · Site QA',
     routeTo: '/construction',
     routeLabel: 'Explore Construction Division',
-    image: '/assets/after-construction.jpg',
+    image: '/assets/after-construction.webp',
     desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
@@ -173,7 +173,7 @@ export const SERVICES = [
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
-    image: '/assets/home-hero-landmark.jpg',
+    image: '/assets/home-hero-landmark.webp',
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {

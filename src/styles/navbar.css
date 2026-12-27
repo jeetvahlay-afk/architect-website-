@@ -349,11 +349,12 @@
   height: 100dvh;
   box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
-  padding: 88px 24px 28px;
+  gap: 20px;
+  padding: 84px 24px max(32px, env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.985);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -651,7 +652,13 @@
 
 @media (max-width: 639px) {
   .korda a.liquid-cta {
-    display: none;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+
+  .korda .liquid-actions {
+    gap: 8px;
   }
 }
 
@@ -662,11 +669,17 @@
 
   .korda .liquid-logo-mark {
     height: 34px;
-    max-width: 142px;
+    max-width: 132px;
+  }
+
+  .korda a.liquid-cta {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 10.5px;
   }
 
   .korda .liquid-mobile-menu {
-    padding: 82px 18px 24px;
+    padding: 78px 18px max(28px, env(safe-area-inset-bottom));
   }
 
   .korda .liquid-mobile-btn-label {

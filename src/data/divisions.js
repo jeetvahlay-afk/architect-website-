@@ -26,7 +26,7 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: 'Plate-load bearing verification & anti-termite chemical barrier sign-off.',
       summary:
         'Controlled earthwork, dewatering, PCC blinding, and high-grade reinforced footings calibrated to geotechnical reports and groundwater tables.',
-      image: '/assets/construction-excavation.jpg',
+      image: '/assets/construction-excavation.webp',
     },
     {
       num: '02',
@@ -45,7 +45,7 @@ export const CONSTRUCTION_CONTENT = {
       qaGate: '72-hour ponding tests on terraces/wet areas and facade air-water seal audits.',
       summary:
         'Thermal-break curtain glazing, ventilated stone rain-screens, and multi-coat crystalline waterproofing protecting the structural shell.',
-      image: '/assets/construction-envelope-masonry.jpg',
+      image: '/assets/construction-envelope-masonry.webp',
     },
     {
       num: '04',
@@ -109,12 +109,12 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Site Demolition',
     },
     {
-      src: '/assets/construction-rebar-cage.jpg',
+      src: '/assets/construction-rebar-cage.webp',
       title: 'Steel Rebar Foundation Cage',
       location: 'Structural Work',
     },
     {
-      src: '/assets/construction-slab-pour.jpg',
+      src: '/assets/construction-slab-pour.webp',
       title: 'Post-Tensioned Slab Pour',
       location: 'Concrete Execution',
     },
@@ -144,7 +144,7 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Pre-Construction',
     },
     {
-      src: '/assets/before-construction.jpg',
+      src: '/assets/before-construction.webp',
       title: 'Exposed Concrete & Timber Formwork',
       location: 'Structural Shell',
     },
@@ -179,7 +179,7 @@ export const ARCHITECTURE_CONTENT = {
       detail: 'Pocketed glazing, shaded verandas, and water courts dissolve the threshold between built volume and landscape.',
     },
   ],
-  philosophyImage: '/assets/home-hero.jpg',
+  philosophyImage: '/assets/home-hero.webp',
   designPhases: [
     {
       num: '01',
@@ -187,7 +187,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
       summary:
         'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
-      image: '/assets/justdial/jd-14.jpg',
+      image: '/assets/justdial/jd-14.webp',
     },
     {
       num: '02',
@@ -195,7 +195,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Adjacency matrices, circulation diagrams & Vastu grid',
       summary:
         'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
-      image: '/assets/before-interior.jpg',
+      image: '/assets/before-interior.webp',
     },
     {
       num: '03',
@@ -203,7 +203,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Volumetric models, daylight simulation & shadow studies',
       summary:
         'Testing proportions, double-height volumes, and overhang depths in real-time 3D before committing to elevations.',
-      image: '/assets/arch-phase-03-massing.jpg',
+      image: '/assets/arch-phase-03-massing.webp',
     },
     {
       num: '04',
@@ -211,7 +211,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Good-for-Construction (GFC) architectural, structural & MEP sets',
       summary:
         'Coordinating every beam drop, slab sleeve, and window sill across disciplines to prevent on-site clashes.',
-      image: '/assets/arch-phase-04-bim.jpg',
+      image: '/assets/arch-phase-04-bim.webp',
     },
     {
       num: '05',
@@ -219,7 +219,7 @@ export const ARCHITECTURE_CONTENT = {
       output: '1:5 / 1:20 section details, stone joints & glazing schedules',
       summary:
         'Resolving drip edges, parapet copings, louver brackets, and thermal breaks so facades weather cleanly over decades.',
-      image: '/assets/arch-phase-05-facade.jpg',
+      image: '/assets/arch-phase-05-facade.webp',
     },
   ],
   typologies: [
@@ -242,40 +242,40 @@ export const ARCHITECTURE_CONTENT = {
   ],
   gallery: [
     {
-      src: '/assets/justdial/jd-04.jpg',
+      src: '/assets/justdial/jd-04.webp',
       title: 'Keshav Vandan Row Houses',
       location: 'Anand, Gujarat',
       desc: 'Twin two-story row-house elevation located between Ganesh Chowkdi and Vaghasi in Anand, pairing covered carports and brown-framed balconies.',
     },
     {
-      src: '/assets/justdial/jd-08.jpg',
+      src: '/assets/justdial/jd-08.webp',
       title: 'Narrow-Plot Angled Glazing House',
       location: 'Anand, Gujarat',
       desc: 'Compact urban elevation defined by tall vertical curtain glazing, angled concrete framing, and warm timber entry cladding.',
     },
     {
-      src: '/assets/justdial/jd-09.jpg',
+      src: '/assets/justdial/jd-09.webp',
       title: 'Brick & Stone Garden Bungalow',
       location: 'Anand, Gujarat',
       desc: 'Two-story residential elevation combining exposed brick upper masonry, stone tile cladding, hanging balcony planters, and a steel gate.',
     },
     {
-      src: '/assets/justdial/jd-10.jpg',
+      src: '/assets/justdial/jd-10.webp',
       title: 'Cantilevered Corner Bungalow',
       location: 'Anand, Gujarat',
       desc: 'Multi-level white-and-grey residence featuring corner glass bays, brick wall accents, and cantilevered porch slabs.',
     },
     {
-      src: '/assets/justdial/jd-11.jpg',
+      src: '/assets/justdial/jd-11.webp',
       title: 'Timber-Soffit Balcony Residence',
       location: 'Anand, Gujarat',
       desc: 'Modern white residential facade highlighted by warm wood-soffit roof overhangs, glass balcony rails, and a stone-clad entrance pier.',
     },
     {
-      src: '/assets/justdial/jd-17.jpg',
+      src: '/assets/justdial/jd-17.webp',
       title: 'Ganesh Square Commercial',
       location: 'Anand, Gujarat',
-      gallery: ['/assets/justdial/jd-22.jpg'],
+      gallery: ['/assets/justdial/jd-22.webp'],
       desc: 'Three-story commercial building featuring decorative terracotta jali panels, glass-railed balconies, and rooftop architectural fins.',
     },
   ],
@@ -284,7 +284,7 @@ export const ARCHITECTURE_CONTENT = {
 export const INTERIOR_CONTENT = {
   title: 'Materiality, Light & Craft.',
   lead: 'Tactile residential and hospitality interiors composed with natural stone, quarter-sawn timber, lime plaster, and layered 2700K architectural lighting.',
-  heroImage: '/assets/hero-ceiling-night.jpg',
+  heroImage: '/assets/hero-ceiling-night.webp',
   heroAlt: 'Warm evening interior with linear timber ceiling slats and concealed cove lighting',
   materials: [
     {
@@ -294,7 +294,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Open-pore matte honed, 18 mm slab',
       application: 'Feature walls, plinths, fireplace hearths & vanity monoliths',
       lighting: 'Grazed by 2700K linear wall-washers to reveal sedimentary veining.',
-      image: '/assets/mat-travertine.jpg',
+      image: '/assets/mat-travertine.webp',
     },
     {
       id: 'teak',
@@ -303,7 +303,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Natural oil-rubbed, acoustic felt-backed slats',
       application: 'Coffered ceilings, concealed pivot doors & bespoke cabinetry',
       lighting: 'Recessed perimeter coves soften grain transitions across ceiling planes.',
-      image: '/assets/mat-burma-teak.jpg',
+      image: '/assets/mat-burma-teak.webp',
     },
     {
       id: 'plaster',
@@ -312,7 +312,7 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-troweled matte slaked lime',
       application: 'Arched portals, gallery corridors & double-height living volumes',
       lighting: 'Captures shifting daylight shadows without glare or synthetic sheen.',
-      image: '/assets/mat-lime-plaster.jpg',
+      image: '/assets/mat-lime-plaster.webp',
     },
     {
       id: 'bronze',
@@ -321,20 +321,20 @@ export const INTERIOR_CONTENT = {
       finish: 'Hand-patinated architectural brass & powder-coated aluminium',
       application: 'Slimline curtain mullions, stair balustrades & custom hardware',
       lighting: 'Creates crisp dark shadow reveals framing exterior landscape views.',
-      image: '/assets/mat-bronze-steel.jpg',
+      image: '/assets/mat-bronze-steel.webp',
     },
   ],
   editorialPair: [
     {
       title: 'Spatial continuity & light',
       tag: 'INTERIOR STUDY',
-      image: '/assets/studio-interior.png',
+      image: '/assets/studio-interior.webp',
       alt: 'Sculptural arched plaster doorway and dark oak dining table in natural light',
     },
     {
       title: 'Bespoke millwork & acoustics',
       tag: 'CRAFT STUDY',
-      image: '/assets/hero-ceiling-day.jpg',
+      image: '/assets/hero-ceiling-day.webp',
       alt: 'Linear timber slat ceiling and concealed lighting in contemporary living room',
     },
   ],
@@ -358,23 +358,23 @@ export const INTERIOR_CONTENT = {
   ],
   gallery: [
     {
-      src: '/assets/justdial/jd-06.jpg',
+      src: '/assets/justdial/jd-06.webp',
       title: 'Warm Cove-Lit Dining Room',
       location: 'Anand, Gujarat',
       desc: 'Executed residential dining area featuring upholstered dining chairs, textured wallpaper, cove-lit timber ceiling, and dark wood display shelving.',
     },
     {
-      src: '/assets/justdial/jd-28.jpg',
+      src: '/assets/justdial/jd-28.webp',
       title: 'Lavender Chevron Suite',
       location: 'Anand, Gujarat',
-      gallery: ['/assets/justdial/jd-45.jpg'],
+      gallery: ['/assets/justdial/jd-45.webp'],
       desc: 'Master bedroom with chevron timber flooring, tall upholstered headboard, vertical metallic wall trims, and a corner window lounge.',
     },
     {
-      src: '/assets/justdial/jd-39.jpg',
+      src: '/assets/justdial/jd-39.webp',
       title: 'Teak-Trim & Study Bedroom',
       location: 'Anand, Gujarat',
-      gallery: ['/assets/justdial/jd-40.jpg'],
+      gallery: ['/assets/justdial/jd-40.webp'],
       desc: 'Bedroom interior combining a teak-trimmed coffered ceiling, ring LED chandelier, fluted timber bedside paneling, and a corner study desk.',
     },
   ],

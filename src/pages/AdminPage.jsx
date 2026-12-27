@@ -416,7 +416,7 @@ export function AdminPage() {
       location: projectForm.location.trim().toUpperCase(),
       year: projectForm.year.trim() || '2025',
       size: projectForm.size.trim() || 'Studio Spec',
-      image: projectForm.image.trim() || '/assets/justdial/jd-01.jpg',
+      image: projectForm.image.trim() || '/assets/justdial/jd-01.webp',
       gallery: Array.isArray(projectForm.gallery) ? projectForm.gallery : [],
       desc:
         projectForm.desc.trim() ||
@@ -448,7 +448,7 @@ export function AdminPage() {
     const payload = {
       title: studyForm.title.trim(),
       location: studyForm.location.trim(),
-      src: studyForm.src.trim() || '/assets/justdial/jd-10.jpg',
+      src: studyForm.src.trim() || '/assets/justdial/jd-10.webp',
       gallery: Array.isArray(studyForm.gallery) ? studyForm.gallery : [],
       desc: studyForm.desc.trim(),
     };
@@ -521,7 +521,7 @@ export function AdminPage() {
       <div className="ap-auth-shell" aria-label="Admin Panel Login">
         <div className="ap-auth-visual">
           <img
-            src="/assets/justdial/jd-12.jpg"
+            src="/assets/justdial/jd-12.webp"
             alt="JP build_tech residential architecture"
             className="ap-auth-visual-img"
             decoding="async"
@@ -564,10 +564,13 @@ export function AdminPage() {
                 <span>Studio PIN</span>
                 <div className="ap-pass-wrap">
                   <input
+                    id="admin-pin"
+                    name="pin"
                     type={showPass ? 'text' : 'password'}
                     value={passcodeInput}
                     onChange={(e) => setPasscodeInput(e.target.value)}
                     placeholder="Enter studio PIN"
+                    autoComplete="current-password"
                     autoFocus
                     required
                   />
@@ -1351,7 +1354,7 @@ export function AdminPage() {
                           onChange={(e) =>
                             setProjectForm((prev) => ({ ...prev, image: e.target.value }))
                           }
-                          placeholder="/assets/justdial/jd-01.jpg"
+                          placeholder="/assets/justdial/jd-01.webp"
                         />
                         <label className="ap-upload-btn">
                           <Upload size={13} aria-hidden="true" />
@@ -1518,7 +1521,7 @@ export function AdminPage() {
                           onChange={(e) =>
                             setStudyForm((prev) => ({ ...prev, src: e.target.value }))
                           }
-                          placeholder="/assets/justdial/jd-10.jpg"
+                          placeholder="/assets/justdial/jd-10.webp"
                         />
                         <label className="ap-upload-btn">
                           <Upload size={13} aria-hidden="true" />

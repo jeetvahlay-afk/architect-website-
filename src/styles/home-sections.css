@@ -2510,30 +2510,65 @@
   }
 }
 
+.discipline-carousel-dots {
+  display: none;
+}
+
 @media (max-width: 959px) {
+  .discipline-cards-section {
+    padding: 32px 0;
+  }
   .discipline-cards-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     gap: 14px;
+    padding: 0 var(--k-pad) 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .discipline-cards-grid::-webkit-scrollbar {
+    display: none;
   }
   .korda .discipline-card,
   .korda .discipline-card:last-child:nth-child(odd) {
+    flex: 0 0 48%;
+    min-width: 0;
+    scroll-snap-align: center;
+    height: clamp(260px, 38vw, 310px);
     grid-column: auto;
-    height: clamp(240px, 34vw, 300px);
+  }
+  .discipline-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .korda button.discipline-carousel-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(3, 6, 56, 0.2);
+    cursor: pointer;
+    transition: width 0.25s var(--k-ease), background-color 0.25s ease;
+  }
+  .korda button.discipline-carousel-dot.is-active {
+    width: 22px;
+    background: var(--fk-blue);
   }
 }
 
 @media (max-width: 809px) {
   .discipline-cards-section {
-    padding: 36px var(--k-pad);
-  }
-  .discipline-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    padding: 28px 0;
   }
   .korda .discipline-card,
   .korda .discipline-card:last-child:nth-child(odd) {
-    grid-column: auto;
-    height: clamp(230px, 58vw, 290px);
+    flex: 0 0 82%;
+    height: clamp(240px, 60vw, 290px);
   }
   .discipline-card h2 {
     font-size: var(--section-title-size);
@@ -2541,13 +2576,13 @@
   .discipline-card p {
     max-height: none;
     min-height: 0;
-    margin-top: 16px;
+    margin-top: 12px;
     opacity: 1;
     transform: none;
-    font-size: var(--body-text-size);
+    font-size: 14px;
   }
   .discipline-card-content {
-    inset: auto 24px 28px;
+    inset: auto 20px 22px;
   }
   .projects {
     min-height: 0;

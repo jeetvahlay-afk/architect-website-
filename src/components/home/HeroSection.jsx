@@ -630,7 +630,7 @@ export function HeroSection({
                 </svg>
               </button>
             </div>
-            <h1 className="ceiling-title">{bandTitle}</h1>
+            <h2 className="ceiling-title">{bandTitle}</h2>
           </div>
         </div>
 
