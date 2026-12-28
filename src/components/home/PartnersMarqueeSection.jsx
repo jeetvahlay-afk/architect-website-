@@ -22,16 +22,20 @@ export function PartnersMarqueeSection() {
 
       <div className="partners-marquee">
         <div className="partners-track">
-          {trackItems.map((partner, idx) => (
-            <div
-              key={`${partner.id}-${idx}`}
-              className="partner-tile"
-              aria-hidden={idx >= PARTNER_LOGOS.length ? 'true' : undefined}
-              title={partner.name}
-            >
-              <PartnerMark partner={partner} />
-            </div>
-          ))}
+          {trackItems.map((partner, idx) => {
+            const isDuplicate = idx >= PARTNER_LOGOS.length;
+            return (
+              <div
+                key={`${partner.id}-${idx}`}
+                className={`partner-tile${isDuplicate ? ' is-duplicate' : ''}`}
+                aria-hidden={isDuplicate ? 'true' : undefined}
+                aria-label={isDuplicate ? undefined : `${partner.name} — ${partner.category}`}
+                title={partner.name}
+              >
+                <PartnerMark partner={partner} />
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

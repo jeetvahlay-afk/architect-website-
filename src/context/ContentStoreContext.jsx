@@ -8,7 +8,7 @@ import {
   toStudySlug,
 } from '../data/divisions.js';
 
-const STORAGE_KEY = 'jp_buildtech_cms_v3';
+const STORAGE_KEY = 'jp_buildtech_cms_v4';
 const LEGACY_STORAGE_KEY = 'fk_architects_cms_v2';
 const ENQUIRIES_KEY = 'jp_buildtech_enquiries_v1';
 const LEGACY_ENQUIRIES_KEY = 'fk_architects_enquiries_v1';

@@ -133,21 +133,6 @@ export const CONSTRUCTION_CONTENT = {
       title: 'High-Rise Tower & Safety Netting',
       location: 'Tower Build',
     },
-    {
-      src: 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'On-Site Timber Sawing & Formwork',
-      location: 'Carpentry',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1200&h=900&q=85',
-      title: 'Technical Drawing & Fixture Review',
-      location: 'Pre-Construction',
-    },
-    {
-      src: '/assets/before-construction.webp',
-      title: 'Exposed Concrete & Timber Formwork',
-      location: 'Structural Shell',
-    },
   ],
 };
 

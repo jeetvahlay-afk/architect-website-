@@ -38,9 +38,12 @@ export function PartnerMark({ partner }) {
   return (
     <div className="partner-tile-content">
       <div className="partner-tile-icon" aria-hidden="true">
-        <Icon size={20} strokeWidth={1.75} />
+        <Icon size={34} strokeWidth={1.5} />
       </div>
       <div className="partner-tile-text">
+        {partner.code && (
+          <span className="partner-tile-code">{partner.code}</span>
+        )}
         <span className="partner-tile-name">{partner.name}</span>
         {partner.category && (
           <span className="partner-tile-category">{partner.category}</span>

@@ -683,8 +683,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 280px;
-  max-height: min(620px, calc(100dvh - 220px));
+  min-height: 440px;
+  max-height: min(680px, calc(100dvh - 180px));
   overflow: hidden;
   border-radius: 4px;
   border: 1px solid var(--k-line-light);
@@ -1904,16 +1904,16 @@
 }
 
 .partner-tile {
-  flex: 0 0 248px;
-  height: 92px;
+  flex: 0 0 132px;
+  height: 110px;
   background: var(--k-card-light);
   border: 1px solid var(--k-line-light);
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 16px 20px;
-  color: var(--k-black);
+  justify-content: center;
+  padding: 0;
+  color: var(--fk-blue);
   transition:
     border-color 0.3s var(--k-ease),
     color 0.3s var(--k-ease),
@@ -1924,45 +1924,47 @@
 
 .partner-tile:hover {
   border-color: var(--fk-blue);
-  color: var(--fk-blue);
-  background: #ffffff;
+  color: #ffffff;
+  background: var(--fk-blue);
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 3, 146, 0.08);
+  box-shadow: 0 10px 26px rgba(0, 3, 146, 0.14);
 }
 
 .partner-tile-content {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
   width: 100%;
   min-width: 0;
 }
 
 .partner-tile-icon {
-  width: 42px;
-  height: 42px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
-  border-radius: 8px;
-  background: #eef2ff;
-  border: 1px solid rgba(0, 3, 146, 0.1);
-  color: var(--fk-blue);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.3s var(--k-ease), color 0.3s var(--k-ease), border-color 0.3s var(--k-ease);
+  transition: color 0.3s var(--k-ease), transform 0.3s var(--k-ease);
 }
 
 .partner-tile:hover .partner-tile-icon {
-  background: var(--fk-blue);
-  border-color: var(--fk-blue);
-  color: #ffffff;
+  transform: scale(1.06);
 }
 
 .partner-tile-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  display: none;
+}
+
+.partner-tile-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--fk-blue);
 }
 
 .partner-tile-name {
@@ -2022,6 +2024,7 @@
   .partners-head {
     grid-template-columns: 1fr;
     align-items: start;
+    padding-bottom: 22px;
   }
   .partners-note {
     justify-self: start;
@@ -2030,6 +2033,65 @@
     -webkit-mask-image: none;
     mask-image: none;
     padding: 0 var(--k-pad);
+    overflow: visible;
+  }
+  .partners-track {
+    animation: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .partner-tile.is-duplicate {
+    display: none;
+  }
+  .partner-tile {
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 92px;
+    padding: 14px;
+    border-radius: 10px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    color: var(--k-black);
+  }
+  .partner-tile:last-of-type:not(.is-duplicate),
+  .partner-tile:nth-child(7) {
+    grid-column: 1 / -1;
+    min-height: 76px;
+  }
+  .partner-tile-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .partner-tile:nth-child(7) .partner-tile-content {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .partner-tile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #eef2ff;
+    border: 1px solid rgba(0, 3, 146, 0.12);
+    color: var(--fk-blue);
+  }
+  .partner-tile-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .partner-tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .partner-tile-name {
+    font-size: 13.5px;
+    white-space: normal;
   }
 }
 
@@ -2563,6 +2625,25 @@
   }
   .discipline-card-content {
     inset: auto 22px 22px;
+  }
+  .cad-system-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .korda .cad-system-tabs button {
+    justify-content: center;
+    padding: 9px 6px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    min-height: 44px;
+  }
+  .cad-compare-stage {
+    max-width: 100%;
+    aspect-ratio: 10 / 11;
+    min-height: 360px;
+    max-height: 76dvh;
   }
   .projects {
     min-height: 0;
