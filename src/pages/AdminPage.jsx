@@ -102,7 +102,12 @@ function compressImageFile(file, maxWidth = 1400, quality = 0.82) {
           return;
         }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
+        const webpUrl = canvas.toDataURL('image/webp', quality);
+        resolve(
+          webpUrl.startsWith('data:image/webp')
+            ? webpUrl
+            : canvas.toDataURL('image/jpeg', quality)
+        );
       };
       img.onerror = () => resolve(dataUrl);
       img.src = dataUrl;

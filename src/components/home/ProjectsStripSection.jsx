@@ -277,8 +277,8 @@ export function ProjectsStripSection() {
                         <img
                           src={project.image}
                           alt={`${project.name} — ${project.subtitle}`}
-                          loading="eager"
-                          decoding="sync"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
                         />
                       </span>
                     </button>

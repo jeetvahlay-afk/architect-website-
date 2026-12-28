@@ -41,7 +41,7 @@ const DISCIPLINES = [
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
     image:
-      'https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&w=1400&h=1000&q=85',
+      '/assets/ext/photo-1616137422495-1e9e46e2aa77.webp',
   },
 ];
 
@@ -245,7 +245,7 @@ export function AboutPage() {
 
             <div ref={plateRef} className="about-story-plate">
               <motion.img
-                src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&h=1000&q=85"
+                src="/assets/ext/photo-1631679706909-1844bbd07221.webp"
                 alt="JP build_tech studio interior space with arched limestone threshold"
                 style={{ scale: imageScale, y: imageY }}
               />

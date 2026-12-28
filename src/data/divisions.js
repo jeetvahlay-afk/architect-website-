@@ -10,7 +10,7 @@ export const CONSTRUCTION_CONTENT = {
   title: 'Structure, Craft & Execution.',
   lead: 'Ground-up civil contracting, reinforced concrete and steel framing, waterproofing, and disciplined site supervision — engineered to build architectural intent without compromise.',
   heroImage:
-    'https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=1920&h=1080&q=85',
+    '/assets/ext/photo-1535732759880-bbd5c7265e3f.webp',
   heroAlt: 'Exposed concrete slab and timber structural framing at construction site',
   metrics: [
     { label: 'Concrete Grade', value: 'M35 – M50' },
@@ -36,7 +36,7 @@ export const CONSTRUCTION_CONTENT = {
       summary:
         'Precision formwork for architectural fair-face concrete, seismic shear cores, and long-span structural steel roof assemblies.',
       image:
-        'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&h=1000&q=85',
+        '/assets/ext/photo-1531834685032-c34bf0d84c77.webp',
     },
     {
       num: '03',
@@ -55,7 +55,7 @@ export const CONSTRUCTION_CONTENT = {
       summary:
         'Clash-free service routing coordinated through BIM before wall closure, followed by honed stone flooring and bespoke timber millwork.',
       image:
-        'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&h=1000&q=85',
+        '/assets/ext/photo-1497366811353-6870744d04b2.webp',
     },
     {
       num: '05',
@@ -65,7 +65,7 @@ export const CONSTRUCTION_CONTENT = {
       summary:
         'Complete architectural, structural, and MEP as-built documentation delivered alongside warranty schedules and post-handover support.',
       image:
-        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&h=1000&q=85',
+        '/assets/ext/photo-1497366754035-f200968a6e72.webp',
     },
   ],
   editorialPair: [
@@ -73,14 +73,14 @@ export const CONSTRUCTION_CONTENT = {
       title: 'Structure & craftsmanship',
       tag: 'CONSTRUCTION STUDY',
       image:
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&h=1000&q=85',
+        '/assets/ext/photo-1504307651254-35680f356dfd.webp',
       alt: 'Structural steel and concrete engineering execution on site',
     },
     {
       title: 'Timber formwork & carpentry',
       tag: 'SITE CRAFT',
       image:
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&h=1000&q=85',
+        '/assets/ext/photo-1589939705384-5185137a7f0f.webp',
       alt: 'Site carpenter measuring structural timber beam beneath steel roof truss frame',
     },
   ],
@@ -104,7 +104,7 @@ export const CONSTRUCTION_CONTENT = {
   ],
   gallery: [
     {
-      src: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/ext/photo-1517581177682-a085bb7ffb15.webp',
       title: 'Structural Opening & Masonry Prep',
       location: 'Site Demolition',
     },
@@ -119,17 +119,17 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Concrete Execution',
     },
     {
-      src: 'https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/ext/photo-1508450859948-4e04fabaa4ea.webp',
       title: 'Multi-Storey Slab Shuttering',
       location: 'RCC Formwork',
     },
     {
-      src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/ext/photo-1504328345606-18bbc8c9d7d1.webp',
       title: 'Structural Steel Welding QA',
       location: 'Steel Framing',
     },
     {
-      src: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&h=900&q=85',
+      src: '/assets/ext/photo-1565008447742-97f6f38c985c.webp',
       title: 'High-Rise Tower & Safety Netting',
       location: 'Tower Build',
     },
@@ -140,7 +140,7 @@ export const ARCHITECTURE_CONTENT = {
   title: 'Site, Proportion & Light.',
   lead: 'Climate-responsive residential villas, commercial landmarks, and masterplans shaped by daylight, natural ventilation, and honest structural expression.',
   heroImage:
-    'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1920&h=1080&q=85',
+    '/assets/ext/photo-1494526585095-c41746248156.webp',
   heroAlt: 'Contemporary architectural residence with cantilevered volumes and twilight pool reflection',
   philosophy: [
     {

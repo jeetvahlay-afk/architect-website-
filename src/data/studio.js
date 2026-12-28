@@ -144,18 +144,18 @@ export const PROJECT_SECTORS = [
 export const ABOUT_GALLERY = {
   leadParagraphs: [STUDIO_INFO.aboutLead, STUDIO_INFO.aboutBody],
   leftColumn: [
-    'https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=900&h=1100&q=85',
+    '/assets/ext/photo-1600585154084-4e5fe7c39198.webp',
+    '/assets/ext/photo-1600566753086-00f18fb6b3ea.webp',
+    '/assets/ext/photo-1600585153490-76fb20a32601.webp',
+    '/assets/ext/photo-1600573472550-8090b5e0745e.webp',
+    '/assets/ext/photo-1600585152915-d208bec867a1.webp',
   ],
   rightColumn: [
-    'https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=900&h=1100&q=85',
-    'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&h=1100&q=85',
+    '/assets/ext/photo-1600566753151-384129cf4e3e.webp',
+    '/assets/ext/photo-1600585154363-67eb9e2e2099.webp',
+    '/assets/ext/photo-1600210492486-724fe5c67fb0.webp',
+    '/assets/ext/photo-1512915922686-57c11dde9b6b.webp',
+    '/assets/ext/photo-1486325212027-8081e485255e.webp',
   ],
 };
 
@@ -182,7 +182,7 @@ export const SERVICES = [
     routeTo: '/interior-design',
     routeLabel: 'Explore Interior Design Division',
     image:
-      'https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&h=900&q=85',
+      '/assets/ext/photo-1615874959474-d609969a20ed.webp',
     desc: 'Tailored floor layouts, custom timber & stone joinery, layered architectural lighting, acoustic comfort, furniture curation, and turnkey interior execution.',
   },
   {
@@ -191,7 +191,7 @@ export const SERVICES = [
     routeTo: '/projects',
     routeLabel: 'View Built Portfolio',
     image:
-      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&h=900&q=85',
+      '/assets/ext/photo-1600210491892-03d54c0aaf87.webp',
     desc: 'One accountable team bridging architecture, interiors, and construction — eliminating contractor friction, cost overruns, and site-to-drawing compromises.',
   },
 ];
