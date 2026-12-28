@@ -465,14 +465,10 @@
 
 @media (max-width: 809px) {
   .ceiling-track {
-    height: 100dvh;
-    min-height: 580px;
-    max-height: 860px;
+    height: 165dvh;
   }
   .ceiling-track.is-page {
-    height: 100dvh;
-    min-height: 560px;
-    max-height: 820px;
+    height: 135dvh;
   }
   .ceiling-bottom-vignette {
     height: 74%;

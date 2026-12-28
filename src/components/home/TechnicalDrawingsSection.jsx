@@ -26,9 +26,6 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
         <div className="cad-head">
           <div>
             <h2 className="cad-title">Before &amp; After.</h2>
-            <p className="cad-subtitle">
-              Drag to compare the older structure and brand-new design.
-            </p>
           </div>
 
           {!compact && (

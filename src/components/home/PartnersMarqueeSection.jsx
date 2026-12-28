@@ -17,7 +17,6 @@ export function PartnersMarqueeSection() {
         <div>
           <h2 className="partners-title">{PARTNERS_HEADER.title}</h2>
         </div>
-        <p className="partners-note">{PARTNERS_HEADER.note}</p>
       </div>
 
       <div className="partners-marquee">

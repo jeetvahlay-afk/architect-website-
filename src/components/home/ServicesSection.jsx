@@ -94,9 +94,6 @@ export function ServicesSection() {
                 Architecture, Interiors &amp; Turnkey Delivery.
               </h2>
             </div>
-            <p className="services-subtitle">
-              One accountable studio across concept design, bespoke interior fit-outs, and ground-up civil execution.
-            </p>
           </div>
 
           <div className="services-mobile-tabs" role="tablist" aria-label="Studio disciplines">

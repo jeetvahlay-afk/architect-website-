@@ -97,7 +97,6 @@ export function DesignToExecutionSection() {
             <div>
               <h2 className="exec-title">{EXECUTION_HEADER.title}</h2>
             </div>
-            <p className="exec-subtitle">{EXECUTION_HEADER.subtitle}</p>
           </div>
 
           <div className="exec-rule" aria-hidden="true" />
