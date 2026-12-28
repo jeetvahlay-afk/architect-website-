@@ -75,14 +75,6 @@ export function ProjectsPage() {
                 Projects.
               </MaskedHeadline>
             </div>
-            <motion.p
-              className="div-subtitle"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: ARCH_EASE }}
-            >
-              Built architecture, bespoke interiors, and turnkey civil works across {projects.length} documented studio commissions.
-            </motion.p>
           </div>
           <HairlineRule />
 

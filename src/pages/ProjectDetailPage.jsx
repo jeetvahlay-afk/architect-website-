@@ -266,9 +266,6 @@ export function ProjectDetailPage() {
             <div>
               <h2 className="div-title">Explore More Built Projects.</h2>
             </div>
-            <p className="div-subtitle">
-              Additional built studies across residential, interior, and civil construction.
-            </p>
           </div>
 
           <div className="div-projects-grid" style={{ marginTop: 32 }}>

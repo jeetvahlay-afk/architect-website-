@@ -15,7 +15,6 @@ const PAGE_SIZE = 6;
 export function DivisionGallerySection({
   divisionSlug,
   title,
-  subtitle,
   items,
   surface = 'light',
 }) {
@@ -46,7 +45,6 @@ export function DivisionGallerySection({
             <div>
               <h2 className="div-title">{title}</h2>
             </div>
-            <p className="div-subtitle">{subtitle}</p>
           </div>
         </Reveal>
 

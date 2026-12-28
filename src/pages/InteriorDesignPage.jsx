@@ -63,9 +63,6 @@ export function InteriorDesignPage() {
               <div>
                 <h2 className="div-title">Honest Surfaces Built to Age.</h2>
               </div>
-              <p className="div-subtitle">
-                Every interior palette pairs natural stone, oil-rubbed timber, mineral plaster, and patinated metal calibrated for daylight and evening warmth.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />
@@ -157,9 +154,6 @@ export function InteriorDesignPage() {
               <div>
                 <h2 className="div-title">Joinery, Daylight &amp; Atmosphere.</h2>
               </div>
-              <p className="div-subtitle">
-                From acoustic timber ceilings to monolithic stone kitchens, every interior element is detailed as part of the architecture itself.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />

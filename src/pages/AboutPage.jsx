@@ -261,9 +261,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Our Philosophy.</h2>
             </div>
-            <p className="div-subtitle">
-              Spaces should go beyond shelter — elevating daily rituals, natural daylight, and structural permanence.
-            </p>
           </div>
 
           <div className="about-philosophy-grid">
@@ -295,9 +292,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Our Journey.</h2>
             </div>
-            <p className="div-subtitle">
-              Over a decade of evolving from an architectural drawing studio into an integrated design–build practice.
-            </p>
           </div>
 
           <div className="about-journey-tabs" role="tablist" aria-label="Studio milestones">
@@ -354,9 +348,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Core Values.</h2>
             </div>
-            <p className="div-subtitle">
-              Six operating principles guiding every drawing, material specification, and site inspection.
-            </p>
           </div>
 
           <div className="about-values-grid">
@@ -389,9 +380,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Three Disciplines. One Studio.</h2>
             </div>
-            <p className="div-subtitle">
-              Design and execution under one roof removes handoff gaps between drawing and site.
-            </p>
           </div>
 
           <div className="about-discipline-split">

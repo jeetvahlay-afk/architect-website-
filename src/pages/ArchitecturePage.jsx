@@ -63,9 +63,6 @@ export function ArchitecturePage() {
               <div>
                 <h2 className="div-title">Climate, Proportion &amp; Structure.</h2>
               </div>
-              <p className="div-subtitle">
-                Before form is drawn, each commission is studied through solar geometry, prevailing winds, structural rhythm, and human circulation.
-              </p>
             </div>
           </Reveal>
           <HairlineRule color="rgba(147, 197, 253, 0.16)" />
@@ -118,9 +115,6 @@ export function ArchitecturePage() {
               <div>
                 <h2 className="div-title">From Brief to Working Drawings.</h2>
               </div>
-              <p className="div-subtitle">
-                A transparent five-phase architectural workflow bridging initial site analysis, 3D massing, and coordinated GFC documentation.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />
@@ -208,9 +202,6 @@ export function ArchitecturePage() {
               <div>
                 <h2 className="div-title">Residential, Commercial &amp; Masterplans.</h2>
               </div>
-              <p className="div-subtitle">
-                Each typology demands its own spatial hierarchy, structural span logic, and environmental response.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />

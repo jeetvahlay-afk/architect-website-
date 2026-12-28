@@ -81,9 +81,6 @@ export function ConstructionPage() {
               <div>
                 <h2 className="div-title">Five-Stage Site Progression.</h2>
               </div>
-              <p className="div-subtitle">
-                Every structural pour, envelope seal, and MEP rough-in passes documented hold-point inspections before the next trade mobilizes.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />
@@ -185,9 +182,6 @@ export function ConstructionPage() {
               <div>
                 <h2 className="div-title">Built Precision on Site.</h2>
               </div>
-              <p className="div-subtitle">
-                Architectural intent survives only when formwork tolerances, waterproofing details, and structural steel joints are engineered together.
-              </p>
             </div>
           </Reveal>
           <HairlineRule />
