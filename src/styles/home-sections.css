@@ -2514,16 +2514,6 @@
   }
 }
 
-@media (hover: none), (pointer: coarse) {
-  .discipline-card p {
-    max-height: none;
-    min-height: 0;
-    margin-top: 14px;
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 1024px) {
   .projects--scroll-track {
     height: auto;
