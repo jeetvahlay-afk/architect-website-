@@ -214,9 +214,6 @@ export function ContactPage() {
           <div className="contact-belt-bar">
             <div className="contact-belt-head">
               <h2 className="div-title">Central Gujarat Belt.</h2>
-              <p className="about-story-body" style={{ marginTop: 8 }}>
-                Active architecture, interior, and site supervision across Anand and nearby hubs.
-              </p>
             </div>
             <div className="contact-belt-cities" aria-label="Service cities">
               {SERVICE_REGIONS.map((city, idx) => (

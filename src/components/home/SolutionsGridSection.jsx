@@ -68,10 +68,6 @@ export function SolutionsGridSection() {
           <h2 className="solutions-title">
             Explore <em>Our Solutions</em>
           </h2>
-          <p className="solutions-desc">
-            From early-stage planning to final handover, every discipline stays aligned,
-            transparent, and built to endure.
-          </p>
         </Reveal>
 
         <div className="solutions-grid-frame">

@@ -421,9 +421,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Core Values.</h2>
             </div>
-            <p className="div-subtitle">
-              Six non-negotiable standards governing every drawing, structural joint, and finished room.
-            </p>
           </div>
 
           <div className="about-values-matrix">
@@ -570,9 +567,6 @@ export function AboutPage() {
             <div>
               <h2 className="div-title">Three Disciplines. One Studio.</h2>
             </div>
-            <p className="div-subtitle">
-              One integrated practice across civil engineering, architecture, and interior craft.
-            </p>
           </div>
 
           <div className="about-triptych" role="list" aria-label="Studio disciplines">

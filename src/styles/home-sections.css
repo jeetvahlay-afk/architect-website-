@@ -763,9 +763,9 @@
 }
 
 .cad-compare-stage.is-square {
-  max-width: 668px;
-  aspect-ratio: 668 / 690;
-  max-height: min(690px, calc(100svh - 140px));
+  max-width: 800px;
+  aspect-ratio: 668 / 720;
+  max-height: min(860px, calc(100svh - 110px));
 }
 
 .cad-compare-base-img,
@@ -3773,21 +3773,26 @@ button.quote-modal-close:hover {
 }
 
 @media (max-width: 960px) {
+  .solutions-grid-frame {
+    border: 0;
+    background: transparent;
+  }
+  .solutions-dot {
+    display: none;
+  }
   .solutions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .solutions-spacer {
     display: none;
   }
-  .solutions-grid > :nth-child(n) {
-    border-right: 1px solid var(--k-line-light);
-    border-bottom: 1px solid var(--k-line-light);
-  }
-  .solutions-grid > a.solutions-card:nth-of-type(even) {
-    border-right: 0;
-  }
+  .korda a.solutions-card,
+  .solutions-grid > :nth-child(n),
+  .solutions-grid > a.solutions-card:nth-of-type(even),
   .solutions-grid > a.solutions-card:nth-of-type(n + 3) {
-    border-bottom: 0;
+    border: 1px solid var(--k-line-light);
+    border-radius: 4px;
   }
 }
 

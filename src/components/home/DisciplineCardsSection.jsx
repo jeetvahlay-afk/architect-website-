@@ -18,9 +18,6 @@ export function DisciplineCardsSection() {
             <span className="discipline-eyebrow-line discipline-eyebrow-line--right" aria-hidden="true" />
           </div>
           <h2 className="discipline-title">What We Build</h2>
-          <p className="discipline-subtitle">
-            From concept to completion, we build spaces that endure.
-          </p>
         </Reveal>
 
         <div className="discipline-cards-grid">
