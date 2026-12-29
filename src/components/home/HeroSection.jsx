@@ -39,6 +39,7 @@ export function HeroSection({
     let rafId = 0;
     let cachedTop = 0;
     let cachedSpan = 1;
+    let lastProgress = -1;
 
     const measure = () => {
       const track = trackRef.current;
@@ -52,8 +53,10 @@ export function HeroSection({
       const lenis = window.__lenis;
       const scrollY = lenis ? lenis.scroll : window.scrollY;
       const progress = Math.min(1, Math.max(0, (scrollY - cachedTop) / cachedSpan));
+      if (Math.abs(progress - lastProgress) < 0.004) return;
+      lastProgress = progress;
 
-      const opacityStr = progress.toFixed(4);
+      const opacityStr = progress.toFixed(3);
       if (nightSkyRef.current) nightSkyRef.current.style.opacity = opacityStr;
       if (nightImgRef.current) nightImgRef.current.style.opacity = opacityStr;
       if (scrimRef.current) scrimRef.current.style.opacity = opacityStr;
