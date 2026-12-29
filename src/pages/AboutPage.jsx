@@ -16,40 +16,6 @@ import '../styles/divisions.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const DISCIPLINES = [
-  {
-    num: '01',
-    id: 'construction',
-    label: 'Turnkey Construction',
-    to: '/construction',
-    tags: ['RCC & Steel', 'Site QA', 'Single Contract'],
-    summary:
-      'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
-    image: '/assets/construction-slab-pour.webp',
-  },
-  {
-    num: '02',
-    id: 'architecture',
-    label: 'Architecture',
-    to: '/architecture',
-    tags: ['Masterplanning', 'Passive Climate', 'BIM Sets'],
-    summary:
-      'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
-    image: '/assets/architecture-residence.webp',
-  },
-  {
-    num: '03',
-    id: 'interiors',
-    label: 'Interior Design',
-    to: '/interior-design',
-    tags: ['Custom Joinery', 'Natural Stone', '2700K Light'],
-    summary:
-      'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
-    image:
-      '/assets/ext/photo-1616137422495-1e9e46e2aa77.webp',
-  },
-];
-
 const PHILOSOPHY_PILLARS = [
   {
     label: 'Vision',
@@ -223,13 +189,12 @@ function CountUpNumber({ target, shouldReduceMotion }) {
 }
 
 /**
- * Minimal, high-craft About / Studio page: Our Story, Three Disciplines, and Studio Presence.
+ * Minimal, high-craft About / Studio page: Our Story, Process, Material Lab, and Studio Presence.
  */
 export function AboutPage() {
   const shouldReduceMotion = useReducedMotion();
   const plateRef = useRef(null);
   const deliverTrackRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [journeyIndex, setJourneyIndex] = useState(0);
   const [processIndex, setProcessIndex] = useState(0);
 
@@ -560,72 +525,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Three Disciplines. One Studio. — Dark Expanding Architectural Triptych */}
-      <section className="div-section is-dark" aria-label="Three Disciplines">
-        <div className="div-inner">
-          <div className="div-head">
-            <div>
-              <h2 className="div-title">Three Disciplines. One Studio.</h2>
-            </div>
-          </div>
-
-          <div className="about-triptych" role="list" aria-label="Studio disciplines">
-            {DISCIPLINES.map((item, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <article
-                  key={item.id}
-                  role="listitem"
-                  className={`about-triptych-panel${active ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveIndex(idx);
-                    }
-                  }}
-                  tabIndex={0}
-                  aria-expanded={active}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.label}
-                    decoding="async"
-                    className="about-triptych-img"
-                  />
-                  <div className="about-triptych-scrim" aria-hidden="true" />
-
-                  <div className="about-triptych-content">
-                    <div className="about-triptych-info">
-                      <h3>{item.label}</h3>
-                      <div className="about-triptych-expand">
-                        <p>{item.summary}</p>
-                        <div className="about-triptych-tags">
-                          {item.tags.map((tag) => (
-                            <span key={tag}>{tag}</span>
-                          ))}
-                        </div>
-                        <Link
-                          to={item.to}
-                          className="about-triptych-cta"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span>Explore {item.label}</span>
-                          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Ganesh Chowkdi Material & Craft Lab */}
-      <section className="div-section" aria-label="Material and Craft Lab">
+      {/* 5. Ganesh Chowkdi Material & Craft Lab */}
+      <section className="div-section is-dark" aria-label="Material and Craft Lab">
         <div className="div-inner">
           <div className="div-head">
             <div>

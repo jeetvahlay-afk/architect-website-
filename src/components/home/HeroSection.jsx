@@ -18,9 +18,7 @@ export function HeroSection({
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   const trackRef = useRef(null);
-  const nightSkyRef = useRef(null);
-  const nightImgRef = useRef(null);
-  const scrimRef = useRef(null);
+  const nightLayerRef = useRef(null);
   const readyDispatchedRef = useRef(false);
 
   const notifyLoaderReady = () => {
@@ -34,12 +32,18 @@ export function HeroSection({
     return () => window.clearTimeout(fallback);
   }, []);
 
-  // Scroll-driven GPU-only Day -> Night crossfade (zero React re-renders per frame).
+  // Single-layer GPU Day -> Night crossfade with frame-rate-independent damping.
   useEffect(() => {
     let rafId = 0;
     let cachedTop = 0;
     let cachedSpan = 1;
-    let lastProgress = -1;
+    let current = 0;
+    let target = 0;
+    let lastTime = 0;
+    let lastWritten = -1;
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
     const measure = () => {
       const track = trackRef.current;
@@ -48,22 +52,52 @@ export function HeroSection({
       cachedSpan = Math.max(1, track.offsetHeight - window.innerHeight);
     };
 
-    const applyProgress = () => {
-      rafId = 0;
+    const readTarget = () => {
       const lenis = window.__lenis;
       const scrollY = lenis ? lenis.scroll : window.scrollY;
-      const progress = Math.min(1, Math.max(0, (scrollY - cachedTop) / cachedSpan));
-      if (Math.abs(progress - lastProgress) < 0.004) return;
-      lastProgress = progress;
+      return Math.min(1, Math.max(0, (scrollY - cachedTop) / cachedSpan));
+    };
 
-      const opacityStr = progress.toFixed(3);
-      if (nightSkyRef.current) nightSkyRef.current.style.opacity = opacityStr;
-      if (nightImgRef.current) nightImgRef.current.style.opacity = opacityStr;
-      if (scrimRef.current) scrimRef.current.style.opacity = opacityStr;
+    const writeOpacity = (val) => {
+      if (Math.abs(val - lastWritten) < 0.0008) return;
+      lastWritten = val;
+      if (nightLayerRef.current) {
+        nightLayerRef.current.style.opacity = val.toFixed(4);
+      }
+    };
+
+    const tick = (now) => {
+      rafId = 0;
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      target = readTarget();
+
+      if (reduceMotion) {
+        current = target;
+        writeOpacity(current);
+        return;
+      }
+
+      const factor = 1 - Math.exp(-8.5 * dt);
+      current += (target - current) * factor;
+
+      if (Math.abs(target - current) < 0.001) {
+        current = target;
+        writeOpacity(current);
+        lastTime = 0;
+        return;
+      }
+
+      writeOpacity(current);
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const requestSync = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(applyProgress);
+      target = readTarget();
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const onResize = () => {
@@ -72,7 +106,9 @@ export function HeroSection({
     };
 
     measure();
-    applyProgress();
+    current = readTarget();
+    target = current;
+    writeOpacity(current);
 
     let unbindLenis = null;
     const attachLenis = () => {
@@ -112,50 +148,47 @@ export function HeroSection({
       className={`brix-hero-track${isPageHero ? ' is-page' : ''}`}
     >
       <div className="brix-hero">
-        {/* Seamless Day + Night vertical sky extensions matching sampled photo pixels */}
-        <div className="brix-hero-sky brix-hero-sky--day" aria-hidden="true" />
-        <div
-          ref={nightSkyRef}
-          className="brix-hero-sky brix-hero-sky--night"
-          style={{ opacity: 0 }}
-          aria-hidden="true"
-        />
-
-        {/* Lower-framed pixel-locked villa pair sitting cleanly BELOW the headline */}
-        <div className="brix-hero-photo-stage" aria-hidden="true">
-          <img
-            src={dayImage}
-            alt=""
-            width={1344}
-            height={756}
-            decoding="async"
-            fetchPriority="high"
-            onLoad={notifyLoaderReady}
-            onError={notifyLoaderReady}
-            className="brix-hero-img brix-hero-img--day"
-          />
-          <img
-            ref={nightImgRef}
-            src={nightImage}
-            alt={HERO_CONTENT.title}
-            width={1344}
-            height={756}
-            decoding="async"
-            onLoad={notifyLoaderReady}
-            onError={notifyLoaderReady}
-            className="brix-hero-img brix-hero-img--night"
-            style={{ opacity: 0 }}
-          />
+        {/* Static Day Composite Layer */}
+        <div className="brix-hero-layer brix-hero-layer--day" aria-hidden="true">
+          <div className="brix-hero-sky brix-hero-sky--day" />
+          <div className="brix-hero-photo-stage">
+            <img
+              src={dayImage}
+              alt=""
+              width={1344}
+              height={756}
+              decoding="async"
+              fetchPriority="high"
+              onLoad={notifyLoaderReady}
+              onError={notifyLoaderReady}
+              className="brix-hero-img"
+            />
+          </div>
+          <div className="brix-hero-scrim brix-hero-scrim--day" />
         </div>
 
-        {/* Adaptive sky/edge contrast scrim (crossfades with scroll) */}
-        <div className="brix-hero-scrim brix-hero-scrim--day" aria-hidden="true" />
+        {/* Single GPU-Promoted Night Composite Layer (1 opacity write per frame) */}
         <div
-          ref={scrimRef}
-          className="brix-hero-scrim brix-hero-scrim--night"
+          ref={nightLayerRef}
+          className="brix-hero-layer brix-hero-layer--night"
           style={{ opacity: 0 }}
           aria-hidden="true"
-        />
+        >
+          <div className="brix-hero-sky brix-hero-sky--night" />
+          <div className="brix-hero-photo-stage">
+            <img
+              src={nightImage}
+              alt={HERO_CONTENT.title}
+              width={1344}
+              height={756}
+              decoding="async"
+              onLoad={notifyLoaderReady}
+              onError={notifyLoaderReady}
+              className="brix-hero-img"
+            />
+          </div>
+          <div className="brix-hero-scrim brix-hero-scrim--night" />
+        </div>
 
         {/* Foreground editorial content */}
         <div className="brix-hero-inner">
