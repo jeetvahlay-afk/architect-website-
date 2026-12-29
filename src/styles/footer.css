@@ -213,13 +213,21 @@
   line-height: 1;
   white-space: nowrap;
   text-transform: uppercase;
-  color: #030638;
-  transition: color 0.3s ease;
+  color: var(--fk-blue);
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 24px rgba(255, 255, 255, 0.85),
+    0 0 46px rgba(255, 255, 255, 0.65);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .rk-footer-wordmark:hover,
 .korda a.rk-footer-wordmark:hover {
-  color: var(--fk-blue);
+  color: var(--fk-blue-accent);
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 1),
+    0 0 32px rgba(255, 255, 255, 0.92),
+    0 0 58px rgba(255, 255, 255, 0.78);
 }
 
 .rk-footer-bottom {
