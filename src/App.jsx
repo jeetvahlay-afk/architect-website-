@@ -2,11 +2,11 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ContentStoreProvider } from './context/ContentStoreContext.jsx';
 import { SiteShell } from './components/layout/SiteShell.jsx';
+import { HomePage } from './pages/HomePage.jsx';
 
 const lazyNamed = (loader, name) =>
   lazy(() => loader().then((mod) => ({ default: mod[name] })));
 
-const HomePage = lazyNamed(() => import('./pages/HomePage.jsx'), 'HomePage');
 const ConstructionPage = lazyNamed(
   () => import('./pages/ConstructionPage.jsx'),
   'ConstructionPage'

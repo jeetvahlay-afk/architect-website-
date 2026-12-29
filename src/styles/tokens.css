@@ -163,7 +163,7 @@ html.lenis body {
 }
 
 .route-fallback {
-  min-height: 60vh;
+  min-height: 100svh;
   background: var(--k-black);
 }
 

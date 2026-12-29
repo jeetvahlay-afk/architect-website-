@@ -126,13 +126,17 @@ export function SiteHeader() {
       rafId = window.requestAnimationFrame(updateScroll);
     };
 
+    let measureRaf = 0;
     const onResize = () => {
-      measureMaxScroll();
-      onScroll();
+      if (measureRaf) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureRaf = 0;
+        measureMaxScroll();
+        onScroll();
+      });
     };
 
-    measureMaxScroll();
-    updateScroll();
+    onResize();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -144,6 +148,7 @@ export function SiteHeader() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (measureRaf) window.cancelAnimationFrame(measureRaf);
       if (ro) ro.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);

@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
 import { smoothScrollBy, smoothScrollTo } from '../../lib/smoothScroll.js';
-import { QuoteModal } from '../ui/QuoteModal.jsx';
+
+const QuoteModal = lazy(() =>
+  import('../ui/QuoteModal.jsx').then((mod) => ({ default: mod.QuoteModal }))
+);
 import {
   HERO_PIECE_ORDER,
   LEDGE,
@@ -700,8 +703,10 @@ export function HeroSection({
           <img ref={facRRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
         </div>
       </div>
-      {!isPageHero && (
-        <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      {!isPageHero && quoteOpen && (
+        <Suspense fallback={null}>
+          <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+        </Suspense>
       )}
     </section>
   );
