@@ -463,42 +463,51 @@
     position: relative;
     height: 100svh;
   }
+  .ceiling-world {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .ceiling-half,
+  .ceiling-layers,
+  .ceiling-band {
+    display: none;
+  }
   .korda .ceiling-world img {
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+  .ceiling-intro-overlay {
+    opacity: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
   .ceiling-hero.is-mobile-intro .ceiling-world img {
-    transform: scale(1.07);
-    filter: brightness(0.72);
-    transition: transform 1.05s var(--k-ease), filter 1.05s var(--k-ease);
-    will-change: transform, filter;
+    transform: scale(1.035);
+    transition: transform 0.7s var(--k-ease);
+    will-change: transform;
   }
   .ceiling-hero.is-mobile-intro.is-mobile-revealed .ceiling-world img {
     transform: scale(1);
-    filter: brightness(1);
   }
   .ceiling-hero.is-mobile-intro .ceiling-intro-overlay {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-    transition: opacity 0.78s var(--k-ease) 0.14s, transform 0.78s var(--k-ease) 0.14s;
-    will-change: opacity, transform;
+    transform: translate3d(0, 12px, 0);
+    transition: transform 0.6s var(--k-ease) 0.08s;
+    will-change: transform;
   }
   .ceiling-hero.is-mobile-intro.is-mobile-revealed .ceiling-intro-overlay {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
   .korda .ceiling-cluster-btn,
   .korda button.ceiling-scroll-cue {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-  .ceiling-intro-overlay {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    bottom: max(20px, env(safe-area-inset-bottom));
   }
   .ceiling-hero-cta-cluster {
     max-width: 100%;

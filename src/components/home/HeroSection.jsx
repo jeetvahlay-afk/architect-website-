@@ -145,10 +145,10 @@ export function HeroSection({
       const loaderEl = document.querySelector('.archea-loader-overlay');
       let fallbackTimer = 0;
       if (!loaderEl) {
-        fallbackTimer = window.setTimeout(revealMobile, 60);
+        fallbackTimer = window.setTimeout(revealMobile, 30);
       } else {
         window.addEventListener('korda-curtain-lifted', revealMobile, { once: true });
-        fallbackTimer = window.setTimeout(revealMobile, 1900);
+        fallbackTimer = window.setTimeout(revealMobile, 1400);
       }
 
       window.dispatchEvent(new CustomEvent('korda-video-ready'));
@@ -697,10 +697,10 @@ export function HeroSection({
         </div>
 
         <div ref={halfLRef} className="ceiling-half l">
-          <img ref={facLRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
+          <img ref={facLRef} alt="" decoding="async" aria-hidden="true" />
         </div>
         <div ref={halfRRef} className="ceiling-half r">
-          <img ref={facRRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
+          <img ref={facRRef} alt="" decoding="async" aria-hidden="true" />
         </div>
       </div>
       {!isPageHero && quoteOpen && (

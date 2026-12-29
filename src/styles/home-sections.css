@@ -514,6 +514,8 @@
   border-bottom: 1px solid var(--k-line-light);
   overflow-x: clip;
   scroll-margin-top: 84px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 .cad-section.is-compact {
@@ -1489,6 +1491,8 @@
 .services {
   background: var(--k-white);
   padding: clamp(64px, 7vw, 96px) var(--k-pad);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 .services--scroll-track {
@@ -1692,6 +1696,8 @@
   color: var(--k-white);
   padding: 56px var(--k-pad);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 .about-shell {

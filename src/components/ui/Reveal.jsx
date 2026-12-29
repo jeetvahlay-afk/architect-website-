@@ -1,7 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 
+const revealCallbacks = new WeakMap();
+let sharedObserver = null;
+
+function getSharedObserver() {
+  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return null;
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const cb = revealCallbacks.get(entry.target);
+            if (cb) {
+              cb();
+              revealCallbacks.delete(entry.target);
+            }
+            sharedObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+  }
+  return sharedObserver;
+}
+
 /**
- * Scroll-triggered vertical reveal wrapper using IntersectionObserver.
+ * Scroll-triggered vertical reveal wrapper using a single shared IntersectionObserver.
  */
 export function Reveal({
   as: Tag = 'div',
@@ -11,24 +36,24 @@ export function Reveal({
   ...rest
 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(
+    () => typeof window !== 'undefined' && !('IntersectionObserver' in window)
+  );
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || visible) return undefined;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
+    const observer = getSharedObserver();
+    if (!observer) return undefined;
+
+    revealCallbacks.set(el, () => setVisible(true));
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      revealCallbacks.delete(el);
+      observer.unobserve(el);
+    };
+  }, [visible]);
 
   return (
     <Tag

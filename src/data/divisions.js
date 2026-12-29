@@ -172,7 +172,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
       summary:
         'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
-      image: '/assets/arch-phase-01-site.jpg',
+      image: '/assets/arch-phase-01-site.webp',
     },
     {
       num: '02',
@@ -180,7 +180,7 @@ export const ARCHITECTURE_CONTENT = {
       output: 'Adjacency matrices, circulation diagrams & Vastu grid',
       summary:
         'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
-      image: '/assets/arch-phase-02-zoning.jpg',
+      image: '/assets/arch-phase-02-zoning.webp',
     },
     {
       num: '03',

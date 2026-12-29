@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ContentStoreContext } from './contentStore.js';
 import { PROJECTS } from '../data/projects.js';
 import {
@@ -94,7 +94,13 @@ export function ContentStoreProvider({ children }) {
     });
   }, []);
 
+  const hasMountedEnquiriesRef = useRef(false);
+
   useEffect(() => {
+    if (!hasMountedEnquiriesRef.current) {
+      hasMountedEnquiriesRef.current = true;
+      return;
+    }
     try {
       window.localStorage.setItem(ENQUIRIES_KEY, JSON.stringify(enquiries));
     } catch {

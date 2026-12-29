@@ -11,17 +11,7 @@ export function ArcheaLoader() {
   const [isCurtainExiting, setIsCurtainExiting] = useState(false);
   const [isFinished, setIsFinished] = useState(hasSessionLoaded);
 
-  const requestRef = useRef(null);
-  const isVideoReadyRef = useRef(false);
   const isExitingRef = useRef(false);
-
-  useEffect(() => {
-    const handleReady = () => {
-      isVideoReadyRef.current = true;
-    };
-    window.addEventListener('korda-video-ready', handleReady, { once: true });
-    return () => window.removeEventListener('korda-video-ready', handleReady);
-  }, []);
 
   useEffect(() => {
     if (hasSessionLoaded) {
@@ -30,58 +20,45 @@ export function ArcheaLoader() {
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    let current = 0;
+    const timers = [];
 
     const startExitSequence = () => {
       if (isExitingRef.current) return;
       isExitingRef.current = true;
 
-      window.setTimeout(() => {
-        setIsTextExiting(true);
+      setIsTextExiting(true);
 
+      timers.push(
         window.setTimeout(() => {
           setIsCurtainExiting(true);
           document.body.style.overflow = originalOverflow || '';
           hasSessionLoaded = true;
 
-          window.setTimeout(() => {
-            window.dispatchEvent(new CustomEvent('korda-curtain-lifted'));
-          }, 520);
+          timers.push(
+            window.setTimeout(() => {
+              window.dispatchEvent(new CustomEvent('korda-curtain-lifted'));
+            }, 320)
+          );
 
-          window.setTimeout(() => {
-            setIsFinished(true);
-          }, 820);
-        }, 220);
-      }, 160);
+          timers.push(
+            window.setTimeout(() => {
+              setIsFinished(true);
+            }, 680)
+          );
+        }, 180)
+      );
     };
 
-    const animateProgress = () => {
-      if (isExitingRef.current) return;
-
-      if (isVideoReadyRef.current) {
-        current += Math.max((100 - current) * 0.22, 3.2);
-      } else if (current < 88) {
-        current += Math.max((88 - current) * 0.08, 0.7);
-      }
-
-      if (current >= 100) {
-        current = 100;
-        startExitSequence();
-        return;
-      }
-
-      requestRef.current = window.requestAnimationFrame(animateProgress);
+    const handleReady = () => {
+      timers.push(window.setTimeout(startExitSequence, 850));
     };
 
-    requestRef.current = window.requestAnimationFrame(animateProgress);
-
-    const safetyTimer = window.setTimeout(() => {
-      startExitSequence();
-    }, 1200);
+    window.addEventListener('korda-video-ready', handleReady, { once: true });
+    timers.push(window.setTimeout(startExitSequence, 1050));
 
     return () => {
-      if (requestRef.current) window.cancelAnimationFrame(requestRef.current);
-      window.clearTimeout(safetyTimer);
+      window.removeEventListener('korda-video-ready', handleReady);
+      timers.forEach((id) => window.clearTimeout(id));
       document.body.style.overflow = originalOverflow || '';
     };
   }, []);
@@ -98,7 +75,7 @@ export function ArcheaLoader() {
     >
       <div className="archea-loader-center">
         <div className="archea-loader-title-mask">
-          <h1 className="archea-loader-title" aria-label={STUDIO_INFO.brand}>
+          <p className="archea-loader-title" aria-label={STUDIO_INFO.brand}>
             {Array.from(STUDIO_INFO.brand).map((ch, idx) => (
               <span
                 key={`${ch}-${idx}`}
@@ -109,7 +86,7 @@ export function ArcheaLoader() {
                 {ch === ' ' ? '\u00A0' : ch}
               </span>
             ))}
-          </h1>
+          </p>
         </div>
         <div className="archea-loader-sub-mask">
           <p className="archea-loader-subtitle">

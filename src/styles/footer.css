@@ -6,6 +6,8 @@
   position: relative;
   z-index: 10;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 
 .rk-footer-inner {
