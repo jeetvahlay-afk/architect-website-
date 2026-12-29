@@ -1,35 +1,24 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ContentStoreProvider } from './context/ContentStoreContext.jsx';
 import { SiteShell } from './components/layout/SiteShell.jsx';
 import { HomePage } from './pages/HomePage.jsx';
+import { ROUTE_LOADERS, prefetchPrimaryRoutesIdle } from './lib/routePreload.js';
 
 const lazyNamed = (loader, name) =>
   lazy(() => loader().then((mod) => ({ default: mod[name] })));
 
-const ConstructionPage = lazyNamed(
-  () => import('./pages/ConstructionPage.jsx'),
-  'ConstructionPage'
-);
-const ArchitecturePage = lazyNamed(
-  () => import('./pages/ArchitecturePage.jsx'),
-  'ArchitecturePage'
-);
-const InteriorDesignPage = lazyNamed(
-  () => import('./pages/InteriorDesignPage.jsx'),
-  'InteriorDesignPage'
-);
-const ProjectsPage = lazyNamed(() => import('./pages/ProjectsPage.jsx'), 'ProjectsPage');
-const ProjectDetailPage = lazyNamed(
-  () => import('./pages/ProjectDetailPage.jsx'),
-  'ProjectDetailPage'
-);
-const AboutPage = lazyNamed(() => import('./pages/AboutPage.jsx'), 'AboutPage');
-const FaqPage = lazyNamed(() => import('./pages/FaqPage.jsx'), 'FaqPage');
-const ContactPage = lazyNamed(() => import('./pages/ContactPage.jsx'), 'ContactPage');
-const AdminPage = lazyNamed(() => import('./pages/AdminPage.jsx'), 'AdminPage');
+const ConstructionPage = lazyNamed(ROUTE_LOADERS['/construction'], 'ConstructionPage');
+const ArchitecturePage = lazyNamed(ROUTE_LOADERS['/architecture'], 'ArchitecturePage');
+const InteriorDesignPage = lazyNamed(ROUTE_LOADERS['/interior-design'], 'InteriorDesignPage');
+const ProjectsPage = lazyNamed(ROUTE_LOADERS['/projects'], 'ProjectsPage');
+const ProjectDetailPage = lazyNamed(ROUTE_LOADERS['/project-detail'], 'ProjectDetailPage');
+const AboutPage = lazyNamed(ROUTE_LOADERS['/about'], 'AboutPage');
+const FaqPage = lazyNamed(ROUTE_LOADERS['/faq'], 'FaqPage');
+const ContactPage = lazyNamed(ROUTE_LOADERS['/contact'], 'ContactPage');
+const AdminPage = lazyNamed(ROUTE_LOADERS['/admin'], 'AdminPage');
 const PlaceholderSectionPage = lazyNamed(
-  () => import('./pages/PlaceholderSectionPage.jsx'),
+  ROUTE_LOADERS['/placeholder'],
   'PlaceholderSectionPage'
 );
 
@@ -38,6 +27,8 @@ function RouteFallback() {
 }
 
 export default function App() {
+  useEffect(() => prefetchPrimaryRoutesIdle(), []);
+
   return (
     <BrowserRouter>
       <ContentStoreProvider>

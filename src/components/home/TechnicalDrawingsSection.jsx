@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BLUEPRINT_DISCIPLINES } from '../../data/blueprints.js';
 import { DraftingCompareSlider } from '../ui/DraftingCompareSlider.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
@@ -16,6 +16,22 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
   const system =
     BLUEPRINT_DISCIPLINES.find((d) => d.slug === selectedSlug) ||
     BLUEPRINT_DISCIPLINES[0];
+
+  // Preload alternate Before & After tab pairs so tab switching never flashes.
+  useEffect(() => {
+    BLUEPRINT_DISCIPLINES.forEach((discipline) => {
+      if (discipline.beforeImage) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = discipline.beforeImage;
+      }
+      if (discipline.image) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = discipline.image;
+      }
+    });
+  }, []);
 
   return (
     <section

@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation.js';
 import { CONTACT_CONTENT, STUDIO_INFO } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
+import { preloadRoute } from '../../lib/routePreload.js';
 import { SocialIconLinks } from '../ui/SocialIconLinks.jsx';
 
 function isRouteActive(item, currentPath) {
@@ -229,8 +230,15 @@ export function SiteHeader() {
                 to={resolveNavHref(item)}
                 className={`liquid-nav-item ${active ? 'active' : ''}`}
                 onClick={(e) => handleLinkClick(item, e)}
-                onMouseEnter={(e) => moveIndicatorToEl(e.currentTarget)}
-                onFocus={(e) => moveIndicatorToEl(e.currentTarget)}
+                onMouseEnter={(e) => {
+                  moveIndicatorToEl(e.currentTarget);
+                  preloadRoute(item.to);
+                }}
+                onFocus={(e) => {
+                  moveIndicatorToEl(e.currentTarget);
+                  preloadRoute(item.to);
+                }}
+                onTouchStart={() => preloadRoute(item.to)}
               >
                 {item.label}
               </Link>
@@ -244,6 +252,9 @@ export function SiteHeader() {
               to={resolveNavHref(CONTACT_ITEM)}
               className="liquid-cta"
               onClick={(e) => handleLinkClick(CONTACT_ITEM, e)}
+              onMouseEnter={() => preloadRoute(CONTACT_ITEM.to)}
+              onFocus={() => preloadRoute(CONTACT_ITEM.to)}
+              onTouchStart={() => preloadRoute(CONTACT_ITEM.to)}
             >
               <span>{CONTACT_ITEM.label}</span>
               <ArrowUpRight size={14} strokeWidth={1.9} aria-hidden="true" />
