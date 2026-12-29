@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INTERIOR_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
@@ -24,6 +24,16 @@ export function InteriorDesignPage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = INTERIOR_CONTENT.materials[activeMat];
+
+  useEffect(() => {
+    INTERIOR_CONTENT.materials.forEach((mat) => {
+      if (mat.image) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = mat.image;
+      }
+    });
+  }, []);
   const { tabListRef, bindControls } = useAutoSlide({
     count: INTERIOR_CONTENT.materials.length,
     activeIndex: activeMat,
@@ -120,7 +130,7 @@ export function InteriorDesignPage() {
                   transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
-                    <img src={current.image} alt={current.name} loading="lazy" decoding="async" />
+                    <img src={current.image} alt={current.name} decoding="async" />
                   </div>
                   <div className="div-detail-body">
                     <p className="div-detail-meta">

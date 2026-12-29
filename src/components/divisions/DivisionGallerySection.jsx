@@ -81,7 +81,7 @@ export function DivisionGallerySection({
                     <img
                       src={item.src}
                       alt={`${item.title} — ${item.location}`}
-                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="div-project-bar">

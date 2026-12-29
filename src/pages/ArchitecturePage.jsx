@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARCHITECTURE_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
@@ -24,6 +24,16 @@ export function ArchitecturePage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = ARCHITECTURE_CONTENT.designPhases[activePhase];
+
+  useEffect(() => {
+    ARCHITECTURE_CONTENT.designPhases.forEach((phase) => {
+      if (phase.image) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = phase.image;
+      }
+    });
+  }, []);
   const { tabListRef, bindControls } = useAutoSlide({
     count: ARCHITECTURE_CONTENT.designPhases.length,
     activeIndex: activePhase,
@@ -172,7 +182,7 @@ export function ArchitecturePage() {
                   transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
-                    <img src={current.image} alt={current.title} loading="lazy" decoding="async" />
+                    <img src={current.image} alt={current.title} decoding="async" />
                   </div>
                   <div className="div-detail-body">
                     <p className="div-detail-meta">Phase {current.num} Deliverable</p>

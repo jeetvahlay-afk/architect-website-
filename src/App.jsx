@@ -1,25 +1,20 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ContentStoreProvider } from './context/ContentStoreContext.jsx';
 import { SiteShell } from './components/layout/SiteShell.jsx';
 import { HomePage } from './pages/HomePage.jsx';
-import { ROUTE_LOADERS, prefetchPrimaryRoutesIdle } from './lib/routePreload.js';
+import { ConstructionPage } from './pages/ConstructionPage.jsx';
+import { ArchitecturePage } from './pages/ArchitecturePage.jsx';
+import { InteriorDesignPage } from './pages/InteriorDesignPage.jsx';
+import { ProjectsPage } from './pages/ProjectsPage.jsx';
+import { ProjectDetailPage } from './pages/ProjectDetailPage.jsx';
+import { AboutPage } from './pages/AboutPage.jsx';
+import { FaqPage } from './pages/FaqPage.jsx';
+import { ContactPage } from './pages/ContactPage.jsx';
+import { PlaceholderSectionPage } from './pages/PlaceholderSectionPage.jsx';
 
-const lazyNamed = (loader, name) =>
-  lazy(() => loader().then((mod) => ({ default: mod[name] })));
-
-const ConstructionPage = lazyNamed(ROUTE_LOADERS['/construction'], 'ConstructionPage');
-const ArchitecturePage = lazyNamed(ROUTE_LOADERS['/architecture'], 'ArchitecturePage');
-const InteriorDesignPage = lazyNamed(ROUTE_LOADERS['/interior-design'], 'InteriorDesignPage');
-const ProjectsPage = lazyNamed(ROUTE_LOADERS['/projects'], 'ProjectsPage');
-const ProjectDetailPage = lazyNamed(ROUTE_LOADERS['/project-detail'], 'ProjectDetailPage');
-const AboutPage = lazyNamed(ROUTE_LOADERS['/about'], 'AboutPage');
-const FaqPage = lazyNamed(ROUTE_LOADERS['/faq'], 'FaqPage');
-const ContactPage = lazyNamed(ROUTE_LOADERS['/contact'], 'ContactPage');
-const AdminPage = lazyNamed(ROUTE_LOADERS['/admin'], 'AdminPage');
-const PlaceholderSectionPage = lazyNamed(
-  ROUTE_LOADERS['/placeholder'],
-  'PlaceholderSectionPage'
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage.jsx').then((mod) => ({ default: mod.AdminPage }))
 );
 
 function RouteFallback() {
@@ -27,8 +22,6 @@ function RouteFallback() {
 }
 
 export default function App() {
-  useEffect(() => prefetchPrimaryRoutesIdle(), []);
-
   return (
     <BrowserRouter>
       <ContentStoreProvider>

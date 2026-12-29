@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CONSTRUCTION_CONTENT } from '../data/divisions.js';
 import { useContentStore } from '../context/contentStore.js';
@@ -24,6 +24,16 @@ export function ConstructionPage() {
   const { getDivisionFeed } = useContentStore();
   const shouldReduceMotion = useReducedMotion();
   const current = CONSTRUCTION_CONTENT.stages[activeStage];
+
+  useEffect(() => {
+    CONSTRUCTION_CONTENT.stages.forEach((stage) => {
+      if (stage.image) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = stage.image;
+      }
+    });
+  }, []);
   const { tabListRef, bindControls } = useAutoSlide({
     count: CONSTRUCTION_CONTENT.stages.length,
     activeIndex: activeStage,
@@ -148,7 +158,7 @@ export function ConstructionPage() {
                   transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
-                    <img src={current.image} alt={current.title} loading="lazy" decoding="async" />
+                    <img src={current.image} alt={current.title} decoding="async" />
                   </div>
                   <div className="div-detail-body">
                     <p className="div-detail-meta">

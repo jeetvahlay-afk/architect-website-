@@ -765,15 +765,7 @@
 .cad-compare-stage.is-square {
   max-width: 668px;
   aspect-ratio: 668 / 690;
-  max-height: min(690px, calc(100svh - 160px));
-}
-
-@media (min-width: 810px) {
-  .cad-compare-stage.is-square {
-    max-width: 1160px;
-    aspect-ratio: 16 / 10;
-    max-height: min(660px, calc(100svh - 140px));
-  }
+  max-height: min(690px, calc(100svh - 140px));
 }
 
 .cad-compare-base-img,

@@ -597,7 +597,7 @@ export function AboutPage() {
                   <img
                     src={item.image}
                     alt={item.label}
-                    loading="lazy"
+                    decoding="async"
                     className="about-triptych-img"
                   />
                   <div className="about-triptych-scrim" aria-hidden="true" />
@@ -642,7 +642,7 @@ export function AboutPage() {
           <div className="about-materials-strip">
             {MATERIAL_LAB.map((mat) => (
               <article key={mat.title} className="about-material-card">
-                <img src={mat.image} alt={mat.title} loading="lazy" />
+                <img src={mat.image} alt={mat.title} decoding="async" />
                 <div className="about-material-scrim" aria-hidden="true" />
                 <div className="about-material-meta">
                   <h3>{mat.title}</h3>

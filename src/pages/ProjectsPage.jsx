@@ -184,7 +184,7 @@ export function ProjectsPage() {
                         <img
                           src={project.image}
                           alt={`${project.name} — ${project.subtitle}`}
-                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <div className="div-project-bar">
