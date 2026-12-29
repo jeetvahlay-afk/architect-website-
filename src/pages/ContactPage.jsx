@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ConsultationFormCard } from '../components/home/ConsultationFormCard.jsx';
 import { SocialIconLinks } from '../components/ui/SocialIconLinks.jsx';
@@ -47,19 +46,6 @@ const QUICK_FAQS = [
  */
 export function ContactPage() {
   const shouldReduceMotion = useReducedMotion();
-  const [copiedKey, setCopiedKey] = useState('');
-
-  const copyValue = async (key, text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedKey(key);
-      window.setTimeout(() => {
-        setCopiedKey((prev) => (prev === key ? '' : prev));
-      }, 1800);
-    } catch {
-      // Clipboard API unavailable — leave link clickable without breaking flow
-    }
-  };
 
   return (
     <div className="korda contact-page-shell">
@@ -76,19 +62,9 @@ export function ContactPage() {
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.72, ease: EASE }}
                 >
-                  Start a Conversation.
+                  Get in Touch.
                 </motion.h1>
               </div>
-
-              <motion.p
-                className="about-story-lead"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-              >
-                Share your plot dimensions, scope, or renovation idea. Our Anand studio
-                responds with clear next steps.
-              </motion.p>
 
               <div className="contact-spec-ledger">
                 {CONTACT_CONTENT.email && (
@@ -98,19 +74,6 @@ export function ContactPage() {
                       <a href={`mailto:${CONTACT_CONTENT.email}`} className="contact-spec-link">
                         {CONTACT_CONTENT.email}
                       </a>
-                      <button
-                        type="button"
-                        className="contact-copy-btn"
-                        aria-label="Copy email address"
-                        onClick={() => copyValue('email', CONTACT_CONTENT.email)}
-                      >
-                        {copiedKey === 'email' ? (
-                          <Check size={14} aria-hidden="true" />
-                        ) : (
-                          <Copy size={14} aria-hidden="true" />
-                        )}
-                        <span>{copiedKey === 'email' ? 'Copied' : 'Copy'}</span>
-                      </button>
                     </div>
                   </div>
                 )}
@@ -124,19 +87,6 @@ export function ContactPage() {
                     >
                       {CONTACT_CONTENT.studioTel}
                     </a>
-                    <button
-                      type="button"
-                      className="contact-copy-btn"
-                      aria-label="Copy phone number"
-                      onClick={() => copyValue('phone', CONTACT_CONTENT.studioTel)}
-                    >
-                      {copiedKey === 'phone' ? (
-                        <Check size={14} aria-hidden="true" />
-                      ) : (
-                        <Copy size={14} aria-hidden="true" />
-                      )}
-                      <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
-                    </button>
                   </div>
                 </div>
 

@@ -3667,11 +3667,11 @@ button.quote-modal-close:hover {
   object-fit: cover;
   display: block;
   opacity: 1;
-  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .solutions.is-in-view .solutions-media::after {
-  animation: solutionsBlueCurtainWipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms) both;
+  animation: solutionsBlueCurtainWipe 1.28s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
 }
 
 .korda a.solutions-card:hover .solutions-photo {
@@ -3731,7 +3731,7 @@ button.quote-modal-close:hover {
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--k-black);
-  transition: color 0.25s ease;
+  transition: color 0.42s ease;
 }
 
 .solutions-arrow {
@@ -3743,7 +3743,7 @@ button.quote-modal-close:hover {
   color: var(--fk-blue);
   opacity: 0;
   transform: translate3d(-6px, 4px, 0);
-  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.4s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .korda a.solutions-card:hover .solutions-code,

@@ -97,7 +97,7 @@ export function SolutionsGridSection() {
 }
 
 function SolutionCard({ item, order }) {
-  const revealDelay = `${order * 110}ms`;
+  const revealDelay = `${order * 160}ms`;
 
   return (
     <Link
