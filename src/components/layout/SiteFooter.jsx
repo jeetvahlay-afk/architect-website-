@@ -78,6 +78,17 @@ export function SiteFooter() {
 
   return (
     <footer ref={footerRef} className="site-footer">
+      <img
+        src="/assets/jp-hero-landmark.webp"
+        alt=""
+        width={1600}
+        height={1067}
+        loading="lazy"
+        decoding="async"
+        className="rk-footer-bg"
+        aria-hidden="true"
+      />
+      <div className="rk-footer-scrim" aria-hidden="true" />
       <div className="rk-footer-inner">
         <div className="rk-footer-grid">
           {/* Column 1: Studio Ethos */}

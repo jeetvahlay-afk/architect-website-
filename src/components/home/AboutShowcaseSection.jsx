@@ -39,7 +39,7 @@ export function AboutShowcaseSection() {
 
         <div className="about-text">
           <Reveal as="h2" className="about-headline">
-            Integrated Architecture, Interiors &amp; Turnkey Build.
+            Why separate design from build?
           </Reveal>
 
           <div className="about-rule" aria-hidden="true" />

@@ -1,585 +1,340 @@
-/* Split-Reveal Architectural Ceiling Hero */
-.ceiling-track {
+/* Editorial Split-Sky Hero with Scroll-Driven Day -> Night Crossfade */
+.brix-hero-track {
   position: relative;
   width: 100%;
-  height: 240vh;
-  height: 240svh;
-  background: #0b0b0c;
+  height: 190svh;
+  background: #0d1629;
 }
 
-.ceiling-track.is-page {
-  height: 175vh;
-  height: 175svh;
-}
-
-.ceiling-track.is-page .ceiling-hero,
-.ceiling-track.is-page .ceiling-half {
-  background: #0e1013;
-}
-
-.ceiling-track.is-page .ceiling-half img {
-  filter: brightness(0.76) contrast(1.06);
-}
-
-.ceiling-hero {
+.brix-hero {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100vh;
   height: 100svh;
+  min-height: 640px;
   overflow: hidden;
-  background: #0b0b0c;
-  color: var(--k-white);
+  background: #4b7eb8;
+  color: #ffffff;
 }
 
-.ceiling-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 180px;
-  background: linear-gradient(
-    to bottom,
-    rgba(8, 10, 14, 0.44) 0%,
-    rgba(8, 10, 14, 0.14) 55%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 4;
-}
-
-.ceiling-world {
-  display: none;
-}
-
-.ceiling-world.on {
-  display: block;
+/* Seamless sky extensions matching sampled horizontal + vertical pixels of each photo */
+.brix-hero-sky {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.korda .ceiling-world img {
+.brix-hero-sky--day {
+  background:
+    linear-gradient(
+      90deg,
+      #5c90ca 0%,
+      #84aad9 50%,
+      #b0cbe8 100%
+    ),
+    linear-gradient(
+      180deg,
+      #3f6ea6 0%,
+      rgba(132, 170, 217, 0) 58%
+    );
+  background-blend-mode: normal, multiply;
+}
+
+.brix-hero-sky--night {
+  will-change: opacity;
+  background:
+    linear-gradient(
+      90deg,
+      #223e67 0%,
+      #334e77 50%,
+      #3a4e70 100%
+    ),
+    linear-gradient(
+      180deg,
+      #0e1b33 0%,
+      rgba(34, 62, 103, 0) 60%
+    );
+  background-blend-mode: normal, multiply;
+}
+
+/* Lower-framed villa stage so headline & CTA sit in pure open sky above the roof */
+.brix-hero-photo-stage {
   position: absolute;
-  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+}
+
+.korda .brix-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
-}
-
-.ceiling-layers {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.ceiling-layers canvas.gl {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  object-position: center 14%;
   display: block;
 }
 
-.ceiling-piece2d {
-  position: absolute;
-  top: 0;
-  will-change: transform;
+.brix-hero-img--night {
+  will-change: opacity;
 }
 
-.ceiling-piece2d canvas {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.ceiling-half {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  overflow: hidden;
-  background: #0b0b0c;
-  z-index: 4;
-  will-change: transform;
-}
-
-.ceiling-half.l {
-  left: 0;
-}
-
-.ceiling-half.r {
-  right: 0;
-}
-
-.korda .ceiling-half img {
-  position: absolute;
-  max-width: none;
-  display: block;
-  object-fit: fill;
-}
-
-.ceiling-band {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 3;
-  background: #0b0b0c center top / cover no-repeat;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  will-change: transform;
-  transform: translate3d(0, 110vh, 0);
-}
-
-.ceiling-band::before {
-  content: "";
+/* Gentle adaptive sky scrim for crisp white headline legibility in both Day & Night */
+.brix-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(11, 11, 12, 0.82) 0%,
-    rgba(11, 11, 12, 0.56) 55%,
-    rgba(11, 11, 12, 0.72) 100%
-  );
+  z-index: 2;
   pointer-events: none;
 }
 
-.ceiling-band-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  padding: 20px var(--k-pad) 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+.brix-hero-scrim--day {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 52, 98, 0.34) 0%,
+    rgba(24, 52, 98, 0.16) 42%,
+    rgba(10, 20, 44, 0.05) 68%,
+    rgba(3, 6, 30, 0.36) 100%
+  );
 }
 
-.ceiling-band-meta {
+.brix-hero-scrim--night {
+  will-change: opacity;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 9, 28, 0.42) 0%,
+    rgba(5, 9, 28, 0.22) 42%,
+    rgba(3, 6, 26, 0.08) 68%,
+    rgba(2, 4, 22, 0.48) 100%
+  );
+}
+
+.brix-hero-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(98px, 13vh, 136px) var(--k-pad) clamp(24px, 3.5vh, 38px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.ceiling-band-kicker {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(191, 219, 254, 0.92);
-}
-
-.korda .ceiling-band-cta {
-  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  transition: all 0.25s ease;
-  cursor: pointer;
+  justify-content: space-between;
 }
 
-.korda .ceiling-band-cta:hover {
-  background: var(--fk-blue);
-  border-color: rgba(191, 219, 254, 0.65);
-  transform: translateY(-1px);
+/* Centered headline + pill CTA cleanly inside the open upper sky */
+.brix-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 820px;
+  text-shadow: 0 2px 22px rgba(4, 10, 38, 0.28);
 }
 
-.korda .ceiling-band-cta svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.3s var(--k-ease);
-}
-
-.korda .ceiling-band-cta:hover svg {
-  transform: translateY(3px);
-}
-
-.ceiling-title {
+.brix-hero-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: var(--headline-size);
-  font-weight: 700;
-  line-height: 0.92;
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
   color: #ffffff;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-shadow:
-    0 0 28px rgba(37, 99, 235, 0.35),
-    0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
-.korda button.ceiling-scroll-cue {
+.brix-hero-title em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.korda button.brix-hero-cta {
+  margin-top: 20px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 4px;
-  background: rgba(3, 6, 56, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  color: #ffffff;
+  gap: 14px;
+  height: 46px;
+  padding: 5px 5px 5px 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: #ffffff;
+  color: var(--k-black);
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  box-shadow: 0 12px 32px rgba(3, 6, 38, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.korda button.ceiling-scroll-cue:hover {
-  background: rgba(3, 6, 56, 0.88);
-  border-color: rgba(255, 255, 255, 0.55);
+.korda button.brix-hero-cta:hover {
   transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(3, 6, 38, 0.34);
 }
 
-.korda button.ceiling-scroll-cue svg {
-  width: 14px;
-  height: 14px;
-  animation: ceilingCueBounce 2s ease-in-out infinite;
-}
-
-.ceiling-bottom-vignette {
-  display: none;
-}
-
-.ceiling-intro-overlay {
-  position: absolute;
-  inset: auto 0 clamp(28px, 5dvh, 48px) 0;
-  z-index: 2;
-  padding: 0 var(--k-pad);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 32px;
-  opacity: 0;
-}
-
-.ceiling-intro-copy {
-  max-width: 640px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
-}
-
-.ceiling-intro-eyebrow {
-  display: block;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--fk-blue-ice);
-}
-
-.ceiling-intro-heading {
-  margin-top: 10px;
-  font-family: var(--font-heading);
-  font-size: var(--section-title-size);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.ceiling-intro-heading--hero {
-  font-size: var(--headline-size);
-}
-
-.ceiling-intro-heading--statement {
-  font-size: var(--headline-size);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.ceiling-hero-cta-cluster {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 380px;
-}
-
-.korda .ceiling-cluster-btn {
+.brix-hero-cta-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 4px;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--fk-blue-accent);
+  color: #ffffff;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.korda .ceiling-cluster-btn.is-primary {
-  background: #ffffff;
-  border: 1px solid #ffffff;
-  color: var(--k-black);
-}
-
-.korda .ceiling-cluster-btn.is-primary:hover {
+.korda button.brix-hero-cta:hover .brix-hero-cta-icon {
   background: var(--fk-blue);
-  border-color: var(--fk-blue);
-  color: #ffffff;
-  transform: translateY(-2px);
+  transform: rotate(12deg);
 }
 
-.korda .ceiling-cluster-btn.is-navy {
-  background: rgba(3, 6, 56, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(147, 197, 253, 0.34);
-  color: #ffffff;
-}
-
-.korda .ceiling-cluster-btn.is-navy:hover {
-  background: var(--fk-blue);
-  border-color: rgba(191, 219, 254, 0.72);
-  transform: translateY(-2px);
-}
-
-.korda .ceiling-cluster-btn.is-outline {
-  grid-column: 1 / -1;
-  background: rgba(3, 6, 56, 0.38);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  color: #ffffff;
-}
-
-.korda .ceiling-cluster-btn.is-outline:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.ceiling-intro-desc {
-  margin-top: 12px;
-  font-size: var(--body-text-size);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 500px;
-}
-
-.ceiling-intro-actions {
-  margin-top: 22px;
+/* Left mid-edge verified studio origin */
+.brix-hero-origin {
+  position: absolute;
+  left: var(--k-pad);
+  top: 46%;
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(6, 12, 42, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 12px rgba(3, 6, 32, 0.45);
 }
 
-.korda .ceiling-intro-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 4px;
-  background: #ffffff;
-  border: 1px solid #ffffff;
-  color: var(--k-black);
+.brix-hero-origin-label {
   font-family: var(--font-ui);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.korda .ceiling-intro-cta:hover {
-  background: var(--fk-blue);
-  border-color: var(--fk-blue);
+.brix-hero-origin-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
-.korda .ceiling-intro-cta svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.25s ease;
+/* Frosted Glass Architectural Callouts with SVG Leader Lines */
+.brix-callout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  color: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
 }
 
-.korda .ceiling-intro-cta:hover svg {
-  transform: translate(2px, -2px);
+.brix-callout-card {
+  width: 220px;
+  padding: 13px 15px;
+  border-radius: 4px;
+  background: rgba(10, 18, 50, 0.46);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 30px rgba(3, 6, 30, 0.24);
 }
 
-@keyframes ceilingCueBounce {
-  0%,
-  100% {
-    transform: translateY(0);
+.brix-callout-card strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.brix-callout-card p {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.brix-callout--right {
+  right: clamp(24px, 5vw, 88px);
+  top: 44%;
+  align-items: flex-start;
+}
+
+.brix-callout--right .brix-callout-line {
+  width: 110px;
+  height: 74px;
+  margin-left: -94px;
+  margin-top: -4px;
+}
+
+.brix-callout--left {
+  left: clamp(24px, 4.5vw, 72px);
+  bottom: clamp(112px, 16vh, 158px);
+  align-items: flex-end;
+}
+
+.brix-callout--left .brix-callout-line {
+  width: 112px;
+  height: 58px;
+  margin-right: -102px;
+  margin-top: -92px;
+}
+
+@media (max-width: 1080px) {
+  .brix-callout--right {
+    right: var(--k-pad);
   }
-  50% {
-    transform: translateY(3px);
+  .brix-callout--left {
+    left: var(--k-pad);
+  }
+  .brix-callout-card {
+    width: 196px;
+    padding: 11px 13px;
   }
 }
 
-@media (max-width: 809px) {
-  .ceiling-track,
-  .ceiling-track.is-page {
+@media (max-width: 860px) {
+  .brix-hero-track {
+    height: 165svh;
+  }
+  .brix-callout,
+  .brix-hero-origin {
+    display: none;
+  }
+  .brix-hero {
+    min-height: 580px;
+  }
+  .brix-hero-photo-stage {
+    height: 58%;
+  }
+  .brix-hero-inner {
+    padding: 96px var(--k-pad) max(24px, env(safe-area-inset-bottom));
+  }
+  .brix-hero-title {
+    font-size: clamp(28px, 7.4vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brix-hero-track {
     height: 100svh;
   }
-  .ceiling-hero {
+  .brix-hero {
     position: relative;
-    height: 100svh;
-  }
-  .ceiling-world {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .ceiling-half,
-  .ceiling-layers,
-  .ceiling-band {
-    display: none;
-  }
-  .korda .ceiling-world img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .ceiling-intro-overlay {
-    opacity: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    bottom: max(20px, env(safe-area-inset-bottom));
-  }
-  .ceiling-hero.is-mobile-intro .ceiling-world img {
-    transform: scale(1.035);
-    transition: transform 0.7s var(--k-ease);
-    will-change: transform;
-  }
-  .ceiling-hero.is-mobile-intro.is-mobile-revealed .ceiling-world img {
-    transform: scale(1);
-  }
-  .ceiling-hero.is-mobile-intro .ceiling-intro-overlay {
-    transform: translate3d(0, 12px, 0);
-    transition: transform 0.6s var(--k-ease) 0.08s;
-    will-change: transform;
-  }
-  .ceiling-hero.is-mobile-intro.is-mobile-revealed .ceiling-intro-overlay {
-    transform: translate3d(0, 0, 0);
-  }
-  .korda .ceiling-cluster-btn,
-  .korda button.ceiling-scroll-cue {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .ceiling-hero-cta-cluster {
-    max-width: 100%;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .korda .ceiling-cluster-btn {
-    min-height: 44px;
-  }
-  .ceiling-intro-heading,
-  .ceiling-intro-heading--hero,
-  .ceiling-intro-heading--statement {
-    font-size: clamp(26px, 7.6vw, 38px);
-  }
-  .ceiling-intro-desc {
-    font-size: var(--body-text-size);
-  }
-  .ceiling-band-inner {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px var(--k-pad) 22px;
-  }
-  .ceiling-band-kicker {
-    font-size: 9px;
-    letter-spacing: 0.14em;
-  }
-  .ceiling-title {
-    font-size: clamp(24px, 7.2vw, 52px);
-  }
-  .korda button.ceiling-scroll-cue,
-  .korda .ceiling-intro-cta,
-  .korda .ceiling-band-cta {
-    font-size: 12px;
-    min-height: 44px;
-    height: auto;
-    padding: 10px 16px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-}
-
-@media (max-width: 480px) {
-  .ceiling-intro-actions {
-    width: 100%;
-  }
-  .korda button.ceiling-scroll-cue,
-  .korda .ceiling-intro-cta {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-  .ceiling-band-meta {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-}
-
-@media (max-height: 580px) {
-  .ceiling-intro-desc {
-    display: none;
-  }
-  .ceiling-intro-overlay {
-    bottom: 18px;
-  }
-  .ceiling-band-kicker {
-    display: none;
-  }
-  .ceiling-band-inner {
-    padding: 12px var(--k-pad) 16px;
-  }
-  .ceiling-title {
-    font-size: clamp(22px, 6.8vw, 40px);
   }
 }

@@ -30,7 +30,7 @@ export const STUDIO_INFO = {
 };
 
 export const HERO_CONTENT = {
-  dayImage: '/assets/jp-hero-landmark.webp',
+  dayImage: '/assets/jp-hero-day.webp',
   nightImage: '/assets/jp-hero-landmark.webp',
   facadeImage: '/assets/jp-hero-landmark.webp',
   bandImage: '/assets/hero-ceiling-band.webp',
@@ -38,12 +38,27 @@ export const HERO_CONTENT = {
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION,',
   titleLine2: 'BUILT TO ENDURE.',
+  headlineLine1: 'Turning Your Dreams',
+  headlinePrefix: 'into Reality,',
+  headlineAccent: 'Built to Endure',
+  originLabel: 'Founded in',
+  originValue: 'Anand, Gujarat · 2014',
+  callouts: {
+    built: {
+      title: 'Built to Last',
+      text: 'Architecture, interiors & turnkey execution under one roof.',
+    },
+    qa: {
+      title: 'Quality Assurance',
+      text: 'Careful inspections at every structural & finishing stage.',
+    },
+  },
   description:
     'JP build_tech crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from dreams to reality.',
   bandTitle: 'JP build_tech',
   bandKicker: 'ARCHITECTURE • INTERIOR DESIGN • TURNKEY CONSTRUCTION',
   scrollLabel: 'SCROLL TO EXPLORE',
-  ctaLabel: 'VIEW PROJECTS',
+  ctaLabel: 'Get a Quote',
   ctaTargetId: 'projects',
 };
 

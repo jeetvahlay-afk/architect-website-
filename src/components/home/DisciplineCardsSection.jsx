@@ -1,38 +1,37 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { DISCIPLINES } from '../../data/disciplines.js';
 
 /**
- * Three interactive discipline entry cards placed directly beneath the hero fold.
- * On touch/mobile devices, first tap reveals the description; second tap or CTA navigates.
+ * Three-column expertise cards on desktop (tall portrait plates + Explore More pill)
+ * adapting into stacked horizontal banners on mobile.
  */
 export function DisciplineCardsSection() {
-  const [expandedSlug, setExpandedSlug] = useState(null);
-
-  const handleCardClick = (e, slug) => {
-    const isTouchOrMobile =
-      typeof window !== 'undefined' &&
-      (window.innerWidth <= 959 || window.matchMedia('(hover: none)').matches);
-    if (!isTouchOrMobile) return;
-    if (e.target.closest('.discipline-card-cta')) return;
-    e.preventDefault();
-    setExpandedSlug((prev) => (prev === slug ? null : slug));
-  };
+  const total = String(DISCIPLINES.length).padStart(2, '0');
 
   return (
-    <section className="discipline-cards-section" aria-label="Our disciplines">
-      <div className="discipline-cards-grid">
-        {DISCIPLINES.map((discipline) => {
-          const isExpanded = expandedSlug === discipline.slug;
-          return (
+    <section className="discipline-cards-section" aria-label="Our expertise">
+      <div className="discipline-shell">
+        <header className="discipline-head">
+          <div className="discipline-eyebrow-row">
+            <span className="discipline-eyebrow-line" aria-hidden="true" />
+            <span className="discipline-eyebrow">Our Expertise</span>
+            <span className="discipline-eyebrow-line discipline-eyebrow-line--right" aria-hidden="true" />
+          </div>
+          <h2 className="discipline-title">What We Build</h2>
+          <p className="discipline-subtitle">
+            From concept to completion, we build spaces that endure.
+          </p>
+        </header>
+
+        <div className="discipline-cards-grid">
+          {DISCIPLINES.map((discipline) => (
             <Link
               key={discipline.slug}
               to={discipline.to}
               data-cursor="EXPLORE"
-              className={`discipline-card${isExpanded ? ' is-expanded' : ''}`}
+              className="discipline-card"
               aria-label={`Explore ${discipline.title}`}
-              onClick={(e) => handleCardClick(e, discipline.slug)}
             >
               <img
                 src={discipline.image}
@@ -40,21 +39,35 @@ export function DisciplineCardsSection() {
                 width={1536}
                 height={1024}
                 loading="lazy"
+                decoding="async"
               />
               <span className="discipline-card-number" aria-hidden="true">
-                {discipline.number} /
+                {discipline.number} / {total}
               </span>
               <div className="discipline-card-content">
-                <h2>{discipline.title}</h2>
-                <p>{discipline.description}</p>
-                <span className="studio-button discipline-card-cta">
-                  <span>Explore More</span>
-                  <ArrowUpRight aria-hidden="true" />
-                </span>
+                <div className="discipline-card-rule" aria-hidden="true" />
+                <div className="discipline-card-bottom">
+                  <div className="discipline-card-text">
+                    <h3>{discipline.title}</h3>
+                    <p>{discipline.description}</p>
+                  </div>
+                  <span className="discipline-card-circle" aria-hidden="true">
+                    <ArrowRight size={15} strokeWidth={1.8} />
+                  </span>
+                </div>
               </div>
             </Link>
-          );
-        })}
+          ))}
+        </div>
+
+        <div className="discipline-footer-row">
+          <span className="discipline-footer-line" aria-hidden="true" />
+          <Link to="/projects" className="discipline-explore-pill">
+            <span>Explore More</span>
+            <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+          </Link>
+          <span className="discipline-footer-line" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );
