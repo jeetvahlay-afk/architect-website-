@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useContentStore } from '../../context/contentStore.js';
 import { STUDIO_INFO } from '../../data/studio.js';
+import { Reveal } from '../ui/Reveal.jsx';
 
 const WHEEL_SLOTS = 16;
 const ANGLE_STEP = 360 / WHEEL_SLOTS; // 22.5deg
@@ -78,7 +79,7 @@ export function ClosingArcSection() {
       </div>
 
       {/* Centered Conversation CTA */}
-      <div className="closing-arc-cta">
+      <Reveal delay={80} className="closing-arc-cta">
         <span className="closing-arc-pill">Start a Conversation</span>
         <h2>
           Let&apos;s Build
@@ -89,7 +90,7 @@ export function ClosingArcSection() {
           <span>Get in Touch</span>
           <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
 
       {/* Unified Physical Opening-Mail Envelope */}
       <div

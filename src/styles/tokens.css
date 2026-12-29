@@ -199,13 +199,23 @@ html.lenis body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s var(--k-ease), transform 0.9s var(--k-ease);
+  transform: translate3d(0, 28px, 0);
+  will-change: opacity, transform;
+  transition: opacity 0.78s var(--k-ease), transform 0.78s var(--k-ease);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .route-fallback {

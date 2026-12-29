@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useContentStore } from '../../context/contentStore.js';
+import { Reveal } from '../ui/Reveal.jsx';
 
 const DESKTOP_BREAKPOINT = 960;
 const FEATURED_COUNT = 7;
@@ -140,7 +141,7 @@ export function ProjectsStripSection() {
   return (
     <section id="projects" data-section className="projects">
       <div className="projects-inner projects-spotlight-shell">
-        <div className="projects-spotlight-aside">
+        <Reveal className="projects-spotlight-aside">
           <span className="projects-eyebrow">Projects</span>
           <h2>
             Selected
@@ -151,18 +152,19 @@ export function ProjectsStripSection() {
             <span>View all</span>
             <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
-        <div
-          ref={viewportRef}
-          className="projects-track-viewport"
-          onScroll={handleMobileViewportScroll}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
-          onTouchCancel={() => setIsPaused(false)}
-        >
+        <Reveal delay={120}>
+          <div
+            ref={viewportRef}
+            className="projects-track-viewport"
+            onScroll={handleMobileViewportScroll}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            onTouchCancel={() => setIsPaused(false)}
+          >
           <div
             className="projects-track"
             style={
@@ -222,6 +224,7 @@ export function ProjectsStripSection() {
             })}
           </div>
         </div>
+        </Reveal>
 
         <div className="projects-mobile-thumbs" aria-label="Select project">
           {featured.map((project, idx) => {

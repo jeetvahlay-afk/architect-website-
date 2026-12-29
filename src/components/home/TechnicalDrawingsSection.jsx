@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BLUEPRINT_DISCIPLINES } from '../../data/blueprints.js';
 import { DraftingCompareSlider } from '../ui/DraftingCompareSlider.jsx';
+import { Reveal } from '../ui/Reveal.jsx';
 
 /**
  * Interactive Before & After architectural comparison across studio divisions.
@@ -21,7 +22,7 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
       className={`cad-section ${compact ? 'is-compact' : ''}`}
     >
       <div className="cad-shell">
-        <div className="cad-head">
+        <Reveal className="cad-head">
           <div>
             <h2 className="cad-title">Before &amp; After.</h2>
           </div>
@@ -42,9 +43,9 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
               ))}
             </div>
           )}
-        </div>
+        </Reveal>
 
-        <div className="cad-compare-shell">
+        <Reveal delay={120} className="cad-compare-shell">
           <DraftingCompareSlider
             key={system.slug}
             beforeImage={system.beforeImage}
@@ -54,7 +55,7 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
             alt={system.compareAlt}
             disciplineName={system.shortName}
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

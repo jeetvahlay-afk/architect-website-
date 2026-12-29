@@ -151,10 +151,10 @@
 }
 
 .brix-hero-title em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -225,9 +225,10 @@
 }
 
 .brix-hero-origin-value {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  font-style: italic;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
   color: #ffffff;
 }
 

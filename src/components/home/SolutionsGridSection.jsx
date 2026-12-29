@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { Reveal } from '../ui/Reveal.jsx';
 
 const SOLUTIONS = [
   {
@@ -67,7 +68,7 @@ export function SolutionsGridSection() {
       aria-label="Our solutions"
     >
       <div className="solutions-inner">
-        <div className="solutions-head">
+        <Reveal className="solutions-head">
           <h2 className="solutions-title">
             Explore <em>Our Solutions</em>
           </h2>
@@ -75,7 +76,7 @@ export function SolutionsGridSection() {
             From early-stage planning to final handover, every discipline stays aligned,
             transparent, and built to endure.
           </p>
-        </div>
+        </Reveal>
 
         <div className="solutions-grid-frame">
           <span className="solutions-dot solutions-dot--tl" aria-hidden="true" />

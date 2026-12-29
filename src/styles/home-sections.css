@@ -3533,10 +3533,10 @@ button.quote-modal-close:hover {
 }
 
 .solutions-title em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .solutions-desc {
@@ -3694,9 +3694,11 @@ button.quote-modal-close:hover {
 }
 
 .solutions-code {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-size: 13px;
+  font-family: var(--font-primary);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--k-grey-2);
   transition: color 0.25s ease;
 }
