@@ -3649,13 +3649,13 @@ button.quote-modal-close:hover {
   background: #f0f4fc;
 }
 
-/* Blue box curtain wipe left -> right, uncovering the image right behind it */
+/* Theme-locked Midnight Navy -> Blueprint Cobalt curtain wipe left -> right */
 .solutions-media::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(135deg, var(--fk-blue) 0%, var(--fk-blue-accent) 100%);
+  background: linear-gradient(135deg, var(--k-black) 0%, var(--fk-blue) 100%);
   transform: translate3d(-101%, 0, 0);
   pointer-events: none;
   will-change: transform;
@@ -3748,7 +3748,7 @@ button.quote-modal-close:hover {
 
 .korda a.solutions-card:hover .solutions-code,
 .korda a.solutions-card:focus-visible .solutions-code {
-  color: var(--fk-blue-accent);
+  color: var(--fk-blue);
 }
 
 .korda a.solutions-card:hover .solutions-card-title,

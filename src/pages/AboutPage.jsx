@@ -170,7 +170,7 @@ const STUDIO_PROCESS = [
     title: 'Turnkey Handover',
     detail: 'Bespoke timber joinery, 2700K lighting commissioning, snag sign-off, and key handover.',
     deliverables: ['Joinery Install', 'Lighting Tune', 'Final Keys'],
-    image: '/assets/jp-hero-day.webp',
+    image: '/assets/about-turnkey-handover.jpg',
   },
 ];
 

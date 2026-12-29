@@ -1342,9 +1342,17 @@
   margin-top: 6px !important;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--k-grey-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 1160px) {
+  .about-simple-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+  }
 }
 
 .about-discipline-split {
@@ -2742,14 +2750,25 @@
 }
 
 .faq-white-band {
-  padding-top: clamp(104px, 12vh, 136px) !important;
+  padding-top: clamp(128px, 14vh, 152px) !important;
   background: var(--k-white);
+}
+
+.korda h1.faq-page-title {
+  margin: 0 0 clamp(28px, 3.6vw, 48px) !important;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--k-black);
 }
 
 .faq-clean-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
-  gap: clamp(32px, 5vw, 68px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+  gap: clamp(28px, 4vw, 60px);
   align-items: start;
 }
 
@@ -2777,6 +2796,13 @@
   border: 0;
   text-align: left;
   cursor: pointer;
+  outline: none;
+}
+
+.korda button.faq-clean-trigger:focus-visible .faq-clean-question {
+  color: var(--fk-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .faq-clean-question {
@@ -2827,13 +2853,15 @@
 
 .faq-side-media {
   position: sticky;
-  top: 104px;
+  top: 120px;
+  align-self: start;
 }
 
 .faq-side-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
+  max-height: 460px;
   border-radius: 4px;
   overflow: hidden;
   background: var(--k-card-light);
@@ -3084,7 +3112,7 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(10px, 1.4vw, 16px);
 }
 
 .about-track-node {
@@ -3127,8 +3155,9 @@
 
 .about-track-label {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: clamp(13.5px, 1.35vw, 16px);
   font-weight: 600;
+  line-height: 1.25;
   color: var(--k-grey);
   transition: color 0.2s ease;
 }

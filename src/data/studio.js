@@ -175,7 +175,7 @@ export const SERVICES = [
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
-    image: '/assets/home-hero-landmark.webp',
+    image: '/assets/faq-integrated-studio.jpg',
     desc: 'Site feasibility, Vastu & passive solar orientation, 3D massing studies, municipal sanction sets, and coordinated BIM working drawings for residences and commercial landmarks.',
   },
   {

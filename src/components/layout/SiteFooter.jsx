@@ -79,7 +79,7 @@ export function SiteFooter() {
   return (
     <footer ref={footerRef} className="site-footer">
       <img
-        src="/assets/jp-hero-landmark.webp"
+        src="/assets/footer-dusk-residence.jpg"
         alt=""
         width={1600}
         height={1067}

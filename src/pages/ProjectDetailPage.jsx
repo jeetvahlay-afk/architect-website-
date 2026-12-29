@@ -48,7 +48,7 @@ export function ProjectDetailPage() {
         divisionSlug: division,
         divisionLabel: DIVISION_LABELS[division] || division,
         item: studyItem,
-        related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 4),
+        related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 3),
       }
     : null;
 
@@ -163,7 +163,7 @@ export function ProjectDetailPage() {
             p.slug !== projectMatch.slug &&
             !relatedSameCategory.some((r) => r.slug === p.slug)
         ),
-      ].slice(0, 4);
+      ].slice(0, 3);
 
   const recommended = isStudy
     ? studyMatch.related.map((item) => ({
@@ -279,7 +279,7 @@ export function ProjectDetailPage() {
             </div>
           </div>
 
-          <div className="div-projects-grid div-projects-grid--four" style={{ marginTop: 32 }}>
+          <div className="div-projects-grid" style={{ marginTop: 32 }}>
             {recommended.map((item, idx) => (
               <Reveal key={item.key} delay={idx * 0.05}>
                 <Link

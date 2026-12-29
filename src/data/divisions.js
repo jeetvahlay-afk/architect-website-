@@ -164,7 +164,7 @@ export const ARCHITECTURE_CONTENT = {
       detail: 'Pocketed glazing, shaded verandas, and water courts dissolve the threshold between built volume and landscape.',
     },
   ],
-  philosophyImage: '/assets/home-hero.webp',
+  philosophyImage: '/assets/about-turnkey-handover.jpg',
   designPhases: [
     {
       num: '01',

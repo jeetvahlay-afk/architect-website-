@@ -12,8 +12,8 @@ const FAQ_ITEMS = [
     question: 'Do you handle Architecture, Interior Design, and Construction under one contract?',
     answer:
       'Yes. You can engage JP build_tech for integrated Design + Build turnkey delivery under a single contract, or commission Architecture, Structural Engineering, or Interior Design as standalone scopes.',
-    image: '/assets/jp-hero-day.webp',
-    alt: 'Completed modern residential landmark by JP build_tech',
+    image: '/assets/faq-integrated-studio.jpg',
+    alt: 'Architectural studio table with massing model, drawings, and material samples',
   },
   {
     id: 'pricing-boq',
@@ -68,8 +68,8 @@ const FAQ_ITEMS = [
     question: 'Which locations does JP build_tech serve?',
     answer:
       'Our studio is based at Ganesh Chowkdi, Anand, Gujarat, and we deliver residential, township, and commercial projects across Anand, Vidyanagar, Nadiad, Vadodara, and nearby regions in Gujarat.',
-    image: '/assets/jp-hero-landmark.webp',
-    alt: 'Illuminated residential architecture at dusk',
+    image: '/assets/justdial/jd-15.webp',
+    alt: 'Brick and glass corner bungalow built in Anand, Gujarat',
   },
 ];
 
@@ -90,6 +90,8 @@ export function FaqPage() {
     <div className="korda faq-clean-page">
       <section className="div-section faq-white-band" aria-label="Frequently Asked Questions">
         <div className="div-inner">
+          <h1 className="faq-page-title">FAQ</h1>
+
           <div className="faq-clean-split">
             <div className="faq-clean-list">
               {FAQ_ITEMS.map((item) => {
