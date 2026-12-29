@@ -3177,22 +3177,22 @@ button.quote-modal-close:hover {
   --wheel-card: clamp(164px, 16.5vw, 240px);
   position: relative;
   width: 100%;
-  height: clamp(290px, 30vw, 396px);
+  height: clamp(336px, 34vw, 452px);
   overflow: hidden;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
-    linear-gradient(to bottom, #000 66%, transparent 100%);
+    linear-gradient(to bottom, #000 70%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
-    linear-gradient(to bottom, #000 66%, transparent 100%);
+    linear-gradient(to bottom, #000 70%, transparent 100%);
   mask-composite: intersect;
 }
 
 .closing-wheel {
   position: absolute;
   left: 50%;
-  top: calc(var(--wheel-r) + 28px + var(--wheel-card) / 2);
+  top: calc(var(--wheel-r) + 36px + var(--wheel-card) * 0.71);
   width: 0;
   height: 0;
   will-change: transform;
@@ -3249,7 +3249,7 @@ button.quote-modal-close:hover {
   position: relative;
   z-index: 4;
   max-width: 640px;
-  margin: clamp(-108px, -8.5vw, -72px) auto 0;
+  margin: clamp(-96px, -7.5vw, -60px) auto 0;
   padding: 0 var(--k-pad);
   text-align: center;
   display: flex;
@@ -3447,10 +3447,13 @@ button.quote-modal-close:hover {
   .closing-wheel-viewport {
     --wheel-r: 440px;
     --wheel-card: 128px;
-    height: 218px;
+    height: 254px;
+  }
+  .closing-wheel {
+    top: calc(var(--wheel-r) + 28px + var(--wheel-card) * 0.71);
   }
   .closing-arc-cta {
-    margin-top: -42px;
+    margin-top: -36px;
     gap: 14px;
   }
   .closing-env {

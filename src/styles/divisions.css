@@ -506,6 +506,10 @@
   gap: 24px;
 }
 
+.div-projects-grid.div-projects-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .div-project-card {
   display: flex;
   flex-direction: column;

@@ -48,7 +48,7 @@ export function ProjectDetailPage() {
         divisionSlug: division,
         divisionLabel: DIVISION_LABELS[division] || division,
         item: studyItem,
-        related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 3),
+        related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 4),
       }
     : null;
 
@@ -146,6 +146,25 @@ export function ProjectDetailPage() {
 
   const narrativeHeading = getNarrativeHeading(categories);
 
+  const relatedSameCategory = isStudy
+    ? []
+    : projects.filter(
+        (p) =>
+          p.slug !== projectMatch.slug &&
+          p.categories.some((c) => projectMatch.categories.includes(c))
+      );
+
+  const recommendedProjects = isStudy
+    ? []
+    : [
+        ...relatedSameCategory,
+        ...projects.filter(
+          (p) =>
+            p.slug !== projectMatch.slug &&
+            !relatedSameCategory.some((r) => r.slug === p.slug)
+        ),
+      ].slice(0, 4);
+
   const recommended = isStudy
     ? studyMatch.related.map((item) => ({
         key: item.title,
@@ -155,21 +174,14 @@ export function ProjectDetailPage() {
         meta: item.location,
         alt: `${item.title} — ${item.location}`,
       }))
-    : projects
-        .filter(
-          (p) =>
-            p.slug !== projectMatch.slug &&
-            p.categories.some((c) => projectMatch.categories.includes(c))
-        )
-        .slice(0, 3)
-        .map((item) => ({
-          key: item.slug,
-          to: `/projects/${item.slug}`,
-          image: item.image,
-          title: item.name,
-          meta: [item.subtitle, item.location].filter(Boolean).join(' · '),
-          alt: `${item.name} — ${item.subtitle}`,
-        }));
+    : recommendedProjects.map((item) => ({
+        key: item.slug,
+        to: `/projects/${item.slug}`,
+        image: item.image,
+        title: item.name,
+        meta: [item.subtitle, item.location].filter(Boolean).join(' · '),
+        alt: `${item.name} — ${item.subtitle}`,
+      }));
 
   return (
     <div className="korda">
@@ -267,7 +279,7 @@ export function ProjectDetailPage() {
             </div>
           </div>
 
-          <div className="div-projects-grid" style={{ marginTop: 32 }}>
+          <div className="div-projects-grid div-projects-grid--four" style={{ marginTop: 32 }}>
             {recommended.map((item, idx) => (
               <Reveal key={item.key} delay={idx * 0.05}>
                 <Link
