@@ -144,7 +144,6 @@ export function ArchitecturePage() {
                         transition={{ duration: 0.32, ease: ARCH_EASE }}
                       />
                     )}
-                    <span className="div-selector-num">{phase.num}</span>
                     <div>
                       <span className="div-selector-title">{phase.title}</span>
                       {active && (
@@ -208,12 +207,6 @@ export function ArchitecturePage() {
           <div className="div-matrix-grid">
             {ARCHITECTURE_CONTENT.typologies.map((typ, idx) => (
               <Reveal key={typ.title} delay={idx * 0.05} className="div-matrix-cell">
-                <div className="div-matrix-top">
-                  <span className="div-matrix-code">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="div-matrix-tag">TYPOLOGY</span>
-                </div>
                 <h3>{typ.title}</h3>
                 <p>{typ.detail}</p>
               </Reveal>

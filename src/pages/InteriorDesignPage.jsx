@@ -92,7 +92,6 @@ export function InteriorDesignPage() {
                         transition={{ duration: 0.32, ease: ARCH_EASE }}
                       />
                     )}
-                    <span className="div-selector-num">0{idx + 1}</span>
                     <div>
                       <span className="div-selector-title">{mat.name}</span>
                       {active && (
@@ -160,12 +159,6 @@ export function InteriorDesignPage() {
           <div className="div-matrix-grid">
             {INTERIOR_CONTENT.environments.map((env, idx) => (
               <Reveal key={env.title} delay={idx * 0.05} className="div-matrix-cell">
-                <div className="div-matrix-top">
-                  <span className="div-matrix-code">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="div-matrix-tag">INTERIOR ENVIRONMENT</span>
-                </div>
                 <h3>{env.title}</h3>
                 <p>{env.detail}</p>
               </Reveal>

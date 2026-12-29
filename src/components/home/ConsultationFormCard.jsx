@@ -4,6 +4,9 @@ import { useStudio } from '../../context/studioContextStore.js';
 import { useContentStore } from '../../context/contentStore.js';
 import { getContactFormErrors } from '../../lib/validation.js';
 
+const SCOPE_OPTIONS = ['Architecture', 'Interiors', 'Turnkey Build'];
+const TYPE_OPTIONS = ['Bungalow', 'Commercial', 'Renovation'];
+
 /**
  * Reusable 4-field consultation enquiry form card shared between ContactSection and QuoteModal.
  */
@@ -17,6 +20,39 @@ export function ConsultationFormCard({ idPrefix = 'contact', onClose }) {
   const { addEnquiry } = useContentStore();
   const [fieldErrors, setFieldErrors] = useState({});
   const [touched, setTouched] = useState({});
+  const [selectedScope, setSelectedScope] = useState('');
+  const [selectedType, setSelectedType] = useState('');
+
+  const syncBriefPrefix = (nextScope, nextType) => {
+    const tags = [nextScope, nextType].filter(Boolean);
+    const current = contactForm.message || '';
+    const dashIndex = current.indexOf(' — ');
+    const customTail = current.startsWith('Scope:')
+      ? dashIndex !== -1
+        ? current.slice(dashIndex + 3)
+        : ''
+      : current;
+
+    if (!tags.length) {
+      handleFieldChange('message', customTail);
+      return;
+    }
+
+    const prefix = `Scope: ${tags.join(' · ')}`;
+    handleFieldChange('message', customTail ? `${prefix} — ${customTail}` : `${prefix} — `);
+  };
+
+  const toggleScope = (scope) => {
+    const next = selectedScope === scope ? '' : scope;
+    setSelectedScope(next);
+    syncBriefPrefix(next, selectedType);
+  };
+
+  const toggleType = (type) => {
+    const next = selectedType === type ? '' : type;
+    setSelectedType(next);
+    syncBriefPrefix(selectedScope, next);
+  };
 
   const handleFieldChange = (field, value) => {
     updateContactField(field, value);
@@ -68,6 +104,31 @@ export function ConsultationFormCard({ idPrefix = 'contact', onClose }) {
       </div>
 
       <form className="contact-simple-form" onSubmit={handleSubmit} noValidate>
+        <div className="contact-scope-group" aria-label="Project scope selectors">
+          <div className="contact-scope-row">
+            {SCOPE_OPTIONS.map((scope) => (
+              <button
+                key={scope}
+                type="button"
+                className={`contact-scope-chip${selectedScope === scope ? ' is-active' : ''}`}
+                onClick={() => toggleScope(scope)}
+              >
+                {scope}
+              </button>
+            ))}
+            {TYPE_OPTIONS.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className={`contact-scope-chip is-secondary${selectedType === type ? ' is-active' : ''}`}
+                onClick={() => toggleType(type)}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <label className={`contact-field ${fieldErrors.name ? 'is-invalid' : ''}`}>
           <span>Name *</span>
           <input

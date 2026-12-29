@@ -64,17 +64,17 @@ export const HERO_CONTENT = {
 
 export const PRACTICE_STANDARDS = [
   {
-    code: '01 // CONSTRUCTION',
+    code: 'CONSTRUCTION',
     title: 'Turnkey Civil Execution',
     detail: 'RCC & steel structures, architectural concrete, waterproofing & site QA.',
   },
   {
-    code: '02 // ARCHITECTURE',
+    code: 'ARCHITECTURE',
     title: 'Spatial & Structural Design',
     detail: 'Site-responsive planning, Vastu alignment, massing studies & working drawings.',
   },
   {
-    code: '03 // INTERIORS',
+    code: 'INTERIORS',
     title: 'Bespoke Spatial Craft',
     detail: 'Custom joinery, stone & timber palettes, layered lighting & turnkey styling.',
   },

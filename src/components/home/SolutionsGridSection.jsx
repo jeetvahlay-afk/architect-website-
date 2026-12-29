@@ -5,28 +5,24 @@ import { Reveal } from '../ui/Reveal.jsx';
 
 const SOLUTIONS = [
   {
-    code: 'S/001',
     title: 'Structural Engineering',
     image: '/assets/construction-rebar-cage.webp',
     alt: 'Structural steel reinforcement cage prepared for concrete pour',
     to: '/construction',
   },
   {
-    code: 'S/002',
     title: 'Architectural Planning',
     image: '/assets/arch-phase-03-massing.webp',
     alt: 'Architectural massing and daylight study model',
     to: '/architecture',
   },
   {
-    code: 'S/003',
     title: 'Building Construction',
     image: '/assets/construction-craft.webp',
     alt: 'Concrete slab and structural framing on construction site',
     to: '/construction',
   },
   {
-    code: 'S/004',
     title: 'Interior & Finishing',
     image: '/assets/studio-interior.webp',
     alt: 'Warm bespoke interior living space and architectural finishes',
@@ -121,7 +117,6 @@ function SolutionCard({ item, order }) {
       </div>
       <div className="solutions-meta">
         <div className="solutions-meta-text">
-          <span className="solutions-code">{item.code}</span>
           <h3 className="solutions-card-title">{item.title}</h3>
         </div>
         <span className="solutions-arrow" aria-hidden="true">

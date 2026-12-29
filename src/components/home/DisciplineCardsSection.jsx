@@ -8,8 +8,6 @@ import { Reveal } from '../ui/Reveal.jsx';
  * adapting into stacked horizontal banners on mobile.
  */
 export function DisciplineCardsSection() {
-  const total = String(DISCIPLINES.length).padStart(2, '0');
-
   return (
     <section className="discipline-cards-section" aria-label="Our expertise">
       <div className="discipline-shell">
@@ -42,9 +40,6 @@ export function DisciplineCardsSection() {
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="discipline-card-number" aria-hidden="true">
-                  {discipline.number} / {total}
-                </span>
                 <div className="discipline-card-content">
                   <div className="discipline-card-rule" aria-hidden="true" />
                   <div className="discipline-card-bottom">

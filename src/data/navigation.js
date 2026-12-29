@@ -21,6 +21,7 @@ export const FOOTER_STUDIO_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
   { label: 'About', to: '/about' },
+  { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
 ];
 

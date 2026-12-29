@@ -120,7 +120,6 @@ export function ConstructionPage() {
                         transition={{ duration: 0.32, ease: ARCH_EASE }}
                       />
                     )}
-                    <span className="div-selector-num">{stage.num}</span>
                     <div>
                       <span className="div-selector-title">{stage.title}</span>
                       {active && (
@@ -188,12 +187,6 @@ export function ConstructionPage() {
           <div className="div-matrix-grid">
             {CONSTRUCTION_CONTENT.systems.map((sys, idx) => (
               <Reveal key={sys.title} delay={idx * 0.05} className="div-matrix-cell">
-                <div className="div-matrix-top">
-                  <span className="div-matrix-code">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="div-matrix-tag">CIVIL SPECIFICATION</span>
-                </div>
                 <h3>{sys.title}</h3>
                 <p>{sys.detail}</p>
               </Reveal>

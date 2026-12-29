@@ -50,7 +50,7 @@
   --font-heading: "Montserrat", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: var(--font-primary);
   --font-ui: var(--font-primary);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-primary);
   --k-font: var(--font-primary);
 
   --font-weight-regular: 400;

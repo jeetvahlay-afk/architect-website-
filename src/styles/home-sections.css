@@ -169,6 +169,7 @@
   color: rgba(255, 255, 255, 0.8);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -271,6 +272,7 @@
   }
   .discipline-card-text p {
     -webkit-line-clamp: 1;
+    line-clamp: 1;
     font-size: 12.5px;
     margin-top: 3px;
   }
@@ -475,6 +477,7 @@
   color: rgba(255, 255, 255, 0.68);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1073,6 +1076,7 @@
   color: #475569;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2541,6 +2545,40 @@ button.contact-submit-btn:hover {
   transform: translateY(-1px);
 }
 
+.contact-scope-group {
+  margin-bottom: 4px;
+}
+
+.contact-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.korda button.contact-scope-chip {
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--k-black);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.korda button.contact-scope-chip:hover {
+  border-color: var(--fk-blue);
+  color: var(--fk-blue);
+}
+
+.korda button.contact-scope-chip.is-active {
+  background: var(--fk-blue);
+  border-color: var(--fk-blue);
+  color: #ffffff;
+}
+
 .contact-feedback {
   font-size: 13px;
   margin-top: 2px !important;
@@ -3158,41 +3196,37 @@ button.quote-modal-close:hover {
     #030638 100%
   );
   color: #ffffff;
-  padding: 0 0 clamp(18px, 2.5vw, 32px);
+  padding: clamp(28px, 3vw, 48px) 0 clamp(18px, 2.5vw, 32px);
   margin-bottom: -1px;
   overflow: hidden;
 }
 
 /* True rotating circular wheel of project cards arching around the CTA */
 .closing-wheel-viewport {
-  --wheel-r: clamp(500px, 54vw, 760px);
-  --wheel-card: clamp(164px, 16.5vw, 240px);
+  --wheel-r: clamp(540px, 54vw, 760px);
+  --wheel-card: clamp(128px, 11.5vw, 164px);
   position: relative;
   width: 100%;
-  height: clamp(360px, 37vw, 480px);
+  height: clamp(290px, 28vw, 370px);
   overflow: hidden;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
-    linear-gradient(to bottom, #000 72%, transparent 100%);
+    linear-gradient(to bottom, #000 76%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
-    linear-gradient(to bottom, #000 72%, transparent 100%);
+    linear-gradient(to bottom, #000 76%, transparent 100%);
   mask-composite: intersect;
 }
 
 .closing-wheel {
   position: absolute;
   left: 50%;
-  top: calc(var(--wheel-r) + 52px + var(--wheel-card) * 0.72);
+  top: calc(var(--wheel-r) + 48px + var(--wheel-card) * 0.72);
   width: 0;
   height: 0;
   will-change: transform;
   animation: closingWheelSpin 96s linear infinite;
-}
-
-.closing-wheel-viewport:hover .closing-wheel {
-  animation-play-state: paused;
 }
 
 @keyframes closingWheelSpin {
@@ -3241,7 +3275,7 @@ button.quote-modal-close:hover {
   position: relative;
   z-index: 4;
   max-width: 640px;
-  margin: clamp(-96px, -7.5vw, -60px) auto 0;
+  margin: clamp(-52px, -4vw, -28px) auto 0;
   padding: 0 var(--k-pad);
   text-align: center;
   display: flex;
@@ -3434,18 +3468,18 @@ button.quote-modal-close:hover {
 
 @media (max-width: 809px) {
   .closing-arc {
-    padding-bottom: 16px;
+    padding: 20px 0 16px;
   }
   .closing-wheel-viewport {
-    --wheel-r: 440px;
-    --wheel-card: 128px;
-    height: 274px;
+    --wheel-r: 420px;
+    --wheel-card: 102px;
+    height: 224px;
   }
   .closing-wheel {
-    top: calc(var(--wheel-r) + 40px + var(--wheel-card) * 0.72);
+    top: calc(var(--wheel-r) + 34px + var(--wheel-card) * 0.72);
   }
   .closing-arc-cta {
-    margin-top: -36px;
+    margin-top: -20px;
     gap: 14px;
   }
   .closing-env {

@@ -3,6 +3,7 @@ import {
   AnimatePresence,
   motion,
   useInView,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -21,6 +22,7 @@ const DISCIPLINES = [
     id: 'construction',
     label: 'Turnkey Construction',
     to: '/construction',
+    tags: ['RCC & Steel', 'Site QA', 'Single Contract'],
     summary:
       'In-house RCC & steel framing, fair-face concrete, waterproofing QA, and single-point handover.',
     image: '/assets/construction-slab-pour.webp',
@@ -30,6 +32,7 @@ const DISCIPLINES = [
     id: 'architecture',
     label: 'Architecture',
     to: '/architecture',
+    tags: ['Masterplanning', 'Passive Climate', 'BIM Sets'],
     summary:
       'Site-responsive planning, passive climate logic, 3D massing, and clash-free working drawings.',
     image: '/assets/architecture-residence.webp',
@@ -39,6 +42,7 @@ const DISCIPLINES = [
     id: 'interiors',
     label: 'Interior Design',
     to: '/interior-design',
+    tags: ['Custom Joinery', 'Natural Stone', '2700K Light'],
     summary:
       'Custom timber joinery, natural stone palettes, acoustic ceilings, and layered 2700K lighting.',
     image:
@@ -139,6 +143,60 @@ const FACTS = [
   { target: 1, label: 'Single Contract' },
 ];
 
+const STUDIO_PROCESS = [
+  {
+    step: '01',
+    title: 'Site & Brief',
+    detail: 'Plot survey, Vastu & solar orientation, budget range, and spatial program alignment.',
+    deliverables: ['Plot Survey', 'Vastu Study', 'Budget Baseline'],
+    image: '/assets/arch-phase-01-site.webp',
+  },
+  {
+    step: '02',
+    title: '3D & BIM',
+    detail: 'Massing studies, structural + MEP clash resolution, and photorealistic daylight renders.',
+    deliverables: ['3D Massing', 'Clash-Free BIM', 'Material Boards'],
+    image: '/assets/arch-phase-04-bim.webp',
+  },
+  {
+    step: '03',
+    title: 'Structural QA',
+    detail: 'Mandatory rebar, concrete cube, waterproofing, and plumb hold-point checks on site.',
+    deliverables: ['Rebar Sign-Off', 'Cube Strength', 'Waterproof Test'],
+    image: '/assets/construction-rebar-cage.webp',
+  },
+  {
+    step: '04',
+    title: 'Turnkey Handover',
+    detail: 'Bespoke timber joinery, 2700K lighting commissioning, snag sign-off, and key handover.',
+    deliverables: ['Joinery Install', 'Lighting Tune', 'Final Keys'],
+    image: '/assets/jp-hero-day.webp',
+  },
+];
+
+const MATERIAL_LAB = [
+  {
+    title: 'Fair-Face RCC & Lime Plaster',
+    note: 'Breathable mineral surfaces & crisp board-formed concrete.',
+    image: '/assets/mat-lime-plaster.webp',
+  },
+  {
+    title: 'Natural Travertine Stone',
+    note: 'Honed sedimentary slabs detailed with flush shadow gaps.',
+    image: '/assets/mat-travertine.webp',
+  },
+  {
+    title: 'Quarter-Sawn Burma Teak',
+    note: 'Precision CNC & hand-rubbed joinery built to age warmly.',
+    image: '/assets/mat-burma-teak.webp',
+  },
+  {
+    title: 'Bronze Steel & 2700K Lighting',
+    note: 'Slim anodized profiles paired with glare-free architectural light.',
+    image: '/assets/mat-bronze-steel.webp',
+  },
+];
+
 function CountUpNumber({ target, shouldReduceMotion }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -170,12 +228,27 @@ function CountUpNumber({ target, shouldReduceMotion }) {
 export function AboutPage() {
   const shouldReduceMotion = useReducedMotion();
   const plateRef = useRef(null);
+  const deliverTrackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [journeyIndex, setJourneyIndex] = useState(0);
+  const [processIndex, setProcessIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: plateRef,
     offset: ['start end', 'end start'],
+  });
+
+  const { scrollYProgress: deliverProgress } = useScroll({
+    target: deliverTrackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(deliverProgress, 'change', (latest) => {
+    const nextIdx = Math.min(
+      STUDIO_PROCESS.length - 1,
+      Math.max(0, Math.floor(latest * STUDIO_PROCESS.length))
+    );
+    setProcessIndex((prev) => (prev === nextIdx ? prev : nextIdx));
   });
 
   const imageScale = useTransform(
@@ -189,8 +262,8 @@ export function AboutPage() {
     shouldReduceMotion ? ['0%', '0%'] : ['-3%', '3%']
   );
 
-  const activeDiscipline = DISCIPLINES[activeIndex];
   const activeMilestone = JOURNEY_MILESTONES[journeyIndex];
+  const activeProcess = STUDIO_PROCESS[processIndex];
 
   return (
     <div className="korda">
@@ -341,31 +414,36 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Core Values */}
+      {/* 4. Core Values — Seamless Architectural Elevation Ledger */}
       <section className="div-section" aria-label="Core Values">
         <div className="div-inner">
           <div className="div-head">
             <div>
               <h2 className="div-title">Core Values.</h2>
             </div>
+            <p className="div-subtitle">
+              Six non-negotiable standards governing every drawing, structural joint, and finished room.
+            </p>
           </div>
 
-          <div className="about-values-grid">
+          <div className="about-values-matrix">
             {CORE_VALUES.map((val, idx) => (
               <motion.article
                 key={val.num}
-                className="about-value-card"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                className="about-value-cell"
+                tabIndex={0}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.45,
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                  duration: 0.42,
+                  delay: shouldReduceMotion ? 0 : idx * 0.04,
                   ease: EASE,
                 }}
               >
-                <span className="about-value-num">{val.num}</span>
-                <h3>{val.title}</h3>
+                <div className="about-value-cell-top">
+                  <h3>{val.title}</h3>
+                </div>
                 <p>{val.detail}</p>
               </motion.article>
             ))}
@@ -373,67 +451,210 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Three Disciplines. One Studio. */}
+      {/* 4b. Studio Process — Scroll-Driven Phase Track (Horizontal PC / Right Rail Mobile) */}
+      <section
+        ref={deliverTrackRef}
+        className="about-deliver-scroll-track"
+        aria-label="Studio Process"
+      >
+        <div className="about-deliver-sticky">
+          <div className="div-inner">
+            <div className="div-head">
+              <div>
+                <h2 className="div-title">How We Deliver.</h2>
+              </div>
+              <div className="about-process-nav">
+                <span className="about-process-counter">
+                  Step {processIndex + 1} of {STUDIO_PROCESS.length}
+                </span>
+                <span className="about-process-scroll-hint">Scroll to explore</span>
+              </div>
+            </div>
+
+            {/* Desktop Horizontal Progress Rail */}
+            <div className="about-track-wrap" aria-hidden="true">
+              <div className="about-track-rail">
+                <motion.div
+                  className="about-track-fill"
+                  style={{
+                    transformOrigin: 'left center',
+                    scaleX: shouldReduceMotion ? 1 : deliverProgress,
+                  }}
+                />
+              </div>
+
+              <div className="about-track-nodes">
+                {STUDIO_PROCESS.map((item, idx) => {
+                  const isActive = idx === processIndex;
+                  const isDone = idx <= processIndex;
+                  return (
+                    <div
+                      key={item.step}
+                      className={`about-track-node${isActive ? ' is-active' : ''}${isDone ? ' is-done' : ''}`}
+                    >
+                      <span className="about-track-dot" />
+                      <span className="about-track-label">{item.title}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Stage Card + Mobile Right-Side Vertical Progress Rail */}
+            <div className="about-deliver-body-row">
+              <div className="about-stage-card">
+                <AnimatePresence initial={false} mode="wait">
+                  <motion.div
+                    key={activeProcess.step}
+                    className="about-stage-inner"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: EASE }}
+                  >
+                    <div className="about-stage-media">
+                      <img
+                        src={activeProcess.image}
+                        alt={activeProcess.title}
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="about-stage-body">
+                      <h3>{activeProcess.title}</h3>
+                      <p>{activeProcess.detail}</p>
+                      <div className="about-stage-tags">
+                        {activeProcess.deliverables.map((tag) => (
+                          <span key={tag} className="about-stage-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Mobile Right-Side Vertical Progress Bar */}
+              <div className="about-mobile-rail" aria-hidden="true">
+                <div className="about-mobile-rail-line">
+                  <motion.div
+                    className="about-mobile-rail-fill"
+                    style={{
+                      transformOrigin: 'top center',
+                      scaleY: shouldReduceMotion ? 1 : deliverProgress,
+                    }}
+                  />
+                </div>
+                <div className="about-mobile-rail-dots">
+                  {STUDIO_PROCESS.map((item, idx) => {
+                    const isActive = idx === processIndex;
+                    const isDone = idx <= processIndex;
+                    return (
+                      <span
+                        key={item.step}
+                        className={`about-mobile-dot${isActive ? ' is-active' : ''}${isDone ? ' is-done' : ''}`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Three Disciplines. One Studio. — Dark Expanding Architectural Triptych */}
       <section className="div-section is-dark" aria-label="Three Disciplines">
         <div className="div-inner">
           <div className="div-head">
             <div>
               <h2 className="div-title">Three Disciplines. One Studio.</h2>
             </div>
+            <p className="div-subtitle">
+              One integrated practice across civil engineering, architecture, and interior craft.
+            </p>
           </div>
 
-          <div className="about-discipline-split">
-            <div className="about-discipline-list" role="tablist" aria-label="Studio disciplines">
-              {DISCIPLINES.map((item, idx) => {
-                const active = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`about-discipline-row ${active ? 'is-active' : ''}`}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <span className="about-discipline-num">{item.num}</span>
-                    <div className="about-discipline-text">
-                      <h3>{item.label}</h3>
-                      {active && <p>{item.summary}</p>}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="about-discipline-preview">
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.div
-                  key={activeDiscipline.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.18, ease: EASE }}
+          <div className="about-triptych" role="list" aria-label="Studio disciplines">
+            {DISCIPLINES.map((item, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <article
+                  key={item.id}
+                  role="listitem"
+                  className={`about-triptych-panel${active ? ' is-active' : ''}`}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveIndex(idx);
+                    }
+                  }}
+                  tabIndex={0}
+                  aria-expanded={active}
                 >
-                  <div className="about-pillar-media">
-                    <img
-                      src={activeDiscipline.image}
-                      alt={activeDiscipline.label}
-                      loading="lazy"
-                    />
+                  <img
+                    src={item.image}
+                    alt={item.label}
+                    loading="lazy"
+                    className="about-triptych-img"
+                  />
+                  <div className="about-triptych-scrim" aria-hidden="true" />
+
+                  <div className="about-triptych-content">
+                    <div className="about-triptych-info">
+                      <h3>{item.label}</h3>
+                      <div className="about-triptych-expand">
+                        <p>{item.summary}</p>
+                        <div className="about-triptych-tags">
+                          {item.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
+                        <Link
+                          to={item.to}
+                          className="about-triptych-cta"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>Explore {item.label}</span>
+                          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                  <Link to={activeDiscipline.to} className="about-pillar-link">
-                    <span>Explore {activeDiscipline.label}</span>
-                    <ArrowUpRight size={14} strokeWidth={2} />
-                  </Link>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. Studio & Presence */}
+      {/* 6. Ganesh Chowkdi Material & Craft Lab */}
+      <section className="div-section" aria-label="Material and Craft Lab">
+        <div className="div-inner">
+          <div className="div-head">
+            <div>
+              <h2 className="div-title">Material &amp; Craft Lab.</h2>
+            </div>
+          </div>
+
+          <div className="about-materials-strip">
+            {MATERIAL_LAB.map((mat) => (
+              <article key={mat.title} className="about-material-card">
+                <img src={mat.image} alt={mat.title} loading="lazy" />
+                <div className="about-material-scrim" aria-hidden="true" />
+                <div className="about-material-meta">
+                  <h3>{mat.title}</h3>
+                  <p>{mat.note}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Studio & Presence */}
       <section className="div-section is-tinted" aria-label="Studio Location and Enquiry">
         <div className="div-inner">
           <div className="about-studio-band">
