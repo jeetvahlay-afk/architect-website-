@@ -83,7 +83,7 @@ export function SiteFooter() {
           {/* Column 1: Studio Ethos */}
           <div className="rk-footer-brand-col">
             <p className="rk-footer-summary">
-              {STUDIO_INFO.aboutLead}
+              {STUDIO_INFO.tagline}
             </p>
           </div>
 

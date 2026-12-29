@@ -60,9 +60,6 @@ export function ContactSection() {
         {/* Left Column: Get in Touch Details */}
         <div className="contact-info-col">
           <h2 className="contact-heading">GET IN TOUCH</h2>
-          <p className="contact-intro">
-            Reach out directly for residential, interior, or turnkey civil commissions, or send a quick brief using the form.
-          </p>
 
           <div className="contact-quick-chips" aria-label="Quick contact actions">
             <a

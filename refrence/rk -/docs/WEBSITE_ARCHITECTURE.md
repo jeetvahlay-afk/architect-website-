@@ -90,7 +90,7 @@
 - **No Unnecessary Frameworks:** Keep React 19 + Vite 8 + Tailwind CSS v4 + Framer Motion + Three.js. Introduce GSAP, Lenis, or React Three Fiber only if a specific page interaction genuinely cannot be solved cleanly with the existing `framer-motion` + `three` stack (avoid overlapping animation engines fighting for scroll/RAF control).
 
 ## 7. Accessibility & Performance Requirements
-- **WCAG 2.2 AA:** Minimum 4.5:1 body contrast (`3:1` large display), visible `:focus-visible` rings (`#8C6B4A` light / `#C69E73` dark), semantic landmarks (`header`, `main`, `nav`, `footer`), skip link (`#main-content`), keyboard operation for sliders, tabs, lightboxes, and 3D stage stepping.
+- **WCAG 2.2 AA:** Minimum 4.5:1 body contrast (`3:1` large display), visible `:focus-visible` rings (`#8C6B4A` light / `#C69E73` dark), semantic landmarks (`header`, `main`, `nav`, `footer`), skip link (`#  the `), keyboard operation for sliders, tabs, lightboxes, and 3D stage stepping.
 - **Reduced Motion:** `MotionConfig reducedMotion="user"`, CSS `@media (prefers-reduced-motion: reduce)`, and JS `useReducedMotion()` disabling camera panning, scroll parallax, and WebGL damping transitions.
 - **Performance Budgets:**
   - Eager-load only above-the-fold hero media (`fetchPriority="high"`); lazy-load downstream plates and queue next-scene film preloads cleanly.

@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
 import { getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
-import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
 
@@ -293,11 +292,6 @@ export function ProjectDetailPage() {
           </div>
         </div>
       </section>
-
-      <DivisionCtaBand
-        title="Plan a similar commission."
-        subtitle="Speak with our architects and site engineers about your upcoming project."
-      />
     </div>
   );
 }

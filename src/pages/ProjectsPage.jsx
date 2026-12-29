@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
-import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import { HairlineRule, MaskedHeadline } from '../components/ui/MotionPrimitives.jsx';
 import '../styles/divisions.css';
 
@@ -255,11 +254,6 @@ export function ProjectsPage() {
           )}
         </div>
       </section>
-
-      <DivisionCtaBand
-        title="Discuss a new commission."
-        subtitle="Share your site location, approximate area, and target schedule with our architectural desk."
-      />
     </div>
   );
 }

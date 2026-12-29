@@ -27,7 +27,6 @@ export function HeroSection({
   facadeImage,
   bandImage = HERO_CONTENT.bandImage,
   title = HERO_CONTENT.title,
-  description = HERO_CONTENT.description,
   bandTitle = HERO_CONTENT.bandTitle,
   scrollLabel = HERO_CONTENT.scrollLabel,
   ctaLabel = HERO_CONTENT.ctaLabel,
@@ -550,7 +549,6 @@ export function HeroSection({
                   <br />
                   {HERO_CONTENT.titleLine2}
                 </h1>
-                <p className="ceiling-intro-desc">{description}</p>
                 <div className="ceiling-hero-cta-cluster">
                   <button
                     type="button"
@@ -583,7 +581,6 @@ export function HeroSection({
           ) : (
             <div className="ceiling-intro-copy">
               <h2 className="ceiling-intro-heading">{title}</h2>
-              <p className="ceiling-intro-desc">{description}</p>
               <div className="ceiling-intro-actions">
                 <button
                   type="button"

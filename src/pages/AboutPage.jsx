@@ -304,7 +304,6 @@ export function AboutPage() {
                   role="tab"
                   aria-selected={isSelected}
                   className={`about-journey-tab${isSelected ? ' is-active' : ''}`}
-                  onMouseEnter={() => setJourneyIndex(idx)}
                   onClick={() => setJourneyIndex(idx)}
                 >
                   {isSelected && (
@@ -321,14 +320,14 @@ export function AboutPage() {
           </div>
 
           <div className="about-journey-stage" role="tabpanel">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={activeMilestone.year}
                 className="about-journey-card"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: EASE }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE }}
               >
                 <div className="about-journey-num">{activeMilestone.year}</div>
                 <div className="about-journey-copy">
@@ -407,13 +406,13 @@ export function AboutPage() {
             </div>
 
             <div className="about-discipline-preview">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={activeDiscipline.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28, ease: EASE }}
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.18, ease: EASE }}
                 >
                   <div className="about-pillar-media">
                     <img

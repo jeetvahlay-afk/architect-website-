@@ -256,9 +256,9 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 6px 0 12px;
+  padding: 0 10px;
   cursor: pointer;
   background: transparent;
   border: 0;
@@ -385,55 +385,39 @@
 .korda a.liquid-mobile-link {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 60px;
-  padding: 14px 4px;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 4px;
   border-bottom: 1px solid rgba(3, 6, 56, 0.08);
   color: var(--k-black);
   text-decoration: none;
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.38s var(--k-ease),
-    transform 0.42s var(--k-ease),
+    opacity 0.32s var(--k-ease),
+    transform 0.36s var(--k-ease),
     color 0.2s ease,
-    padding-left 0.28s var(--k-ease);
+    padding-left 0.24s var(--k-ease);
 }
 
 .korda .liquid-mobile-menu.active a.liquid-mobile-link {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: calc(var(--nav-i, 0) * 40ms + 40ms);
+  transition-delay: calc(var(--nav-i, 0) * 35ms + 30ms);
 }
 
 .korda a.liquid-mobile-link:hover,
 .korda a.liquid-mobile-link.active {
   color: var(--fk-blue);
-  padding-left: 10px;
-}
-
-.korda .liquid-mobile-num {
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--k-grey-2);
-  flex-shrink: 0;
-  transition: color 0.2s ease, transform 0.25s var(--k-ease);
-}
-
-.korda a.liquid-mobile-link:hover .liquid-mobile-num,
-.korda a.liquid-mobile-link.active .liquid-mobile-num {
-  color: var(--fk-blue);
+  padding-left: 8px;
 }
 
 .korda .liquid-mobile-label {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 8.2vw, 38px);
+  font-family: var(--font-ui);
+  font-size: 17px;
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   flex: 1;
 }
 
@@ -456,31 +440,9 @@
 .korda .liquid-drawer-footer {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.korda a.liquid-mobile-cta {
-  width: 100%;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  border-radius: 999px;
-  color: #ffffff;
-  font-family: var(--font-ui);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  background: var(--fk-blue);
-  transition: background-color 0.22s ease, transform 0.22s var(--k-ease);
-}
-
-.korda a.liquid-mobile-cta:hover {
-  background: var(--fk-blue-accent);
-  transform: translateY(-1px);
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(3, 6, 56, 0.08);
 }
 
 .korda .liquid-drawer-meta {
@@ -561,29 +523,30 @@
 }
 
 @media (max-width: 900px) {
-  .korda .liquid-nav {
+  .korda .liquid-nav,
+  .korda .liquid-nav.is-over-light {
     top: 0;
     left: 0;
     right: 0;
     width: 100%;
     max-width: none;
-    height: 64px;
+    height: 62px;
     padding: 0 18px;
     border-radius: 0;
     border-top: 0;
     border-left: 0;
     border-right: 0;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow: none;
     border-bottom: 1px solid rgba(3, 6, 56, 0.08);
     z-index: 1002;
   }
 
   .korda .liquid-nav.is-scrolled {
-    height: 60px;
-    box-shadow: 0 4px 20px rgba(3, 6, 56, 0.06);
+    height: 62px;
+    box-shadow: 0 4px 16px rgba(3, 6, 56, 0.06);
   }
 
   .korda .liquid-nav.is-menu-open {
@@ -646,7 +609,13 @@
   }
 
   .korda .liquid-mobile-label {
-    font-size: 34px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .korda a.liquid-cta {
+    display: none;
   }
 }
 

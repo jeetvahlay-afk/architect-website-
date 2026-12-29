@@ -5,7 +5,14 @@ import { MoveHorizontal } from 'lucide-react';
  * Clean before/after comparison slider contrasting a 3D white clay architectural
  * massing model against the completed built photograph.
  */
-export function DraftingCompareSlider({ beforeImage, image, alt, disciplineName }) {
+export function DraftingCompareSlider({
+  beforeImage,
+  image,
+  alt,
+  disciplineName,
+  flipBefore = false,
+  aspect = 'wide',
+}) {
   const containerRef = useRef(null);
   const [splitPercent, setSplitPercent] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -59,10 +66,10 @@ export function DraftingCompareSlider({ beforeImage, image, alt, disciplineName 
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="cad-compare-stage"
+        className={`cad-compare-stage ${aspect === 'square' ? 'is-square' : 'is-wide'}`}
       >
         <img
-          src={beforeImage || image}
+          src={image}
           alt={alt}
           loading="lazy"
           decoding="async"
@@ -76,11 +83,12 @@ export function DraftingCompareSlider({ beforeImage, image, alt, disciplineName 
           className={`cad-compare-overlay ${isDragging ? 'is-dragging' : ''}`}
         >
           <img
-            src={image}
+            src={beforeImage || image}
             alt=""
             loading="lazy"
             decoding="async"
             draggable={false}
+            style={flipBefore ? { transform: 'scaleX(-1)' } : undefined}
             className="cad-compare-wire-img"
           />
         </div>
@@ -90,14 +98,14 @@ export function DraftingCompareSlider({ beforeImage, image, alt, disciplineName 
           className={`cad-compare-badge is-left ${splitPercent < 16 ? 'is-hidden' : ''}`}
           onClick={() => setSplitPercent(90)}
         >
-          After
+          Before
         </button>
         <button
           type="button"
           className={`cad-compare-badge is-right ${splitPercent > 84 ? 'is-hidden' : ''}`}
           onClick={() => setSplitPercent(10)}
         >
-          Before
+          After
         </button>
 
         <div

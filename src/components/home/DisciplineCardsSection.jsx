@@ -46,7 +46,6 @@ export function DisciplineCardsSection() {
               </span>
               <div className="discipline-card-content">
                 <h2>{discipline.title}</h2>
-                <p>{discipline.description}</p>
                 <span className="studio-button discipline-card-cta">
                   <span>Explore More</span>
                   <ArrowUpRight aria-hidden="true" />

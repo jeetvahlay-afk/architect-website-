@@ -5,7 +5,6 @@ import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
-import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
   HairlineRule,
   MaskedHeadline,
@@ -113,13 +112,13 @@ export function InteriorDesignPage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={current.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.35, ease: ARCH_EASE }}
+                  transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
                     <img src={current.image} alt={current.name} loading="lazy" decoding="async" />
@@ -181,11 +180,6 @@ export function InteriorDesignPage() {
         subtitle="Selected living pavilions, custom millwork, stone detailing, and lighting compositions."
         items={getDivisionFeed('interior-design')}
         surface="light"
-      />
-
-      <DivisionCtaBand
-        title="Commission a turnkey interior."
-        subtitle="Share floor plans, room counts, or fit-out timelines with our interior design and millwork team."
       />
     </div>
   );

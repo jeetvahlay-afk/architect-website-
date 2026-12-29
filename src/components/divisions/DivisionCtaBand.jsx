@@ -6,7 +6,6 @@ import { ArrowUpRight } from 'lucide-react';
  */
 export function DivisionCtaBand({
   title = 'Discuss your site or project brief.',
-  subtitle = 'Share site location, approximate area, and target timeline with our architectural and execution desk.',
 }) {
   return (
     <section className="div-section is-tinted" aria-label="Division Consultation">
@@ -14,9 +13,6 @@ export function DivisionCtaBand({
         <div className="div-cta-band">
           <div>
             <h2 className="div-title">{title}</h2>
-            <p className="div-detail-note" style={{ marginTop: 8, maxWidth: '56ch' }}>
-              {subtitle}
-            </p>
           </div>
           <div className="div-cta-actions">
             <Link to="/contact" className="div-btn-primary">

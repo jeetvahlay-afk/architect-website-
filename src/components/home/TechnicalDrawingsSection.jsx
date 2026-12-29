@@ -18,8 +18,6 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
 
   return (
     <section
-      id={compact ? undefined : 'drawings'}
-      data-section={!compact ? true : undefined}
       className={`cad-section ${compact ? 'is-compact' : ''}`}
     >
       <div className="cad-shell">
@@ -37,7 +35,6 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
                   role="tab"
                   aria-selected={discipline.slug === system.slug}
                   className={discipline.slug === system.slug ? 'is-active' : ''}
-                  onMouseEnter={() => setSelectedSlug(discipline.slug)}
                   onClick={() => setSelectedSlug(discipline.slug)}
                 >
                   {discipline.shortName}
@@ -52,6 +49,8 @@ export function TechnicalDrawingsSection({ initialSlug, compact = false }) {
             key={system.slug}
             beforeImage={system.beforeImage}
             image={system.image}
+            flipBefore={Boolean(system.flipBefore)}
+            aspect={system.aspect || 'wide'}
             alt={system.compareAlt}
             disciplineName={system.shortName}
           />

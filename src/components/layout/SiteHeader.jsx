@@ -1,14 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  ArrowUpRight,
-  Building2,
-  Compass,
-  Home,
-  LayoutGrid,
-  Sofa,
-  Users,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation.js';
 import { CONTACT_CONTENT, STUDIO_INFO } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
@@ -39,14 +31,6 @@ function resolveNavHref(item) {
 
 const NAV_LINKS = HEADER_NAV_ITEMS.filter((item) => item.label !== 'Contact');
 const CONTACT_ITEM = HEADER_NAV_ITEMS.find((item) => item.label === 'Contact');
-const NAV_ICON_MAP = {
-  '/': Home,
-  '/construction': Building2,
-  '/architecture': Compass,
-  '/interior-design': Sofa,
-  '/projects': LayoutGrid,
-  '/about': Users,
-};
 
 /**
  * Adaptive architectural navigation bar with dual light/dark surface polarity,
@@ -58,8 +42,9 @@ export function SiteHeader() {
   const currentPath = pathname || '/';
   const [indicator, setIndicator] = useState({ width: 0, left: 0, opacity: 0 });
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const navMenuRef = useRef(null);
+  const progressLineRef = useRef(null);
+  const maxScrollRef = useRef(1);
 
   const activeIndex = NAV_LINKS.findIndex((item) => isRouteActive(item, currentPath));
 
@@ -81,10 +66,13 @@ export function SiteHeader() {
     moveIndicatorToEl(activeEl || null);
   };
 
-  useLayoutEffect(() => {
-    const items = navMenuRef.current?.querySelectorAll('.liquid-nav-item');
-    const activeEl = activeIndex >= 0 && items ? items[activeIndex] : null;
-    moveIndicatorToEl(activeEl || null);
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      const items = navMenuRef.current?.querySelectorAll('.liquid-nav-item');
+      const activeEl = activeIndex >= 0 && items ? items[activeIndex] : null;
+      moveIndicatorToEl(activeEl || null);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [activeIndex, currentPath, moveIndicatorToEl]);
 
   useEffect(() => {
@@ -114,15 +102,23 @@ export function SiteHeader() {
 
   useEffect(() => {
     let rafId = 0;
-    const updateScroll = () => {
-      rafId = 0;
-      const y = window.scrollY || 0;
-      const maxScroll = Math.max(
+
+    const measureMaxScroll = () => {
+      maxScrollRef.current = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      setScrolled(y > 48);
-      setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
+    };
+
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY || 0;
+      const nextScrolled = y > 48;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (progressLineRef.current) {
+        const progress = Math.min(1, Math.max(0, y / maxScrollRef.current));
+        progressLineRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
 
     const onScroll = () => {
@@ -130,14 +126,27 @@ export function SiteHeader() {
       rafId = window.requestAnimationFrame(updateScroll);
     };
 
+    const onResize = () => {
+      measureMaxScroll();
+      onScroll();
+    };
+
+    measureMaxScroll();
     updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(onResize);
+      ro.observe(document.documentElement);
+    }
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [currentPath]);
 
@@ -241,9 +250,6 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
-            <span className="liquid-mobile-btn-label">
-              {menuOpen ? 'Close' : 'Menu'}
-            </span>
             <span className="liquid-mobile-btn-bars" aria-hidden="true">
               <span />
               <span />
@@ -252,9 +258,10 @@ export function SiteHeader() {
         </div>
 
         <span
+          ref={progressLineRef}
           className="liquid-progress-line"
           aria-hidden="true"
-          style={{ transform: `scaleX(${scrollProgress})` }}
+          style={{ transform: 'scaleX(0)' }}
         />
       </header>
 
@@ -272,9 +279,8 @@ export function SiteHeader() {
         aria-hidden={!menuOpen}
       >
         <nav className="liquid-drawer-nav" aria-label="Mobile Navigation">
-          {NAV_LINKS.map((item, idx) => {
-            const active = idx === activeIndex;
-            const Icon = NAV_ICON_MAP[item.to] || Compass;
+          {HEADER_NAV_ITEMS.map((item, idx) => {
+            const active = isRouteActive(item, currentPath);
             return (
               <Link
                 key={item.label}
@@ -283,9 +289,6 @@ export function SiteHeader() {
                 style={{ '--nav-i': idx }}
                 onClick={(e) => handleLinkClick(item, e)}
               >
-                <span className="liquid-mobile-num" aria-hidden="true">
-                  <Icon size={18} strokeWidth={1.7} />
-                </span>
                 <span className="liquid-mobile-label">{item.label}</span>
                 <span className="liquid-mobile-active-dot" aria-hidden="true" />
               </Link>
@@ -294,17 +297,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="liquid-drawer-footer">
-          {CONTACT_ITEM && (
-            <Link
-              to={resolveNavHref(CONTACT_ITEM)}
-              className="liquid-mobile-cta"
-              onClick={(e) => handleLinkClick(CONTACT_ITEM, e)}
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          )}
-
           <div className="liquid-drawer-meta">
             <div className="liquid-drawer-contacts">
               <a

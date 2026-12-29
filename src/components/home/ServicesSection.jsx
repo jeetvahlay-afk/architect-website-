@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { SERVICES } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
@@ -120,18 +119,6 @@ export function ServicesSection() {
                     <div className="service-body-inner">
                       <div>
                         <p className="service-desc">{service.desc}</p>
-                        <div className="service-actions-row">
-                          <p className="service-price">
-                            <span>DISCIPLINE</span>
-                            {service.price}
-                          </p>
-                          {service.routeTo && (
-                            <Link to={service.routeTo} className="service-link-btn">
-                              <span>{service.routeLabel}</span>
-                              <span aria-hidden="true">↗</span>
-                            </Link>
-                          )}
-                        </div>
                       </div>
                       <img src={service.image} alt={service.title} loading="lazy" />
                     </div>

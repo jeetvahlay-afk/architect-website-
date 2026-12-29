@@ -49,7 +49,7 @@ export const HERO_CONTENT = {
   bandImage: '/assets/hero-ceiling-band.webp',
   eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
   title: 'Spaces Built to Endure.',
-  titleLine1: 'DESIGNED WITH PRECISION.',
+  titleLine1: 'DESIGNED WITH PRECISION,',
   titleLine2: 'BUILT TO ENDURE.',
   description:
     'JP build_tech crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from dreams to reality.',

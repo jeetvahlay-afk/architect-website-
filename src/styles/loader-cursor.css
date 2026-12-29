@@ -3,16 +3,12 @@
   position: fixed;
   inset: 0;
   z-index: 99998;
-  background-color: var(--fk-blue);
-  background-image:
-    radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.32) 0%, rgba(0, 3, 146, 0.96) 58%, #020545 100%),
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
-  color: #ffffff;
+  background-color: var(--k-white);
+  color: var(--k-black);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   padding: clamp(24px, 4.5vw, 56px);
   box-sizing: border-box;
   overflow: hidden;
@@ -141,7 +137,7 @@
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  color: #ffffff;
+  color: var(--k-black);
   margin: 0;
   text-indent: clamp(0.05em, 0.8vw, 0.14em);
   will-change: transform, opacity, filter;
@@ -180,7 +176,7 @@
   letter-spacing: clamp(0.08em, 0.6vw, 0.2em);
   line-height: 1.5;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--k-grey);
   margin: 0;
   will-change: transform, opacity;
   animation: archeaSubFontArrive 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;

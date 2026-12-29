@@ -158,15 +158,15 @@ export function DesignToExecutionSection() {
 
             <div className="exec-plate-col">
               <div className="exec-stage-plate">
-                <AnimatePresence initial={false} mode="wait">
+                <AnimatePresence initial={false}>
                   <motion.img
                     key={activeStage.index}
                     src={activeStage.image}
                     alt={activeStage.imageAlt}
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4, ease: STAGE_EASE }}
+                    transition={{ duration: 0.18, ease: STAGE_EASE }}
                     loading="lazy"
                     decoding="async"
                     className="exec-stage-img"

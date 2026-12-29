@@ -5,7 +5,6 @@ import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
-import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
   HairlineRule,
   MaskedHeadline,
@@ -165,13 +164,13 @@ export function ArchitecturePage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={current.num}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.32, ease: ARCH_EASE }}
+                  transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
                     <img src={current.image} alt={current.title} loading="lazy" decoding="async" />
@@ -229,11 +228,6 @@ export function ArchitecturePage() {
         subtitle="Selected residential villas, commercial landmarks, and masterplanning studies."
         items={getDivisionFeed('architecture')}
         surface="tinted"
-      />
-
-      <DivisionCtaBand
-        title="Begin a site & feasibility study."
-        subtitle="Share your plot location, local bylaws, or program brief to schedule an initial architectural consultation."
       />
     </div>
   );

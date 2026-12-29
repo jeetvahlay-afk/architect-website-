@@ -18,15 +18,48 @@ export function ProjectsStripSection() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= DESKTOP_BREAKPOINT
+  );
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const viewportRef = useRef(null);
   const progressBarRef = useRef(null);
   const cardRefs = useRef([]);
+  const mobileIndexRef = useRef(total);
+  const settleTimerRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
 
-  const safeIndex = total ? activeIndex % total : 0;
+  const safeIndex = total ? ((activeIndex % total) + total) % total : 0;
+  const renderedProjects =
+    isMobile && total > 1 ? [...featured, ...featured, ...featured] : featured;
+
+  useEffect(() => {
+    const onResize = () => {
+      const nextMobile = window.innerWidth <= DESKTOP_BREAKPOINT;
+      setIsMobile((prev) => (prev === nextMobile ? prev : nextMobile));
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || total <= 1) return undefined;
+    const viewportEl = viewportRef.current;
+    const middleCard = cardRefs.current[total];
+    if (viewportEl && middleCard) {
+      viewportEl.scrollTo({
+        left: Math.max(0, middleCard.offsetLeft - viewportEl.offsetLeft),
+        behavior: 'auto',
+      });
+      mobileIndexRef.current = total;
+      setActiveIndex(0);
+    }
+    return () => {
+      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    };
+  }, [isMobile, total]);
 
   useEffect(() => {
     if (total <= 1 || shouldReduceMotion) return undefined;
@@ -115,31 +148,35 @@ export function ProjectsStripSection() {
   }, [total, shouldReduceMotion]);
 
   useEffect(() => {
-    if (total <= 1 || shouldReduceMotion || isPaused) return undefined;
+    if (total <= 1 || shouldReduceMotion || isPaused || !isMobile) return undefined;
 
     const timer = window.setInterval(() => {
       if (document.hidden || window.innerWidth > DESKTOP_BREAKPOINT) return;
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % total;
-        const viewportEl = viewportRef.current;
-        const cardEl = cardRefs.current[next];
-        if (viewportEl && cardEl) {
-          viewportEl.scrollTo({
-            left: Math.max(0, cardEl.offsetLeft - viewportEl.offsetLeft),
-            behavior: 'smooth',
-          });
-        }
-        return next;
-      });
+      const viewportEl = viewportRef.current;
+      if (!viewportEl) return;
+
+      let nextRaw = mobileIndexRef.current + 1;
+      if (nextRaw >= total * 2 + total) {
+        nextRaw = total + 1;
+      }
+      const cardEl = cardRefs.current[nextRaw];
+      if (cardEl) {
+        mobileIndexRef.current = nextRaw;
+        setActiveIndex(((nextRaw % total) + total) % total);
+        viewportEl.scrollTo({
+          left: Math.max(0, cardEl.offsetLeft - viewportEl.offsetLeft),
+          behavior: 'smooth',
+        });
+      }
     }, 3500);
 
     return () => window.clearInterval(timer);
-  }, [total, shouldReduceMotion, isPaused]);
+  }, [total, shouldReduceMotion, isPaused, isMobile]);
 
   if (!total) return null;
 
   const scrollToProject = (targetIdx) => {
-    const clamped = (targetIdx + total) % total;
+    const clamped = ((targetIdx % total) + total) % total;
     const sectionEl = sectionRef.current;
     if (
       sectionEl &&
@@ -152,8 +189,10 @@ export function ProjectsStripSection() {
       smoothScrollTo(targetY, { duration: 0.8 });
     } else {
       setActiveIndex(clamped);
+      const rawIdx = isMobile && total > 1 ? total + clamped : clamped;
+      mobileIndexRef.current = rawIdx;
       const viewportEl = viewportRef.current;
-      const cardEl = cardRefs.current[clamped];
+      const cardEl = cardRefs.current[rawIdx];
       if (viewportEl && cardEl) {
         viewportEl.scrollTo({
           left: Math.max(0, cardEl.offsetLeft - viewportEl.offsetLeft),
@@ -178,7 +217,26 @@ export function ProjectsStripSection() {
         closest = idx;
       }
     });
-    setActiveIndex((prev) => (prev === closest ? prev : closest));
+    mobileIndexRef.current = closest;
+    const logicalIdx = ((closest % total) + total) % total;
+    setActiveIndex((prev) => (prev === logicalIdx ? prev : logicalIdx));
+
+    if (total > 1) {
+      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = window.setTimeout(() => {
+        if (closest < total || closest >= total * 2) {
+          const resetIdx = total + logicalIdx;
+          const resetCard = cardRefs.current[resetIdx];
+          if (resetCard && viewportRef.current) {
+            viewportRef.current.scrollTo({
+              left: Math.max(0, resetCard.offsetLeft - viewportRef.current.offsetLeft),
+              behavior: 'auto',
+            });
+            mobileIndexRef.current = resetIdx;
+          }
+        }
+      }, 140);
+    }
   };
 
   return (
@@ -244,11 +302,12 @@ export function ProjectsStripSection() {
             onTouchCancel={() => setIsPaused(false)}
           >
             <div ref={trackRef} className="projects-track">
-              {featured.map((project, idx) => {
-                const isActive = idx === safeIndex;
+              {renderedProjects.map((project, idx) => {
+                const logicalIdx = ((idx % total) + total) % total;
+                const isActive = logicalIdx === safeIndex;
                 return (
                   <article
-                    key={project.slug}
+                    key={`${project.slug}-${idx}`}
                     ref={(el) => {
                       cardRefs.current[idx] = el;
                     }}

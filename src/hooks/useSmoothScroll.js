@@ -17,9 +17,15 @@ export function useSmoothScroll() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const isTouchOrMobile =
+      typeof window !== 'undefined' &&
+      (window.innerWidth <= 960 ||
+        window.matchMedia?.('(pointer: coarse)')?.matches);
+
     if (
       typeof window === 'undefined' ||
       typeof ResizeObserver === 'undefined' ||
+      isTouchOrMobile ||
       window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
     ) {
       return undefined;
@@ -73,7 +79,7 @@ export function useSmoothScroll() {
     }
     const timer = window.setTimeout(() => {
       window.dispatchEvent(new CustomEvent('korda-video-ready'));
-    }, 950);
+    }, 350);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 }

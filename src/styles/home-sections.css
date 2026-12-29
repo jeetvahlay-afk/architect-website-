@@ -682,9 +682,10 @@
 .cad-compare-stage {
   position: relative;
   width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
   aspect-ratio: 16 / 9;
-  min-height: 440px;
-  max-height: min(680px, calc(100dvh - 180px));
+  max-height: min(640px, calc(100svh - 160px));
   overflow: hidden;
   border-radius: 4px;
   border: 1px solid var(--k-line-light);
@@ -692,6 +693,12 @@
   user-select: none;
   touch-action: pan-y;
   cursor: ew-resize;
+}
+
+.cad-compare-stage.is-square {
+  max-width: 668px;
+  aspect-ratio: 668 / 690;
+  max-height: min(690px, calc(100svh - 160px));
 }
 
 .cad-compare-base-img,
@@ -1561,7 +1568,7 @@
   height: 16px;
   margin-right: 8px;
   color: #9b9b9b;
-  transition: transform 0.5s var(--k-ease);
+  transition: transform 0.24s var(--k-ease);
 }
 
 .plus::before,
@@ -1586,7 +1593,7 @@
 .service-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--k-ease);
+  transition: grid-template-rows 0.24s var(--k-ease);
 }
 
 .service.is-open .service-body {
@@ -1652,6 +1659,8 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--fk-blue);
+  user-select: none;
+  -webkit-user-select: none;
   transition: all 0.25s ease;
 }
 
@@ -2623,9 +2632,14 @@
   }
   .cad-compare-stage {
     max-width: 100%;
-    aspect-ratio: 10 / 11;
-    min-height: 360px;
-    max-height: 76dvh;
+    aspect-ratio: 16 / 9;
+    min-height: 240px;
+    max-height: 76svh;
+  }
+  .cad-compare-stage.is-square {
+    max-width: 100%;
+    aspect-ratio: 668 / 690;
+    min-height: 320px;
   }
   .projects {
     min-height: 0;
@@ -3041,13 +3055,31 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     background: transparent !important;
     text-align: left;
+    white-space: normal;
   }
   .korda button.exec-item:last-child {
     border-bottom: 0;
   }
+  .korda button.exec-item.is-active .exec-item-num {
+    color: var(--fk-blue-ice);
+  }
+  .korda button.exec-item.is-active .exec-item-title {
+    color: #ffffff;
+  }
+  .korda button.exec-item .exec-item-summary {
+    display: block;
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.74);
+  }
   .exec-item-row {
     gap: 12px;
     align-items: flex-start;
+  }
+  .exec-item-body {
+    flex: 1;
+    min-width: 0;
   }
   .exec-item-chevron {
     display: inline-block;

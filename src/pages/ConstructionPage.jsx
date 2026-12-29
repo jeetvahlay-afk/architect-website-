@@ -5,7 +5,6 @@ import { useContentStore } from '../context/contentStore.js';
 import { useAutoSlide } from '../hooks/useAutoSlide.js';
 import { MobileSlideControls } from '../components/ui/MobileSlideControls.jsx';
 import { DivisionGallerySection } from '../components/divisions/DivisionGallerySection.jsx';
-import { DivisionCtaBand } from '../components/divisions/DivisionCtaBand.jsx';
 import {
   HairlineRule,
   MaskedHeadline,
@@ -141,13 +140,13 @@ export function ConstructionPage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={current.num}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.32, ease: ARCH_EASE }}
+                  transition={{ duration: 0.18, ease: ARCH_EASE }}
                 >
                   <div className="div-detail-media">
                     <img src={current.image} alt={current.title} loading="lazy" decoding="async" />
@@ -209,11 +208,6 @@ export function ConstructionPage() {
         subtitle="Selected RCC framing, steelwork, envelope cladding, and site execution studies."
         items={getDivisionFeed('construction')}
         surface="light"
-      />
-
-      <DivisionCtaBand
-        title="Plan your turnkey civil build."
-        subtitle="Share structural drawings, plot dimensions, or target mobilization dates with our site engineering desk."
       />
     </div>
   );
