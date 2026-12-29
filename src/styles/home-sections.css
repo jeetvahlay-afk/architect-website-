@@ -3207,7 +3207,7 @@ button.quote-modal-close:hover {
   --wheel-card: clamp(128px, 11.5vw, 164px);
   position: relative;
   width: 100%;
-  height: clamp(290px, 28vw, 370px);
+  height: clamp(316px, 30vw, 404px);
   overflow: hidden;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
@@ -3222,7 +3222,7 @@ button.quote-modal-close:hover {
 .closing-wheel {
   position: absolute;
   left: 50%;
-  top: calc(var(--wheel-r) + 48px + var(--wheel-card) * 0.72);
+  top: calc(var(--wheel-r) + 28px + var(--wheel-card) * 0.75);
   width: 0;
   height: 0;
   will-change: transform;
@@ -3242,15 +3242,20 @@ button.quote-modal-close:hover {
   position: absolute;
   left: 0;
   top: 0;
+  width: 0;
+  height: 0;
   transform: rotate(var(--slot-angle, 0deg)) translateY(calc(var(--wheel-r) * -1));
 }
 
 .korda a.closing-wheel-card {
+  position: absolute;
+  left: 0;
+  top: 0;
   display: block;
   width: var(--wheel-card);
   aspect-ratio: 1 / 1;
-  margin-left: calc(var(--wheel-card) / -2);
-  margin-top: calc(var(--wheel-card) / -2);
+  margin: 0;
+  transform: translate(-50%, -50%);
   overflow: hidden;
   border-radius: 0;
   background: #0a124a;
@@ -3259,7 +3264,7 @@ button.quote-modal-close:hover {
 }
 
 .korda a.closing-wheel-card:hover {
-  transform: scale(1.06);
+  transform: translate(-50%, -50%) scale(1.06);
   box-shadow: 0 26px 56px rgba(3, 6, 56, 0.44);
 }
 
@@ -3473,10 +3478,10 @@ button.quote-modal-close:hover {
   .closing-wheel-viewport {
     --wheel-r: 420px;
     --wheel-card: 102px;
-    height: 224px;
+    height: 248px;
   }
   .closing-wheel {
-    top: calc(var(--wheel-r) + 34px + var(--wheel-card) * 0.72);
+    top: calc(var(--wheel-r) + 24px + var(--wheel-card) * 0.75);
   }
   .closing-arc-cta {
     margin-top: -20px;
