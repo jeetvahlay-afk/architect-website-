@@ -98,7 +98,18 @@ export function ArcheaLoader() {
     >
       <div className="archea-loader-center">
         <div className="archea-loader-title-mask">
-          <h1 className="archea-loader-title">{STUDIO_INFO.brand}</h1>
+          <h1 className="archea-loader-title" aria-label={STUDIO_INFO.brand}>
+            {Array.from(STUDIO_INFO.brand).map((ch, idx) => (
+              <span
+                key={`${ch}-${idx}`}
+                className="archea-loader-char"
+                style={{ '--char-i': idx }}
+                aria-hidden="true"
+              >
+                {ch === ' ' ? '\u00A0' : ch}
+              </span>
+            ))}
+          </h1>
         </div>
         <div className="archea-loader-sub-mask">
           <p className="archea-loader-subtitle">

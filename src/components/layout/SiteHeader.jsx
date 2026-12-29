@@ -194,6 +194,8 @@ export function SiteHeader() {
             src="/assets/jp-buildtech-logo.svg"
             alt="JP build_tech — from dreams to reality"
             className="liquid-logo-mark"
+            width={420}
+            height={132}
             decoding="async"
           />
         </Link>

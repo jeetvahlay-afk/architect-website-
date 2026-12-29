@@ -13,7 +13,7 @@ const CARD_STEP_PX = 190; // 172px inactive square + 18px gap
  */
 export function ProjectsStripSection() {
   const { projects } = useContentStore();
-  const featured = projects.slice(0, 5);
+  const featured = projects.slice(0, 8);
   const total = featured.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,6 +65,15 @@ export function ProjectsStripSection() {
     if (total <= 1 || shouldReduceMotion) return undefined;
 
     let rafId = 0;
+    let cachedTop = 0;
+    let cachedSpan = 1;
+
+    const measureSection = () => {
+      const sectionEl = sectionRef.current;
+      if (!sectionEl) return;
+      cachedTop = sectionEl.offsetTop;
+      cachedSpan = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
+    };
 
     const syncFromScroll = () => {
       rafId = 0;
@@ -85,9 +94,7 @@ export function ProjectsStripSection() {
 
       const lenis = window.__lenis;
       const scrollY = lenis ? lenis.scroll : window.scrollY;
-      const top = sectionEl.offsetTop;
-      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, (scrollY - top) / span));
+      const progress = Math.min(1, Math.max(0, (scrollY - cachedTop) / cachedSpan));
 
       const activeFloat = progress * (total - 1);
       const translateX = -activeFloat * CARD_STEP_PX;
@@ -108,7 +115,7 @@ export function ProjectsStripSection() {
           cardEl.style.pointerEvents = exitAlpha < 0.15 ? 'none' : 'auto';
         } else {
           const prox = Math.max(0, 1 - Math.min(1, Math.abs(delta)));
-          cardEl.style.opacity = String(0.68 + prox * 0.32);
+          cardEl.style.opacity = String(0.86 + prox * 0.14);
           cardEl.style.transform = `scale(${0.96 + prox * 0.04})`;
           cardEl.style.pointerEvents = 'auto';
         }
@@ -122,6 +129,12 @@ export function ProjectsStripSection() {
       if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
     };
 
+    const onResize = () => {
+      measureSection();
+      requestSync();
+    };
+
+    measureSection();
     syncFromScroll();
 
     let unbindLenis = null;
@@ -136,14 +149,21 @@ export function ProjectsStripSection() {
 
     window.addEventListener('korda-lenis-ready', attachLenis);
     window.addEventListener('scroll', requestSync, { passive: true });
-    window.addEventListener('resize', requestSync, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined' && sectionRef.current) {
+      ro = new ResizeObserver(onResize);
+      ro.observe(sectionRef.current);
+    }
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
       if (unbindLenis) unbindLenis();
       window.removeEventListener('korda-lenis-ready', attachLenis);
       window.removeEventListener('scroll', requestSync);
-      window.removeEventListener('resize', requestSync);
+      window.removeEventListener('resize', onResize);
     };
   }, [total, shouldReduceMotion]);
 
@@ -336,6 +356,8 @@ export function ProjectsStripSection() {
                         <img
                           src={project.image}
                           alt={`${project.name} — ${project.subtitle}`}
+                          width={600}
+                          height={600}
                           loading={idx === 0 ? 'eager' : 'lazy'}
                           decoding="async"
                         />
@@ -364,7 +386,14 @@ export function ProjectsStripSection() {
                   aria-label={`Preview ${project.name}`}
                   aria-pressed={isActive}
                 >
-                  <img src={project.image} alt={project.shortName || project.name} loading="lazy" />
+                  <img
+                    src={project.image}
+                    alt={project.shortName || project.name}
+                    width={160}
+                    height={120}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
               );
             })}

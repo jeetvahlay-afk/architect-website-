@@ -164,7 +164,7 @@ export function ArchitecturePage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <AnimatePresence initial={false}>
+              <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={current.num}
                   initial={shouldReduceMotion ? false : { opacity: 0 }}

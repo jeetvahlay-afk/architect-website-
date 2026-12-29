@@ -1,87 +1,26 @@
-import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { SERVICES } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
-import { smoothScrollTo } from '../../lib/smoothScroll.js';
 import { Reveal } from '../ui/Reveal.jsx';
 
 const DESKTOP_BREAKPOINT = 960;
 
 /**
- * Scroll-driven expandable integrated practice services accordion with unified section header.
+ * Expandable integrated practice services accordion (hover + click on desktop, tap on mobile).
  */
 export function ServicesSection() {
   const { openService, setOpenService, toggleService } = useStudio();
-  const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
-  const total = SERVICES.length;
-
-  useEffect(() => {
-    if (total <= 1 || shouldReduceMotion) return undefined;
-
-    let rafId = 0;
-
-    const syncFromScroll = () => {
-      rafId = 0;
-      const sectionEl = sectionRef.current;
-      if (!sectionEl || window.innerWidth <= DESKTOP_BREAKPOINT) return;
-
-      const lenis = window.__lenis;
-      const scrollY = lenis ? lenis.scroll : window.scrollY;
-      const top = sectionEl.offsetTop;
-      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, (scrollY - top) / span));
-      const nextIdx = Math.round(progress * (total - 1));
-      setOpenService((prev) => (prev === nextIdx ? prev : nextIdx));
-    };
-
-    const requestSync = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
-    };
-
-    syncFromScroll();
-
-    let unbindLenis;
-    const attachLenis = () => {
-      const lenis = window.__lenis;
-      if (lenis && typeof lenis.on === 'function') {
-        lenis.on('scroll', requestSync);
-        unbindLenis = () => lenis.off('scroll', requestSync);
-      }
-    };
-
-    attachLenis();
-    window.addEventListener('korda-lenis-ready', attachLenis);
-    window.addEventListener('scroll', requestSync, { passive: true });
-    window.addEventListener('resize', requestSync, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      if (unbindLenis) unbindLenis();
-      window.removeEventListener('korda-lenis-ready', attachLenis);
-      window.removeEventListener('scroll', requestSync);
-      window.removeEventListener('resize', requestSync);
-    };
-  }, [total, shouldReduceMotion, setOpenService]);
 
   const handleSelectService = (idx) => {
-    if (window.innerWidth <= DESKTOP_BREAKPOINT || shouldReduceMotion || !sectionRef.current) {
-      toggleService(idx);
-      return;
-    }
-    const sectionEl = sectionRef.current;
-    const top = sectionEl.offsetTop;
-    const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
-    const targetY = top + (idx / Math.max(1, total - 1)) * span;
-    smoothScrollTo(targetY, { duration: 0.7 });
+    toggleService(idx);
   };
 
   return (
     <section
-      ref={sectionRef}
       id="services"
       data-section
-      className="services services--scroll-track"
+      className="services"
     >
       <div className="services-sticky">
         <div className="services-inner">
@@ -106,7 +45,9 @@ export function ServicesSection() {
                     type="button"
                     className="service-head"
                     onMouseEnter={() => {
-                      if (window.innerWidth > DESKTOP_BREAKPOINT) setOpenService(idx);
+                      if (window.innerWidth > DESKTOP_BREAKPOINT && !shouldReduceMotion) {
+                        setOpenService(idx);
+                      }
                     }}
                     onClick={() => handleSelectService(idx)}
                     aria-expanded={isOpen}
@@ -120,7 +61,14 @@ export function ServicesSection() {
                       <div>
                         <p className="service-desc">{service.desc}</p>
                       </div>
-                      <img src={service.image} alt={service.title} loading="lazy" />
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        width={300}
+                        height={224}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                   </div>
                 </Reveal>

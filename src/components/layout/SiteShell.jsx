@@ -13,9 +13,6 @@ function PublicShell({ children }) {
     <>
       <ArcheaLoader />
       <div className="korda">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
         <ArchitectCursor />
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>

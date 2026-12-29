@@ -71,6 +71,8 @@ export function DraftingCompareSlider({
         <img
           src={image}
           alt={alt}
+          width={668}
+          height={720}
           loading="lazy"
           decoding="async"
           draggable={false}
@@ -85,6 +87,8 @@ export function DraftingCompareSlider({
           <img
             src={beforeImage || image}
             alt=""
+            width={668}
+            height={720}
             loading="lazy"
             decoding="async"
             draggable={false}

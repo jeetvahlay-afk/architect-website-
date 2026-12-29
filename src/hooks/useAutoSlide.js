@@ -30,17 +30,21 @@ export function useAutoSlide({ count, activeIndex, setActiveIndex, intervalMs = 
   }, [count, paused, intervalMs, setActiveIndex]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || window.innerWidth > MOBILE_MAX_WIDTH) return;
-    const listEl = tabListRef.current;
-    if (!listEl) return;
-    const activeBtn = listEl.querySelector('[aria-selected="true"]');
-    if (!activeBtn) return;
-    const targetLeft =
-      activeBtn.offsetLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2;
-    listEl.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: 'smooth',
+    if (typeof window === 'undefined' || window.innerWidth > MOBILE_MAX_WIDTH) return undefined;
+    if (activeIndex === 0) return undefined;
+    const raf = window.requestAnimationFrame(() => {
+      const listEl = tabListRef.current;
+      if (!listEl) return;
+      const activeBtn = listEl.querySelector('[aria-selected="true"]');
+      if (!activeBtn) return;
+      const targetLeft =
+        activeBtn.offsetLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2;
+      listEl.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: 'smooth',
+      });
     });
+    return () => window.cancelAnimationFrame(raf);
   }, [activeIndex]);
 
   const onSwipeStart = (e) => {

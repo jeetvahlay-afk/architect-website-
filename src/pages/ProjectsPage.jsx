@@ -31,6 +31,14 @@ export function ProjectsPage() {
     return counts;
   }, [projects]);
 
+  const visibleCategories = useMemo(
+    () =>
+      CATEGORY_OPTIONS.filter(
+        (category) => category === 'All' || categoryCounts[category] > 0
+      ),
+    [categoryCounts]
+  );
+
   const filteredProjects = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     return projects.filter((project) => {
@@ -79,7 +87,7 @@ export function ProjectsPage() {
 
           <div className="proj-toolbar">
             <div className="proj-filter-tabs" role="tablist" aria-label="Project categories">
-              {CATEGORY_OPTIONS.map((category) => {
+              {visibleCategories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <button

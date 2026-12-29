@@ -112,7 +112,7 @@ export function InteriorDesignPage() {
             </div>
 
             <div className="div-detail-card" role="tabpanel">
-              <AnimatePresence initial={false}>
+              <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={current.id}
                   initial={shouldReduceMotion ? false : { opacity: 0 }}

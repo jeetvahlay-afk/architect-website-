@@ -28,6 +28,15 @@ export function DesignToExecutionSection() {
     if (total <= 1 || shouldReduceMotion) return undefined;
 
     let rafId = 0;
+    let cachedTop = 0;
+    let cachedSpan = 1;
+
+    const measureSection = () => {
+      const sectionEl = sectionRef.current;
+      if (!sectionEl) return;
+      cachedTop = sectionEl.offsetTop;
+      cachedSpan = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
+    };
 
     const syncFromScroll = () => {
       rafId = 0;
@@ -36,9 +45,7 @@ export function DesignToExecutionSection() {
 
       const lenis = window.__lenis;
       const scrollY = lenis ? lenis.scroll : window.scrollY;
-      const top = sectionEl.offsetTop;
-      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, (scrollY - top) / span));
+      const progress = Math.min(1, Math.max(0, (scrollY - cachedTop) / cachedSpan));
       const nextIdx = Math.round(progress * (total - 1));
       setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
     };
@@ -47,6 +54,12 @@ export function DesignToExecutionSection() {
       if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
     };
 
+    const onResize = () => {
+      measureSection();
+      requestSync();
+    };
+
+    measureSection();
     syncFromScroll();
 
     let unbindLenis;
@@ -61,14 +74,21 @@ export function DesignToExecutionSection() {
     attachLenis();
     window.addEventListener('korda-lenis-ready', attachLenis);
     window.addEventListener('scroll', requestSync, { passive: true });
-    window.addEventListener('resize', requestSync, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined' && sectionRef.current) {
+      ro = new ResizeObserver(onResize);
+      ro.observe(sectionRef.current);
+    }
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
       if (unbindLenis) unbindLenis();
       window.removeEventListener('korda-lenis-ready', attachLenis);
       window.removeEventListener('scroll', requestSync);
-      window.removeEventListener('resize', requestSync);
+      window.removeEventListener('resize', onResize);
     };
   }, [total, shouldReduceMotion]);
 
@@ -116,7 +136,6 @@ export function DesignToExecutionSection() {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => handleSelectStage(idx)}
                     className={`exec-item ${isActive ? 'is-active' : ''}`}
                   >
@@ -143,6 +162,8 @@ export function DesignToExecutionSection() {
                               <img
                                 src={stage.image}
                                 alt={stage.imageAlt}
+                                width={640}
+                                height={360}
                                 loading="lazy"
                                 decoding="async"
                               />
@@ -158,11 +179,13 @@ export function DesignToExecutionSection() {
 
             <div className="exec-plate-col">
               <div className="exec-stage-plate">
-                <AnimatePresence initial={false}>
+                <AnimatePresence initial={false} mode="popLayout">
                   <motion.img
                     key={activeStage.index}
                     src={activeStage.image}
                     alt={activeStage.imageAlt}
+                    width={960}
+                    height={640}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}

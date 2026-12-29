@@ -26,20 +26,7 @@ export const STUDIO_INFO = {
   website: 'https://www.jpbuildtech.in',
   websiteLabel: 'www.jpbuildtech.in',
   email: 'Jpbuildtechanand@gmail.com',
-  cities: [
-    'Anand',
-    'Vadodara',
-    'Ahmedabad',
-    'Surat',
-    'Nadiad',
-    'Rajkot',
-    'Mumbai',
-    'Pune',
-    'Bengaluru',
-    'Jaipur',
-    'Udaipur',
-    'Hyderabad',
-  ],
+  cities: ['Anand, Gujarat'],
 };
 
 export const HERO_CONTENT = {

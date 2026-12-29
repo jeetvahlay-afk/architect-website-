@@ -7,9 +7,10 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { STUDIO_INFO } from '../data/studio.js';
+import { PROJECTS } from '../data/projects.js';
+import { CONTACT_CONTENT, STUDIO_INFO } from '../data/studio.js';
 import '../styles/divisions.css';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -84,10 +85,10 @@ const JOURNEY_MILESTONES = [
   },
   {
     year: '2023',
-    title: 'Multi-City Landmark Portfolio',
-    highlight: '12 Cities Across India',
+    title: 'Expanded Residential & Interior Portfolio',
+    highlight: 'Anand, Gujarat',
     detail:
-      'Scaled bespoke residential villas, hospitality spaces, and corporate headquarters across Mumbai, Pune, Bengaluru, Delhi NCR, Jaipur, and Hyderabad.',
+      'Delivered custom bungalows, row-house societies, commercial elevations, and turnkey interiors across Anand and surrounding communities.',
   },
   {
     year: '2025',
@@ -133,7 +134,7 @@ const CORE_VALUES = [
 
 const FACTS = [
   { target: STUDIO_INFO.foundedYear, label: 'Founded' },
-  { target: STUDIO_INFO.cities.length, label: 'Cities' },
+  { target: PROJECTS.length, label: 'Featured Works' },
   { target: 3, label: 'Disciplines' },
   { target: 1, label: 'Single Contract' },
 ];
@@ -320,7 +321,7 @@ export function AboutPage() {
           </div>
 
           <div className="about-journey-stage" role="tabpanel">
-            <AnimatePresence initial={false}>
+            <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={activeMilestone.year}
                 className="about-journey-card"
@@ -406,7 +407,7 @@ export function AboutPage() {
             </div>
 
             <div className="about-discipline-preview">
-              <AnimatePresence initial={false}>
+              <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={activeDiscipline.id}
                   initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -436,18 +437,39 @@ export function AboutPage() {
       <section className="div-section is-tinted" aria-label="Studio Location and Enquiry">
         <div className="div-inner">
           <div className="about-studio-band">
-            <div>
-              <h2 className="div-title">Anand &amp; Beyond.</h2>
+            <div className="about-studio-info">
+              <span className="about-studio-eyebrow">
+                <MapPin size={13} aria-hidden="true" />
+                <span>Anand, Gujarat</span>
+              </span>
+              <h2 className="div-title" style={{ marginTop: 8 }}>Visit the Studio.</h2>
               <p className="about-studio-address">{STUDIO_INFO.studioOffice}</p>
-              <p className="about-studio-cities">{STUDIO_INFO.cities.join(' · ')}</p>
+              <a
+                href={CONTACT_CONTENT.mapHref}
+                target="_blank"
+                rel="noreferrer"
+                className="about-studio-map-link"
+              >
+                <span>Open in Google Maps</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
 
             <div className="about-studio-actions">
-              <a href={`mailto:${STUDIO_INFO.email}`} className="about-desk-mail">
-                <Mail size={15} aria-hidden="true" />
-                <span>{STUDIO_INFO.email}</span>
-              </a>
-              <Link to="/contact" className="div-btn-primary">
+              <div className="about-studio-contact-list">
+                <a
+                  href={`tel:${STUDIO_INFO.studioTel.replace(/\s+/g, '')}`}
+                  className="about-desk-mail"
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  <span>{STUDIO_INFO.studioTel}</span>
+                </a>
+                <a href={`mailto:${STUDIO_INFO.email}`} className="about-desk-mail">
+                  <Mail size={15} aria-hidden="true" />
+                  <span>{STUDIO_INFO.email}</span>
+                </a>
+              </div>
+              <Link to="/contact" className="div-btn-primary about-studio-cta">
                 <span>Enquire With Studio</span>
                 <ArrowUpRight size={14} strokeWidth={2} />
               </Link>

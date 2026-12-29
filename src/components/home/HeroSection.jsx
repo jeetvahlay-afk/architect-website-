@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO_CONTENT } from '../../data/studio.js';
 import { useStudio } from '../../context/studioContextStore.js';
 import { smoothScrollBy, smoothScrollTo } from '../../lib/smoothScroll.js';
+import { QuoteModal } from '../ui/QuoteModal.jsx';
 import {
   HERO_PIECE_ORDER,
   LEDGE,
@@ -35,6 +36,7 @@ export function HeroSection({
   isPageHero = false,
 }) {
   const { scrollToSection } = useStudio();
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const resolvedDay = dayImage || HERO_CONTENT.dayImage;
   const resolvedNight =
     nightImage || (resolvedDay === HERO_CONTENT.dayImage ? resolvedDay : resolvedDay);
@@ -113,6 +115,46 @@ export function HeroSection({
     const reduced = Boolean(
       window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
     );
+    const isMobileViewport = window.innerWidth <= 809;
+
+    if (isMobileViewport) {
+      halfL.style.display = halfR.style.display = 'none';
+      layers.style.display = 'none';
+      band.style.display = 'none';
+      world.classList.add('on');
+      if (cue) cue.style.opacity = '1';
+
+      if (reduced) {
+        if (introOverlay) introOverlay.style.opacity = '1';
+        window.dispatchEvent(new CustomEvent('korda-video-ready'));
+        return undefined;
+      }
+
+      hero.classList.add('is-mobile-intro');
+      hero.classList.remove('is-mobile-revealed');
+
+      const revealMobile = () => {
+        window.requestAnimationFrame(() => {
+          hero.classList.add('is-mobile-revealed');
+        });
+      };
+
+      const loaderEl = document.querySelector('.archea-loader-overlay');
+      let fallbackTimer = 0;
+      if (!loaderEl) {
+        fallbackTimer = window.setTimeout(revealMobile, 60);
+      } else {
+        window.addEventListener('korda-curtain-lifted', revealMobile, { once: true });
+        fallbackTimer = window.setTimeout(revealMobile, 1900);
+      }
+
+      window.dispatchEvent(new CustomEvent('korda-video-ready'));
+      return () => {
+        window.clearTimeout(fallbackTimer);
+        window.removeEventListener('korda-curtain-lifted', revealMobile);
+        hero.classList.remove('is-mobile-intro', 'is-mobile-revealed');
+      };
+    }
     const pieces = createHeroPieces();
 
     let width = 0;
@@ -486,7 +528,11 @@ export function HeroSection({
       });
 
     let resizeTimer = 0;
+    let lastResizeWidth = window.innerWidth;
     const onResize = () => {
+      const nextWidth = window.innerWidth;
+      if (nextWidth <= 809 && nextWidth === lastResizeWidth) return;
+      lastResizeWidth = nextWidth;
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         layout();
@@ -533,8 +579,24 @@ export function HeroSection({
     >
       <div ref={heroRef} className="hero ceiling-hero">
         <div ref={worldRef} className="ceiling-world">
-          <img ref={plateDayRef} src={resolvedDay} alt={title} decoding="async" fetchPriority="high" />
-          <img ref={plateNightRef} src={resolvedNight} alt="" decoding="async" style={{ opacity: 0 }} />
+          <img
+            ref={plateDayRef}
+            src={resolvedDay}
+            alt={title}
+            width={1600}
+            height={1067}
+            decoding="async"
+            fetchPriority="high"
+          />
+          <img
+            ref={plateNightRef}
+            src={resolvedNight}
+            alt=""
+            width={1600}
+            height={1067}
+            decoding="async"
+            style={{ opacity: 0 }}
+          />
         </div>
 
         <div ref={layersRef} className="ceiling-layers" />
@@ -553,7 +615,7 @@ export function HeroSection({
                   <button
                     type="button"
                     className="ceiling-cluster-btn is-primary"
-                    onClick={() => scrollToSection('contact')}
+                    onClick={() => setQuoteOpen(true)}
                   >
                     <span>GET A QUOTE</span>
                   </button>
@@ -638,6 +700,9 @@ export function HeroSection({
           <img ref={facRRef} alt="" decoding="async" fetchPriority="high" aria-hidden="true" />
         </div>
       </div>
+      {!isPageHero && (
+        <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      )}
     </section>
   );
 }
