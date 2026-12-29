@@ -32,9 +32,9 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(3, 6, 56, 0.92) 0%,
-    rgba(3, 6, 56, 0.45) 52%,
-    rgba(3, 6, 56, 0.25) 100%
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(0, 0, 0, 0.38) 52%,
+    rgba(0, 0, 0, 0.14) 100%
   );
 }
 

@@ -774,6 +774,7 @@
   .div-interactive-grid {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 16px;
     margin-top: 20px;
   }
@@ -836,6 +837,7 @@
   .div-detail-card {
     order: 2;
     position: static;
+    width: 100%;
   }
   .div-detail-media {
     width: 100%;
@@ -2911,11 +2913,7 @@
     grid-template-columns: 1fr;
   }
   .faq-side-media {
-    position: static;
-    order: -1;
-  }
-  .faq-side-frame {
-    aspect-ratio: 16 / 10;
+    display: none;
   }
 }
 
@@ -3268,9 +3266,9 @@
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
-  border-radius: 4px;
-  border: 1px solid rgba(147, 197, 253, 0.18);
-  background: var(--k-card-dark);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0d14;
   cursor: pointer;
   outline: none;
   transition:
@@ -3280,7 +3278,7 @@
 
 .about-triptych-panel.is-active {
   flex-grow: 2.35;
-  border-color: rgba(147, 197, 253, 0.5);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .about-triptych-img {
@@ -3305,8 +3303,9 @@
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.14) 50%,
-    rgba(0, 0, 0, 0.72) 100%
+    rgba(0, 0, 0, 0.18) 38%,
+    rgba(0, 0, 0, 0.76) 68%,
+    rgba(0, 0, 0, 0.92) 100%
   );
   pointer-events: none;
 }
@@ -3375,8 +3374,8 @@
 .about-triptych-tags span {
   padding: 5px 10px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(147, 197, 253, 0.28);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-family: var(--font-ui);
   font-size: 11.5px;
   font-weight: 500;
@@ -3425,15 +3424,59 @@
   .about-triptych {
     flex-direction: column;
     min-height: auto;
+    gap: 16px;
   }
   .about-triptych-panel {
-    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
     flex: none;
+  }
+  .about-triptych-img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
+  }
+  .about-triptych-panel.is-active .about-triptych-img {
+    transform: none;
+  }
+  .about-triptych-scrim {
+    display: none;
+  }
+  .about-triptych-content {
+    height: auto;
+    padding: 18px 18px 20px;
+    background: #0d1018;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    justify-content: flex-start;
+  }
+  .about-triptych-info h3 {
+    font-size: 21px;
   }
   .about-triptych-panel .about-triptych-expand {
     grid-template-rows: 1fr;
     opacity: 1;
+    margin-top: 8px;
+  }
+  .about-triptych-expand p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .about-triptych-tags {
     margin-top: 12px;
+    gap: 6px;
+  }
+  .about-triptych-tags span {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .korda a.about-triptych-cta {
+    margin-top: 14px;
   }
 }
 
@@ -3558,8 +3601,9 @@
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.08) 48%,
-    rgba(0, 0, 0, 0.68) 100%
+    rgba(0, 0, 0, 0.14) 40%,
+    rgba(0, 0, 0, 0.76) 76%,
+    rgba(0, 0, 0, 0.92) 100%
   );
   pointer-events: none;
 }
@@ -3807,9 +3851,41 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: auto;
+    gap: 14px;
   }
   .about-material-card {
-    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    background: #11131a;
+  }
+  .about-material-card img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
+  }
+  .about-material-card:hover img {
+    transform: none;
+  }
+  .about-material-scrim {
+    display: none;
+  }
+  .about-material-meta {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 14px 16px 16px;
+    background: #11131a;
+  }
+  .about-material-meta h3 {
+    font-size: 16px;
+  }
+  .about-material-meta p {
+    font-size: 13px;
   }
 }
 

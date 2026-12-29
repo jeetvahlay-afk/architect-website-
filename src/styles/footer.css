@@ -1,6 +1,6 @@
 /* RK-Inspired Editorial Footer — Dusk Photo + Seamless Blueprint-Blue to White Fade */
 .site-footer {
-  background-color: #030638;
+  background-color: #0b0d12;
   color: #ffffff;
   border-top: 0;
   position: relative;
@@ -26,12 +26,12 @@
   z-index: 1;
   background: linear-gradient(
     180deg,
-    #030638 0%,
-    rgba(3, 6, 56, 0.84) 16%,
-    rgba(6, 17, 82, 0.62) 42%,
-    rgba(19, 42, 125, 0.56) 58%,
-    rgba(218, 229, 248, 0.84) 76%,
-    rgba(255, 255, 255, 0.96) 90%,
+    rgba(10, 10, 12, 0.84) 0%,
+    rgba(10, 10, 12, 0.66) 24%,
+    rgba(10, 10, 12, 0.44) 48%,
+    rgba(10, 10, 12, 0.36) 62%,
+    rgba(255, 255, 255, 0.86) 80%,
+    rgba(255, 255, 255, 0.96) 92%,
     #ffffff 100%
   );
 }

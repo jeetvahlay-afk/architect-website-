@@ -88,10 +88,10 @@
 .brix-hero-scrim--day {
   background: linear-gradient(
     180deg,
-    rgba(24, 52, 98, 0.34) 0%,
-    rgba(24, 52, 98, 0.16) 42%,
-    rgba(10, 20, 44, 0.05) 68%,
-    rgba(3, 6, 30, 0.36) 100%
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.14) 42%,
+    rgba(0, 0, 0, 0.04) 68%,
+    rgba(0, 0, 0, 0.36) 100%
   );
 }
 
@@ -99,10 +99,10 @@
   will-change: opacity;
   background: linear-gradient(
     180deg,
-    rgba(5, 9, 28, 0.42) 0%,
-    rgba(5, 9, 28, 0.22) 42%,
-    rgba(3, 6, 26, 0.08) 68%,
-    rgba(2, 4, 22, 0.48) 100%
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(0, 0, 0, 0.08) 68%,
+    rgba(0, 0, 0, 0.48) 100%
   );
 }
 
@@ -122,6 +122,8 @@
 
 /* Centered headline + pill CTA cleanly inside the open upper sky */
 .brix-hero-copy {
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -200,7 +202,7 @@
   gap: 3px;
   padding: 8px 12px;
   border-radius: 4px;
-  background: rgba(6, 12, 42, 0.32);
+  background: rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   text-shadow: 0 1px 12px rgba(3, 6, 32, 0.45);
@@ -225,6 +227,7 @@
 /* Frosted Glass Architectural Callouts with SVG Leader Lines */
 .brix-callout {
   position: absolute;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   color: rgba(255, 255, 255, 0.88);
@@ -235,7 +238,7 @@
   width: 220px;
   padding: 13px 15px;
   border-radius: 4px;
-  background: rgba(10, 18, 50, 0.46);
+  background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -303,40 +306,50 @@
   .brix-hero-track {
     height: 150svh;
   }
-  .brix-callout-line {
-    display: none;
+  .brix-callout--right {
+    top: clamp(316px, 38%, 400px);
+    right: 16px;
+    left: auto;
+    bottom: auto;
+    align-items: flex-start;
   }
-  .brix-callout {
-    top: auto;
-    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 52px);
-    width: calc(50% - 25px);
+  .brix-callout--right .brix-callout-line {
+    display: block;
+    width: 68px;
+    height: 46px;
+    margin-left: -52px;
+    margin-top: -2px;
   }
   .brix-callout--left {
-    left: 20px;
+    left: 16px;
     right: auto;
-    align-items: stretch;
+    top: auto;
+    bottom: clamp(100px, 14vh, 136px);
+    align-items: flex-end;
   }
-  .brix-callout--right {
-    right: 20px;
-    left: auto;
-    align-items: stretch;
+  .brix-callout--left .brix-callout-line {
+    display: block;
+    width: 68px;
+    height: 36px;
+    margin-right: -56px;
+    margin-top: -68px;
   }
   .brix-callout-card {
-    width: 100%;
-    padding: 10px 12px;
-    background: rgba(3, 6, 56, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: clamp(154px, 38vw, 192px);
+    padding: 9px 11px;
+    background: rgba(0, 0, 0, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    box-shadow: none;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
   }
   .brix-callout-card strong {
-    font-size: 12px;
+    font-size: 11.5px;
     margin-bottom: 2px;
   }
   .brix-callout-card p {
-    font-size: 10.5px;
-    line-height: 1.35;
+    font-size: 10px;
+    line-height: 1.32;
   }
   .brix-hero {
     min-height: 620px;
@@ -358,14 +371,14 @@
   }
   .brix-hero-origin {
     top: auto;
-    left: 20px;
-    right: 20px;
-    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     padding: 10px 14px;
-    background: rgba(3, 6, 56, 0.58);
+    background: rgba(0, 0, 0, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.16);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -375,6 +388,51 @@
   }
   .brix-hero-origin-value {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brix-hero-inner {
+    padding: 80px 16px max(24px, env(safe-area-inset-bottom));
+  }
+  .brix-hero-title {
+    font-size: clamp(26px, 7.2vw, 38px);
+    line-height: 1.08;
+  }
+  .korda button.brix-hero-cta {
+    margin-top: 14px;
+    height: 44px;
+  }
+  .brix-callout--right {
+    top: clamp(296px, 43%, 352px);
+    right: 12px;
+  }
+  .brix-callout--right .brix-callout-line {
+    width: 52px;
+    height: 34px;
+    margin-left: -40px;
+    margin-top: -2px;
+  }
+  .brix-callout--left {
+    left: 12px;
+    bottom: clamp(86px, 12vh, 118px);
+  }
+  .brix-callout--left .brix-callout-line {
+    width: 54px;
+    height: 28px;
+    margin-right: -46px;
+    margin-top: -58px;
+  }
+  .brix-callout-card {
+    width: 148px;
+    padding: 8px 10px;
+  }
+  .brix-callout-card strong {
+    font-size: 11px;
+  }
+  .brix-callout-card p {
+    font-size: 9.5px;
+    line-height: 1.3;
   }
 }
 
