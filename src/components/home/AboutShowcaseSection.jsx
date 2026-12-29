@@ -16,9 +16,7 @@ function MarqueeColumn({ images, direction }) {
             alt=""
             width={450}
             height={550}
-            loading="lazy"
             decoding="async"
-            fetchPriority="low"
           />
         ))}
       </div>

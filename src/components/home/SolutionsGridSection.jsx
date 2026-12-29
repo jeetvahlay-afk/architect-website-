@@ -55,7 +55,7 @@ export function SolutionsGridSection() {
           observer.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -115,7 +115,6 @@ function SolutionCard({ item, order }) {
           alt={item.alt}
           width={640}
           height={400}
-          loading="lazy"
           decoding="async"
           className="solutions-photo"
         />

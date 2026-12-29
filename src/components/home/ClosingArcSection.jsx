@@ -69,7 +69,6 @@ export function ClosingArcSection() {
                   alt={isClone ? '' : `${project.name} — ${project.subtitle}`}
                   width={320}
                   height={320}
-                  loading="lazy"
                   decoding="async"
                 />
               </Link>

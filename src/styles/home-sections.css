@@ -559,8 +559,6 @@
   border-top: 1px solid var(--k-line-light);
   overflow-x: clip;
   scroll-margin-top: 84px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
 }
 
 .cad-section.is-compact {
@@ -1544,8 +1542,6 @@
 .services {
   background: var(--k-white);
   padding: clamp(64px, 7vw, 96px) var(--k-pad);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
 }
 
 .services--scroll-track {
@@ -1749,8 +1745,6 @@
   color: var(--k-white);
   padding: 56px var(--k-pad);
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
 }
 
 .about-shell {
@@ -3167,8 +3161,6 @@ button.quote-modal-close:hover {
   padding: 0 0 clamp(18px, 2.5vw, 32px);
   margin-bottom: -1px;
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
 }
 
 /* True rotating circular wheel of project cards arching around the CTA */
@@ -3177,22 +3169,22 @@ button.quote-modal-close:hover {
   --wheel-card: clamp(164px, 16.5vw, 240px);
   position: relative;
   width: 100%;
-  height: clamp(336px, 34vw, 452px);
+  height: clamp(360px, 37vw, 480px);
   overflow: hidden;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
-    linear-gradient(to bottom, #000 70%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, #000 72%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
-    linear-gradient(to bottom, #000 70%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, #000 72%, transparent 100%);
   mask-composite: intersect;
 }
 
 .closing-wheel {
   position: absolute;
   left: 50%;
-  top: calc(var(--wheel-r) + 36px + var(--wheel-card) * 0.71);
+  top: calc(var(--wheel-r) + 52px + var(--wheel-card) * 0.72);
   width: 0;
   height: 0;
   will-change: transform;
@@ -3447,10 +3439,10 @@ button.quote-modal-close:hover {
   .closing-wheel-viewport {
     --wheel-r: 440px;
     --wheel-card: 128px;
-    height: 254px;
+    height: 274px;
   }
   .closing-wheel {
-    top: calc(var(--wheel-r) + 28px + var(--wheel-card) * 0.71);
+    top: calc(var(--wheel-r) + 40px + var(--wheel-card) * 0.72);
   }
   .closing-arc-cta {
     margin-top: -36px;
@@ -3507,8 +3499,6 @@ button.quote-modal-close:hover {
   padding: clamp(56px, 7vw, 88px) var(--k-pad);
   border-top: 1px solid var(--k-line-light);
   border-bottom: 1px solid var(--k-line-light);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 620px;
 }
 
 .solutions-inner {
@@ -3642,19 +3632,12 @@ button.quote-modal-close:hover {
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0;
+  opacity: 1;
   transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .solutions.is-in-view .solutions-media::after {
   animation: solutionsBlueCurtainWipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms) both;
-}
-
-.solutions.is-in-view .solutions-photo {
-  opacity: 1;
-  transition:
-    opacity 0.01s linear calc(var(--reveal-delay, 0ms) + 420ms),
-    transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .korda a.solutions-card:hover .solutions-photo {
