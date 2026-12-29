@@ -91,14 +91,7 @@ export function SiteFooter() {
       <div className="rk-footer-scrim" aria-hidden="true" />
       <div className="rk-footer-inner">
         <div className="rk-footer-grid">
-          {/* Column 1: Studio Ethos */}
-          <div className="rk-footer-brand-col">
-            <p className="rk-footer-summary">
-              {STUDIO_INFO.tagline}
-            </p>
-          </div>
-
-          {/* Column 2: Disciplines */}
+          {/* Column 1: Disciplines */}
           <div className="rk-footer-col">
             <h2 className="rk-footer-col-title">Disciplines</h2>
             <ul className="rk-footer-list">

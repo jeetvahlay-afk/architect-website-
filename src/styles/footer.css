@@ -46,7 +46,7 @@
 
 .rk-footer-grid {
   display: grid;
-  grid-template-columns: 1.8fr 0.85fr 0.85fr 1.2fr;
+  grid-template-columns: 1fr 1fr 1.35fr;
   gap: clamp(28px, 4vw, 56px);
   padding-bottom: 48px;
 }

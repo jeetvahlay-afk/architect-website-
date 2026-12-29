@@ -232,10 +232,10 @@ html.lenis body {
   .mobile-slide-controls {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+    gap: 18px;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 14px;
     order: 3;
   }
 
@@ -282,7 +282,7 @@ html.lenis body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    flex: 1;
+    flex: 0 0 auto;
   }
 
   .korda button.mobile-slide-dot {

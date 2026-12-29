@@ -3601,6 +3601,14 @@
   background: var(--k-white);
 }
 
+.contact-hero-section {
+  padding-top: clamp(120px, 14vh, 148px) !important;
+}
+
+.contact-page-title-wrap {
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+
 .contact-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.96fr);
@@ -3609,7 +3617,7 @@
 }
 
 .contact-spec-ledger {
-  margin-top: 32px;
+  margin-top: 0;
   border-top: 1px solid var(--k-line-light);
 }
 

@@ -52,20 +52,24 @@ export function ContactPage() {
       {/* 1. Architectural Contact Hero & Consultation Form */}
       <section className="div-hero-light contact-hero-section" aria-label="Contact JP build_tech">
         <div className="div-inner">
-          <div className="contact-hero-grid">
-            <div className="contact-ledger-col">
-              <div className="about-page-title-mask">
-                <motion.h1
-                  className="div-hero-h1"
-                  style={{ marginTop: 0 }}
-                  initial={shouldReduceMotion ? false : { y: '100%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{ duration: 0.72, ease: EASE }}
-                >
-                  Get in Touch.
-                </motion.h1>
-              </div>
+          <div className="about-page-title-mask contact-page-title-wrap">
+            <motion.h1
+              className="div-hero-h1"
+              style={{ marginTop: 0 }}
+              initial={shouldReduceMotion ? false : { y: '100%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.72, ease: EASE }}
+            >
+              Get in Touch.
+            </motion.h1>
+          </div>
 
+          <div className="contact-hero-grid">
+            <div className="contact-form-col">
+              <ConsultationFormCard idPrefix="contact" />
+            </div>
+
+            <div className="contact-ledger-col">
               <div className="contact-spec-ledger">
                 {CONTACT_CONTENT.email && (
                   <div className="contact-spec-row">
@@ -120,10 +124,6 @@ export function ContactPage() {
                   />
                 </div>
               </div>
-            </div>
-
-            <div className="contact-form-col">
-              <ConsultationFormCard idPrefix="contact" />
             </div>
           </div>
         </div>
