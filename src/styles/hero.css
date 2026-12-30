@@ -2,22 +2,16 @@
 .brix-hero-track {
   position: relative;
   width: 100%;
-  height: 190svh;
+  height: 190dvh;
   background: #0d1629;
-}
-
-.brix-hero-track + .discipline-cards-section {
-  position: relative;
-  z-index: 1;
-  margin-top: -90svh;
 }
 
 .brix-hero {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100svh;
-  min-height: 640px;
+  height: 100dvh;
+  min-height: max(640px, 100dvh);
   overflow: hidden;
   background: #4b7eb8;
   color: #ffffff;
@@ -322,10 +316,7 @@
 
 @media (max-width: 860px) {
   .brix-hero-track {
-    height: 150svh;
-  }
-  .brix-hero-track + .discipline-cards-section {
-    margin-top: -50svh;
+    height: 150dvh;
   }
   .brix-callout--right {
     top: clamp(316px, 38%, 400px);
@@ -459,10 +450,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .brix-hero-track {
-    height: 100svh;
-  }
-  .brix-hero-track + .discipline-cards-section {
-    margin-top: 0;
+    height: 100dvh;
   }
   .brix-hero {
     position: relative;
