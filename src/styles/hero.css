@@ -2,7 +2,7 @@
 .brix-hero-track {
   position: relative;
   width: 100%;
-  height: 190dvh;
+  height: 190vh;
   background: #0d1629;
 }
 
@@ -10,8 +10,8 @@
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100dvh;
-  min-height: max(640px, 100dvh);
+  height: 100vh;
+  min-height: max(640px, 100vh);
   overflow: hidden;
   background: #4b7eb8;
   color: #ffffff;
@@ -316,7 +316,7 @@
 
 @media (max-width: 860px) {
   .brix-hero-track {
-    height: 150dvh;
+    height: 150vh;
   }
   .brix-callout--right {
     top: clamp(316px, 38%, 400px);
@@ -450,7 +450,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .brix-hero-track {
-    height: 100dvh;
+    height: 100vh;
   }
   .brix-hero {
     position: relative;
