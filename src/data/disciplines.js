@@ -29,7 +29,7 @@ export const DISCIPLINES = [
     number: '03',
     description:
       'Bespoke residential and commercial interiors, custom millwork, and turnkey fit-outs.',
-    image: '/assets/discipline-interior.jpg',
+    image: '/assets/discipline-interior.webp',
     alt: 'Contemporary bespoke living room with teak wood joinery, travertine accents, and warm cove lighting',
   },
 ];
