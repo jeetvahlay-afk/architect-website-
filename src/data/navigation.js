@@ -36,6 +36,6 @@ export const SOCIAL_LINKS = [
   },
   {
     label: 'Google Profile',
-    href: 'https://maps.google.com/?q=208+Devshikhar+Commercial+Complex+Ganesh+Chowkdi+Anand+Gujarat+388001',
+    href: 'https://www.google.com/search?q=JP+build_tech+Anand',
   },
 ];

@@ -431,16 +431,16 @@ export function AdminPage() {
       return slug && p.image && disciplineImages?.[slug] === p.image;
     });
     setProjectForm({
-      name: p.name,
-      subtitle: p.subtitle,
-      location: p.location,
-      year: p.year,
-      size: p.size,
-      categories: p.categories,
-      image: p.image,
+      name: p.name || '',
+      subtitle: p.subtitle || '',
+      location: p.location || '',
+      year: p.year || '',
+      size: p.size || '',
+      categories: Array.isArray(p.categories) && p.categories.length ? p.categories : ['Architecture'],
+      image: p.image || '',
       gallery: Array.isArray(p.gallery) ? p.gallery : [],
       documents: Array.isArray(p.documents) ? p.documents : [],
-      desc: p.desc,
+      desc: p.desc || '',
       featuredInSelectedWorks: Boolean(p.featuredInSelectedWorks),
       showInWhatWeBuild: matchesWhatWeBuild,
     });
@@ -450,9 +450,9 @@ export function AdminPage() {
   const openEditStudy = (item) => {
     setEditingKey(item._index);
     setStudyForm({
-      title: item.title,
-      location: item.location,
-      src: item.src,
+      title: item.title || '',
+      location: item.location || '',
+      src: item.src || '',
       gallery: Array.isArray(item.gallery) ? item.gallery : [],
       documents: Array.isArray(item.documents) ? item.documents : [],
       desc: item.desc || '',
@@ -581,21 +581,21 @@ export function AdminPage() {
 
   const handleProjectSubmit = (e) => {
     e.preventDefault();
-    if (!projectForm.name.trim() || !projectForm.location.trim()) return;
+    if (!(projectForm.name || '').trim() || !(projectForm.location || '').trim()) return;
     const { showInWhatWeBuild, ...restForm } = projectForm;
     const payload = {
       ...restForm,
-      name: projectForm.name.trim(),
-      subtitle: projectForm.subtitle.trim() || 'Architectural Commission',
-      location: projectForm.location.trim().toUpperCase(),
-      year: projectForm.year.trim() || '2025',
-      size: projectForm.size.trim() || 'Studio Spec',
-      image: projectForm.image.trim() || '/assets/justdial/jd-01.webp',
+      name: (projectForm.name || '').trim(),
+      subtitle: (projectForm.subtitle || '').trim() || 'Architectural Commission',
+      location: (projectForm.location || '').trim().toUpperCase(),
+      year: (projectForm.year || '').trim() || '2025',
+      size: (projectForm.size || '').trim() || 'Studio Spec',
+      image: (projectForm.image || '').trim() || '/assets/justdial/jd-01.webp',
       gallery: Array.isArray(projectForm.gallery) ? projectForm.gallery : [],
       documents: Array.isArray(projectForm.documents) ? projectForm.documents : [],
       desc:
-        projectForm.desc.trim() ||
-        `${projectForm.name.trim()} in ${projectForm.location.trim()}.`,
+        (projectForm.desc || '').trim() ||
+        `${(projectForm.name || '').trim()} in ${(projectForm.location || '').trim()}.`,
       featuredInSelectedWorks: Boolean(projectForm.featuredInSelectedWorks),
     };
     const targetSlugs = payload.categories
@@ -636,15 +636,15 @@ export function AdminPage() {
 
   const handleStudySubmit = (e) => {
     e.preventDefault();
-    if (!studyForm.title.trim() || !studyForm.location.trim()) return;
+    if (!(studyForm.title || '').trim() || !(studyForm.location || '').trim()) return;
     const { showInWhatWeBuild } = studyForm;
     const payload = {
-      title: studyForm.title.trim(),
-      location: studyForm.location.trim(),
-      src: studyForm.src.trim() || '/assets/justdial/jd-10.webp',
+      title: (studyForm.title || '').trim(),
+      location: (studyForm.location || '').trim(),
+      src: (studyForm.src || '').trim() || '/assets/justdial/jd-10.webp',
       gallery: Array.isArray(studyForm.gallery) ? studyForm.gallery : [],
       documents: Array.isArray(studyForm.documents) ? studyForm.documents : [],
-      desc: studyForm.desc.trim(),
+      desc: (studyForm.desc || '').trim(),
     };
     requestConfirm({
       title: editingKey !== null ? 'Save Study Changes?' : `Add to ${currentNavMeta.label}?`,
@@ -1758,15 +1758,17 @@ export function AdminPage() {
                           </div>
                           <div className="ap-live-preview-body">
                             <div className="ap-live-preview-title">
-                              {projectForm.name.trim() || 'Horizon Courtyard Villa'}
+                              {(projectForm.name || '').trim() || 'Horizon Courtyard Villa'}
                             </div>
                             <div className="ap-live-preview-meta">
-                              <span>{(projectForm.location.trim() || 'ANAND').toUpperCase()}</span>
-                              <span>{projectForm.year.trim() || '2025'}</span>
-                              {projectForm.size.trim() && <span>{projectForm.size.trim()}</span>}
+                              <span>{((projectForm.location || '').trim() || 'ANAND').toUpperCase()}</span>
+                              <span>{(projectForm.year || '').trim() || '2025'}</span>
+                              {(projectForm.size || '').trim() && (
+                                <span>{(projectForm.size || '').trim()}</span>
+                              )}
                             </div>
                             <div className="ap-live-preview-tags">
-                              {projectForm.categories.map((cat) => (
+                              {(projectForm.categories || []).map((cat) => (
                                 <span key={cat} className="ap-live-preview-tag">
                                   {cat}
                                 </span>
@@ -1996,10 +1998,10 @@ export function AdminPage() {
                         </div>
                         <div className="ap-live-preview-body">
                           <div className="ap-live-preview-title">
-                            {studyForm.title.trim() || 'Post-Tensioned Cantilever Deck'}
+                            {(studyForm.title || '').trim() || 'Post-Tensioned Cantilever Deck'}
                           </div>
                           <div className="ap-live-preview-meta">
-                            <span>{studyForm.location.trim() || 'Anand'}</span>
+                            <span>{(studyForm.location || '').trim() || 'Anand'}</span>
                             <span>{currentNavMeta.label}</span>
                             {studyForm.gallery?.length > 0 && (
                               <span>+{studyForm.gallery.length} Photos</span>

@@ -9,8 +9,8 @@ export const DISCIPLINES = [
     number: '01',
     description:
       'Turnkey RCC & steel construction, fair-face concrete, and disciplined site supervision.',
-    image: '/assets/construction-craft.webp',
-    alt: 'Exposed concrete slab and timber structural framing at construction site',
+    image: '/assets/discipline-construction.jpg',
+    alt: 'Contemporary residential villa during clean cantilevered roof and travertine stone facade construction',
   },
   {
     slug: 'architecture',
