@@ -43,9 +43,6 @@ export function SiteHeader() {
   const [indicator, setIndicator] = useState({ width: 0, left: 0, opacity: 0 });
   const [scrolled, setScrolled] = useState(false);
   const navMenuRef = useRef(null);
-  const progressLineRef = useRef(null);
-  const maxScrollRef = useRef(1);
-
   const activeIndex = NAV_LINKS.findIndex((item) => isRouteActive(item, currentPath));
 
   const moveIndicatorToEl = useCallback((el) => {
@@ -103,22 +100,11 @@ export function SiteHeader() {
   useEffect(() => {
     let rafId = 0;
 
-    const measureMaxScroll = () => {
-      maxScrollRef.current = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-    };
-
     const updateScroll = () => {
       rafId = 0;
       const y = window.scrollY || 0;
       const nextScrolled = y > 48;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
-      if (progressLineRef.current) {
-        const progress = Math.min(1, Math.max(0, y / maxScrollRef.current));
-        progressLineRef.current.style.transform = `scaleX(${progress})`;
-      }
     };
 
     const onScroll = () => {
@@ -126,32 +112,12 @@ export function SiteHeader() {
       rafId = window.requestAnimationFrame(updateScroll);
     };
 
-    let measureRaf = 0;
-    const onResize = () => {
-      if (measureRaf) return;
-      measureRaf = window.requestAnimationFrame(() => {
-        measureRaf = 0;
-        measureMaxScroll();
-        onScroll();
-      });
-    };
-
-    onResize();
+    updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-
-    let ro;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(onResize);
-      ro.observe(document.documentElement);
-    }
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      if (measureRaf) window.cancelAnimationFrame(measureRaf);
-      if (ro) ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
     };
   }, [currentPath]);
 
@@ -263,13 +229,6 @@ export function SiteHeader() {
             </span>
           </button>
         </div>
-
-        <span
-          ref={progressLineRef}
-          className="liquid-progress-line"
-          aria-hidden="true"
-          style={{ transform: 'scaleX(0)' }}
-        />
       </header>
 
       <div

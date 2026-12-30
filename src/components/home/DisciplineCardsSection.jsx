@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useContentStore } from '../../context/contentStore.js';
 import { DISCIPLINES } from '../../data/disciplines.js';
 import { Reveal } from '../ui/Reveal.jsx';
 
@@ -8,6 +9,7 @@ import { Reveal } from '../ui/Reveal.jsx';
  * adapting into stacked horizontal banners on mobile.
  */
 export function DisciplineCardsSection() {
+  const { disciplineImages } = useContentStore();
   return (
     <section className="discipline-cards-section" aria-label="Our expertise">
       <div className="discipline-shell">
@@ -30,7 +32,7 @@ export function DisciplineCardsSection() {
                 aria-label={`Explore ${discipline.title}`}
               >
                 <img
-                  src={discipline.image}
+                  src={disciplineImages?.[discipline.slug] || discipline.image}
                   alt={discipline.alt}
                   width={1536}
                   height={1024}

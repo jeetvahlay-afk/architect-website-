@@ -34,7 +34,7 @@ export const HERO_CONTENT = {
   nightImage: '/assets/jp-hero-landmark.webp',
   facadeImage: '/assets/jp-hero-landmark.webp',
   bandImage: '/assets/hero-ceiling-band.webp',
-  eyebrow: 'JP build_tech // ARCHITECTURE · INTERIORS · CONSTRUCTION',
+  eyebrow: 'Architecture | Interiors | Construction',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION,',
   titleLine2: 'BUILT TO ENDURE.',

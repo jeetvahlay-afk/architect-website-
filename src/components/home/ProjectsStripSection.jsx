@@ -12,7 +12,9 @@ const FEATURED_COUNT = 7;
  */
 export function ProjectsStripSection() {
   const { projects } = useContentStore();
-  const featured = projects.slice(0, FEATURED_COUNT);
+  const explicitlyFeatured = projects.filter((p) => p.featuredInSelectedWorks);
+  const remaining = projects.filter((p) => !p.featuredInSelectedWorks);
+  const featured = [...explicitlyFeatured, ...remaining].slice(0, FEATURED_COUNT);
   const total = featured.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,6 +41,10 @@ export function ProjectsStripSection() {
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    cardRefs.current = cardRefs.current.slice(0, renderedProjects.length);
+  }, [renderedProjects.length]);
 
   useEffect(() => {
     if (!isMobile || total <= 1) return undefined;
@@ -169,9 +175,16 @@ export function ProjectsStripSection() {
               isMobile
                 ? undefined
                 : {
-                    gridTemplateColumns: featured
-                      .map((_, idx) => (idx === safeIndex ? '2.65fr' : '1fr'))
-                      .join(' '),
+                    gridTemplateColumns:
+                      total <= 3
+                        ? featured
+                            .map((_, idx) =>
+                              idx === safeIndex ? 'minmax(0, 360px)' : 'minmax(0, 220px)'
+                            )
+                            .join(' ')
+                        : featured
+                            .map((_, idx) => (idx === safeIndex ? '2.65fr' : '1fr'))
+                            .join(' '),
                   }
             }
           >

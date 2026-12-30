@@ -1207,6 +1207,62 @@
   overflow-wrap: anywhere;
 }
 
+.proj-docs-block {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proj-docs-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-grey-2);
+}
+
+.proj-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.korda a.proj-doc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  color: var(--fk-blue);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.korda a.proj-doc-link:hover {
+  border-color: var(--fk-blue);
+  background: #ffffff;
+}
+
+.proj-doc-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.proj-doc-link-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .korda a.proj-sidebar-cta {
   margin-top: 24px;
   width: 100%;
@@ -3445,6 +3501,54 @@
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.96fr);
   gap: clamp(36px, 5vw, 72px);
   align-items: start;
+}
+
+.contact-hero-section .contact-map-frame-wrap {
+  min-height: 440px;
+  height: 100%;
+  border: 1px solid var(--k-line-light);
+  background: var(--k-card-light);
+  box-shadow: 0 20px 44px rgba(3, 6, 38, 0.08);
+}
+
+.contact-studio-copy {
+  margin-top: 18px !important;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.is-dark .contact-spec-ledger {
+  border-top-color: var(--k-line-dark);
+}
+
+.is-dark .contact-spec-row {
+  border-bottom-color: var(--k-line-dark);
+}
+
+.is-dark .contact-spec-key {
+  color: var(--fk-blue-ice);
+}
+
+.is-dark .contact-spec-link,
+.korda .is-dark a.contact-inline-link {
+  color: #ffffff;
+}
+
+.is-dark .contact-spec-text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.korda .is-dark .contact-social-icon-btn {
+  border-color: var(--k-line-dark);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.korda .is-dark .contact-social-icon-btn:hover {
+  background: #ffffff;
+  color: var(--fk-blue);
 }
 
 .contact-spec-ledger {

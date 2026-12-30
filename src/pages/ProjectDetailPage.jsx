@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download, FileText } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
 import { getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
 import { Reveal } from '../components/ui/Reveal.jsx';
@@ -79,29 +79,6 @@ export function ProjectDetailPage() {
   const backTo = isStudy ? `/${studyMatch.divisionSlug}` : '/projects';
   const backLabel = isStudy ? `Back to ${studyMatch.divisionLabel}` : 'All Projects';
 
-  // Prev / Next links
-  const activeList = isStudy ? divisionList : projects;
-  const activeIdx = isStudy ? studyIdx : projectIdx;
-  const prevItem =
-    activeList.length > 1
-      ? activeList[(activeIdx - 1 + activeList.length) % activeList.length]
-      : null;
-  const nextItem =
-    activeList.length > 1
-      ? activeList[(activeIdx + 1) % activeList.length]
-      : null;
-
-  const prevTo = prevItem
-    ? isStudy
-      ? getGalleryStudyHref(studyMatch.divisionSlug, prevItem)
-      : `/projects/${prevItem.slug}`
-    : null;
-  const nextTo = nextItem
-    ? isStudy
-      ? getGalleryStudyHref(studyMatch.divisionSlug, nextItem)
-      : `/projects/${nextItem.slug}`
-    : null;
-
   const title = isStudy ? studyMatch.item.title : projectMatch.name;
   const subtitle = isStudy
     ? `${studyMatch.divisionLabel} Study`
@@ -136,6 +113,14 @@ export function ProjectDetailPage() {
   )
     ? (isStudy ? studyMatch.item.gallery : projectMatch.gallery).filter(
         (src) => src && src !== heroImage
+      )
+    : [];
+
+  const documents = Array.isArray(
+    isStudy ? studyMatch.item.documents : projectMatch.documents
+  )
+    ? (isStudy ? studyMatch.item.documents : projectMatch.documents).filter(
+        (doc) => doc && doc.name && doc.dataUrl
       )
     : [];
 
@@ -187,27 +172,12 @@ export function ProjectDetailPage() {
     <div className="korda">
       <section className="proj-case-section" aria-label={title}>
         <div className="div-inner">
-          {/* Top Bar: All Projects + Prev / Next */}
+          {/* Top Bar: All Projects */}
           <div className="proj-topbar">
             <Link to={backTo} className="proj-back-link">
               <ArrowLeft size={14} strokeWidth={1.9} />
               <span>{backLabel}</span>
             </Link>
-
-            {(prevTo || nextTo) && (
-              <div className="proj-prev-next">
-                {prevTo && (
-                  <Link to={prevTo} className="proj-pn-link">
-                    Prev
-                  </Link>
-                )}
-                {nextTo && (
-                  <Link to={nextTo} className="proj-pn-link">
-                    Next
-                  </Link>
-                )}
-              </div>
-            )}
           </div>
 
           {/* 2-Column Sticky Editorial Split */}
@@ -225,6 +195,30 @@ export function ProjectDetailPage() {
                   </div>
                 ))}
               </dl>
+
+              {documents.length > 0 && (
+                <div className="proj-docs-block">
+                  <span className="proj-docs-label">Brochures &amp; Documents</span>
+                  <div className="proj-docs-list">
+                    {documents.map((doc, idx) => (
+                      <a
+                        key={`${doc.name}-${idx}`}
+                        href={doc.dataUrl}
+                        download={doc.name}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proj-doc-link"
+                      >
+                        <span className="proj-doc-link-left">
+                          <FileText size={14} aria-hidden="true" />
+                          <span>{doc.label?.trim() || doc.name}</span>
+                        </span>
+                        <Download size={14} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <Link to="/contact" className="proj-sidebar-cta">
                 <span>Discuss a Similar Project</span>

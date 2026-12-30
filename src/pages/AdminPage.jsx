@@ -14,6 +14,7 @@ import {
   Download,
   Eye,
   EyeOff,
+  FileText,
   FolderKanban,
   Hammer,
   Inbox,
@@ -35,8 +36,14 @@ import { useContentStore } from '../context/contentStore.js';
 import { getGalleryStudyHref } from '../data/divisions.js';
 import '../styles/admin.css';
 
-const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || '2014';
+const DEFAULT_ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || '2014';
 const AUTH_SESSION_KEY = 'jp_admin_unlocked_v1';
+const ADMIN_PIN_STORAGE_KEY = 'jp_admin_pin_v1';
+
+function getStoredAdminPin() {
+  if (typeof window === 'undefined') return String(DEFAULT_ADMIN_PASSCODE);
+  return window.localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || String(DEFAULT_ADMIN_PASSCODE);
+}
 
 const NAV_GROUPS = [
   {
@@ -50,20 +57,29 @@ const NAV_GROUPS = [
     group: 'Content',
     items: [
       { id: 'projects', label: 'Projects', icon: FolderKanban, livePath: '/projects' },
-      { id: 'construction', label: 'Construction', icon: Hammer, livePath: '/construction' },
-      { id: 'architecture', label: 'Architecture', icon: Building2, livePath: '/architecture' },
-      { id: 'interior-design', label: 'Interior Design', icon: Sofa, livePath: '/interior-design' },
     ],
   },
   {
     group: 'System',
-    items: [{ id: 'backup', label: 'Backup / JSON', icon: Database }],
+    items: [
+      { id: 'backup', label: 'Backup / JSON', icon: Database },
+      { id: 'security', label: 'PIN & Security', icon: Lock },
+    ],
   },
 ];
 
 const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 const PROJECT_CATEGORIES = ['Construction', 'Architecture', 'Interior Design'];
 const PAGE_SIZE = 6;
+const TARGET_COVER_RATIO = 16 / 9;
+const COVER_RATIO_TOLERANCE = 0.25;
+
+function formatImageRatio(width, height) {
+  if (!width || !height) return '—';
+  const ratio = width / height;
+  if (Math.abs(ratio - TARGET_COVER_RATIO) <= 0.08) return '16:9';
+  return `${ratio.toFixed(2)}:1`;
+}
 
 const EMPTY_PROJECT_FORM = {
   name: '',
@@ -74,7 +90,16 @@ const EMPTY_PROJECT_FORM = {
   categories: ['Architecture'],
   image: '',
   gallery: [],
+  documents: [],
   desc: '',
+  featuredInSelectedWorks: false,
+  showInWhatWeBuild: false,
+};
+
+const CATEGORY_TO_DISCIPLINE_SLUG = {
+  Construction: 'construction',
+  Architecture: 'architecture',
+  'Interior Design': 'interior-design',
 };
 
 const EMPTY_STUDY_FORM = {
@@ -82,7 +107,9 @@ const EMPTY_STUDY_FORM = {
   location: '',
   src: '',
   gallery: [],
+  documents: [],
   desc: '',
+  showInWhatWeBuild: false,
 };
 
 function compressImageFile(file, maxWidth = 1400, quality = 0.82) {
@@ -124,6 +151,7 @@ export function AdminPage() {
   const {
     projects,
     galleries,
+    disciplineImages,
     enquiries,
     storageError,
     getDivisionFeed,
@@ -135,6 +163,7 @@ export function AdminPage() {
     updateGalleryItem,
     deleteGalleryItem,
     moveGalleryItem,
+    setDisciplineImage,
     deleteEnquiry,
     resetAllDefaults,
     importAllJson,
@@ -147,6 +176,8 @@ export function AdminPage() {
   const [passcodeInput, setPasscodeInput] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [pinForm, setPinForm] = useState({ current: '', next: '', confirm: '' });
+  const [pinError, setPinError] = useState('');
 
   const [activeNav, setActiveNav] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -154,12 +185,12 @@ export function AdminPage() {
   const [editingKey, setEditingKey] = useState(null);
   const [projectForm, setProjectForm] = useState(EMPTY_PROJECT_FORM);
   const [studyForm, setStudyForm] = useState(EMPTY_STUDY_FORM);
-  const [extraGalleryUrl, setExtraGalleryUrl] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toast, setToast] = useState('');
+  const [coverMetrics, setCoverMetrics] = useState(null);
   const importInputRef = useRef(null);
 
   const requestConfirm = ({ title, message, confirmLabel = 'Confirm', tone = 'primary', onConfirm }) => {
@@ -265,9 +296,47 @@ export function AdminPage() {
     ? isDuplicateImageUrl(studyForm.src, activeNav, editingKey)
     : '';
 
+  const activeCoverSrc = drawerOpen
+    ? isProjectsTab || activeNav === 'overview'
+      ? projectForm.image
+      : studyForm.src
+    : '';
+
+  useEffect(() => {
+    const src = (activeCoverSrc || '').trim();
+    if (!src) {
+      setCoverMetrics(null);
+      return undefined;
+    }
+    let cancelled = false;
+    const probe = new Image();
+    probe.onload = () => {
+      if (cancelled) return;
+      const width = probe.naturalWidth || 0;
+      const height = probe.naturalHeight || 0;
+      if (!width || !height) {
+        setCoverMetrics(null);
+        return;
+      }
+      const ratio = width / height;
+      const ratioMatch = Math.abs(ratio - TARGET_COVER_RATIO) <= COVER_RATIO_TOLERANCE;
+      setCoverMetrics({
+        ratioLabel: formatImageRatio(width, height),
+        isValid: ratioMatch,
+      });
+    };
+    probe.onerror = () => {
+      if (!cancelled) setCoverMetrics(null);
+    };
+    probe.src = src;
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCoverSrc]);
+
   const handleUnlock = (e) => {
     e.preventDefault();
-    if (passcodeInput.trim() === String(ADMIN_PASSCODE)) {
+    if (passcodeInput.trim() === getStoredAdminPin()) {
       window.sessionStorage.setItem(AUTH_SESSION_KEY, '1');
       setUnlocked(true);
       setAuthError('');
@@ -275,6 +344,46 @@ export function AdminPage() {
     } else {
       setAuthError('Incorrect PIN.');
     }
+  };
+
+  const handlePinUpdate = (e) => {
+    e.preventDefault();
+    const current = pinForm.current.trim();
+    const next = pinForm.next.trim();
+    const confirm = pinForm.confirm.trim();
+
+    if (current !== getStoredAdminPin()) {
+      setPinError('Current PIN is incorrect.');
+      return;
+    }
+    if (next.length < 4) {
+      setPinError('New PIN must be at least 4 characters.');
+      return;
+    }
+    if (next !== confirm) {
+      setPinError('New PIN and confirmation do not match.');
+      return;
+    }
+
+    window.localStorage.setItem(ADMIN_PIN_STORAGE_KEY, next);
+    setPinForm({ current: '', next: '', confirm: '' });
+    setPinError('');
+    setToast('Studio PIN updated');
+  };
+
+  const handlePinResetToDefault = () => {
+    requestConfirm({
+      title: 'Reset Studio PIN to Default?',
+      message: 'This clears your custom PIN and restores the default studio PIN.',
+      confirmLabel: 'Reset PIN',
+      tone: 'danger',
+      onConfirm: () => {
+        window.localStorage.removeItem(ADMIN_PIN_STORAGE_KEY);
+        setPinForm({ current: '', next: '', confirm: '' });
+        setPinError('');
+        setToast('Studio PIN reset to default');
+      },
+    });
   };
 
   const handleLock = () => {
@@ -300,19 +409,27 @@ export function AdminPage() {
   };
 
   const openAddDrawer = (targetTab = activeNav) => {
-    if (targetTab === 'overview' || targetTab === 'enquiries' || targetTab === 'backup') {
+    if (
+      targetTab === 'overview' ||
+      targetTab === 'enquiries' ||
+      targetTab === 'backup' ||
+      targetTab === 'security'
+    ) {
       setActiveNav('projects');
     }
     setEditingKey(null);
     setProjectForm(EMPTY_PROJECT_FORM);
     setStudyForm(EMPTY_STUDY_FORM);
-    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
   const openEditProject = (p) => {
     setActiveNav('projects');
     setEditingKey(p.slug);
+    const matchesWhatWeBuild = (p.categories || []).some((cat) => {
+      const slug = CATEGORY_TO_DISCIPLINE_SLUG[cat];
+      return slug && p.image && disciplineImages?.[slug] === p.image;
+    });
     setProjectForm({
       name: p.name,
       subtitle: p.subtitle,
@@ -322,9 +439,11 @@ export function AdminPage() {
       categories: p.categories,
       image: p.image,
       gallery: Array.isArray(p.gallery) ? p.gallery : [],
+      documents: Array.isArray(p.documents) ? p.documents : [],
       desc: p.desc,
+      featuredInSelectedWorks: Boolean(p.featuredInSelectedWorks),
+      showInWhatWeBuild: matchesWhatWeBuild,
     });
-    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
@@ -335,9 +454,10 @@ export function AdminPage() {
       location: item.location,
       src: item.src,
       gallery: Array.isArray(item.gallery) ? item.gallery : [],
+      documents: Array.isArray(item.documents) ? item.documents : [],
       desc: item.desc || '',
+      showInWhatWeBuild: Boolean(item.src && disciplineImages?.[activeNav] === item.src),
     });
-    setExtraGalleryUrl('');
     setDrawerOpen(true);
   };
 
@@ -350,6 +470,7 @@ export function AdminPage() {
     } else {
       setStudyForm((prev) => ({ ...prev, src: compressed }));
     }
+    event.target.value = '';
   };
 
   const handleMultiGalleryUpload = async (event, targetType) => {
@@ -370,23 +491,6 @@ export function AdminPage() {
     event.target.value = '';
   };
 
-  const handleAddGalleryUrl = (targetType) => {
-    const url = extraGalleryUrl.trim();
-    if (!url) return;
-    if (targetType === 'project') {
-      setProjectForm((prev) => ({
-        ...prev,
-        gallery: [...(prev.gallery || []), url],
-      }));
-    } else {
-      setStudyForm((prev) => ({
-        ...prev,
-        gallery: [...(prev.gallery || []), url],
-      }));
-    }
-    setExtraGalleryUrl('');
-  };
-
   const handleRemoveGalleryImage = (targetType, removeIdx) => {
     if (targetType === 'project') {
       setProjectForm((prev) => ({
@@ -397,6 +501,70 @@ export function AdminPage() {
       setStudyForm((prev) => ({
         ...prev,
         gallery: (prev.gallery || []).filter((_, i) => i !== removeIdx),
+      }));
+    }
+  };
+
+  const handleDocumentUpload = async (event, targetType) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const docs = await Promise.all(
+      files.map(
+        (file) =>
+          new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () =>
+              resolve({
+                name: file.name,
+                label: file.name.replace(/\.[^/.]+$/, ''),
+                dataUrl: String(reader.result || ''),
+              });
+            reader.readAsDataURL(file);
+          })
+      )
+    );
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        documents: [...(prev.documents || []), ...docs],
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        documents: [...(prev.documents || []), ...docs],
+      }));
+    }
+    event.target.value = '';
+  };
+
+  const handleDocumentLabelChange = (targetType, docIdx, nextLabel) => {
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        documents: (prev.documents || []).map((doc, i) =>
+          i === docIdx ? { ...doc, label: nextLabel } : doc
+        ),
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        documents: (prev.documents || []).map((doc, i) =>
+          i === docIdx ? { ...doc, label: nextLabel } : doc
+        ),
+      }));
+    }
+  };
+
+  const handleRemoveDocument = (targetType, removeIdx) => {
+    if (targetType === 'project') {
+      setProjectForm((prev) => ({
+        ...prev,
+        documents: (prev.documents || []).filter((_, i) => i !== removeIdx),
+      }));
+    } else {
+      setStudyForm((prev) => ({
+        ...prev,
+        documents: (prev.documents || []).filter((_, i) => i !== removeIdx),
       }));
     }
   };
@@ -414,8 +582,9 @@ export function AdminPage() {
   const handleProjectSubmit = (e) => {
     e.preventDefault();
     if (!projectForm.name.trim() || !projectForm.location.trim()) return;
+    const { showInWhatWeBuild, ...restForm } = projectForm;
     const payload = {
-      ...projectForm,
+      ...restForm,
       name: projectForm.name.trim(),
       subtitle: projectForm.subtitle.trim() || 'Architectural Commission',
       location: projectForm.location.trim().toUpperCase(),
@@ -423,10 +592,15 @@ export function AdminPage() {
       size: projectForm.size.trim() || 'Studio Spec',
       image: projectForm.image.trim() || '/assets/justdial/jd-01.webp',
       gallery: Array.isArray(projectForm.gallery) ? projectForm.gallery : [],
+      documents: Array.isArray(projectForm.documents) ? projectForm.documents : [],
       desc:
         projectForm.desc.trim() ||
         `${projectForm.name.trim()} in ${projectForm.location.trim()}.`,
+      featuredInSelectedWorks: Boolean(projectForm.featuredInSelectedWorks),
     };
+    const targetSlugs = payload.categories
+      .map((cat) => CATEGORY_TO_DISCIPLINE_SLUG[cat])
+      .filter(Boolean);
     requestConfirm({
       title: editingKey ? 'Save Project Changes?' : 'Add New Project?',
       message: editingKey
@@ -435,9 +609,22 @@ export function AdminPage() {
       confirmLabel: editingKey ? 'Save Changes' : 'Add Project',
       onConfirm: () => {
         if (editingKey) {
+          const prevProject = projects.find((p) => p.slug === editingKey);
+          Object.values(CATEGORY_TO_DISCIPLINE_SLUG).forEach((slug) => {
+            if (showInWhatWeBuild && targetSlugs.includes(slug)) {
+              setDisciplineImage(slug, payload.image);
+            } else if (prevProject && disciplineImages?.[slug] === prevProject.image) {
+              setDisciplineImage(slug, '');
+            }
+          });
           updateProject(editingKey, payload);
           setToast(`Updated "${payload.name}"`);
         } else {
+          if (showInWhatWeBuild) {
+            targetSlugs.forEach((slug) => {
+              setDisciplineImage(slug, payload.image);
+            });
+          }
           addProject(payload);
           setToast(`Added "${payload.name}" to Projects`);
         }
@@ -450,11 +637,13 @@ export function AdminPage() {
   const handleStudySubmit = (e) => {
     e.preventDefault();
     if (!studyForm.title.trim() || !studyForm.location.trim()) return;
+    const { showInWhatWeBuild } = studyForm;
     const payload = {
       title: studyForm.title.trim(),
       location: studyForm.location.trim(),
       src: studyForm.src.trim() || '/assets/justdial/jd-10.webp',
       gallery: Array.isArray(studyForm.gallery) ? studyForm.gallery : [],
+      documents: Array.isArray(studyForm.documents) ? studyForm.documents : [],
       desc: studyForm.desc.trim(),
     };
     requestConfirm({
@@ -465,9 +654,18 @@ export function AdminPage() {
       confirmLabel: editingKey !== null ? 'Save Changes' : 'Add Study',
       onConfirm: () => {
         if (editingKey !== null) {
+          const prevStudy = (galleries[activeNav] || [])[editingKey];
+          if (showInWhatWeBuild) {
+            setDisciplineImage(activeNav, payload.src);
+          } else if (prevStudy && disciplineImages?.[activeNav] === prevStudy.src) {
+            setDisciplineImage(activeNav, '');
+          }
           updateGalleryItem(activeNav, editingKey, payload);
           setToast(`Updated "${payload.title}"`);
         } else {
+          if (showInWhatWeBuild) {
+            setDisciplineImage(activeNav, payload.src);
+          }
           addGalleryItem(activeNav, payload);
           setToast(`Added "${payload.title}" to ${currentNavMeta.label}`);
         }
@@ -770,7 +968,9 @@ export function AdminPage() {
                       key={kpi.id}
                       type="button"
                       className="ap-kpi-card"
-                      onClick={() => switchSection(kpi.id)}
+                      onClick={() =>
+                        switchSection(kpi.id === 'enquiries' ? 'enquiries' : 'projects')
+                      }
                     >
                       <div className="ap-kpi-top">
                         <span className="ap-kpi-icon">
@@ -1228,6 +1428,84 @@ export function AdminPage() {
               </div>
             </div>
           )}
+
+          {activeNav === 'security' && (
+            <div className="ap-panel" style={{ marginTop: 0, padding: 28 }}>
+              <h2 className="ap-section-heading">Studio PIN &amp; Security</h2>
+              <p className="ap-section-copy" style={{ maxWidth: '58ch' }}>
+                Change your admin console PIN or reset it back to the default studio PIN.
+              </p>
+
+              <form
+                onSubmit={handlePinUpdate}
+                className="admin-form"
+                style={{ maxWidth: 420, marginTop: 22 }}
+              >
+                <label className="admin-field">
+                  <span>Current PIN</span>
+                  <input
+                    type="password"
+                    value={pinForm.current}
+                    onChange={(e) =>
+                      setPinForm((prev) => ({ ...prev, current: e.target.value }))
+                    }
+                    placeholder="Enter current PIN"
+                    autoComplete="current-password"
+                    required
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>New PIN</span>
+                  <input
+                    type="password"
+                    value={pinForm.next}
+                    onChange={(e) =>
+                      setPinForm((prev) => ({ ...prev, next: e.target.value }))
+                    }
+                    placeholder="At least 4 characters"
+                    autoComplete="new-password"
+                    required
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Confirm New PIN</span>
+                  <input
+                    type="password"
+                    value={pinForm.confirm}
+                    onChange={(e) =>
+                      setPinForm((prev) => ({ ...prev, confirm: e.target.value }))
+                    }
+                    placeholder="Re-enter new PIN"
+                    autoComplete="new-password"
+                    required
+                  />
+                </label>
+
+                {pinError && (
+                  <p className="contact-feedback is-error" role="alert">
+                    {pinError}
+                  </p>
+                )}
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6 }}>
+                  <button type="submit" className="ap-btn-primary">
+                    <Lock size={14} />
+                    <span>Update PIN</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="ap-btn-secondary"
+                    onClick={handlePinResetToDefault}
+                  >
+                    <RotateCcw size={14} />
+                    <span>Reset to Default PIN</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
         </div>
       </div>
 
@@ -1269,131 +1547,171 @@ export function AdminPage() {
               <div className="ap-drawer-body">
                 {isProjectsTab || activeNav === 'overview' ? (
                   <form className="admin-form" onSubmit={handleProjectSubmit}>
-                    <label className="admin-field">
-                      <span>Project Name *</span>
-                      <input
-                        type="text"
-                        value={projectForm.name}
-                        onChange={(e) =>
-                          setProjectForm((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                        placeholder="e.g. Horizon Courtyard Villa"
-                        required
-                      />
-                    </label>
-
-                    <label className="admin-field">
-                      <span>Subtitle / Scope</span>
-                      <input
-                        type="text"
-                        value={projectForm.subtitle}
-                        onChange={(e) =>
-                          setProjectForm((prev) => ({ ...prev, subtitle: e.target.value }))
-                        }
-                        placeholder="e.g. Architecture & Turnkey Build"
-                      />
-                    </label>
-
-                    <div className="admin-field-row">
+                    <div className="ap-drawer-section">
+                      <span className="ap-drawer-section-title">01 · Commission Identity</span>
                       <label className="admin-field">
-                        <span>Location *</span>
+                        <span>Project Name *</span>
                         <input
                           type="text"
-                          value={projectForm.location}
+                          value={projectForm.name}
                           onChange={(e) =>
-                            setProjectForm((prev) => ({ ...prev, location: e.target.value }))
+                            setProjectForm((prev) => ({ ...prev, name: e.target.value }))
                           }
-                          placeholder="ANAND"
+                          placeholder="e.g. Horizon Courtyard Villa"
                           required
                         />
                       </label>
+
                       <label className="admin-field">
-                        <span>Year</span>
+                        <span>Subtitle / Scope</span>
                         <input
                           type="text"
-                          value={projectForm.year}
+                          value={projectForm.subtitle}
                           onChange={(e) =>
-                            setProjectForm((prev) => ({ ...prev, year: e.target.value }))
+                            setProjectForm((prev) => ({ ...prev, subtitle: e.target.value }))
                           }
-                          placeholder="2025"
+                          placeholder="e.g. Architecture & Turnkey Build"
                         />
                       </label>
-                      <label className="admin-field">
-                        <span>Area</span>
-                        <input
-                          type="text"
-                          value={projectForm.size}
-                          onChange={(e) =>
-                            setProjectForm((prev) => ({ ...prev, size: e.target.value }))
-                          }
-                          placeholder="5,200 SQ.FT."
-                        />
-                      </label>
-                    </div>
 
-                    <div className="admin-field">
-                      <span>Synced Divisions</span>
-                      <div className="admin-cat-pills">
-                        {PROJECT_CATEGORIES.map((cat) => {
-                          const checked = projectForm.categories.includes(cat);
-                          return (
-                            <button
-                              key={cat}
-                              type="button"
-                              className={`admin-cat-btn ${checked ? 'is-active' : ''}`}
-                              onClick={() => toggleProjectCategory(cat)}
-                            >
-                              {cat}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="admin-field">
-                      <span>Display Picture (Cover)</span>
-                      <div className="ap-upload-zone">
-                        <input
-                          type="text"
-                          value={projectForm.image}
-                          onChange={(e) =>
-                            setProjectForm((prev) => ({ ...prev, image: e.target.value }))
-                          }
-                          placeholder="/assets/justdial/jd-01.webp"
-                        />
-                        <label className="ap-upload-btn">
-                          <Upload size={13} aria-hidden="true" />
-                          <span>Upload</span>
+                      <div className="admin-field-row">
+                        <label className="admin-field">
+                          <span>Location *</span>
                           <input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) => handleImageUpload(e, 'project')}
-                            className="sr-only"
+                            type="text"
+                            value={projectForm.location}
+                            onChange={(e) =>
+                              setProjectForm((prev) => ({ ...prev, location: e.target.value }))
+                            }
+                            placeholder="ANAND"
+                            required
+                          />
+                        </label>
+                        <label className="admin-field">
+                          <span>Year</span>
+                          <input
+                            type="text"
+                            value={projectForm.year}
+                            onChange={(e) =>
+                              setProjectForm((prev) => ({ ...prev, year: e.target.value }))
+                            }
+                            placeholder="2025"
+                          />
+                        </label>
+                        <label className="admin-field">
+                          <span>Area</span>
+                          <input
+                            type="text"
+                            value={projectForm.size}
+                            onChange={(e) =>
+                              setProjectForm((prev) => ({ ...prev, size: e.target.value }))
+                            }
+                            placeholder="5,200 SQ.FT."
                           />
                         </label>
                       </div>
                     </div>
 
-                    <div className="admin-field">
-                      <span>Additional Gallery Images (Multiple)</span>
-                      <div className="ap-upload-zone">
-                        <input
-                          type="text"
-                          value={extraGalleryUrl}
-                          onChange={(e) => setExtraGalleryUrl(e.target.value)}
-                          placeholder="Paste image URL and click Add..."
-                        />
-                        <button
-                          type="button"
-                          className="ap-upload-btn"
-                          onClick={() => handleAddGalleryUrl('project')}
-                        >
-                          <Plus size={13} aria-hidden="true" />
-                          <span>Add</span>
-                        </button>
-                        <label className="ap-upload-btn">
-                          <Upload size={13} aria-hidden="true" />
-                          <span>Files</span>
+                    <div className="ap-drawer-section">
+                      <span className="ap-drawer-section-title">02 · Placement &amp; Divisions</span>
+                      <div className="admin-field">
+                        <span>Synced Divisions</span>
+                        <div className="admin-cat-pills">
+                          {PROJECT_CATEGORIES.map((cat) => {
+                            const checked = projectForm.categories.includes(cat);
+                            return (
+                              <button
+                                key={cat}
+                                type="button"
+                                className={`admin-cat-btn ${checked ? 'is-active' : ''}`}
+                                onClick={() => toggleProjectCategory(cat)}
+                              >
+                                {cat}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="admin-field">
+                        <span>Homepage Display Sections</span>
+                        <div className="admin-cat-pills">
+                          <button
+                            type="button"
+                            className={`admin-cat-btn ${
+                              projectForm.featuredInSelectedWorks ? 'is-active' : ''
+                            }`}
+                            onClick={() =>
+                              setProjectForm((prev) => ({
+                                ...prev,
+                                featuredInSelectedWorks: !prev.featuredInSelectedWorks,
+                              }))
+                            }
+                          >
+                            Selected Works
+                          </button>
+                          <button
+                            type="button"
+                            className={`admin-cat-btn ${
+                              projectForm.showInWhatWeBuild ? 'is-active' : ''
+                            }`}
+                            onClick={() =>
+                              setProjectForm((prev) => ({
+                                ...prev,
+                                showInWhatWeBuild: !prev.showInWhatWeBuild,
+                              }))
+                            }
+                          >
+                            What We Build
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="ap-drawer-section">
+                      <span className="ap-drawer-section-title">03 · Media &amp; Preview</span>
+                      <div className="admin-field">
+                        <span>Display Picture (Cover · 16:9)</span>
+                        <div className="ap-upload-zone">
+                          <div
+                            className={`ap-ratio-box${
+                              coverMetrics && !coverMetrics.isValid ? ' is-invalid' : ''
+                            }`}
+                          >
+                            {coverMetrics
+                              ? `Image Ratio: ${coverMetrics.ratioLabel} (Required: 16:9)`
+                              : 'Display Ratio: 16:9'}
+                          </div>
+                          <label className="ap-upload-btn">
+                            <Upload size={13} aria-hidden="true" />
+                            <span>Upload</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) => handleImageUpload(e, 'project')}
+                              className="sr-only"
+                            />
+                          </label>
+                        </div>
+                        {coverMetrics && !coverMetrics.isValid && (
+                          <p className="contact-feedback is-error" role="alert">
+                            Image ratio ({coverMetrics.ratioLabel}) does not match the required 16:9 ratio.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="admin-field">
+                        <span>Additional Gallery Images (Multiple)</span>
+                        <label className="ap-upload-drop">
+                          <span className="ap-upload-drop-text">
+                            {projectForm.gallery?.length
+                              ? `${projectForm.gallery.length} photo${projectForm.gallery.length > 1 ? 's' : ''} added — click to add more`
+                              : 'Select multiple gallery photos'}
+                          </span>
+                          <span className="ap-upload-btn">
+                            <Upload size={13} aria-hidden="true" />
+                            <span>Add Photos</span>
+                          </span>
                           <input
                             type="file"
                             accept="image/*"
@@ -1402,79 +1720,132 @@ export function AdminPage() {
                             className="sr-only"
                           />
                         </label>
+
+                        {Array.isArray(projectForm.gallery) && projectForm.gallery.length > 0 && (
+                          <div className="ap-multi-gallery-grid">
+                            {projectForm.gallery.map((imgUrl, idx) => (
+                              <div key={`${idx}-${imgUrl.slice(0, 24)}`} className="ap-multi-thumb">
+                                <img src={imgUrl} alt={`Gallery ${idx + 1}`} loading="lazy" />
+                                <button
+                                  type="button"
+                                  className="ap-multi-remove"
+                                  onClick={() => handleRemoveGalleryImage('project', idx)}
+                                  aria-label={`Remove gallery image ${idx + 1}`}
+                                >
+                                  <X size={12} />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
-                      {Array.isArray(projectForm.gallery) && projectForm.gallery.length > 0 && (
-                        <div className="ap-multi-gallery-grid">
-                          {projectForm.gallery.map((imgUrl, idx) => (
-                            <div key={`${idx}-${imgUrl.slice(0, 24)}`} className="ap-multi-thumb">
-                              <img src={imgUrl} alt={`Gallery ${idx + 1}`} loading="lazy" />
-                              <button
-                                type="button"
-                                className="ap-multi-remove"
-                                onClick={() => handleRemoveGalleryImage('project', idx)}
-                                aria-label={`Remove gallery image ${idx + 1}`}
-                              >
-                                <X size={12} />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
+                      {projectDupTarget && (
+                        <p className="contact-feedback is-error" role="alert">
+                          This image is already used in {projectDupTarget}. Use a unique image.
+                        </p>
                       )}
-                    </div>
 
-                    {projectDupTarget && (
-                      <p className="contact-feedback is-error" role="alert">
-                        This image is already used in {projectDupTarget}. Use a unique image.
-                      </p>
-                    )}
-
-                    <div className="ap-live-preview" aria-label="Live card preview">
-                      <span className="ap-live-preview-label">LIVE CARD PREVIEW</span>
-                      <div className="ap-live-preview-card">
-                        <div className="ap-live-preview-media">
-                          {projectForm.image ? (
-                            <img src={projectForm.image} alt="Preview" loading="lazy" decoding="async" />
-                          ) : (
-                            <div className="ap-live-preview-empty">Image Preview (16:9)</div>
-                          )}
-                        </div>
-                        <div className="ap-live-preview-body">
-                          <div className="ap-live-preview-title">
-                            {projectForm.name.trim() || 'Horizon Courtyard Villa'}
-                          </div>
-                          <div className="ap-live-preview-meta">
-                            <span>{(projectForm.location.trim() || 'ANAND').toUpperCase()}</span>
-                            <span>{projectForm.year.trim() || '2025'}</span>
-                            {projectForm.size.trim() && <span>{projectForm.size.trim()}</span>}
-                          </div>
-                          <div className="ap-live-preview-tags">
-                            {projectForm.categories.map((cat) => (
-                              <span key={cat} className="ap-live-preview-tag">
-                                {cat}
-                              </span>
-                            ))}
-                            {projectForm.gallery?.length > 0 && (
-                              <span className="ap-live-preview-tag">
-                                +{projectForm.gallery.length} Photos
-                              </span>
+                      <div className="ap-live-preview" aria-label="Live card preview">
+                        <span className="ap-live-preview-label">LIVE CARD PREVIEW</span>
+                        <div className="ap-live-preview-card">
+                          <div className="ap-live-preview-media">
+                            {projectForm.image ? (
+                              <img src={projectForm.image} alt="Preview" loading="lazy" decoding="async" />
+                            ) : (
+                              <div className="ap-live-preview-empty">Image Preview (16:9)</div>
                             )}
                           </div>
+                          <div className="ap-live-preview-body">
+                            <div className="ap-live-preview-title">
+                              {projectForm.name.trim() || 'Horizon Courtyard Villa'}
+                            </div>
+                            <div className="ap-live-preview-meta">
+                              <span>{(projectForm.location.trim() || 'ANAND').toUpperCase()}</span>
+                              <span>{projectForm.year.trim() || '2025'}</span>
+                              {projectForm.size.trim() && <span>{projectForm.size.trim()}</span>}
+                            </div>
+                            <div className="ap-live-preview-tags">
+                              {projectForm.categories.map((cat) => (
+                                <span key={cat} className="ap-live-preview-tag">
+                                  {cat}
+                                </span>
+                              ))}
+                              {projectForm.gallery?.length > 0 && (
+                                <span className="ap-live-preview-tag">
+                                  +{projectForm.gallery.length} Photos
+                                </span>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
 
-                    <label className="admin-field">
-                      <span>Description</span>
-                      <textarea
-                        rows={3}
-                        value={projectForm.desc}
-                        onChange={(e) =>
-                          setProjectForm((prev) => ({ ...prev, desc: e.target.value }))
-                        }
-                        placeholder="Brief architectural overview..."
-                      />
-                    </label>
+                    <div className="ap-drawer-section">
+                      <span className="ap-drawer-section-title">04 · Narrative &amp; Documents</span>
+                      <label className="admin-field">
+                        <span>Description</span>
+                        <textarea
+                          rows={3}
+                          value={projectForm.desc}
+                          onChange={(e) =>
+                            setProjectForm((prev) => ({ ...prev, desc: e.target.value }))
+                          }
+                          placeholder="Brief architectural overview..."
+                        />
+                      </label>
+
+                      <div className="admin-field">
+                        <span>Brochures &amp; Documents (PDF / Files)</span>
+                        <label className="ap-upload-drop">
+                          <span className="ap-upload-drop-text">
+                            {projectForm.documents?.length
+                              ? `${projectForm.documents.length} document${projectForm.documents.length > 1 ? 's' : ''} attached — click to add more`
+                              : 'Upload brochure, floor plan, or spec sheet'}
+                          </span>
+                          <span className="ap-upload-btn">
+                            <Upload size={13} aria-hidden="true" />
+                            <span>Add Files</span>
+                          </span>
+                          <input
+                            type="file"
+                            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.dwg,application/pdf,image/*"
+                            multiple
+                            onChange={(e) => handleDocumentUpload(e, 'project')}
+                            className="sr-only"
+                          />
+                        </label>
+
+                        {Array.isArray(projectForm.documents) && projectForm.documents.length > 0 && (
+                          <div className="ap-doc-list">
+                            {projectForm.documents.map((doc, idx) => (
+                              <div key={`${doc.name}-${idx}`} className="ap-doc-item">
+                                <FileText size={14} className="ap-doc-icon" aria-hidden="true" />
+                                <input
+                                  type="text"
+                                  className="ap-doc-label-input"
+                                  value={doc.label ?? doc.name}
+                                  onChange={(e) =>
+                                    handleDocumentLabelChange('project', idx, e.target.value)
+                                  }
+                                  placeholder="e.g. Brochure, Floor Plan, Spec Sheet"
+                                  aria-label={`Display name for ${doc.name}`}
+                                />
+                                <button
+                                  type="button"
+                                  className="ap-icon-btn is-danger"
+                                  onClick={() => handleRemoveDocument('project', idx)}
+                                  aria-label={`Remove ${doc.name}`}
+                                >
+                                  <X size={13} />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
 
                     <div className="admin-form-actions" style={{ marginTop: 8 }}>
                       <button type="submit" className="ap-btn-primary">
@@ -1518,16 +1889,37 @@ export function AdminPage() {
                     </label>
 
                     <div className="admin-field">
-                      <span>Display Picture (Cover)</span>
-                      <div className="ap-upload-zone">
-                        <input
-                          type="text"
-                          value={studyForm.src}
-                          onChange={(e) =>
-                            setStudyForm((prev) => ({ ...prev, src: e.target.value }))
+                      <span>Homepage Display Sections</span>
+                      <div className="admin-cat-pills">
+                        <button
+                          type="button"
+                          className={`admin-cat-btn ${
+                            studyForm.showInWhatWeBuild ? 'is-active' : ''
+                          }`}
+                          onClick={() =>
+                            setStudyForm((prev) => ({
+                              ...prev,
+                              showInWhatWeBuild: !prev.showInWhatWeBuild,
+                            }))
                           }
-                          placeholder="/assets/justdial/jd-10.webp"
-                        />
+                        >
+                          What We Build ({currentNavMeta.label})
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="admin-field">
+                      <span>Display Picture (Cover · 16:9)</span>
+                      <div className="ap-upload-zone">
+                        <div
+                          className={`ap-ratio-box${
+                            coverMetrics && !coverMetrics.isValid ? ' is-invalid' : ''
+                          }`}
+                        >
+                          {coverMetrics
+                            ? `Image Ratio: ${coverMetrics.ratioLabel} (Required: 16:9)`
+                            : 'Display Ratio: 16:9'}
+                        </div>
                         <label className="ap-upload-btn">
                           <Upload size={13} aria-hidden="true" />
                           <span>Upload</span>
@@ -1539,37 +1931,33 @@ export function AdminPage() {
                           />
                         </label>
                       </div>
+                      {coverMetrics && !coverMetrics.isValid && (
+                        <p className="contact-feedback is-error" role="alert">
+                          Image ratio ({coverMetrics.ratioLabel}) does not match the required 16:9 ratio.
+                        </p>
+                      )}
                     </div>
 
                     <div className="admin-field">
                       <span>Additional Gallery Images (Multiple)</span>
-                      <div className="ap-upload-zone">
-                        <input
-                          type="text"
-                          value={extraGalleryUrl}
-                          onChange={(e) => setExtraGalleryUrl(e.target.value)}
-                          placeholder="Paste image URL and click Add..."
-                        />
-                        <button
-                          type="button"
-                          className="ap-upload-btn"
-                          onClick={() => handleAddGalleryUrl('study')}
-                        >
-                          <Plus size={13} aria-hidden="true" />
-                          <span>Add</span>
-                        </button>
-                        <label className="ap-upload-btn">
+                      <label className="ap-upload-drop">
+                        <span className="ap-upload-drop-text">
+                          {studyForm.gallery?.length
+                            ? `${studyForm.gallery.length} photo${studyForm.gallery.length > 1 ? 's' : ''} added — click to add more`
+                            : 'Select multiple gallery photos'}
+                        </span>
+                        <span className="ap-upload-btn">
                           <Upload size={13} aria-hidden="true" />
-                          <span>Files</span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            multiple
-                            onChange={(e) => handleMultiGalleryUpload(e, 'study')}
-                            className="sr-only"
-                          />
-                        </label>
-                      </div>
+                          <span>Add Photos</span>
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          onChange={(e) => handleMultiGalleryUpload(e, 'study')}
+                          className="sr-only"
+                        />
+                      </label>
 
                       {Array.isArray(studyForm.gallery) && studyForm.gallery.length > 0 && (
                         <div className="ap-multi-gallery-grid">
@@ -1632,6 +2020,56 @@ export function AdminPage() {
                         placeholder="Optional study notes..."
                       />
                     </label>
+
+                    <div className="admin-field">
+                      <span>Brochures &amp; Documents (PDF / Files)</span>
+                      <label className="ap-upload-drop">
+                        <span className="ap-upload-drop-text">
+                          {studyForm.documents?.length
+                            ? `${studyForm.documents.length} document${studyForm.documents.length > 1 ? 's' : ''} attached — click to add more`
+                            : 'Upload brochure or relevant documents'}
+                        </span>
+                        <span className="ap-upload-btn">
+                          <Upload size={13} aria-hidden="true" />
+                          <span>Add Files</span>
+                        </span>
+                        <input
+                          type="file"
+                          accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.dwg,application/pdf,image/*"
+                          multiple
+                          onChange={(e) => handleDocumentUpload(e, 'study')}
+                          className="sr-only"
+                        />
+                      </label>
+
+                      {Array.isArray(studyForm.documents) && studyForm.documents.length > 0 && (
+                        <div className="ap-doc-list">
+                          {studyForm.documents.map((doc, idx) => (
+                            <div key={`${doc.name}-${idx}`} className="ap-doc-item">
+                              <FileText size={14} className="ap-doc-icon" aria-hidden="true" />
+                              <input
+                                type="text"
+                                className="ap-doc-label-input"
+                                value={doc.label ?? doc.name}
+                                onChange={(e) =>
+                                  handleDocumentLabelChange('study', idx, e.target.value)
+                                }
+                                placeholder="e.g. Brochure, Floor Plan, Spec Sheet"
+                                aria-label={`Display name for ${doc.name}`}
+                              />
+                              <button
+                                type="button"
+                                className="ap-icon-btn is-danger"
+                                onClick={() => handleRemoveDocument('study', idx)}
+                                aria-label={`Remove ${doc.name}`}
+                              >
+                                <X size={13} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
 
                     <div className="admin-form-actions" style={{ marginTop: 8 }}>
                       <button type="submit" className="ap-btn-primary">

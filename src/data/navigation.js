@@ -35,7 +35,7 @@ export const SOCIAL_LINKS = [
     href: 'https://www.facebook.com/share/1AaAdW8tg3/',
   },
   {
-    label: 'Justdial',
-    href: 'https://www.justdial.com/Anand/JP-Build-Tech-Near-La-Casa-Inn-Hotel-Ganesh-Chowkdi/9999P2692-2692-220313211945-V8Z5_BZDET',
+    label: 'Google Profile',
+    href: 'https://maps.google.com/?q=208+Devshikhar+Commercial+Complex+Ganesh+Chowkdi+Anand+Gujarat+388001',
   },
 ];

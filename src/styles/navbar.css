@@ -118,16 +118,21 @@
 .korda .liquid-indicator {
   position: absolute;
   left: 0;
-  bottom: 10px;
-  height: 2.5px;
+  bottom: 8px;
+  height: 2px;
   border-radius: 2px;
   background: #93c5fd;
   transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.2s ease,
+    bottom 0.3s var(--k-ease),
     background-color 0.3s ease;
   pointer-events: none;
+}
+
+.korda .liquid-nav.is-scrolled .liquid-indicator {
+  bottom: 5px;
 }
 
 .korda .liquid-nav.is-over-light .liquid-indicator {
@@ -153,6 +158,15 @@
   transition:
     color 0.2s ease,
     background-color 0.2s ease;
+}
+
+.korda a.liquid-nav-item:focus {
+  outline: none;
+}
+
+.korda a.liquid-nav-item:focus-visible {
+  outline: 2px solid var(--fk-blue);
+  outline-offset: 2px;
 }
 
 .korda a.liquid-nav-item:hover {

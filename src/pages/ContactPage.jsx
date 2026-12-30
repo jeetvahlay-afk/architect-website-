@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ConsultationFormCard } from '../components/home/ConsultationFormCard.jsx';
 import { SocialIconLinks } from '../components/ui/SocialIconLinks.jsx';
@@ -69,6 +69,45 @@ export function ContactPage() {
               <ConsultationFormCard idPrefix="contact" />
             </div>
 
+            <div className="contact-map-frame-wrap">
+              <iframe
+                title="JP build_tech Studio Location — Ganesh Chowkdi, Anand, Gujarat"
+                src={STUDIO_MAP_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="contact-map-iframe"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Exclusive Rising Stepped Pillar Border (Contact Page Only) */}
+      <SteppedSectionBorder fill="var(--k-black)" background="var(--k-white)" />
+
+      {/* 2. Dark Studio Details & Contact Ledger Band */}
+      <section className="div-section is-dark contact-map-band" aria-label="Studio Contact Details">
+        <div className="div-inner">
+          <div className="contact-map-grid">
+            <div className="contact-map-info">
+              <h2 className="div-title">Visit Our Anand Studio.</h2>
+              <p className="contact-studio-copy">
+                Book an appointment with our architecture, interior design, and turnkey civil
+                engineering desk at Ganesh Chowkdi, Anand.
+              </p>
+
+              <a
+                href={CONTACT_CONTENT.mapHref}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-map-directions-btn"
+              >
+                <span>Get Directions</span>
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </div>
+
             <div className="contact-ledger-col">
               <div className="contact-spec-ledger">
                 {CONTACT_CONTENT.email && (
@@ -124,85 +163,6 @@ export function ContactPage() {
                   />
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Exclusive Rising Stepped Pillar Border (Contact Page Only) */}
-      <SteppedSectionBorder fill="var(--k-black)" background="var(--k-white)" />
-
-      {/* 2. Dark Studio Location & Embedded Map Band */}
-      <section className="div-section is-dark contact-map-band" aria-label="Studio Map Location">
-        <div className="div-inner">
-          <div className="contact-map-grid">
-            <div className="contact-map-info">
-              <h2 className="div-title">Visit Our Anand Studio.</h2>
-
-              <div className="contact-map-meta">
-                <div className="contact-map-row">
-                  <MapPin size={16} aria-hidden="true" />
-                  <div>
-                    <strong>Address</strong>
-                    <p>{CONTACT_CONTENT.studioOffice}</p>
-                  </div>
-                </div>
-
-                <div className="contact-map-row">
-                  <Clock size={16} aria-hidden="true" />
-                  <div>
-                    <strong>Studio Hours</strong>
-                    <p>{CONTACT_CONTENT.hours}</p>
-                  </div>
-                </div>
-
-                <div className="contact-map-row">
-                  <Phone size={16} aria-hidden="true" />
-                  <div>
-                    <strong>Direct Line</strong>
-                    <p>
-                      <a href={`tel:${CONTACT_CONTENT.studioTel.replace(/\s+/g, '')}`}>
-                        {CONTACT_CONTENT.studioTel}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                {CONTACT_CONTENT.email && (
-                  <div className="contact-map-row">
-                    <Mail size={16} aria-hidden="true" />
-                    <div>
-                      <strong>Email</strong>
-                      <p>
-                        <a href={`mailto:${CONTACT_CONTENT.email}`}>
-                          {CONTACT_CONTENT.email}
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <a
-                href={CONTACT_CONTENT.mapHref}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-map-directions-btn"
-              >
-                <span>Get Directions</span>
-                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="contact-map-frame-wrap">
-              <iframe
-                title="JP build_tech Studio Location — Ganesh Chowkdi, Anand, Gujarat"
-                src={STUDIO_MAP_EMBED_URL}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="contact-map-iframe"
-              />
             </div>
           </div>
         </div>

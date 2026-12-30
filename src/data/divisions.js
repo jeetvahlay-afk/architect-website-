@@ -109,9 +109,9 @@ export const CONSTRUCTION_CONTENT = {
       location: 'Site Demolition',
     },
     {
-      src: '/assets/construction-rebar-cage.webp',
-      title: 'Steel Rebar Foundation Cage',
-      location: 'Structural Work',
+      src: '/assets/construction-facade-cladding.jpg',
+      title: 'Travertine Stone & Facade Cladding',
+      location: 'Exterior Finishing',
     },
     {
       src: '/assets/construction-slab-pour.webp',

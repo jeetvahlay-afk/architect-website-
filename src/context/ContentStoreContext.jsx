@@ -26,6 +26,11 @@ const DEFAULT_DATA = {
     architecture: ARCHITECTURE_CONTENT.gallery,
     'interior-design': INTERIOR_CONTENT.gallery,
   },
+  disciplineImages: {
+    construction: '',
+    architecture: '',
+    'interior-design': '',
+  },
 };
 
 function loadInitialData() {
@@ -47,6 +52,12 @@ function loadInitialData() {
         'interior-design': Array.isArray(parsed.galleries?.['interior-design'])
           ? parsed.galleries['interior-design']
           : DEFAULT_DATA.galleries['interior-design'],
+      },
+      disciplineImages: {
+        ...DEFAULT_DATA.disciplineImages,
+        ...(parsed.disciplineImages && typeof parsed.disciplineImages === 'object'
+          ? parsed.disciplineImages
+          : {}),
       },
     };
   } catch {
@@ -81,17 +92,23 @@ export function ContentStoreProvider({ children }) {
     }
   });
 
+  const hasMountedDataRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasMountedDataRef.current) {
+      hasMountedDataRef.current = true;
+      return;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      setStorageError('');
+    } catch {
+      setStorageError('Browser storage limit reached. Use smaller images or Export JSON.');
+    }
+  }, [data]);
+
   const updateAndPersist = useCallback((updater) => {
-    setData((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        setStorageError('');
-      } catch {
-        setStorageError('Browser storage limit reached. Use smaller images or Export JSON.');
-      }
-      return next;
-    });
+    setData((prev) => (typeof updater === 'function' ? updater(prev) : updater));
   }, []);
 
   const hasMountedEnquiriesRef = useRef(false);
@@ -234,10 +251,20 @@ export function ContentStoreProvider({ children }) {
       const standalone = baseGallery.filter(
         (item) => !seenTitles.has(item.title.toLowerCase())
       );
-      return [...standalone, ...projectEntries];
+      return [...projectEntries, ...standalone];
     },
     [data.galleries, data.projects]
   );
+
+  const setDisciplineImage = useCallback((slug, imageUrl) => {
+    updateAndPersist((prev) => ({
+      ...prev,
+      disciplineImages: {
+        ...(prev.disciplineImages || DEFAULT_DATA.disciplineImages),
+        [slug]: imageUrl || '',
+      },
+    }));
+  }, [updateAndPersist]);
 
   const resetAllDefaults = useCallback(() => {
     updateAndPersist(DEFAULT_DATA);
@@ -248,13 +275,21 @@ export function ContentStoreProvider({ children }) {
     if (!Array.isArray(parsed.projects) || !parsed.galleries) {
       throw new Error('Invalid studio catalog JSON format');
     }
-    updateAndPersist(parsed);
+    updateAndPersist({
+      ...DEFAULT_DATA,
+      ...parsed,
+      disciplineImages: {
+        ...DEFAULT_DATA.disciplineImages,
+        ...(parsed.disciplineImages || {}),
+      },
+    });
   }, [updateAndPersist]);
 
   const value = useMemo(
     () => ({
       projects: data.projects,
       galleries: data.galleries,
+      disciplineImages: data.disciplineImages || DEFAULT_DATA.disciplineImages,
       enquiries,
       storageError,
       getDivisionFeed,
@@ -266,6 +301,7 @@ export function ContentStoreProvider({ children }) {
       updateGalleryItem,
       deleteGalleryItem,
       moveGalleryItem,
+      setDisciplineImage,
       addEnquiry,
       deleteEnquiry,
       resetAllDefaults,
@@ -284,6 +320,7 @@ export function ContentStoreProvider({ children }) {
       updateGalleryItem,
       deleteGalleryItem,
       moveGalleryItem,
+      setDisciplineImage,
       addEnquiry,
       deleteEnquiry,
       resetAllDefaults,

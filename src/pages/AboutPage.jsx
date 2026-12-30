@@ -126,10 +126,10 @@ const STUDIO_PROCESS = [
   },
   {
     step: '03',
-    title: 'Structural QA',
-    detail: 'Mandatory rebar, concrete cube, waterproofing, and plumb hold-point checks on site.',
-    deliverables: ['Rebar Sign-Off', 'Cube Strength', 'Waterproof Test'],
-    image: '/assets/construction-rebar-cage.webp',
+    title: 'Quality Assurance',
+    detail: 'Mandatory laser alignment, waterproofing, and surface finish hold-point checks on site.',
+    deliverables: ['Laser Alignment', 'Waterproof Test', 'Finish Sign-Off'],
+    image: '/assets/about-structural-qa.jpg',
   },
   {
     step: '04',
