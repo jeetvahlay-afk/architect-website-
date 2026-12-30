@@ -29,7 +29,7 @@ export const DISCIPLINES = [
     number: '03',
     description:
       'Bespoke residential and commercial interiors, custom millwork, and turnkey fit-outs.',
-    image: '/assets/justdial/jd-05.webp',
-    alt: 'Furnished luxury living room with wooden false-ceiling panel and recessed lighting',
+    image: '/assets/discipline-interior.jpg',
+    alt: 'Contemporary bespoke living room with teak wood joinery, travertine accents, and warm cove lighting',
   },
 ];
