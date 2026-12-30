@@ -186,6 +186,7 @@ export function AdminPage() {
   const [projectForm, setProjectForm] = useState(EMPTY_PROJECT_FORM);
   const [studyForm, setStudyForm] = useState(EMPTY_STUDY_FORM);
   const [search, setSearch] = useState('');
+  const [projectFilter, setProjectFilter] = useState('All');
   const [page, setPage] = useState(1);
   const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
   const [confirmDialog, setConfirmDialog] = useState(null);
@@ -243,13 +244,17 @@ export function AdminPage() {
   const visibleItems = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (isProjectsTab) {
-      return projects.filter(
-        (p) =>
+      return projects.filter((p) => {
+        const matchesCat =
+          projectFilter === 'All' || (p.categories || []).includes(projectFilter);
+        if (!matchesCat) return false;
+        return (
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.location.toLowerCase().includes(q) ||
           p.categories.some((c) => c.toLowerCase().includes(q))
-      );
+        );
+      });
     }
     if (isDivisionTab) {
       const list = galleries[activeNav] || [];
@@ -263,7 +268,7 @@ export function AdminPage() {
         );
     }
     return [];
-  }, [activeNav, galleries, isDivisionTab, isProjectsTab, projects, search]);
+  }, [activeNav, galleries, isDivisionTab, isProjectsTab, projectFilter, projects, search]);
 
   const totalPages = Math.max(1, Math.ceil(visibleItems.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -403,6 +408,7 @@ export function AdminPage() {
     setActiveNav(id);
     setSidebarOpen(false);
     setSearch('');
+    setProjectFilter('All');
     setPage(1);
     setDrawerOpen(false);
     setEditingKey(null);
@@ -1042,10 +1048,38 @@ export function AdminPage() {
 
           {(isProjectsTab || isDivisionTab) && (
             <div className="ap-panel" style={{ marginTop: 0 }}>
-              <div className="ap-panel-head">
+              <div className="ap-panel-head" style={{ flexWrap: 'wrap', gap: 12 }}>
                 <h2>
                   {currentNavMeta.label} ({visibleItems.length})
                 </h2>
+
+                {isProjectsTab && (
+                  <div className="admin-cat-pills" role="group" aria-label="Filter projects by division">
+                    {['All', ...PROJECT_CATEGORIES].map((cat) => {
+                      const count =
+                        cat === 'All'
+                          ? counts.projects
+                          : cat === 'Construction'
+                          ? counts.conProjects
+                          : cat === 'Architecture'
+                          ? counts.arcProjects
+                          : counts.intProjects;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          className={`admin-cat-btn ${projectFilter === cat ? 'is-active' : ''}`}
+                          onClick={() => {
+                            setProjectFilter(cat);
+                            setPage(1);
+                          }}
+                        >
+                          {cat} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="ap-card-grid">
@@ -1074,7 +1108,7 @@ export function AdminPage() {
                         </div>
                         <div className="ap-card-foot">
                           <div style={{ display: 'flex', gap: 6 }}>
-                            {!search && (
+                            {!search && projectFilter === 'All' && (
                               <>
                                 <button
                                   type="button"
@@ -1166,7 +1200,7 @@ export function AdminPage() {
                         </div>
                         <div className="ap-card-foot">
                           <div style={{ display: 'flex', gap: 6 }}>
-                            {!search && (
+                            {!search && projectFilter === 'All' && (
                               <>
                                 <button
                                   type="button"

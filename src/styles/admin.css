@@ -168,6 +168,11 @@
   padding-right: 40px !important;
 }
 
+.ap-pass-wrap input::-ms-reveal,
+.ap-pass-wrap input::-ms-clear {
+  display: none;
+}
+
 .korda button.ap-pass-toggle {
   position: absolute;
   right: 10px;
