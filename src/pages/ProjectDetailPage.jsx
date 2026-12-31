@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Download, Eye, FileText, X } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
 import { getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
+import { STUDIO_INFO } from '../data/studio.js';
+import { createProjectBrochurePdfUrl } from '../lib/brochurePdf.js';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
 
@@ -22,12 +24,6 @@ function getNarrativeHeading(categories = []) {
   return 'Spatial Proportion & Context';
 }
 
-const DEMO_BROCHURE_DOC = {
-  name: 'JP-build_tech-Brochure.pdf',
-  label: 'Brochure',
-  dataUrl: '/assets/demo-brochure.pdf',
-};
-
 function isImageDocument(doc) {
   const url = (doc?.dataUrl || '').toLowerCase();
   const name = (doc?.name || '').toLowerCase();
@@ -41,7 +37,12 @@ function isImageDocument(doc) {
 function isPdfDocument(doc) {
   const url = (doc?.dataUrl || '').toLowerCase();
   const name = (doc?.name || '').toLowerCase();
-  return url.startsWith('data:application/pdf') || /\.pdf(\?|$)/.test(name) || /\.pdf(\?|$)/.test(url);
+  return (
+    doc?.isGeneratedPdf ||
+    url.startsWith('data:application/pdf') ||
+    /\.pdf(\?|$)/.test(name) ||
+    /\.pdf(\?|$)/.test(url)
+  );
 }
 
 /**
@@ -59,11 +60,21 @@ export function ProjectDetailPage() {
 
   useEffect(() => {
     if (!previewDoc) return undefined;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop?.();
     const onKey = (e) => {
       if (e.key === 'Escape') setPreviewDoc(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.__lenis?.start?.();
+    };
   }, [previewDoc]);
 
   const projectIdx = !division ? projects.findIndex((p) => p.slug === slug) : -1;
@@ -83,6 +94,56 @@ export function ProjectDetailPage() {
         related: divisionList.filter((g) => toStudySlug(g.title) !== slug).slice(0, 3),
       }
     : null;
+
+  const isStudy = Boolean(studyMatch);
+  const title = isStudy ? studyMatch.item.title : projectMatch?.name || '';
+  const subtitle = isStudy
+    ? `${studyMatch.divisionLabel} Study`
+    : projectMatch?.subtitle || '';
+  const desc = isStudy
+    ? studyMatch.item.desc ||
+      `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
+    : projectMatch?.desc || '';
+
+  const specs = useMemo(() => {
+    if (!projectMatch && !studyMatch) return [];
+    if (isStudy) {
+      return [
+        { label: 'Discipline', value: studyMatch.divisionLabel },
+        { label: 'Location', value: studyMatch.item.location },
+        { label: 'Studio', value: 'JP build_tech' },
+      ];
+    }
+    return [
+      { label: 'Discipline', value: projectMatch.subtitle },
+      ...(projectMatch.size ? [{ label: 'Built-Up Area', value: projectMatch.size }] : []),
+      { label: 'Location', value: projectMatch.location },
+      ...(projectMatch.year ? [{ label: 'Year', value: projectMatch.year }] : []),
+      { label: 'Scope', value: projectMatch.categories.join(' · ') },
+      { label: 'Project Code', value: projectMatch.code },
+    ];
+  }, [isStudy, projectMatch, studyMatch]);
+
+  const customDocuments = useMemo(() => {
+    const raw = isStudy ? studyMatch?.item?.documents : projectMatch?.documents;
+    return Array.isArray(raw) ? raw.filter((doc) => doc && doc.name && doc.dataUrl) : [];
+  }, [isStudy, projectMatch, studyMatch]);
+
+  const generatedBrochureUrl = useMemo(() => {
+    if ((!projectMatch && !studyMatch) || customDocuments.length > 0) {
+      return '';
+    }
+    return createProjectBrochurePdfUrl({
+      title,
+      subtitle,
+      desc,
+      specs,
+      studioAddress: STUDIO_INFO.studioOffice,
+      studioTel: STUDIO_INFO.studioTel,
+      studioEmail: STUDIO_INFO.email,
+      studioWebsite: STUDIO_INFO.websiteLabel,
+    });
+  }, [customDocuments.length, desc, projectMatch, specs, studyMatch, subtitle, title]);
 
   if (!projectMatch && !studyMatch) {
     return (
@@ -107,38 +168,13 @@ export function ProjectDetailPage() {
     );
   }
 
-  const isStudy = Boolean(studyMatch);
   const backTo = isStudy ? `/${studyMatch.divisionSlug}` : '/projects';
   const backLabel = isStudy ? `Back to ${studyMatch.divisionLabel}` : 'All Projects';
 
-  const title = isStudy ? studyMatch.item.title : projectMatch.name;
-  const subtitle = isStudy
-    ? `${studyMatch.divisionLabel} Study`
-    : projectMatch.subtitle;
   const heroImage = isStudy ? studyMatch.item.src : projectMatch.image;
-  const desc = isStudy
-    ? studyMatch.item.desc ||
-      `${studyMatch.item.title} — ${studyMatch.divisionLabel.toLowerCase()} execution and material study in ${studyMatch.item.location}.`
-    : projectMatch.desc;
-
   const categories = isStudy
     ? [studyMatch.divisionLabel]
     : projectMatch.categories;
-
-  const specs = isStudy
-    ? [
-        { label: 'Discipline', value: studyMatch.divisionLabel },
-        { label: 'Location', value: studyMatch.item.location },
-        { label: 'Studio', value: 'JP build_tech' },
-      ]
-    : [
-        { label: 'Discipline', value: projectMatch.subtitle },
-        ...(projectMatch.size ? [{ label: 'Built-Up Area', value: projectMatch.size }] : []),
-        { label: 'Location', value: projectMatch.location },
-        ...(projectMatch.year ? [{ label: 'Year', value: projectMatch.year }] : []),
-        { label: 'Scope', value: projectMatch.categories.join(' · ') },
-        { label: 'Project Code', value: projectMatch.code },
-      ];
 
   const customGallery = Array.isArray(
     isStudy ? studyMatch.item.gallery : projectMatch.gallery
@@ -148,15 +184,19 @@ export function ProjectDetailPage() {
       )
     : [];
 
-  const customDocuments = Array.isArray(
-    isStudy ? studyMatch.item.documents : projectMatch.documents
-  )
-    ? (isStudy ? studyMatch.item.documents : projectMatch.documents).filter(
-        (doc) => doc && doc.name && doc.dataUrl
-      )
-    : [];
-
-  const documents = customDocuments.length > 0 ? customDocuments : [DEMO_BROCHURE_DOC];
+  const documents =
+    customDocuments.length > 0
+      ? customDocuments
+      : generatedBrochureUrl
+      ? [
+          {
+            name: `${toStudySlug(title || 'project')}-brochure.pdf`,
+            label: 'Brochure',
+            dataUrl: generatedBrochureUrl,
+            isGeneratedPdf: true,
+          },
+        ]
+      : [];
 
   const stackedPlates = customGallery.map((src, idx) => ({
     src,
@@ -351,9 +391,11 @@ export function ProjectDetailPage() {
       {previewDoc && (
         <div
           className="proj-doc-modal-backdrop"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={`Preview ${previewDoc.label?.trim() || previewDoc.name}`}
+          onWheel={(e) => e.stopPropagation()}
           onClick={(e) => {
             if (e.target === e.currentTarget) setPreviewDoc(null);
           }}
@@ -384,14 +426,65 @@ export function ProjectDetailPage() {
               </div>
             </div>
 
-            <div className="proj-doc-modal-body">
-              {isImageDocument(previewDoc) ? (
+            <div
+              className="proj-doc-modal-body"
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              onTouchMove={(e) => e.stopPropagation()}
+            >
+              {previewDoc.isGeneratedPdf ? (
+                <div className="proj-brochure-sheet">
+                  <div className="proj-brochure-header">
+                    <span className="proj-brochure-brand">JP build_tech</span>
+                    <span className="proj-brochure-tagline">
+                      Architecture · Interior · Developments
+                    </span>
+                  </div>
+                  <div className="proj-brochure-content">
+                    <h4 className="proj-brochure-title">{title}</h4>
+                    <p className="proj-brochure-sub">{subtitle}</p>
+                    <dl className="proj-brochure-specs">
+                      {specs.map((spec) => (
+                        <div key={spec.label} className="proj-brochure-spec-row">
+                          <dt>{spec.label}</dt>
+                          <dd>{spec.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="proj-brochure-overview">
+                      <span>Project Overview &amp; Approach</span>
+                      <p>{desc}</p>
+                      <p>
+                        Delivered through JP build_tech&apos;s integrated studio workflow — uniting
+                        architectural massing, bespoke interior detailing, and disciplined site
+                        execution under one accountable team from concept to handover.
+                      </p>
+                    </div>
+                    <div className="proj-brochure-overview">
+                      <span>Studio Deliverables &amp; Standards</span>
+                      <ul className="proj-brochure-deliverables">
+                        <li>Integrated architectural massing, spatial planning &amp; Vastu alignment</li>
+                        <li>Coordinated working drawings, 3D visualization &amp; material boards</li>
+                        <li>Dedicated on-site engineering, laser alignment &amp; milestone QA checks</li>
+                        <li>Bespoke interior joinery, 2700K lighting &amp; single-point turnkey handover</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="proj-brochure-footer">
+                    <strong>JP build_tech Studio</strong>
+                    <span>{STUDIO_INFO.studioOffice}</span>
+                    <span>
+                      {STUDIO_INFO.studioTel} · {STUDIO_INFO.email} · {STUDIO_INFO.websiteLabel}
+                    </span>
+                  </div>
+                </div>
+              ) : isImageDocument(previewDoc) ? (
                 <img
                   src={previewDoc.dataUrl}
                   alt={previewDoc.label?.trim() || previewDoc.name}
                   className="proj-doc-preview-img"
                 />
-              ) : isPdfDocument(previewDoc) ? (
+              ) : isPdfDocument(previewDoc) && previewDoc.dataUrl ? (
                 <iframe
                   src={previewDoc.dataUrl}
                   title={previewDoc.label?.trim() || previewDoc.name}
