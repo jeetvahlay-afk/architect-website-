@@ -5,9 +5,9 @@ import { Reveal } from '../ui/Reveal.jsx';
 
 const SOLUTIONS = [
   {
-    title: 'Structural Engineering',
-    image: '/assets/construction-rebar-cage.webp',
-    alt: 'Structural steel reinforcement cage prepared for concrete pour',
+    title: 'Renovation Engineering',
+    image: '/assets/about-structural-qa.jpg',
+    alt: 'Engineers inspecting architectural stone alignment with laser level and site drawings',
     to: '/construction',
   },
   {
@@ -17,9 +17,9 @@ const SOLUTIONS = [
     to: '/architecture',
   },
   {
-    title: 'Building Construction',
-    image: '/assets/construction-craft.webp',
-    alt: 'Concrete slab and structural framing on construction site',
+    title: 'Building Developments',
+    image: '/assets/construction-hero-villa.jpg',
+    alt: 'Contemporary villa exterior during final plastering and stone cladding construction',
     to: '/construction',
   },
   {

@@ -39,7 +39,8 @@
 .rk-footer-inner {
   position: relative;
   z-index: 2;
-  max-width: 1440px;
+  max-width: calc(1360px + 2 * var(--k-pad));
+  box-sizing: border-box;
   margin: 0 auto;
   padding: clamp(56px, 7vw, 96px) var(--k-pad) 40px;
 }

@@ -8,15 +8,16 @@ import {
   toStudySlug,
 } from '../data/divisions.js';
 
-const STORAGE_KEY = 'jp_buildtech_cms_v4';
+const STORAGE_KEY = 'jp_buildtech_cms_v7';
+const PREV_STORAGE_KEY = 'jp_buildtech_cms_v6';
 const LEGACY_STORAGE_KEY = 'fk_architects_cms_v2';
 const ENQUIRIES_KEY = 'jp_buildtech_enquiries_v1';
 const LEGACY_ENQUIRIES_KEY = 'fk_architects_enquiries_v1';
 
 const DIVISION_TO_CATEGORY = {
-  construction: 'Construction',
+  construction: 'Developments',
   architecture: 'Architecture',
-  'interior-design': 'Interior Design',
+  'interior-design': 'Interior',
 };
 
 const DEFAULT_DATA = {
@@ -38,7 +39,21 @@ function loadInitialData() {
   try {
     window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_DATA;
+    if (!raw) {
+      const prevRaw = window.localStorage.getItem(PREV_STORAGE_KEY);
+      if (prevRaw) {
+        const prevParsed = JSON.parse(prevRaw);
+        const defaultSlugs = new Set(DEFAULT_DATA.projects.map((p) => p.slug));
+        const customProjects = Array.isArray(prevParsed.projects)
+          ? prevParsed.projects.filter((p) => p && !defaultSlugs.has(p.slug))
+          : [];
+        return {
+          ...DEFAULT_DATA,
+          projects: [...customProjects, ...DEFAULT_DATA.projects],
+        };
+      }
+      return DEFAULT_DATA;
+    }
     const parsed = JSON.parse(raw);
     return {
       projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_DATA.projects,
@@ -92,23 +107,18 @@ export function ContentStoreProvider({ children }) {
     }
   });
 
-  const hasMountedDataRef = useRef(false);
+  const dataRef = useRef(data);
 
-  useEffect(() => {
-    if (!hasMountedDataRef.current) {
-      hasMountedDataRef.current = true;
-      return;
-    }
+  const updateAndPersist = useCallback((updater) => {
+    const next = typeof updater === 'function' ? updater(dataRef.current) : updater;
+    dataRef.current = next;
+    setData(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setStorageError('');
     } catch {
       setStorageError('Browser storage limit reached. Use smaller images or Export JSON.');
     }
-  }, [data]);
-
-  const updateAndPersist = useCallback((updater) => {
-    setData((prev) => (typeof updater === 'function' ? updater(prev) : updater));
   }, []);
 
   const hasMountedEnquiriesRef = useRef(false);
@@ -233,10 +243,9 @@ export function ContentStoreProvider({ children }) {
   const getDivisionFeed = useCallback(
     (divisionSlug) => {
       const category = DIVISION_TO_CATEGORY[divisionSlug];
-      const baseGallery = data.galleries[divisionSlug] || [];
-      if (!category) return baseGallery;
+      if (!category) return [];
 
-      const projectEntries = data.projects
+      return data.projects
         .filter((p) => Array.isArray(p.categories) && p.categories.includes(category))
         .map((p) => ({
           src: p.image,
@@ -244,16 +253,11 @@ export function ContentStoreProvider({ children }) {
           location: p.location,
           desc: p.desc,
           gallery: Array.isArray(p.gallery) ? p.gallery : [],
+          documents: Array.isArray(p.documents) ? p.documents : [],
           projectSlug: p.slug,
         }));
-
-      const seenTitles = new Set(projectEntries.map((item) => item.title.toLowerCase()));
-      const standalone = baseGallery.filter(
-        (item) => !seenTitles.has(item.title.toLowerCase())
-      );
-      return [...projectEntries, ...standalone];
     },
-    [data.galleries, data.projects]
+    [data.projects]
   );
 
   const setDisciplineImage = useCallback((slug, imageUrl) => {

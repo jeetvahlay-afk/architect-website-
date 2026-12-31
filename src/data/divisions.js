@@ -9,9 +9,8 @@
 export const CONSTRUCTION_CONTENT = {
   title: 'Structure, Craft & Execution.',
   lead: 'Ground-up civil contracting, reinforced concrete and steel framing, waterproofing, and disciplined site supervision — engineered to build architectural intent without compromise.',
-  heroImage:
-    '/assets/ext/photo-1535732759880-bbd5c7265e3f.webp',
-  heroAlt: 'Exposed concrete slab and timber structural framing at construction site',
+  heroImage: '/assets/construction-hero-villa.jpg',
+  heroAlt: 'Contemporary luxury villa exterior during final plastering, travertine cladding, and cedar soffit finishing',
   metrics: [
     { label: 'Concrete Grade', value: 'M35 – M50' },
     { label: 'Formwork Tolerance', value: '±3 mm' },
@@ -21,22 +20,21 @@ export const CONSTRUCTION_CONTENT = {
   stages: [
     {
       num: '01',
-      title: 'Foundation & Excavation',
-      deliverable: 'Soil Investigation, Shoring, Raft & Pile Footings',
+      title: 'Site Survey & Foundation Prep',
+      deliverable: 'Soil Investigation, Total-Station Layout & PCC Blinding',
       qaGate: 'Plate-load bearing verification & anti-termite chemical barrier sign-off.',
       summary:
-        'Controlled earthwork, dewatering, PCC blinding, and high-grade reinforced footings calibrated to geotechnical reports and groundwater tables.',
-      image: '/assets/construction-excavation.webp',
+        'Controlled earthwork, total-station boundary marking, PCC blinding pads, and anti-termite treatment calibrated to geotechnical reports.',
+      image: '/assets/construction-site-prep.jpg',
     },
     {
       num: '02',
-      title: 'RCC & Steel Structural Frame',
-      deliverable: 'Columns, Post-Tensioned Slabs & Structural Steel Bays',
-      qaGate: 'Rebar spacing inspection, cube crush testing (7/28-day), and laser plumb checks.',
+      title: 'Precision Masonry & Slab Screed',
+      deliverable: 'AAC Blockwork, Laser-Leveled Floor Screeds & Window Framing',
+      qaGate: 'Plumb alignment verification, mortar joint checks, and laser floor-level audits.',
       summary:
-        'Precision formwork for architectural fair-face concrete, seismic shear cores, and long-span structural steel roof assemblies.',
-      image:
-        '/assets/ext/photo-1531834685032-c34bf0d84c77.webp',
+        'Clean, thermally insulated AAC blockwork partitions, laser-leveled concrete floor screeds, and precision-framed facade openings.',
+      image: '/assets/construction-masonry-screed.jpg',
     },
     {
       num: '03',
@@ -63,35 +61,33 @@ export const CONSTRUCTION_CONTENT = {
       deliverable: 'Commissioning, As-Built Drawings & Maintenance Manual',
       qaGate: '300-point snag-free walkthrough and full MEP load commissioning.',
       summary:
-        'Complete architectural, structural, and MEP as-built documentation delivered alongside warranty schedules and post-handover support.',
+        'Complete architectural, renovation, and MEP as-built documentation delivered alongside warranty schedules and post-handover support.',
       image:
         '/assets/ext/photo-1497366754035-f200968a6e72.webp',
     },
   ],
   editorialPair: [
     {
-      title: 'Structure & craftsmanship',
-      tag: 'CONSTRUCTION STUDY',
-      image:
-        '/assets/ext/photo-1504307651254-35680f356dfd.webp',
-      alt: 'Structural steel and concrete engineering execution on site',
+      title: 'Mineral plaster & stone craft',
+      tag: 'SURFACE FINISH',
+      image: '/assets/construction-lime-plaster.jpg',
+      alt: 'Artisan troweling smooth mineral lime plaster beside honed travertine stone accents',
     },
     {
-      title: 'Timber formwork & carpentry',
+      title: 'Teak ceiling & linear joinery',
       tag: 'SITE CRAFT',
-      image:
-        '/assets/ext/photo-1589939705384-5185137a7f0f.webp',
-      alt: 'Site carpenter measuring structural timber beam beneath steel roof truss frame',
+      image: '/assets/construction-teak-ceiling.jpg',
+      alt: 'Site carpenter fitting quarter-sawn teak ceiling paneling and recessed linear lighting channels',
     },
   ],
   systems: [
     {
-      title: 'Reinforced Concrete & Fair-Face',
-      detail: 'Board-formed and architectural-grade RCC pours with tight tie-rod grids and zero plaster masking.',
+      title: 'Residential',
+      detail: 'Bespoke courtyard villas, urban bungalows, and private homes built with disciplined site craft.',
     },
     {
-      title: 'Hybrid Structural Steel',
-      detail: 'Fabricated I-beam cantilevers and portal frames enabling column-free pavilions and deep overhangs.',
+      title: 'Commercial',
+      detail: 'Contemporary offices, showrooms, and mixed-use buildings engineered for schedule and longevity.',
     },
     {
       title: 'Waterproofing & Thermal Envelope',
@@ -104,34 +100,34 @@ export const CONSTRUCTION_CONTENT = {
   ],
   gallery: [
     {
-      src: '/assets/ext/photo-1517581177682-a085bb7ffb15.webp',
-      title: 'Structural Opening & Masonry Prep',
-      location: 'Site Demolition',
-    },
-    {
       src: '/assets/construction-facade-cladding.jpg',
       title: 'Travertine Stone & Facade Cladding',
       location: 'Exterior Finishing',
     },
     {
-      src: '/assets/construction-slab-pour.webp',
-      title: 'Post-Tensioned Slab Pour',
-      location: 'Concrete Execution',
+      src: '/assets/construction-roof-waterproofing.jpg',
+      title: 'Crystalline Terrace Waterproofing',
+      location: 'Roofing & Screed',
     },
     {
-      src: '/assets/ext/photo-1508450859948-4e04fabaa4ea.webp',
-      title: 'Multi-Storey Slab Shuttering',
-      location: 'RCC Formwork',
+      src: '/assets/construction-glazing-install.jpg',
+      title: 'Thermal-Break Glazing Installation',
+      location: 'Facade Fenestration',
     },
     {
-      src: '/assets/ext/photo-1504328345606-18bbc8c9d7d1.webp',
-      title: 'Structural Steel Welding QA',
-      location: 'Steel Framing',
+      src: '/assets/construction-stone-flooring.jpg',
+      title: 'Laser-Leveled Travertine Flooring',
+      location: 'Stone Craft',
+    },
+    {
+      src: '/assets/ext/photo-1517581177682-a085bb7ffb15.webp',
+      title: 'Renovation Opening & Masonry Prep',
+      location: 'Site Demolition',
     },
     {
       src: '/assets/ext/photo-1565008447742-97f6f38c985c.webp',
-      title: 'High-Rise Tower & Safety Netting',
-      location: 'Tower Build',
+      title: 'Multi-Storey Facade & Safety Netting',
+      location: 'Exterior Build',
     },
   ],
 };
@@ -155,7 +151,7 @@ export const ARCHITECTURE_CONTENT = {
     },
     {
       num: '03',
-      title: 'Structural Honesty',
+      title: 'Renovation Honesty',
       detail: 'Columns, slabs, and spans are organized on clear modular grids so architecture and engineering reinforce each other.',
     },
     {
@@ -168,53 +164,53 @@ export const ARCHITECTURE_CONTENT = {
   designPhases: [
     {
       num: '01',
-      title: 'Site & Context Study',
-      output: 'Topographic survey, sun-path & wind-rose diagram, zoning envelope',
+      title: 'Structure',
+      output: 'Foundation conditions, RCC frameworks & load distribution',
       summary:
-        'Mapping setbacks, soil conditions, neighbouring vistas, and micro-climate constraints to establish buildable potential.',
+        'Renovation planning considering Indian construction practices, foundation conditions, RCC frameworks, load distribution, column placement, and long-term building stability.',
       image: '/assets/arch-phase-01-site.webp',
     },
     {
       num: '02',
-      title: 'Spatial Program & Zoning',
-      output: 'Adjacency matrices, circulation diagrams & Vastu grid',
+      title: 'Landscape',
+      output: 'Native Indian plants, courtyards & shaded pathways',
       summary:
-        'Separating public hospitality zones from private family quarters while keeping service cores compact and efficient.',
+        'Designing outdoor spaces around the natural surroundings, incorporating native Indian plants, courtyards, shaded pathways, traditional gardens, and climate-responsive greenery.',
       image: '/assets/arch-phase-02-zoning.webp',
     },
     {
       num: '03',
-      title: 'Massing & 3D Studies',
-      output: 'Volumetric models, daylight simulation & shadow studies',
+      title: 'Vastu',
+      output: 'Directional alignment, natural light & ventilation',
       summary:
-        'Testing proportions, double-height volumes, and overhang depths in real-time 3D before committing to elevations.',
+        'Integrating Vastu Shastra principles into spatial planning, considering directions, room placement, natural light, ventilation, and balanced movement throughout the building.',
       image: '/assets/arch-phase-03-massing.webp',
     },
     {
       num: '04',
-      title: 'BIM & Working Drawings',
-      output: 'Good-for-Construction (GFC) architectural, structural & MEP sets',
+      title: 'Sustainability',
+      output: 'Passive cooling, rainwater harvesting & solar energy',
       summary:
-        'Coordinating every beam drop, slab sleeve, and window sill across disciplines to prevent on-site clashes.',
+        'Creating climate-responsive spaces through passive cooling, cross ventilation, rainwater harvesting, solar energy, locally sourced materials, and energy-efficient planning.',
       image: '/assets/arch-phase-04-bim.webp',
     },
     {
       num: '05',
-      title: 'Material & Facade Detailing',
-      output: '1:5 / 1:20 section details, stone joints & glazing schedules',
+      title: 'Materials',
+      output: 'Local stone, natural wood, brick & contemporary finishes',
       summary:
-        'Resolving drip edges, parapet copings, louver brackets, and thermal breaks so facades weather cleanly over decades.',
+        'Selecting materials suited to Indian climates and architectural character, combining locally available stone, natural wood, brick, traditional finishes, and contemporary construction materials.',
       image: '/assets/arch-phase-05-facade.webp',
     },
   ],
   typologies: [
     {
-      title: 'Private Residences & Villas',
+      title: 'Residential',
       detail: 'Bespoke courtyard homes, farmhouses, and urban bungalows tailored around family rituals and climate.',
     },
     {
-      title: 'Commercial & Workplaces',
-      detail: 'Column-free office buildings, studio headquarters, and retail flagships with high daylight autonomy.',
+      title: 'Commercial',
+      detail: 'Office buildings, studio headquarters, and retail flagships with high daylight autonomy.',
     },
     {
       title: 'Hospitality & Cultural',

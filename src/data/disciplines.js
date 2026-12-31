@@ -5,10 +5,10 @@ export const DISCIPLINES = [
   {
     slug: 'construction',
     to: '/construction',
-    title: 'Construction',
+    title: 'Developments',
     number: '01',
     description:
-      'Turnkey RCC & steel construction, fair-face concrete, and disciplined site supervision.',
+      'Turnkey RCC & steel developments, fair-face concrete, and disciplined site supervision.',
     image: '/assets/discipline-construction.jpg',
     alt: 'Contemporary residential villa during clean cantilevered roof and travertine stone facade construction',
   },
@@ -20,16 +20,16 @@ export const DISCIPLINES = [
     description:
       'Site-responsive villas, commercial landmarks, 3D/BIM models, and working drawings.',
     image: '/assets/justdial/jd-12.webp',
-    alt: 'Modern multi-story residence with vertical stone cladding and rooftop pergola designed by JP Build Tech',
+    alt: 'Modern multi-story residence with vertical stone cladding and rooftop pergola',
   },
   {
     slug: 'interior-design',
     to: '/interior-design',
-    title: 'Interior Design',
+    title: 'Interior',
     number: '03',
     description:
       'Bespoke residential and commercial interiors, custom millwork, and turnkey fit-outs.',
-    image: '/assets/ext/photo-1600210492486-724fe5c67fb0.webp',
+    image: '/assets/discipline-interior.jpg',
     alt: 'Contemporary bespoke living room with teak wood joinery, travertine accents, and warm cove lighting',
   },
 ];

@@ -3,7 +3,7 @@
  */
 export const HEADER_NAV_ITEMS = [
   { label: 'Home', to: '/' },
-  { label: 'Construction', to: '/construction' },
+  { label: 'Developments', to: '/construction' },
   { label: 'Architect', to: '/architecture' },
   { label: 'Interior', to: '/interior-design' },
   { label: 'Projects', to: '/projects' },
@@ -12,9 +12,9 @@ export const HEADER_NAV_ITEMS = [
 ];
 
 export const FOOTER_DISCIPLINE_LINKS = [
-  { label: 'Construction', to: '/construction' },
+  { label: 'Developments', to: '/construction' },
   { label: 'Architecture', to: '/architecture' },
-  { label: 'Interior Design', to: '/interior-design' },
+  { label: 'Interior', to: '/interior-design' },
 ];
 
 export const FOOTER_STUDIO_LINKS = [

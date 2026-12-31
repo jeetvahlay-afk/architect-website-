@@ -8,7 +8,7 @@ import '../styles/divisions.css';
 
 const ARCH_EASE = [0.22, 1, 0.36, 1];
 
-const CATEGORY_OPTIONS = ['All', 'Architecture', 'Interior Design', 'Construction'];
+const CATEGORY_OPTIONS = ['All', 'Architecture', 'Interior', 'Developments'];
 const PAGE_SIZE = 6;
 
 /**

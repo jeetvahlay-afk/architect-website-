@@ -1,25 +1,47 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Download, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download, Eye, FileText, X } from 'lucide-react';
 import { useContentStore } from '../context/contentStore.js';
 import { getGalleryStudyHref, toStudySlug } from '../data/divisions.js';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import '../styles/divisions.css';
 
 const DIVISION_LABELS = {
-  construction: 'Construction',
+  construction: 'Developments',
   architecture: 'Architecture',
-  'interior-design': 'Interior Design',
+  'interior-design': 'Interior',
 };
 
 function getNarrativeHeading(categories = []) {
-  if (categories.includes('Construction')) {
+  if (categories.includes('Developments')) {
     return 'Disciplined Site Engineering';
   }
-  if (categories.includes('Interior Design')) {
+  if (categories.includes('Interior')) {
     return 'Materiality, Light & Joinery';
   }
   return 'Spatial Proportion & Context';
+}
+
+const DEMO_BROCHURE_DOC = {
+  name: 'JP-build_tech-Brochure.pdf',
+  label: 'Brochure',
+  dataUrl: '/assets/demo-brochure.pdf',
+};
+
+function isImageDocument(doc) {
+  const url = (doc?.dataUrl || '').toLowerCase();
+  const name = (doc?.name || '').toLowerCase();
+  return (
+    url.startsWith('data:image/') ||
+    /\.(png|jpe?g|webp|gif|svg)(\?|$)/.test(name) ||
+    /\.(png|jpe?g|webp|gif|svg)(\?|$)/.test(url)
+  );
+}
+
+function isPdfDocument(doc) {
+  const url = (doc?.dataUrl || '').toLowerCase();
+  const name = (doc?.name || '').toLowerCase();
+  return url.startsWith('data:application/pdf') || /\.pdf(\?|$)/.test(name) || /\.pdf(\?|$)/.test(url);
 }
 
 /**
@@ -29,10 +51,20 @@ function getNarrativeHeading(categories = []) {
 export function ProjectDetailPage() {
   const { division, slug } = useParams();
   const { projects, galleries } = useContentStore();
+  const [previewDoc, setPreviewDoc] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [division, slug]);
+
+  useEffect(() => {
+    if (!previewDoc) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPreviewDoc(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewDoc]);
 
   const projectIdx = !division ? projects.findIndex((p) => p.slug === slug) : -1;
   const projectMatch = projectIdx >= 0 ? projects[projectIdx] : null;
@@ -116,13 +148,15 @@ export function ProjectDetailPage() {
       )
     : [];
 
-  const documents = Array.isArray(
+  const customDocuments = Array.isArray(
     isStudy ? studyMatch.item.documents : projectMatch.documents
   )
     ? (isStudy ? studyMatch.item.documents : projectMatch.documents).filter(
         (doc) => doc && doc.name && doc.dataUrl
       )
     : [];
+
+  const documents = customDocuments.length > 0 ? customDocuments : [DEMO_BROCHURE_DOC];
 
   const stackedPlates = customGallery.map((src, idx) => ({
     src,
@@ -200,22 +234,37 @@ export function ProjectDetailPage() {
                 <div className="proj-docs-block">
                   <span className="proj-docs-label">Brochures &amp; Documents</span>
                   <div className="proj-docs-list">
-                    {documents.map((doc, idx) => (
-                      <a
-                        key={`${doc.name}-${idx}`}
-                        href={doc.dataUrl}
-                        download={doc.name}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="proj-doc-link"
-                      >
-                        <span className="proj-doc-link-left">
-                          <FileText size={14} aria-hidden="true" />
-                          <span>{doc.label?.trim() || doc.name}</span>
-                        </span>
-                        <Download size={14} aria-hidden="true" />
-                      </a>
-                    ))}
+                    {documents.map((doc, idx) => {
+                      const docLabel = doc.label?.trim() || doc.name;
+                      return (
+                        <div key={`${doc.name}-${idx}`} className="proj-doc-row">
+                          <span className="proj-doc-link-left">
+                            <FileText size={14} aria-hidden="true" />
+                            <span>{docLabel}</span>
+                          </span>
+                          <div className="proj-doc-actions">
+                            <button
+                              type="button"
+                              className="proj-doc-action-btn"
+                              onClick={() => setPreviewDoc(doc)}
+                              aria-label={`Preview ${docLabel}`}
+                              title="Preview"
+                            >
+                              <Eye size={14} aria-hidden="true" />
+                            </button>
+                            <a
+                              href={doc.dataUrl}
+                              download={doc.name}
+                              className="proj-doc-action-btn is-primary"
+                              aria-label={`Download ${docLabel}`}
+                              title="Download"
+                            >
+                              <Download size={14} aria-hidden="true" />
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -298,6 +347,74 @@ export function ProjectDetailPage() {
           </div>
         </div>
       </section>
+
+      {previewDoc && (
+        <div
+          className="proj-doc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Preview ${previewDoc.label?.trim() || previewDoc.name}`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPreviewDoc(null);
+          }}
+        >
+          <div className="proj-doc-modal">
+            <div className="proj-doc-modal-head">
+              <div className="proj-doc-modal-title-wrap">
+                <FileText size={16} aria-hidden="true" />
+                <h3>{previewDoc.label?.trim() || previewDoc.name}</h3>
+              </div>
+              <div className="proj-doc-modal-actions">
+                <a
+                  href={previewDoc.dataUrl}
+                  download={previewDoc.name}
+                  className="proj-doc-modal-download"
+                >
+                  <Download size={14} aria-hidden="true" />
+                  <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  className="proj-doc-modal-close"
+                  onClick={() => setPreviewDoc(null)}
+                  aria-label="Close document preview"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className="proj-doc-modal-body">
+              {isImageDocument(previewDoc) ? (
+                <img
+                  src={previewDoc.dataUrl}
+                  alt={previewDoc.label?.trim() || previewDoc.name}
+                  className="proj-doc-preview-img"
+                />
+              ) : isPdfDocument(previewDoc) ? (
+                <iframe
+                  src={previewDoc.dataUrl}
+                  title={previewDoc.label?.trim() || previewDoc.name}
+                  className="proj-doc-preview-frame"
+                />
+              ) : (
+                <div className="proj-doc-preview-fallback">
+                  <FileText size={28} aria-hidden="true" />
+                  <p>Preview is not available for this file type ({previewDoc.name}).</p>
+                  <a
+                    href={previewDoc.dataUrl}
+                    download={previewDoc.name}
+                    className="proj-doc-modal-download"
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    <span>Download {previewDoc.name}</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

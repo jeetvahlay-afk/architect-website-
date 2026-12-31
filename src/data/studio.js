@@ -5,21 +5,21 @@
 export const STUDIO_INFO = {
   brand: 'JP build_tech',
   legalName: 'JP build_tech',
-  tagline: 'Architecture · Interior Design · Turnkey Construction',
+  tagline: 'Architecture · Interior · Turnkey Developments',
   foundedYear: 2014,
-  collaboration: 'Integrated Design–Build Studio: From Dreams to Reality',
+  collaboration: 'Integrated Remodeling–Build Studio: From Dreams to Reality',
   aboutLead:
-    'JP build_tech is an integrated architecture, interior design, and turnkey construction practice crafting residential, commercial, and hospitality environments with single-point accountability.',
+    'JP build_tech is an integrated architecture, interior, and turnkey developments practice crafting residential, commercial, and hospitality environments with single-point accountability.',
   aboutBody:
-    'By uniting architectural massing, bespoke interior detailing, and ground-up civil execution under one studio roof, we eliminate the gap between drawing board and job site — ensuring every proportion, structural span, material joint, and lighting cue is realized as envisioned.',
+    'By uniting architectural massing, bespoke interior detailing, and ground-up civil execution under one studio roof, we eliminate the gap between drawing board and job site — ensuring every proportion, renovation span, material joint, and lighting cue is realized as envisioned.',
   studioOffice:
     '208, Devshikhar Commercial Complex, Near La-Casa Inn, Ganesh Circle (Ganesh Chowkdi), Popati Nagar, Anand, Gujarat - 388001.',
   studioTel: '+91 91067 71667',
   designDeskTitle: 'Architecture & Interior Studio',
   designDeskDetail:
-    'Concept Design, BIM/3D Visualization, Spatial Planning & Bespoke Millwork Detailing.',
+    'Concept Remodeling, BIM/3D Visualization, Spatial Planning & Bespoke Millwork Detailing.',
   designDeskEmail: 'design@jpbuildtech.in',
-  buildDeskTitle: 'Construction & Site Engineering',
+  buildDeskTitle: 'Developments & Site Engineering',
   buildDeskDetail:
     'Turnkey Civil Works, RCC & Steel Framing, MEP Integration & On-Site QA Supervision.',
   buildDeskEmail: 'build@jpbuildtech.in',
@@ -34,7 +34,7 @@ export const HERO_CONTENT = {
   nightImage: '/assets/jp-hero-landmark.webp',
   facadeImage: '/assets/jp-hero-landmark.webp',
   bandImage: '/assets/hero-ceiling-band.webp',
-  eyebrow: 'Architecture | Interiors | Construction',
+  eyebrow: 'Architecture | Interiors | Developments',
   title: 'Spaces Built to Endure.',
   titleLine1: 'DESIGNED WITH PRECISION,',
   titleLine2: 'BUILT TO ENDURE.',
@@ -54,9 +54,9 @@ export const HERO_CONTENT = {
     },
   },
   description:
-    'JP build_tech crafts bespoke residential landmarks, tailored interiors, and turnkey civil construction — unified from dreams to reality.',
+    'JP build_tech crafts bespoke residential landmarks, tailored interiors, and turnkey developments — unified from dreams to reality.',
   bandTitle: 'JP build_tech',
-  bandKicker: 'ARCHITECTURE • INTERIOR DESIGN • TURNKEY CONSTRUCTION',
+  bandKicker: 'ARCHITECTURE • INTERIOR • TURNKEY DEVELOPMENTS',
   scrollLabel: 'SCROLL TO EXPLORE',
   ctaLabel: 'Get a Quote',
   ctaTargetId: 'projects',
@@ -64,13 +64,13 @@ export const HERO_CONTENT = {
 
 export const PRACTICE_STANDARDS = [
   {
-    code: 'CONSTRUCTION',
+    code: 'DEVELOPMENTS',
     title: 'Turnkey Civil Execution',
     detail: 'RCC & steel structures, architectural concrete, waterproofing & site QA.',
   },
   {
     code: 'ARCHITECTURE',
-    title: 'Spatial & Structural Design',
+    title: 'Spatial & Renovation Remodeling',
     detail: 'Site-responsive planning, Vastu alignment, massing studies & working drawings.',
   },
   {
@@ -84,7 +84,7 @@ export const PRACTICE_STANDARDS = [
     detail: 'Clash-free structural, MEP & interior drawings with photorealistic walkthroughs.',
   },
   {
-    code: 'DESIGN–BUILD',
+    code: 'REMODELING–BUILD',
     title: 'Single-Point Delivery',
     detail: 'One integrated team accountable for budget, schedule, craft & final handover.',
   },
@@ -96,10 +96,10 @@ export const PRACTICE_STANDARDS = [
 ];
 
 export const STUDIO_ADVANTAGES = [
-  'Single-Point Design & Build',
+  'Single-Point Remodeling & Build',
   'Climate & Vastu Responsive Planning',
   'Transparent BOQ & Milestone Costing',
-  'In-House Structural Engineering',
+  'In-House Renovation Engineering',
   'Bespoke Timber & Stone Joinery',
   'BIM Clash-Free Working Drawings',
   '3D Photorealistic Walkthroughs',
@@ -163,15 +163,15 @@ export const ABOUT_GALLERY = {
 
 export const SERVICES = [
   {
-    title: '01 · Turnkey Civil Construction & Structural Build',
+    title: '01 · Turnkey Developments & Renovation Build',
     price: 'RCC · Facade · Site QA',
     routeTo: '/construction',
-    routeLabel: 'Explore Construction Division',
+    routeLabel: 'Explore Developments Division',
     image: '/assets/after-construction.webp',
     desc: 'Ground-up excavation, RCC & steel framing, architectural fair-face concrete, waterproofing, MEP integration, and milestone-tracked turnkey handover.',
   },
   {
-    title: '02 · Architectural Design & Masterplanning',
+    title: '02 · Architectural Remodeling & Masterplanning',
     price: 'Concept · BIM · Approvals',
     routeTo: '/architecture',
     routeLabel: 'Explore Architecture Division',
@@ -182,13 +182,13 @@ export const SERVICES = [
     title: '03 · Interior Architecture & Bespoke Fit-Outs',
     price: 'Spatial · Millwork · Lighting',
     routeTo: '/interior-design',
-    routeLabel: 'Explore Interior Design Division',
+    routeLabel: 'Explore Interior Division',
     image:
       '/assets/ext/photo-1615874959474-d609969a20ed.webp',
     desc: 'Tailored floor layouts, custom timber & stone joinery, layered architectural lighting, acoustic comfort, furniture curation, and turnkey interior execution.',
   },
   {
-    title: '04 · Integrated Design–Build Management',
+    title: '04 · Integrated Remodeling–Build Management',
     price: 'Single-Point Turnkey',
     routeTo: '/projects',
     routeLabel: 'View Built Portfolio',

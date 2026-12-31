@@ -4,7 +4,7 @@
 export const BLUEPRINT_DISCIPLINES = [
   {
     slug: 'construction',
-    shortName: 'Construction',
+    shortName: 'Developments',
     beforeImage: '/assets/con-ba-before.webp',
     image: '/assets/con-ba-after.webp',
     aspect: 'square',
@@ -20,7 +20,7 @@ export const BLUEPRINT_DISCIPLINES = [
   },
   {
     slug: 'interior-design',
-    shortName: 'Interior Design',
+    shortName: 'Interior',
     beforeImage: '/assets/int-ba-before.webp',
     image: '/assets/int-ba-after.webp',
     aspect: 'square',

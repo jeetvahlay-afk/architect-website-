@@ -329,7 +329,7 @@
 
 .projects-inner {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
@@ -603,7 +603,7 @@
 }
 
 .cad-shell {
-  max-width: 1440px;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
@@ -3561,13 +3561,13 @@ button.quote-modal-close:hover {
 .solutions {
   background: #f8f9fc;
   color: var(--k-black);
-  padding: clamp(56px, 7vw, 88px) var(--k-pad);
+  padding: clamp(72px, 8.5vw, 112px) var(--k-pad);
   border-top: 1px solid var(--k-line-light);
   border-bottom: 1px solid var(--k-line-light);
 }
 
 .solutions-inner {
-  max-width: 1440px;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
@@ -3577,7 +3577,7 @@ button.quote-modal-close:hover {
   justify-content: space-between;
   gap: 20px 36px;
   flex-wrap: wrap;
-  margin-bottom: clamp(28px, 3.8vw, 44px);
+  margin-bottom: clamp(36px, 4.5vw, 56px);
 }
 
 .solutions-title {

@@ -2,7 +2,7 @@
  * Seven-stage Design To Execution progression rendered directly beneath Architectural Drawings.
  */
 export const EXECUTION_HEADER = {
-  eyebrow: 'DESIGN TO EXECUTION',
+  eyebrow: 'REMODELING TO EXECUTION',
   title: 'From initial concept to completed build.',
   subtitle:
     'Select any stage in our seven-step progression to inspect how architectural thinking translates directly into site execution.',
@@ -41,13 +41,13 @@ export const EXECUTION_STAGES = [
   },
   {
     index: '04',
-    title: 'Structural Coordination',
+    title: 'Renovation Coordination',
     summary:
-      'Column grids, shear cores, foundation depths, and cantilevered transfers aligned with structural engineering calculations.',
-    artifact: 'RCC frame & structural grid coordination',
+      'Column grids, shear cores, foundation depths, and cantilevered transfers aligned with renovation engineering calculations.',
+    artifact: 'RCC frame & renovation grid coordination',
     image:
       '/assets/ext/photo-1503387837-b154d5074bd2.webp',
-    imageAlt: 'Exposed concrete slab and timber structural framing during build',
+    imageAlt: 'Exposed concrete slab and timber renovation framing during build',
   },
   {
     index: '05',
@@ -64,10 +64,10 @@ export const EXECUTION_STAGES = [
     title: 'Construction Execution',
     summary:
       'Sequenced excavation, formwork verification, reinforcement checks, MEP sleeves, and envelope waterproofing overseen on site.',
-    artifact: 'Active structural pour & site supervision',
+    artifact: 'Active renovation pour & site supervision',
     image:
       '/assets/ext/photo-1541888946425-d81bb19240f5.webp',
-    imageAlt: 'Multi-storey civil construction site with tower cranes and structural slabs',
+    imageAlt: 'Multi-storey civil construction site with tower cranes and renovation slabs',
   },
   {
     index: '07',

@@ -69,7 +69,7 @@ const NAV_GROUPS = [
 ];
 
 const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
-const PROJECT_CATEGORIES = ['Construction', 'Architecture', 'Interior Design'];
+const PROJECT_CATEGORIES = ['Developments', 'Architecture', 'Interior'];
 const PAGE_SIZE = 6;
 const TARGET_COVER_RATIO = 16 / 9;
 const COVER_RATIO_TOLERANCE = 0.25;
@@ -97,9 +97,9 @@ const EMPTY_PROJECT_FORM = {
 };
 
 const CATEGORY_TO_DISCIPLINE_SLUG = {
-  Construction: 'construction',
+  Developments: 'construction',
   Architecture: 'architecture',
-  'Interior Design': 'interior-design',
+  Interior: 'interior-design',
 };
 
 const EMPTY_STUDY_FORM = {
@@ -191,7 +191,7 @@ export function AdminPage() {
   const [selectedEnquiryId, setSelectedEnquiryId] = useState(null);
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toast, setToast] = useState('');
-  const [coverMetrics, setCoverMetrics] = useState(null);
+  const [coverMetricsState, setCoverMetricsState] = useState({ src: '', metrics: null });
   const importInputRef = useRef(null);
 
   const requestConfirm = ({ title, message, confirmLabel = 'Confirm', tone = 'primary', onConfirm }) => {
@@ -216,9 +216,9 @@ export function AdminPage() {
   const activeToast = storageError || toast;
 
   const counts = useMemo(() => {
-    const conProjects = projects.filter((p) => p.categories.includes('Construction')).length;
+    const conProjects = projects.filter((p) => p.categories.includes('Developments')).length;
     const arcProjects = projects.filter((p) => p.categories.includes('Architecture')).length;
-    const intProjects = projects.filter((p) => p.categories.includes('Interior Design')).length;
+    const intProjects = projects.filter((p) => p.categories.includes('Interior')).length;
     return {
       projects: projects.length,
       conProjects,
@@ -307,12 +307,14 @@ export function AdminPage() {
       : studyForm.src
     : '';
 
+  const coverMetrics =
+    (activeCoverSrc || '').trim() && coverMetricsState.src === activeCoverSrc.trim()
+      ? coverMetricsState.metrics
+      : null;
+
   useEffect(() => {
     const src = (activeCoverSrc || '').trim();
-    if (!src) {
-      setCoverMetrics(null);
-      return undefined;
-    }
+    if (!src) return undefined;
     let cancelled = false;
     const probe = new Image();
     probe.onload = () => {
@@ -320,18 +322,21 @@ export function AdminPage() {
       const width = probe.naturalWidth || 0;
       const height = probe.naturalHeight || 0;
       if (!width || !height) {
-        setCoverMetrics(null);
+        setCoverMetricsState({ src, metrics: null });
         return;
       }
       const ratio = width / height;
       const ratioMatch = Math.abs(ratio - TARGET_COVER_RATIO) <= COVER_RATIO_TOLERANCE;
-      setCoverMetrics({
-        ratioLabel: formatImageRatio(width, height),
-        isValid: ratioMatch,
+      setCoverMetricsState({
+        src,
+        metrics: {
+          ratioLabel: formatImageRatio(width, height),
+          isValid: ratioMatch,
+        },
       });
     };
     probe.onerror = () => {
-      if (!cancelled) setCoverMetrics(null);
+      if (!cancelled) setCoverMetricsState({ src, metrics: null });
     };
     probe.src = src;
     return () => {
@@ -1059,7 +1064,7 @@ export function AdminPage() {
                       const count =
                         cat === 'All'
                           ? counts.projects
-                          : cat === 'Construction'
+                          : cat === 'Developments'
                           ? counts.conProjects
                           : cat === 'Architecture'
                           ? counts.arcProjects
